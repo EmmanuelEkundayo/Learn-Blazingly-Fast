@@ -106,7 +106,6 @@ export default function Concept() {
   const activeRoadmapSlug   = useProgressStore(s => s.active_roadmap_slug)
   const getRoadmapProgress  = useProgressStore(s => s.getRoadmapProgress)
   const getProgress          = useProgressStore(s => s.getProgress)
-  const incrementInteractions = useProgressStore(s => s.incrementInteractions)
 
   const activeRoadmap = useMemo(() => roadmaps.find(r => r.slug === activeRoadmapSlug), [activeRoadmapSlug])
   // Only show if THIS concept is part of the roadmap
@@ -121,12 +120,11 @@ export default function Concept() {
   useEffect(() => {
     if (slug) {
       markViewed(slug)
-      incrementInteractions()
     }
     if (concept) {
       trackConceptView(concept)
     }
-  }, [slug, concept, markViewed, incrementInteractions])
+  }, [slug, concept, markViewed])
 
   // ── loading / not found ──
   if (!concept) {

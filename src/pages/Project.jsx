@@ -3,7 +3,6 @@ import { useParams, Link, useNavigate } from 'react-router'
 import { Editor } from '@monaco-editor/react'
 import { useProjectStore } from '../store/projectStore.js'
 import { useConceptStore } from '../store/conceptStore.js'
-import { useProgressStore } from '../store/progressStore.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getProjectMeta } from '../utils/seo'
 
@@ -30,9 +29,6 @@ export default function Project() {
   const navigate = useNavigate()
   const project = useProjectStore(s => s.getProjectBySlug(slug))
   const conceptStore = useConceptStore()
-  const incrementInteractions = useProgressStore(s => s.incrementInteractions)
-
-  useEffect(() => { incrementInteractions() }, [incrementInteractions])
 
   const [activeFileIdx, setActiveFileIdx] = useState(0)
 

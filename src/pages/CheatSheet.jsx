@@ -5,7 +5,6 @@ import { Download } from 'lucide-react'
 import cheatsheets from '../data/cheatsheets/index.js'
 import { highlight } from '../utils/codeHighlight.js'
 import { SheetIcon, CheckIcon } from '../components/ui/Icons.jsx'
-import { useProgressStore } from '../store/progressStore.js'
 import { generateCheatsheetPdf } from '../utils/generateCheatsheetPdf.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getCheatsheetMeta } from '../utils/seo'
@@ -76,9 +75,6 @@ export default function CheatSheet() {
   const [exporting, setExporting] = useState(false)
   const sectionRefs = useRef([])
   const contentRef = useRef(null)
-  const incrementInteractions = useProgressStore(s => s.incrementInteractions)
-
-  useEffect(() => { incrementInteractions() }, [incrementInteractions])
 
   const a = accentMap[sheet?.color] ?? accentMap.blue
 

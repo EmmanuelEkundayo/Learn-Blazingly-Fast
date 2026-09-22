@@ -46,18 +46,16 @@ export const useProgressStore = create(
       },
 
       incrementInteractions() {
-        const hasCompletedSupport = localStorage.getItem('completed_support') === 'true'
-        if (hasCompletedSupport) return
-        const current = parseInt(localStorage.getItem('lbf_interactions') || '0', 10)
-        const next = current + 1
-        localStorage.setItem('lbf_interactions', String(next))
-        if (next >= 5) {
-          set({ show_support_modal: true })
-        }
+        // No-op: review modal is only triggered upon completing an assessment
       },
 
       recordAttempt(slug, passed) {
-        get().incrementInteractions()
+        if (passed) {
+          const hasCompletedSupport = localStorage.getItem('completed_support') === 'true'
+          if (!hasCompletedSupport) {
+            set({ show_support_modal: true })
+          }
+        }
 
         set((state) => {
           const prev = state.progress[slug] ?? {}

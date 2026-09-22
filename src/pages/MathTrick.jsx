@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, useNavigate, Link } from 'react-router'
 import Editor from '@monaco-editor/react'
 import { runPython, getPyodideStatus, subscribePyodideStatus } from '../utils/pyodide.js'
-import { useProgressStore } from '../store/progressStore.js'
 import mathTricks from '../data/mathTricks/index.js'
 import SEO from '../components/ui/SEO.jsx'
 
@@ -70,14 +69,8 @@ function beforeMount(monaco) {
 export default function MathTrick() {
   const { slug } = useParams()
   const navigate  = useNavigate()
-  const incrementInteractions = useProgressStore(s => s.incrementInteractions)
 
   const trick = mathTricks.find(t => t.slug === slug)
-
-  // Increment interaction on mount
-  useEffect(() => {
-    if (trick) incrementInteractions()
-  }, [trick, incrementInteractions])
 
   if (!trick) {
     return (
