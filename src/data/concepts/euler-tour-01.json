@@ -41,6 +41,6 @@
     ],
     "test_code": "class TreeNode:\n    def __init__(self,v,c=None): self.val=v; self.children=c or []\n\n#       1\n#      /|\\\n#     2  3  4\n#    / \\\n#   5   6\nn5,n6=TreeNode(5),TreeNode(6)\nn2=TreeNode(2,[n5,n6])\nn3,n4=TreeNode(3),TreeNode(4)\nroot=TreeNode(1,[n2,n3,n4])\n\ntour,entry,exit_=euler_tour(root)\n# Tour length = 2*6-1 = 11\nassert len(tour) == 11, f'Expected 11, got {len(tour)}'\n# Root appears first and last\nassert tour[0] == 1 and tour[-1] == 1\n# Entry of root is 0\nassert entry[1] == 0\n# Subtree of 2 contains 5 and 6\nassert entry[2] <= entry[5] <= exit_[5] <= exit_[2]\nassert entry[2] <= entry[6] <= exit_[6] <= exit_[2]\n# 1 is ancestor of everything; 2 is not ancestor of 3\nassert is_ancestor(1,5,entry,exit_)\nassert not is_ancestor(2,3,entry,exit_)\nprint('PASS')"
   },
-  "related": ["lowest-common-ancestor-01", "dfs-postorder-01", "segment-tree-01", "fenwick-tree-01"],
+  "related": ["lowest-common-ancestor", "dfs-postorder", "segment-tree", "fenwick-tree"],
   "tags": ["euler-tour", "tree-linearisation", "LCA", "RMQ", "DFS", "subtree-queries"]
 }

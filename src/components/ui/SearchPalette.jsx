@@ -48,6 +48,14 @@ export default function SearchPalette({ isOpen, onClose }) {
     }
   }, [isOpen])
 
+  // Escape closes the palette even when focus isn't in the input (e.g. right after opening)
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose])
+
   useEffect(() => {
     setSelectedIndex(0)
   }, [query, activeType])
@@ -91,6 +99,9 @@ export default function SearchPalette({ isOpen, onClose }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: -12 }}
           transition={{ duration: 0.15 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search"
           className="bg-surface-900 w-full sm:max-w-2xl sm:rounded-2xl shadow-2xl overflow-hidden border-b sm:border border-surface-700 sm:mx-4 h-[100dvh] sm:h-auto flex flex-col"
           onClick={e => e.stopPropagation()}
         >
@@ -100,6 +111,7 @@ export default function SearchPalette({ isOpen, onClose }) {
               ref={inputRef}
               type="text"
               placeholder="Search concepts, projects, anything..."
+              aria-label="Search"
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -148,7 +160,7 @@ export default function SearchPalette({ isOpen, onClose }) {
                   </div>
                 </div>
               ) : (
-                <div className="space-y-4 py-2">
+                <div className="space-y-4 py-2" role="listbox" aria-label="Search results">
                   {results.concepts.length > 0 && (
                     <div>
                       <h4 className="px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">Concepts</h4>
@@ -237,6 +249,8 @@ function ResultRow({ item, type, query, isSelected, onSelect }) {
   return (
     <button
       onClick={onSelect}
+      role="option"
+      aria-selected={isSelected}
       className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-colors text-left
         ${isSelected ? 'bg-surface-700 ring-1 ring-blue-500/50' : 'hover:bg-surface-800/50'}`}
     >

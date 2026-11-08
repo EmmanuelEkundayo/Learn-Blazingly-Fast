@@ -240,11 +240,11 @@ export default function ClusterPlot({ config = {}, progress, compact = false, re
   const cur = steps[Math.min(step, steps.length - 1)]
 
   useInterval(
-    () => { if (step < steps.length - 1) setStep(s => s + 1); else setPlaying(false) },
+    () => { if (step < steps.length - 1) setInternalStep(s => s + 1); else setPlaying(false) },
     playing ? SPEED_MS[speed] : null,
   )
 
-  const handleReset = useCallback(() => { setStep(0); setPlaying(false) }, [])
+  const handleReset = useCallback(() => { setInternalStep(0); setPlaying(false) }, [])
 
   // Chart geometry
   const W = 480, H = 340

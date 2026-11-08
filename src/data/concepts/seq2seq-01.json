@@ -39,6 +39,6 @@
     ],
     "test_code": "import math, random\nrandom.seed(7)\nV, d_h, d_in = 5, 4, 4\nembed = [[random.gauss(0,0.1) for _ in range(d_in)] for _ in range(V)]\ndef rand_W(r,c): return [[random.gauss(0,0.1) for _ in range(c)] for _ in range(r)]\nenc_W = (rand_W(d_h,d_in), rand_W(d_h,d_h), [0.0]*d_h)\ndec_W = (rand_W(d_h,d_in), rand_W(d_h,d_h), [0.0]*d_h)\nout_W = (rand_W(V, d_h), [0.0]*V)\n\nSOS, EOS = 0, 1\nout = seq2seq([2,3,4], V, embed, enc_W, dec_W, out_W, SOS, EOS, max_steps=8)\nassert isinstance(out, list)\nassert EOS not in out\nassert len(out) <= 8\nprint('PASS')"
   },
-  "related": ["rnn-01", "lstm-01", "attention-mechanism-01", "gru-01"],
+  "related": ["rnn", "lstm", "attention-mechanism", "gru"],
   "tags": ["seq2seq", "encoder-decoder", "context-vector", "teacher-forcing", "machine-translation", "beam-search"]
 }

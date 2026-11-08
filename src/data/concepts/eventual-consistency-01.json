@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"strong\" in ans.lower() and \"consistency\" in ans.lower()\nassert check(\"Strong Consistency\")\nprint(\"PASS\")"
   },
   "related": [
-    "cap-theorem-01",
-    "database-replication-01",
-    "acid-properties-01"
+    "cap-theorem",
+    "database-replication",
+    "acid-properties"
   ],
   "tags": [
     "distributed-systems",

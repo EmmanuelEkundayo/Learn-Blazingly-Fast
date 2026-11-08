@@ -63,9 +63,9 @@
     "test_code": "assert \"Publisher\" in roles[0]\nassert \"Subscriber\" in roles[1]\nassert \"Topic\" in roles[2]\nprint(\"PASS\")"
   },
   "related": [
-    "redis-pubsub-01",
-    "rabbitmq-01",
-    "event-driven-architecture-01"
+    "redis-pubsub",
+    "rabbitmq",
+    "event-driven-architecture"
   ],
   "tags": [
     "pubsub",

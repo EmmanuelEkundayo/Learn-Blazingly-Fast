@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"dlq\"\nassert check(\"dlq\")\nprint(\"PASS\")"
   },
   "related": [
-    "retry-and-backoff-01",
-    "message-queue-concepts-01",
-    "rabbitmq-01"
+    "retry-and-backoff",
+    "message-queue-concepts",
+    "rabbitmq"
   ],
   "tags": [
     "messaging",

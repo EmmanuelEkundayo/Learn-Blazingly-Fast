@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"repository\"\nassert check(\"repository\")\nprint(\"PASS\")"
   },
   "related": [
-    "dependency-injection-01",
-    "orm-patterns-01",
-    "cqrs-01"
+    "dependency-injection",
+    "orm-patterns",
+    "cqrs"
   ],
   "tags": [
     "repository-pattern",

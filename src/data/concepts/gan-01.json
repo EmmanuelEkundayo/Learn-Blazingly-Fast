@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Perfect discriminator: real=1.0, fake=0.0\nreal_p = [0.99, 0.98, 0.97]\nfake_p = [0.01, 0.02, 0.03]\nd_loss = discriminator_loss(real_p, fake_p)\nassert d_loss < 0.1, f'Perfect D should have low loss: {d_loss:.4f}'\n\n# Confused discriminator: all 0.5\nreal_p2 = [0.5]*4; fake_p2 = [0.5]*4\nd_loss2 = discriminator_loss(real_p2, fake_p2)\nassert abs(d_loss2 - 2*math.log(2)) < 0.01, f'd_loss2={d_loss2:.4f}'\n\n# Generator wants D to output 1 on fakes\ng_loss_good = generator_loss([0.99, 0.98])\ng_loss_bad  = generator_loss([0.01, 0.02])\nassert g_loss_good < g_loss_bad\nprint('PASS')"
   },
-  "related": ["vae-01", "diffusion-models-01", "mlp-01", "dropout-01"],
+  "related": ["vae", "diffusion-models", "mlp", "dropout"],
   "tags": ["GAN", "generative-adversarial-network", "generator", "discriminator", "minimax", "mode-collapse", "WGAN"]
 }

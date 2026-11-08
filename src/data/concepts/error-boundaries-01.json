@@ -38,9 +38,9 @@
     "test_code": "assert \"getDerived\" in solution\nassert \"DidCatch\" in solution\nprint(\"PASS\")"
   },
   "related": [
-    "suspense-react-01",
-    "component-lifecycle-01",
-    "react-fiber-01"
+    "suspense-react",
+    "component-lifecycle",
+    "react-fiber"
   ],
   "tags": [
     "react",

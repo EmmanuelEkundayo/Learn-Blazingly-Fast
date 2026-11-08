@@ -64,9 +64,9 @@
     "test_code": "def check(ans): return \"eslint\" in ans.lower()\nassert check(\"ESLint\")\nprint(\"PASS\")"
   },
   "related": [
-    "code-coverage-01",
-    "technical-debt-01",
-    "code-review-best-practices-01"
+    "code-coverage",
+    "technical-debt",
+    "code-review-best-practices"
   ],
   "tags": [
     "analysis",

@@ -88,6 +88,8 @@ function domainAccent(domain) {
       return { text: 'text-backend-400',  border: 'border-backend-500',  ring: 'hover:border-backend-500  hover:text-backend-300'  }
     case 'Software Engineering':
       return { text: 'text-se-400',       border: 'border-se-500',       ring: 'hover:border-se-500       hover:text-se-300'       }
+    case 'Business Logic':
+      return { text: 'text-blue-400',     border: 'border-blue-500',     ring: 'hover:border-blue-500     hover:text-blue-300'     }
     default:
       return { text: 'text-gray-400',     border: 'border-gray-500',     ring: 'hover:border-gray-400     hover:text-gray-300'     }
   }
@@ -96,10 +98,12 @@ function domainAccent(domain) {
 // ─── page ──────────────────────────────────────────────────────────────────────
 
 export default function Concept() {
-  const { slug }        = useParams()
+  const { slug: slugParam } = useParams()
   const navigate        = useNavigate()
-  const concept         = useConceptStore(s => s.concepts.find(c => c.slug === slug) ?? null)
+  const concept         = useConceptStore(s => s.getBySlug(slugParam))
   const loaded          = useConceptStore(s => s.loaded)
+  // Older links used concept ids (e.g. "quicksort-01"); progress, notes and URLs all use the slug
+  const slug            = concept?.slug ?? slugParam
   const markViewed          = useProgressStore(s => s.markViewed)
   const recordAttempt       = useProgressStore(s => s.recordAttempt)
   const setConfidence       = useProgressStore(s => s.setConfidence)
@@ -118,13 +122,17 @@ export default function Concept() {
   const onScreenCardRef = useRef(null)
 
   useEffect(() => {
-    if (slug) {
-      markViewed(slug)
+    if (concept && slugParam !== concept.slug) {
+      navigate(`/concept/${concept.slug}`, { replace: true })
     }
+  }, [concept, slugParam, navigate])
+
+  useEffect(() => {
     if (concept) {
+      markViewed(concept.slug)
       trackConceptView(concept)
     }
-  }, [slug, concept, markViewed])
+  }, [concept, markViewed])
 
   // ── loading / not found ──
   if (!concept) {
@@ -971,6 +979,7 @@ function domainDot(domain) {
     Frontend:             'bg-frontend-400',
     Backend:              'bg-backend-400',
     'Software Engineering': 'bg-se-400',
+    'Business Logic':       'bg-blue-400',
   }[domain] ?? 'bg-gray-400'
 }
 

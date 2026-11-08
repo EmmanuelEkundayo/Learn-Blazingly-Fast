@@ -44,6 +44,6 @@
     ],
     "test_code": "import numpy as np\nX = np.array([[1.,2.],[3.,4.],[5.,6.]])\ny = np.array([5.,11.,17.])\nw = np.array([1.,1.]); b = 1.\nnw,nb = gradient_descent_step(X,y,w,b,lr=0.01)\nassert nw.shape == (2,), f'weights shape: {nw.shape}'\nloss_before = ((X@w+b-y)**2).mean()\nloss_after  = ((X@nw+nb-y)**2).mean()\nassert loss_after < loss_before, f'Loss must decrease: {loss_before:.4f} -> {loss_after:.4f}'\nprint('PASS')"
   },
-  "related": ["backpropagation-01", "sgd-variants-01", "loss-functions-01"],
+  "related": ["backpropagation", "stochastic-gradient-descent", "loss-functions"],
   "tags": ["optimization", "gradient-descent", "loss", "learning-rate", "SGD", "training"]
 }

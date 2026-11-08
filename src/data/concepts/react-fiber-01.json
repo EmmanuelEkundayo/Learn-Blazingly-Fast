@@ -63,9 +63,9 @@
     "test_code": "assert \"Render\" in phases[0]\nassert \"Commit\" in phases[1]\nprint(\"PASS\")"
   },
   "related": [
-    "virtual-dom-reconciliation-01",
-    "concurrent-mode-01",
-    "suspense-react-01"
+    "virtual-dom-reconciliation",
+    "concurrent-mode",
+    "suspense-react"
   ],
   "tags": [
     "react",

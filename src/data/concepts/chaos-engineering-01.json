@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"monkey\" in ans.lower()\nassert check(\"Chaos Monkey\")\nprint(\"PASS\")"
   },
   "related": [
-    "circuit-breaker-01",
-    "disaster-recovery-01",
-    "horizontal-vs-vertical-scaling-01"
+    "circuit-breaker",
+    "disaster-recovery",
+    "horizontal-vs-vertical-scaling"
   ],
   "tags": [
     "chaos",

@@ -41,7 +41,7 @@
     "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
   },
   "related": [
-    "bl-related-2"
+    "business-logic-059"
   ],
   "tags": [
     "reactive",

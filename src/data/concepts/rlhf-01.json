@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Perfect separation: large positive diff -> low loss\nloss_easy = bradley_terry_loss(5.0, -5.0)\nassert loss_easy < 0.01, f'Loss with clear winner should be tiny: {loss_easy:.6f}'\n\n# No separation: loss = log(2) ≈ 0.693\nloss_tie = bradley_terry_loss(0.0, 0.0)\nassert abs(loss_tie - math.log(2)) < 1e-9\n\n# Wrong order: high loss\nloss_wrong = bradley_terry_loss(-3.0, 3.0)\nassert loss_wrong > 3.0\n\n# Batch loss\nbatch = [(2.0, 0.0), (1.0, -1.0), (3.0, 1.0)]\nbatch_loss = reward_model_loss(batch)\nassert 0 < batch_loss < 1.0\nprint('PASS')"
   },
-  "related": ["ppo-01", "gpt-01", "finetuning-vs-prompting-01", "policy-gradient-01"],
+  "related": ["ppo", "gpt", "finetuning-vs-prompting", "policy-gradient"],
   "tags": ["RLHF", "reward-model", "Bradley-Terry", "PPO", "alignment", "LLM", "DPO", "human-feedback"]
 }

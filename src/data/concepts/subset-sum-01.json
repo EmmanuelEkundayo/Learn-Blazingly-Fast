@@ -39,6 +39,6 @@
     ],
     "test_code": "assert subset_sum([3,34,4,12,5,2], 9)  == True\nassert subset_sum([3,34,4,12,5,2], 30) == False\nassert subset_sum([], 0)                == True\nassert subset_sum([], 1)                == False\nassert subset_sum([1,2,3,4,5], 15)      == True   # sum of all\nassert subset_sum([1,2,3,4,5], 16)      == False\nprint('PASS')"
   },
-  "related": ["dp-knapsack-01", "coin-change-01", "knapsack-unbounded-01", "bitmask-dp-01"],
+  "related": ["dynamic-programming-knapsack", "coin-change", "knapsack-unbounded", "bitmask-dp"],
   "tags": ["subset-sum", "dynamic-programming", "0/1-knapsack", "boolean-dp", "NP-hard"]
 }

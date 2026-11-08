@@ -39,6 +39,6 @@
     ],
     "test_code": "# Constant model: always predicts the mean of training y\ndef const_model(Xb, yb):\n    mean_y = sum(yb) / len(yb)\n    return lambda X: [mean_y] * len(X)\n\nX_tr = [[i] for i in range(20)]\ny_tr = [2.0 * x[0] + 1 for x in X_tr]\nX_te = [[5],[10],[15]]\ny_te = [11.0, 21.0, 31.0]\n\nbias_sq, variance, mse = bias_variance_estimate(const_model, X_tr, y_tr, X_te, y_te)\nassert bias_sq > variance, 'Constant model has high bias'\nassert mse > 0\nprint('PASS')"
   },
-  "related": ["overfitting-underfitting-01", "cross-validation-01", "l1-l2-regularization-01", "random-forest-01"],
+  "related": ["overfitting-underfitting", "cross-validation", "l1-l2-regularization", "random-forest"],
   "tags": ["bias-variance", "tradeoff", "underfitting", "overfitting", "model-complexity", "generalisation"]
 }

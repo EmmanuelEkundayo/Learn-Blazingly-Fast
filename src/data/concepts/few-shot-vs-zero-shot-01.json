@@ -39,6 +39,6 @@
     ],
     "test_code": "# 2 classes, 2D embeddings\nsupport_embs = [[0.0,0.0],[0.1,0.1],[5.0,5.0],[4.9,5.1]]\nsupport_lbls = ['cat','cat','dog','dog']\n\n# Query near class 'cat'\nq1 = [[0.2, 0.0]]\npreds1 = prototypical_classify(support_embs, support_lbls, q1)\nassert preds1 == ['cat'], f'Expected cat, got {preds1}'\n\n# Query near class 'dog'\nq2 = [[4.8, 5.0]]\npreds2 = prototypical_classify(support_embs, support_lbls, q2)\nassert preds2 == ['dog']\n\n# Multiple queries\nqueries = [[0.0,0.0],[5.0,5.0]]\npreds3 = prototypical_classify(support_embs, support_lbls, queries)\nassert preds3 == ['cat','dog']\nprint('PASS')"
   },
-  "related": ["transfer-learning-01", "finetuning-vs-prompting-01", "knn-01", "word2vec-cbow-01"],
+  "related": ["transfer-learning", "finetuning-vs-prompting", "knn", "word2vec-cbow"],
   "tags": ["few-shot", "zero-shot", "prototypical-networks", "meta-learning", "in-context-learning", "LLM"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "def make_Q(val_map):\n    return lambda s: val_map.get(s, {'a': 0.0, 'b': 0.0})\n\nQ_t = make_Q({'s1': {'a': 3.0, 'b': 1.0}})\nQ_o = make_Q({'s1': {'a': 3.0, 'b': 1.0}})\nactions = ['a','b']\n\nbatch = [\n    ('s0','a', 1.0, 's1', False),   # non-terminal\n    ('s0','b', 5.0, 's1', True),    # terminal\n]\nresults = dqn_td_targets(batch, Q_o, Q_t, gamma=0.9, actions=actions)\n\n# Non-terminal: 1 + 0.9 * max(3,1) = 1 + 2.7 = 3.7\nassert abs(results[0][2] - 3.7) < 1e-9, f'Expected 3.7, got {results[0][2]}'\n# Terminal: just reward\nassert results[1][2] == 5.0\nprint('PASS')"
   },
-  "related": ["q-learning-01", "bellman-equation-01", "policy-gradient-01", "actor-critic-01"],
+  "related": ["q-learning", "bellman-equation", "policy-gradient", "actor-critic"],
   "tags": ["DQN", "deep-Q-network", "replay-buffer", "target-network", "deep-RL", "Atari", "reinforcement-learning"]
 }

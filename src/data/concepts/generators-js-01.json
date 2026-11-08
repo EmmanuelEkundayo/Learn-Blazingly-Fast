@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"yield\"\nassert check(\"yield\")\nprint(\"PASS\")"
   },
-  "related": ["async-await-js-01", "esm-vs-cjs-01", "promises-internals-01"],
+  "related": ["async-await-js", "esm-vs-cjs", "promises-internals"],
   "tags": ["generators", "javascript", "iterator", "asynchronous", "state-machine", "frontend"]
 }

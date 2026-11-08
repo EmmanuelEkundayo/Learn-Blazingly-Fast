@@ -39,6 +39,6 @@
     ],
     "test_code": "lists1 = [[1,4,7],[2,5,8],[3,6,9]]\nassert k_way_merge(lists1) == list(range(1,10))\n\nlists2 = [[1,3,5,7],[2,4,6,8]]\nassert k_way_merge(lists2) == list(range(1,9))\n\nassert k_way_merge([[],[1],[],[]]) == [1]\nassert k_way_merge([]) == []\nassert k_way_merge([[1]]) == [1]\nprint('PASS')"
   },
-  "related": ["max-min-heap-01", "heap-operations-01", "merge-linked-lists-01", "heapify-01"],
+  "related": ["max-min-heap", "heap-operations", "merge-linked-lists", "heapify"],
   "tags": ["k-way-merge", "heap", "external-sort", "sorted-merge", "O(n-log-k)"]
 }

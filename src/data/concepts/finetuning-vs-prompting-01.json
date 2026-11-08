@@ -39,6 +39,6 @@
     ],
     "test_code": "# 4-in, 3-out, rank=2\nW = [[1.0,0,0,0],[0,1.0,0,0],[0,0,1.0,0]]\nB = [[0.1,0.2],[0.3,0.4],[0.5,0.6]]\nA = [[1.0,0,0,0],[0,1.0,0,0]]\nx = [1.0,2.0,3.0,4.0]\n\ny = lora_forward(x, W, B, A, alpha=4, r=2)\nassert len(y) == 3\n# Base = [1,2,3], lora adds something\nbase = [1.0, 2.0, 3.0]\nassert y != base  # LoRA modifies output\n\n# With B or A all zeros: output = base\nB0 = [[0]*2 for _ in range(3)]\ny0 = lora_forward(x, W, B0, A, alpha=4, r=2)\nassert y0 == base\nprint('PASS')"
   },
-  "related": ["bert-01", "gpt-01", "rlhf-01", "transfer-learning-01"],
+  "related": ["bert", "gpt", "rlhf", "transfer-learning"],
   "tags": ["fine-tuning", "prompting", "LoRA", "PEFT", "in-context-learning", "few-shot", "LLM", "adapter"]
 }

@@ -44,6 +44,6 @@
     ],
     "test_code": "assert vibe_accept('refactor', lambda c: c == 'refactor') == 'accepted'\nassert vibe_accept('refactor', lambda c: c != 'refactor') == 'rejected'\nprint('PASS')"
   },
-  "related": ["human-review", "automated-check", "automated-review", "prototyping", "design-concept"],
+  "related": ["human-review", "automated-check", "automated-review", "design-concept"],
   "tags": ["vibe-coding", "no-review", "behavior", "prototype", "diff-opaque"]
 }

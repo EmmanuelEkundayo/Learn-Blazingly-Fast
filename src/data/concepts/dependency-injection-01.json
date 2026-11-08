@@ -78,9 +78,9 @@
     "test_code": "class MockDB: pass\nus = UserService(MockDB())\nassert isinstance(us.db, MockDB)\nprint(\"PASS\")"
   },
   "related": [
-    "repository-pattern-01",
-    "middleware-patterns-01",
-    "orm-patterns-01"
+    "repository-pattern",
+    "middleware-patterns",
+    "orm-patterns"
   ],
   "tags": [
     "dependency-injection",

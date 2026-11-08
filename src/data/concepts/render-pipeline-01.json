@@ -64,9 +64,9 @@
     "test_code": "assert \"Layout\" in pipeline[2]\nassert \"Paint\" in pipeline[3]\nprint(\"PASS\")"
   },
   "related": [
-    "dom-internals-01",
-    "cssom-01",
-    "reflow-vs-repaint-01"
+    "dom-internals",
+    "cssom",
+    "reflow-vs-repaint"
   ],
   "tags": [
     "rendering",

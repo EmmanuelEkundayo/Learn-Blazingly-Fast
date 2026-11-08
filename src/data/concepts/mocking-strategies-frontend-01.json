@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.upper() == \"MSW\"\nassert check(\"MSW\")\nprint(\"PASS\")"
   },
   "related": [
-    "unit-vs-integration-e2e-01",
-    "react-testing-library-01",
-    "testing-pyramid-frontend-01"
+    "unit-vs-integration-e2e",
+    "react-testing-library",
+    "testing-pyramid-frontend"
   ],
   "tags": [
     "testing",

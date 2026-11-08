@@ -39,6 +39,6 @@
     ],
     "test_code": "# 2-state MDP: s0 (non-terminal), s1 (absorbing)\nS = ['s0','s1']\nA = ['a0','a1']\nP = {\n    's0': {'a0': {'s0':0.0,'s1':1.0}, 'a1': {'s0':1.0,'s1':0.0}},\n    's1': {'a0': {'s0':0.0,'s1':1.0}, 'a1': {'s0':0.0,'s1':1.0}}\n}\nR = {'s0': {'a0': 10.0, 'a1': 0.0}, 's1': {'a0': 0.0, 'a1': 0.0}}\nV, pi = value_iteration(S, A, P, R, gamma=0.9)\nassert pi['s0'] == 'a0', 'From s0, a0 gives reward 10 and goes to s1'\nassert V['s0'] > V['s1']  # s0 has value because a0 yields reward\nprint('PASS')"
   },
-  "related": ["bellman-equation-01", "q-learning-01", "policy-gradient-01", "deep-q-network-01"],
+  "related": ["bellman-equation", "q-learning", "policy-gradient", "deep-q-network"],
   "tags": ["MDP", "Markov-decision-process", "value-iteration", "Bellman", "policy", "reinforcement-learning"]
 }

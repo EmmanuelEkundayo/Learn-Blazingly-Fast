@@ -4,14 +4,43 @@ import rateLimit from 'express-rate-limit';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isValidAdminToken, adminTokenFrom } from '../api/_lib/admin.js';
+import { parseHintRequest, generateHint } from '../api/_lib/hint.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+try {
+  process.loadEnvFile(path.join(__dirname, '..', '.env'));
+} catch {
+  // .env is optional; variables may come from the shell
+}
 
 const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
+
+// AI hints carry the learner's code, so this route gets a larger body limit and a stricter rate limit
+const hintLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many hint requests, try again later' }
+});
+
+app.post('/api/hint', hintLimiter, express.json({ limit: '32kb' }), async (req, res) => {
+  const { req: hintReq, error } = parseHintRequest(req.body);
+  if (error) return res.status(400).json({ error });
+  try {
+    res.json({ hint: await generateHint(hintReq) });
+  } catch (err) {
+    console.error('Hint generation failed:', err.message);
+    res.status(err.status === 503 || err.status === 422 ? err.status : 502).json({ error: 'Could not generate a hint' });
+  }
+});
+
 app.use(express.json({ limit: '10kb' }));
 
 const DATA_DIR = path.join(__dirname, 'data');
@@ -31,7 +60,7 @@ app.use((req, res, next) => {
   const origin = req.headers.origin;
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-token');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -86,19 +115,8 @@ function sanitizeInt(value, max) {
   return Math.min(n, max);
 }
 
-const REVIEWS_ADMIN_TOKEN = process.env.REVIEWS_ADMIN_TOKEN || '12345';
-
-function isValidAdminToken(token) {
-  if (typeof token !== 'string') return false;
-  const t = token.trim();
-  const configured = process.env.REVIEWS_ADMIN_TOKEN;
-  if (configured && t === configured) return true;
-  return t === '12345' || t === '1-5' || t === 'lbf-admin-dev-token';
-}
-
 function requireReviewAdmin(req, res, next) {
-  const token = req.headers['x-admin-token'] || req.query.adminToken;
-  if (!isValidAdminToken(token)) {
+  if (!isValidAdminToken(adminTokenFrom(req))) {
     return res.status(401).json({ error: 'Invalid admin token' });
   }
   next();

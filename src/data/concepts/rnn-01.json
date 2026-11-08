@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n# 2-input, 3-hidden\nWh = [[0.1,0.2],[0.3,0.4],[0.5,0.6]]\nUh = [[0.1,0.0,0.0],[0.0,0.1,0.0],[0.0,0.0,0.1]]\nbh = [0.0,0.0,0.0]\n\nX = [[1.0,0.0],[0.0,1.0],[1.0,1.0]]\nstates = rnn_forward(X, Wh, Uh, bh)\nassert len(states) == 3\nassert len(states[0]) == 3\n# All hidden values should be in (-1,1) due to tanh\nassert all(-1 < v < 1 for h in states for v in h)\n# h0 defaults to zeros\nstates2 = rnn_forward(X, Wh, Uh, bh, h0=[0.0,0.0,0.0])\nassert states == states2\nprint('PASS')"
   },
-  "related": ["lstm-01", "gru-01", "vanishing-exploding-gradients-01", "seq2seq-01"],
+  "related": ["lstm", "gru", "vanishing-exploding-gradients", "seq2seq"],
   "tags": ["RNN", "recurrent-neural-network", "hidden-state", "BPTT", "sequence-modeling", "vanishing-gradient"]
 }

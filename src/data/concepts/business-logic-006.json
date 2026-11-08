@@ -41,7 +41,7 @@
     "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
   },
   "related": [
-    "bl-related-4"
+    "business-logic-060"
   ],
   "tags": [
     "circuit",

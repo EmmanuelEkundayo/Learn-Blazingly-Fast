@@ -39,6 +39,6 @@
     ],
     "test_code": "_, inv = count_inversions([2,4,1,3,5])\nassert inv == 3  # (2,1),(4,1),(4,3)\n\n_, inv2 = count_inversions([5,4,3,2,1])\nassert inv2 == 10  # n*(n-1)/2 for reverse sorted\n\n_, inv3 = count_inversions([1,2,3,4,5])\nassert inv3 == 0\n\n_, inv4 = count_inversions([1])\nassert inv4 == 0\nprint('PASS')"
   },
-  "related": ["persistent-segment-tree-01", "fenwick-tree-01", "merge-linked-lists-01", "divide-conquer-dp-01"],
+  "related": ["persistent-segment-tree", "fenwick-tree", "merge-linked-lists", "divide-conquer-dp"],
   "tags": ["CDQ-divide-conquer", "offline", "3D-partial-order", "inversions", "merge-sort"]
 }

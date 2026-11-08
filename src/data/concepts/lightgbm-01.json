@@ -39,6 +39,6 @@
     ],
     "test_code": "# Feature: [1,2,3,4,5,6,7,8], perfect split at 4\n# Left samples (1-4) have high gradient, right (5-8) have low\ng = [2.0, 2.0, 2.0, 2.0, 0.1, 0.1, 0.1, 0.1]\nh = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]\nbest_bin, gain = histogram_split([1,2,3,4,5,6,7,8], g, h, n_bins=8)\nassert gain > 0, f'Best gain should be positive, got {gain}'\n# Best split should separate high-gradient from low-gradient samples\nprint(f'Best bin: {best_bin}, gain: {gain:.4f}')\nprint('PASS')"
   },
-  "related": ["xgboost-01", "gradient-boosting-01", "random-forest-01", "decision-tree-01"],
+  "related": ["xgboost", "gradient-boosting", "random-forest", "decision-tree"],
   "tags": ["LightGBM", "histogram-split", "GOSS", "EFB", "leaf-wise", "fast-gradient-boosting"]
 }

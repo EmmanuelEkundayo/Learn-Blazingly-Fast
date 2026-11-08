@@ -43,6 +43,6 @@
     ],
     "test_code": "assert cumulative_input([10, 10, 10]) == 60\nassert cumulative_input([]) == 0\nassert cumulative_input([5]) == 5\nprint('PASS')"
   },
-  "related": ["output-tokens", "cache-tokens", "prefix-cache", "model-provider-request", "context-window", "compaction"],
+  "related": ["output-tokens", "prefix-cache", "model-provider-request", "context-window", "compaction"],
   "tags": ["input-tokens", "prompt", "billing", "history", "context"]
 }

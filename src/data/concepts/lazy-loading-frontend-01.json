@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"loading\"\nassert check(\"loading\")\nprint(\"PASS\")"
   },
   "related": [
-    "image-optimization-01",
-    "core-web-vitals-01",
-    "prefetching-preloading-01"
+    "image-optimization",
+    "core-web-vitals",
+    "prefetching-preloading"
   ],
   "tags": [
     "performance",

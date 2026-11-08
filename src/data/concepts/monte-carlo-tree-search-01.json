@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Unvisited node gets inf\nassert ucb1(0.5, 10, 0) == float('inf')\n\n# Heavily visited node with same Q has lower UCB than rarely visited\nscoreA = ucb1(0.5, 100, 50)   # visited 50 times\nscoreB = ucb1(0.5, 100, 5)    # visited 5 times\nassert scoreB > scoreA, 'Less visited node should have higher UCB'\n\n# Higher Q means higher UCB (all else equal)\nscoreC = ucb1(0.8, 100, 10)\nscoreD = ucb1(0.2, 100, 10)\nassert scoreC > scoreD\n\n# Sanity: known value for C=sqrt(2)\nexpected = 0.5 + math.sqrt(2) * math.sqrt(math.log(100)/10)\nassert abs(ucb1(0.5, 100, 10, C=math.sqrt(2)) - expected) < 1e-9\nprint('PASS')"
   },
-  "related": ["markov-decision-process-01", "q-learning-01", "policy-gradient-01", "multi-armed-bandit-01"],
+  "related": ["markov-decision-process", "q-learning", "policy-gradient", "multi-armed-bandit"],
   "tags": ["MCTS", "monte-carlo-tree-search", "UCB1", "tree-search", "AlphaGo", "planning", "exploration"]
 }

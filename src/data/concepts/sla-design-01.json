@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.upper() == \"SLI\"\nassert check(\"SLI\")\nprint(\"PASS\")"
   },
   "related": [
-    "disaster-recovery-01",
-    "observability-logs-metrics-traces-01",
-    "load-balancing-01"
+    "disaster-recovery",
+    "observability-logs-metrics-traces",
+    "load-balancing"
   ],
   "tags": [
     "sre",

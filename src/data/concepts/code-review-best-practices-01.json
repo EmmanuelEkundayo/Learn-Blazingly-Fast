@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return int(ans) <= 500\nassert check(\"400\")\nprint(\"PASS\")"
   },
   "related": [
-    "git-internals-dag-01",
-    "dry-kiss-yagni-01",
-    "semantic-versioning-01"
+    "git-internals-dag",
+    "dry-kiss-yagni",
+    "semantic-versioning"
   ],
   "tags": [
     "collaboration",

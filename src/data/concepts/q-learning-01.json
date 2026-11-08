@@ -39,6 +39,6 @@
     ],
     "test_code": "import random\nrandom.seed(42)\nQ_s = {'left': 1.0, 'right': 5.0, 'up': 2.0}\nactions = list(Q_s.keys())\n\n# eps=0: always greedy\nfor _ in range(50):\n    assert epsilon_greedy(Q_s, 0.0, actions) == 'right'\n\n# eps=1: always random\nchosen = [epsilon_greedy(Q_s, 1.0, actions) for _ in range(300)]\nassert 'left' in chosen and 'up' in chosen  # explored all\n\n# eps=0.1: mostly greedy\nrandom.seed(0)\ngreedy_count = sum(1 for _ in range(1000) if epsilon_greedy(Q_s, 0.1, actions) == 'right')\nassert greedy_count > 850, f'Expected >85% greedy, got {greedy_count/10:.1f}%'\nprint('PASS')"
   },
-  "related": ["bellman-equation-01", "deep-q-network-01", "markov-decision-process-01", "actor-critic-01"],
+  "related": ["bellman-equation", "deep-q-network", "markov-decision-process", "actor-critic"],
   "tags": ["Q-learning", "epsilon-greedy", "off-policy", "TD-control", "tabular-RL", "reinforcement-learning"]
 }

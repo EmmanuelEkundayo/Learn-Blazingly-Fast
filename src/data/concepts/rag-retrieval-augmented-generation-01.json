@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n# Embeddings in 3D\ndocs = ['cats and dogs', 'machine learning', 'neural networks']\ndoc_embs = [\n    [1.0, 0.0, 0.0],\n    [0.0, 1.0, 0.0],\n    [0.0, 0.9, 0.1]\n]\n\n# Query similar to 'machine learning'\nquery = [0.0, 1.0, 0.0]\nresults = retrieve_top_k(query, doc_embs, docs, k=2)\nassert len(results) == 2\nassert results[0][1] == 'machine learning', f'Top result: {results[0][1]}'\nassert results[0][0] >= results[1][0]  # sorted descending\nassert results[1][1] == 'neural networks'\n\n# Query similar to 'cats'\nresults2 = retrieve_top_k([1.0,0,0], doc_embs, docs, k=1)\nassert results2[0][1] == 'cats and dogs'\nprint('PASS')"
   },
-  "related": ["vector-embeddings-faiss-01", "attention-mechanism-01", "bert-01", "finetuning-vs-prompting-01"],
+  "related": ["vector-embeddings-faiss", "attention-mechanism", "bert", "finetuning-vs-prompting"],
   "tags": ["RAG", "retrieval-augmented-generation", "vector-search", "cosine-similarity", "hallucination", "LLM", "knowledge-base"]
 }

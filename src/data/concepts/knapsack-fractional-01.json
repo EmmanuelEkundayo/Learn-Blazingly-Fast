@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\nresult = fractional_knapsack([10,20,30],[60,100,120], 50)\nassert math.isclose(result, 240.0), f'Got {result}'  # take all 30, all 20, 10/10 of 10 -> 120+100+20=240\nassert fractional_knapsack([5],[10], 3) == 6.0  # 3/5 * 10 = 6\nassert fractional_knapsack([1],[1], 0) == 0.0\nassert fractional_knapsack([2,2],[4,4], 3) == 6.0  # 1.5 full items\nprint('PASS')"
   },
-  "related": ["dp-knapsack-01", "knapsack-unbounded-01", "subset-sum-01", "memoization-vs-tabulation-01"],
+  "related": ["dynamic-programming-knapsack", "knapsack-unbounded", "subset-sum", "memoization-vs-tabulation"],
   "tags": ["fractional-knapsack", "greedy", "knapsack", "value-weight-ratio", "O(n-log-n)"]
 }

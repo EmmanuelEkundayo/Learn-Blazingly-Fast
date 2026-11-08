@@ -63,9 +63,9 @@
     "test_code": "assert \"var\" in solution\nassert \"--\" in solution\nprint(\"PASS\")"
   },
   "related": [
-    "css-specificity-cascade-01",
-    "responsive-design-01",
-    "tailwind-internals-01"
+    "css-specificity-cascade",
+    "responsive-design",
+    "tailwind-internals"
   ],
   "tags": [
     "css",

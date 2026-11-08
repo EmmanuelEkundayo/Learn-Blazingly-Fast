@@ -76,9 +76,9 @@
     "test_code": "def check(ans): return ans.lower() == \"bust\"\nassert check(\"Bust\")\nprint(\"PASS\")"
   },
   "related": [
-    "dns-resolution-01",
-    "rate-limiting-01",
-    "http-versions-01"
+    "dns-resolution",
+    "rate-limiting",
+    "http-versions"
   ],
   "tags": [
     "cdn",

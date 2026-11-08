@@ -39,6 +39,6 @@
     ],
     "test_code": "assert check_eviction_policy(\"Delete the item that hasn't been accessed for the longest time\") == \"LRU\"\nprint(\"PASS\")"
   },
-  "related": ["redis-caching-patterns-01", "lru-cache-01", "cdn-basics-01"],
+  "related": ["redis-caching-patterns", "lru-cache", "cdn-basics"],
   "tags": ["caching", "database", "performance", "scalability", "stale-data", "backend"]
 }

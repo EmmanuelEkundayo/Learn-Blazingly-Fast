@@ -39,6 +39,6 @@
     ],
     "test_code": "# Simple model: predict mean of training y\ndef train(X, y): return sum(y)/len(y)\ndef score(model, X_val, y_val):\n    preds = [model]*len(y_val)\n    return sum((p-y)**2 for p,y in zip(preds,y_val))/len(y_val)\n\nX = [[i] for i in range(20)]\ny = [float(i) for i in range(20)]\nscores = k_fold_cv(X, y, train, score, k=4)\nassert len(scores) == 4\nassert all(s > 0 for s in scores)\n# Scores should be similar across folds (data is regular)\nassert max(scores) / min(scores) < 5\nprint('PASS')"
   },
-  "related": ["bias-variance-tradeoff-01", "overfitting-underfitting-01", "feature-scaling-01", "random-forest-01"],
+  "related": ["bias-variance-tradeoff", "overfitting-underfitting", "feature-scaling", "random-forest"],
   "tags": ["cross-validation", "k-fold", "model-selection", "hyperparameter-tuning", "generalisation"]
 }

@@ -44,6 +44,6 @@
     ],
     "test_code": "assert run_with_human(['read a', 'write b', 'merge'], lambda a: a != 'merge') == ['read a', 'write b']\nassert run_with_human(['rm -rf x'], lambda a: False) == []\nprint('PASS')"
   },
-  "related": ["afk", "human-review", "grilling", "prototyping", "design-concept", "automated-check", "session", "agent"],
+  "related": ["afk", "human-review", "design-concept", "automated-check", "session", "agent"],
   "tags": ["human-in-the-loop", "supervision", "real-time", "review", "agent-workflow", "redirect"]
 }

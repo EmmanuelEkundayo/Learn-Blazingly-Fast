@@ -39,6 +39,6 @@
     ],
     "test_code": "# n=3, f = [i for i in range(8)]\nf = list(range(8))  # f[0]=0, f[1]=1, ..., f[7]=7\ndp = sos_dp(f, 3)\n# dp[0b111=7] should be sum of all submasks of 7 = 0+1+2+3+4+5+6+7=28\nassert dp[7] == 28, f'dp[7]={dp[7]}'\n# dp[0b011=3] = f[0]+f[1]+f[2]+f[3] = 0+1+2+3=6\nassert dp[3] == 6, f'dp[3]={dp[3]}'\n# dp[0b100=4] = f[0]+f[4] = 0+4=4\nassert dp[4] == 4, f'dp[4]={dp[4]}'\n# dp[0] = f[0] = 0\nassert dp[0] == 0\nprint('PASS')"
   },
-  "related": ["bitmask-dp-01", "subset-sum-01", "digit-dp-01", "memoization-vs-tabulation-01"],
+  "related": ["bitmask-dp", "subset-sum", "digit-dp", "memoization-vs-tabulation"],
   "tags": ["SOS-dp", "sum-over-subsets", "bitmask", "dynamic-programming", "O(n-2^n)"]
 }

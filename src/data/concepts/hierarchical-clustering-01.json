@@ -39,6 +39,6 @@
     ],
     "test_code": "X = [[1,1],[1.2,0.8],[5,5],[5.2,4.8],[1,5],[1.2,4.8]]\nlabels = single_linkage_clustering(X, n_clusters=3)\n# Points 0,1 should be in one cluster; 2,3 in another; 4,5 in another\nassert labels[0] == labels[1], 'Points 0,1 should cluster together'\nassert labels[2] == labels[3], 'Points 2,3 should cluster together'\nassert labels[4] == labels[5], 'Points 4,5 should cluster together'\nassert len(set(labels)) == 3\nprint('PASS')"
   },
-  "related": ["k-means-01", "dbscan-01", "knn-01", "feature-scaling-01"],
+  "related": ["k-means", "dbscan", "knn", "feature-scaling"],
   "tags": ["hierarchical-clustering", "agglomerative", "dendrogram", "single-linkage", "Ward", "unsupervised"]
 }

@@ -43,9 +43,9 @@
     "test_code": "def check(a, r): return a == \"acquire\" and r == \"release\"\nassert check(\"acquire\", \"release\")\nprint(\"PASS\")"
   },
   "related": [
-    "postgresql-internals-01",
-    "database-transactions-01",
-    "query-optimization-01"
+    "postgresql-internals",
+    "database-transactions",
+    "query-optimization"
   ],
   "tags": [
     "database",

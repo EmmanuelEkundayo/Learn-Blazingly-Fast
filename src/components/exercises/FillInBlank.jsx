@@ -125,41 +125,28 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
 
     setHintLoading(true)
 
-    const conceptTitle = concept?.title ?? exercise.prompt
-    const systemPrompt =
-      `You are a concise CS tutor helping a student with a coding exercise. ` +
-      `Give ONE short hint (2-3 sentences max) that guides them toward the solution without giving it away. ` +
-      `Be specific to the concept: ${conceptTitle}.`
-
-    const userPrompt =
-      `Exercise: ${exercise.prompt}\n\n` +
-      `Student's current code:\n${code}\n\n` +
-      `They've already seen these hints:\n` +
-      staticHints.map((h, i) => `${i + 1}. ${h}`).join('\n') +
-      (aiHints.length > 0 ? `\nAI hints already given:\n` + aiHints.map((h, i) => `${i + 1}. ${h}`).join('\n') : '') +
-      `\n\nProvide the next hint.`
-
     try {
+      // The server builds the prompt (api/_lib/hint.js); only exercise fields are sent
       const res = await fetch('/api/hint', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 256,
-          system: systemPrompt,
-          messages: [{ role: 'user', content: userPrompt }],
+          conceptTitle: concept?.title ?? '',
+          prompt: exercise.prompt,
+          code,
+          previousHints: [...staticHints, ...aiHints],
         }),
       })
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
       const data = await res.json()
-      const text = data?.content?.[0]?.text?.trim()
+      const text = data?.hint?.trim()
       if (!text) throw new Error('Empty response')
 
       setAiHints((prev) => [...prev, text])
     } catch {
-      setAiHints((prev) => [...prev, "Couldn't load hint — check your connection."])
+      setAiHints((prev) => [...prev, "Couldn't load an AI hint right now. Try again in a moment."])
     } finally {
       setHintLoading(false)
     }

@@ -39,6 +39,6 @@
     ],
     "test_code": "lrs = layer_wise_lr(base_lr=1e-3, n_layers=4, decay=0.9)\nassert len(lrs) == 4\n# Top layer (index 3) gets base_lr\nassert abs(lrs[3] - 1e-3) < 1e-9\n# Layer 2 gets base_lr * 0.9\nassert abs(lrs[2] - 1e-3*0.9) < 1e-12\n# Layer 1\nassert abs(lrs[1] - 1e-3*0.81) < 1e-12\n# Layer 0 gets smallest\nassert lrs[0] < lrs[1] < lrs[2] < lrs[3]\n# decay=1: all same\nlrs_flat = layer_wise_lr(1e-3, 4, decay=1.0)\nassert all(abs(lr - 1e-3) < 1e-12 for lr in lrs_flat)\nprint('PASS')"
   },
-  "related": ["finetuning-vs-prompting-01", "knowledge-distillation-01", "few-shot-vs-zero-shot-01", "bert-01"],
+  "related": ["finetuning-vs-prompting", "knowledge-distillation", "few-shot-vs-zero-shot", "bert"],
   "tags": ["transfer-learning", "fine-tuning", "pre-training", "frozen-layers", "layer-wise-lr", "domain-adaptation"]
 }

@@ -86,9 +86,9 @@
     "test_code": "def check(ans): return \"shard\" in ans.lower()\nassert check(\"Sharding\")\nprint(\"PASS\")"
   },
   "related": [
-    "database-sharding-01",
-    "database-replication-01",
-    "cap-theorem-01"
+    "database-sharding",
+    "database-replication",
+    "cap-theorem"
   ],
   "tags": [
     "database",

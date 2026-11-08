@@ -40,6 +40,6 @@
     ],
     "test_code": "N = 8\nroots = [build(0, N-1)]\narr = [0] * N\n# Version 1: add 3 at index 2\nroots.append(update(roots[0], 0, N-1, 2, 3))\n# Version 2: add 5 at index 5\nroots.append(update(roots[1], 0, N-1, 5, 5))\n# Version 3: add 2 at index 2 (on top of version 2)\nroots.append(update(roots[2], 0, N-1, 2, 2))\n\nassert query(roots[0], 0, N-1, 0, N-1) == 0  # original: all zeros\nassert query(roots[1], 0, N-1, 2, 2)   == 3  # v1: pos 2 = 3\nassert query(roots[2], 0, N-1, 0, N-1) == 8  # v2: 3+5\nassert query(roots[3], 0, N-1, 2, 2)   == 5  # v3: pos 2 = 3+2=5\nassert query(roots[1], 0, N-1, 0, N-1) == 3  # v1 unchanged\nprint('PASS')"
   },
-  "related": ["segment-tree-01", "sparse-table-01", "heavy-light-decomposition-01", "cdq-divide-conquer-01"],
+  "related": ["segment-tree", "sparse-table", "heavy-light-decomposition", "cdq-divide-conquer"],
   "tags": ["persistent-segment-tree", "functional-segment-tree", "versioning", "immutable", "O(log-n)"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "dist4 = [\n    [0, 10, 15, 20],\n    [10, 0, 35, 25],\n    [15, 35, 0, 30],\n    [20, 25, 30, 0]\n]\nassert tsp(dist4) == 80  # 0->1->3->2->0 = 10+25+30+15 = 80\n\n# 2 cities\ndist2 = [[0, 5],[5, 0]]\nassert tsp(dist2) == 10  # 0->1->0 = 5+5\nprint('PASS')"
   },
-  "related": ["subset-sum-01", "dp-on-graphs-01", "sos-dp-01", "memoization-vs-tabulation-01"],
+  "related": ["subset-sum", "dp-on-graphs", "sos-dp", "memoization-vs-tabulation"],
   "tags": ["bitmask-dp", "TSP", "travelling-salesman", "subset-enumeration", "dynamic-programming", "O(2^n)"]
 }

@@ -78,9 +78,9 @@
     "test_code": "def check(ans): return \"horiz\" in ans.lower()\nassert check(\"Horizontal\")\nprint(\"PASS\")"
   },
   "related": [
-    "stateless-services-01",
-    "database-scaling-patterns-01",
-    "load-balancer-internals-01"
+    "stateless-services",
+    "database-scaling-patterns",
+    "load-balancer-internals"
   ],
   "tags": [
     "scaling",

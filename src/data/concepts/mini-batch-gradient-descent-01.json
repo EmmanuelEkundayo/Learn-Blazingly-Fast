@@ -39,6 +39,6 @@
     ],
     "test_code": "X = [[1,0],[0,1],[1,1],[2,1],[1,2],[2,2],[3,1],[1,3]]\ny = [2,3,5,7,8,10,9,11]\nw = mini_batch_gd(X, y, lr=0.05, batch_size=4, epochs=500)\nassert abs(w[0] - 2.0) < 0.5, f'w[0]={w[0]:.3f}'\nassert abs(w[1] - 3.0) < 0.5, f'w[1]={w[1]:.3f}'\nprint('PASS')"
   },
-  "related": ["stochastic-gradient-descent-01", "gradient-descent-01", "learning-rate-scheduling-01", "loss-functions-01"],
+  "related": ["stochastic-gradient-descent", "gradient-descent", "learning-rate-scheduling", "loss-functions"],
   "tags": ["mini-batch", "gradient-descent", "batch-size", "optimisation", "deep-learning"]
 }

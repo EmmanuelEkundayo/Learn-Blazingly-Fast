@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"minor\" in ans.lower()\nassert check(\"Minor\")\nprint(\"PASS\")"
   },
   "related": [
-    "git-internals-dag-01",
-    "cicd-pipelines-01",
-    "monorepo-vs-polyrepo-01"
+    "git-internals-dag",
+    "cicd-pipelines",
+    "monorepo-vs-polyrepo"
   ],
   "tags": [
     "versioning",

@@ -88,9 +88,9 @@
     "test_code": "def check(ans): return ans.upper() == \"VACUUM\"\nassert check(\"VACUUM\")\nprint(\"PASS\")"
   },
   "related": [
-    "database-transactions-01",
-    "acid-properties-01",
-    "query-optimization-01"
+    "database-transactions",
+    "acid-properties",
+    "query-optimization"
   ],
   "tags": [
     "postgresql",

@@ -39,6 +39,6 @@
     ],
     "test_code": "# Low dimensions: large spread\n_, _, r2  = distance_concentration(d=2)\n_, _, r10 = distance_concentration(d=10)\n_, _, r100 = distance_concentration(d=100)\n\n# Ratio should increase with dimension (concentrating toward 1)\nassert r2 < r10 < r100, f'Ratios: {r2:.3f}, {r10:.3f}, {r100:.3f}'\nassert r100 > 0.7, f'High-d distances should concentrate: ratio={r100:.3f}'\nassert r2 < 0.5, f'Low-d should have spread: ratio={r2:.3f}'\nprint('PASS')"
   },
-  "related": ["knn-01", "umap-01", "feature-scaling-01", "bias-variance-tradeoff-01"],
+  "related": ["knn", "umap", "feature-scaling", "bias-variance-tradeoff"],
   "tags": ["curse-of-dimensionality", "high-dimensional", "distance-concentration", "sparsity", "KNN", "dimensionality-reduction"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "# Path graph: 0-1-2-3-4 (centroid = 2)\nadj1 = [[] for _ in range(5)]\nfor u,v in [(0,1),(1,2),(2,3),(3,4)]:\n    adj1[u].append(v); adj1[v].append(u)\nassert find_centroid(adj1, 5) == 2, 'Path of 5: centroid is index 2'\n\n# Star graph: 0 connected to 1,2,3,4,5 (centroid = 0)\nadj2 = [[] for _ in range(6)]\nfor v in range(1,6):\n    adj2[0].append(v); adj2[v].append(0)\nassert find_centroid(adj2, 6) == 0, 'Star: centre node is centroid'\nprint('PASS')"
   },
-  "related": ["heavy-light-decomposition-01", "dfs-postorder-01", "tree-dp-01", "lowest-common-ancestor-01"],
+  "related": ["heavy-light-decomposition", "dfs-postorder", "tree-dp", "lowest-common-ancestor"],
   "tags": ["centroid-decomposition", "divide-and-conquer", "tree", "centroid", "O(n-log-n)"]
 }

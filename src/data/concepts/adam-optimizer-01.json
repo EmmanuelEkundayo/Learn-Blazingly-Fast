@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Minimise f(x) = x^2, grad = 2x, starting at x=5\nparams = [5.0]\nm = [0.0]; v = [0.0]\nfor t in range(1, 201):\n    grad = [2.0 * params[0]]\n    params, m, v = adam_step(params, grad, m, v, t, lr=0.1)\n\nassert abs(params[0]) < 0.1, f'Should converge near 0, got {params[0]:.4f}'\n\n# Minimise f(x,y) = x^2 + 10*y^2\nparams2 = [3.0, 3.0]; m2 = [0.0,0.0]; v2 = [0.0,0.0]\nfor t in range(1, 501):\n    g = [2*params2[0], 20*params2[1]]\n    params2, m2, v2 = adam_step(params2, g, m2, v2, t, lr=0.05)\nassert abs(params2[0]) < 0.1 and abs(params2[1]) < 0.1\nprint('PASS')"
   },
-  "related": ["rmsprop-01", "adagrad-01", "stochastic-gradient-descent-01", "vanishing-exploding-gradients-01"],
+  "related": ["rmsprop", "adagrad", "stochastic-gradient-descent", "vanishing-exploding-gradients"],
   "tags": ["Adam", "optimizer", "adaptive-learning-rate", "momentum", "bias-correction", "AdamW", "deep-learning"]
 }

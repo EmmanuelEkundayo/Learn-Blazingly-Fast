@@ -88,9 +88,9 @@
     "test_code": "assert identify_pattern(\"user.save()\") == \"Active Record\"\nassert identify_pattern(\"repo.save(user)\") == \"Data Mapper\"\nprint(\"PASS\")"
   },
   "related": [
-    "repository-pattern-01",
-    "database-migrations-01",
-    "sql-joins-01"
+    "repository-pattern",
+    "database-migrations",
+    "sql-joins"
   ],
   "tags": [
     "orm",

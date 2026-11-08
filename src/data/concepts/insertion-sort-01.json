@@ -39,6 +39,6 @@
     ],
     "test_code": "assert insertion_sort([12,11,13,5,6]) == [5,6,11,12,13]\nassert insertion_sort([1]) == [1]\nassert insertion_sort([]) == []\nassert insertion_sort([3,2,1]) == [1,2,3]\nassert insertion_sort([1,2,3]) == [1,2,3]\nprint('PASS')"
   },
-  "related": ["bubble-sort-01", "selection-sort-01", "binary-search-01", "counting-sort-01"],
+  "related": ["bubble-sort", "selection-sort", "binary-search", "counting-sort"],
   "tags": ["insertion-sort", "sorting", "comparison-sort", "in-place", "stable", "nearly-sorted"]
 }

@@ -4,7 +4,7 @@
 > flight, what's verified, and how to pick up** — so an interrupted session doesn't
 > start from a blank slate. Update it at the end of any meaningful work chunk.
 
-**Last updated:** 2026-09-03
+**Last updated:** 2026-11-07
 **Repo:** `/Users/emmanuelekundayo/Documents/Learning-Platform` (macOS) · branch `main`
 **See also:** [`MINDMAP.md`](./MINDMAP.md) for architecture.
 
@@ -14,14 +14,15 @@
 
 | Check | Result |
 |---|---|
-| `npm test` (`vitest run`) | **66 tests / 6 files passing** |
-| `node scripts/validate_concepts.js` | **424 / 424 concepts successfully validated (0 errors)** |
+| `npm test` (`vitest run`) | **108 tests / 12 files passing** |
+| `node scripts/validate_concepts.js` | **556 / 556 concepts valid; all related/roadmap/project references resolve** |
 | `node scripts/validate_prerequisites.js` | **18 / 18 concepts with prerequisites validated** |
-| `npm run build` (`vite build`) | **passes with optimized `manualChunks`** (~21s) |
-| `npm run lint` | **0 errors, 45 warnings** (down from 101) |
+| `npm run build` (`vite build`) | **passes**; concept catalog is one lazy chunk (40 assets, was ~600) |
+| `npm run lint` | **0 errors, 85 warnings** |
 | `npm audit` | **8 vulnerabilities** (down from 15; remaining are dev-only or require breaking upgrades) |
 | `npm run server` | Express API on port 3001 with auth, Helmet, rate limiting, CORS, input validation |
-| `npm run dev` | Frontend on port 5173 with Vite proxy configured |
+| `npm run dev` | Frontend on port 5173; `/api/*` proxied to `npm run server` (3001) |
+| `npx playwright test` | **16 / 16 e2e passing** (stable across 3 runs, retries off) |
 
 ---
 
@@ -191,6 +192,35 @@
     - `vercel.json` rewrite routes `/api/v1/leaderboard*` to the function; same `data/leaderboard.json` cwd pattern as `api/v1/reviews.js`.
     - Express `server/index.js` keeps identical endpoints for dev (ports 3001/5173).
     - Caveat: serverless function storage is ephemeral per-instance (same limitation as reviews on Vercel); durable persistence would need a managed store (KV/Postgres).
+
+---
+
+## Functional Audit & Fixes (2026-11-06)
+
+Audit of code originally written by another agent that invented references. Found and fixed:
+
+- **Viz crash:** 7 visualizations (ClusterPlot, DecisionBoundary, HeatmapGrid, LossLandscape, NeuralNetDiagram, TimelineStep backprop, VectorSpace) called an undefined `setStep` → Play/Reset/Prev/Next threw on ~91 ML concepts. Now `setInternalStep`.
+- **Hallucinated data:** 88 `related` links pointed at nonexistent concepts (incl. placeholder `bl-related-1..5`). Remapped 13 to real concepts, dropped the rest, backfilled by shared tags. `developing-an-ai-agent` project referenced 2 missing concepts. All references now resolve.
+- **Security:** reviews admin accepted hardcoded public tokens (`12345`, `1-5`, `lbf-admin-dev-token`) in production. Now only `REVIEWS_ADMIN_TOKEN` (constant-time compare; disabled when unset or `change-me`); no URL-query tokens. Shared in `api/_lib/admin.js`.
+- **Production APIs:** `/api/v1/reviews/:id` (admin modal) and `/api/v1/leaderboard/submit|opt-out` had no Vercel route (served index.html) → rewrites in `vercel.json`. Reviews/leaderboard wrote to Vercel's read-only filesystem and reported success → `api/_lib/store.js` uses Upstash Redis (`KV_REST_API_URL`/`TOKEN`) and returns 503 on Vercel when unconfigured.
+- **AI hints:** `/api/hint` only existed as a Vite dev proxy that forwarded browser-built Anthropic requests (open proxy, retired model). Now `api/hint.js` + Express route share `api/_lib/hint.js` (server-built prompt, `claude-opus-5-5`, low effort, rate-limited).
+- **Load time:** concepts loaded as 556 separate chunks (live homepage: 575 requests, ~11s to content). Catalogs are now one lazy chunk each (`src/data/*/index.js`).
+- **Concept references → slugs:** roadmaps, `related`, and project `concepts_used` used ids (`two-pointers-01`) while URLs/progress use slugs, and `Concept.jsx` matched slugs exactly → every roadmap step, related chip and project link showed "Concept not found", and roadmap progress never counted. All data now uses slugs; `Concept.jsx` resolves id-or-slug via `getBySlug` and redirects to the slug URL; `validate_concepts.js` now fails on any unknown related/roadmap/project reference.
+- **Empty lists on direct load:** Browse/Projects memoised results without depending on the catalog, so `/browse` opened directly said "No concepts match". Project pages flashed "Project not found" before data arrived (now a skeleton). Fuse index cache compared a non-existent `.list` and rebuilt every keystroke.
+- **UI:** cheatsheet header overflowed 66px on phones and its buttons were mismatched sizes; footer was 16px off the header's left edge, at a larger text size, with invisible dividers; roadmap "Continue" bar was off-centre (framer-motion overwrote the translate) and blended into the page; Playground height assumed a 64px header (it's 56px) and had no h1; search palette had no dialog/option roles and Escape only worked with the input focused; Business Logic domain missing from colour maps / Home "Start Here"; Pinterest Pin Card used invented selectors and rendered with black margins; stray `$` in encoding label; ESLint now knows test files run in Node.
+
+**Needs the owner:** set `REVIEWS_ADMIN_TOKEN` and `ANTHROPIC_API_KEY` in Vercel env vars; add the Upstash for Redis integration in Vercel so reviews/leaderboard persist.
+
+---
+
+## Social Autopost Pipeline (2026-11-05)
+
+- `scripts/social/autopost.js` posts concepts unattended: TikTok video every 2h, YouTube Short every 4h, Pinterest card every 3h (all configurable in `.env`).
+- Media is rendered by driving the real `TikTokCarouselModal` export with headless Playwright (`scripts/social/render.js`), then published via official APIs (`scripts/social/platforms/`).
+- Caption builders moved to DOM-free `src/utils/socialCaptions.js` (re-exported from `tiktokExport.js`).
+- State (OAuth tokens, ledger, renders, log) lives in gitignored `.social/`. Scheduled via a LaunchAgent (`autopost.js launchd`).
+- Cloud option: `.github/workflows/social-autopost.yml` (every 30 min, opt-in via repo variable `AUTOPOST_ENABLED`) + `scripts/social/cloud.js` (setup, due check, token masking/rotation write-back, ledger on the `autopost-state` branch). Tokens only ever in GitHub Secrets; repo is public.
+- **Status:** dry run verified (renders all formats); publishing tested against mocked APIs only. Needs developer-app credentials per platform; see `docs/social-autopost.md`. The workflow has not run on GitHub yet.
 
 ---
 

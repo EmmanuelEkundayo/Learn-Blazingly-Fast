@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Standard parameters\nm = pac_sample_complexity(H_size=1000, epsilon=0.05, delta=0.05)\nassert isinstance(m, int)\nassert m > 0\n\n# More data needed for smaller error\nm_tight = pac_sample_complexity(1000, 0.01, 0.05)\nm_loose = pac_sample_complexity(1000, 0.1,  0.05)\nassert m_tight > m_loose\n\n# More data needed for higher confidence\nm_conf  = pac_sample_complexity(1000, 0.05, 0.001)\nm_less  = pac_sample_complexity(1000, 0.05, 0.5)\nassert m_conf > m_less\n\n# Larger hypothesis class needs more data\nm_big   = pac_sample_complexity(10**6, 0.05, 0.05)\nm_small = pac_sample_complexity(10,    0.05, 0.05)\nassert m_big > m_small\nprint('PASS')"
   },
-  "related": ["vc-dimension-01", "no-free-lunch-theorem-01", "bias-variance-tradeoff-01", "cross-validation-01"],
+  "related": ["vc-dimension", "no-free-lunch-theorem", "bias-variance-tradeoff", "cross-validation"],
   "tags": ["PAC-learning", "sample-complexity", "generalisation", "probably-approximately-correct", "ML-theory", "VC-dimension"]
 }

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"rebase\"\nassert check(\"rebase\")\nprint(\"PASS\")"
   },
   "related": [
-    "git-internals-dag-01",
-    "interactive-rebase-01",
-    "cherry-pick-01"
+    "git-internals-dag",
+    "interactive-rebase",
+    "cherry-pick"
   ],
   "tags": [
     "git",

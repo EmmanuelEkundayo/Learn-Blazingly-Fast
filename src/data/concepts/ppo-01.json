@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# When ratio=1 (no change), objective equals advantage\nlog_p = [0.0, 0.0, 0.0]\nadvs  = [1.0, -1.0, 2.0]\nobj   = ppo_clip_objective(log_p, log_p, advs)\nassert abs(obj - sum(advs)/3) < 1e-9\n\n# Large positive ratio with positive advantage: clipped to (1+eps)*adv\nlnew = [math.log(2.0)]  # ratio=2\nlold = [0.0]\nadvs2 = [3.0]\nepsilon = 0.2\nobj2 = ppo_clip_objective(lnew, lold, advs2, epsilon)\nassert abs(obj2 - (1+epsilon)*3.0) < 1e-9, f'{obj2}'\n\n# Large negative advantage: large ratio is clipped -> penalty smaller\nadvs3 = [-3.0]\nobj3  = ppo_clip_objective(lnew, lold, advs3, epsilon)\nassert obj3 == (1+epsilon)*(-3.0)  # unclipped is smaller (more negative)\nprint('PASS')"
   },
-  "related": ["actor-critic-01", "policy-gradient-01", "rlhf-01", "deep-q-network-01"],
+  "related": ["actor-critic", "policy-gradient", "rlhf", "deep-q-network"],
   "tags": ["PPO", "proximal-policy-optimization", "clipped-objective", "RLHF", "on-policy", "reinforcement-learning"]
 }

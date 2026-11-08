@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"map\"\nassert check(\"map\")\nprint(\"PASS\")"
   },
   "related": [
-    "transpilation-babel-01",
-    "bundlers-internals-01",
-    "profiling-benchmarking-01"
+    "transpilation-babel",
+    "bundlers-internals",
+    "profiling-benchmarking"
   ],
   "tags": [
     "debugging",

@@ -40,6 +40,6 @@
     ],
     "test_code": "def check_sql(sql):\n    return \"LEFT\" in sql.upper() and \"orders.customer_id = customers.id\" in sql.lower()\n\nassert check_sql(\"SELECT ... FROM orders LEFT JOIN customers ON orders.customer_id = customers.id\")\nprint(\"PASS\")"
   },
-  "related": ["database-indexing-01", "database-normalization-01", "query-optimization-01"],
+  "related": ["database-indexing", "database-normalization", "query-optimization"],
   "tags": ["sql", "database", "joins", "query", "backend"]
 }

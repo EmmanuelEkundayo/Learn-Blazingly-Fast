@@ -79,9 +79,9 @@
     "test_code": "def check(ans): return \"mono\" in ans.lower()\nassert check(\"Monorepo\")\nprint(\"PASS\")"
   },
   "related": [
-    "git-internals-dag-01",
-    "cicd-pipelines-01",
-    "branch-strategies-01"
+    "git-internals-dag",
+    "cicd-pipelines",
+    "branch-strategies"
   ],
   "tags": [
     "git",

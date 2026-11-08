@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\ncbow = CBOW(vocab_size=10, emb_dim=4)\n\n# Forward pass\nh, probs = cbow.forward([0, 2, 4])\nassert len(h) == 4\nassert len(probs) == 10\nassert abs(sum(probs) - 1.0) < 1e-9, 'Probs must sum to 1'\nassert all(p > 0 for p in probs)\n\n# Different contexts give different predictions\n_, p2 = cbow.forward([1, 3, 5])\nassert probs != p2\nprint('PASS')"
   },
-  "related": ["attention-mechanism-01", "bert-01", "transfer-learning-01", "feature-scaling-01"],
+  "related": ["attention-mechanism", "bert", "transfer-learning", "feature-scaling"],
   "tags": ["word2vec", "CBOW", "skip-gram", "word-embeddings", "distributional-hypothesis", "NLP", "embeddings"]
 }

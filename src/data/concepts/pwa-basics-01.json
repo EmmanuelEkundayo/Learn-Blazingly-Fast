@@ -39,9 +39,9 @@
     "test_code": "assert \"Manifest\" in files[0]\nassert \"Service\" in files[1]\nprint(\"PASS\")"
   },
   "related": [
-    "service-workers-01",
-    "browser-caching-01",
-    "caching-strategies-frontend-01"
+    "service-workers",
+    "browser-caching",
+    "caching-strategies-frontend"
   ],
   "tags": [
     "pwa",

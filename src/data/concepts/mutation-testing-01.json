@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"surviv\" in ans.lower()\nassert check(\"Survived\")\nprint(\"PASS\")"
   },
   "related": [
-    "property-based-testing-01",
-    "code-coverage-01",
-    "static-analysis-01"
+    "property-based-testing",
+    "code-coverage",
+    "static-analysis"
   ],
   "tags": [
     "testing",

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"await\"\nassert check(\"await\")\nprint(\"PASS\")"
   },
   "related": [
-    "promises-internals-01",
-    "generators-js-01",
-    "event-loop-browser-01"
+    "promises-internals",
+    "generators-js",
+    "event-loop-browser"
   ],
   "tags": [
     "async-await",

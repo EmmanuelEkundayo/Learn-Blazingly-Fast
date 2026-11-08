@@ -40,6 +40,6 @@
     ],
     "test_code": "nodes, head = build_xor_list([10, 20, 30, 40, 50])\nassert traverse_xor_list(nodes, head) == [10,20,30,40,50], 'Forward traversal'\nnodes2, head2 = build_xor_list([1])\nassert traverse_xor_list(nodes2, head2) == [1], 'Single node'\nnodes3, head3 = build_xor_list([7, 8])\nassert traverse_xor_list(nodes3, head3) == [7,8], 'Two nodes'\nprint('PASS')"
   },
-  "related": ["doubly-linked-list-01", "reverse-linked-list-01"],
+  "related": ["doubly-linked-list", "reverse-linked-list"],
   "tags": ["xor-linked-list", "bitwise", "memory", "doubly-linked", "advanced"]
 }

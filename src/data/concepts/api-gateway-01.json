@@ -94,9 +94,9 @@
     "test_code": "assert \"Limiting\" in gateway_tasks[1]\nassert \"Routing\" in gateway_tasks[2]\nprint(\"PASS\")"
   },
   "related": [
-    "rest-api-design-01",
-    "oauth2-01",
-    "load-balancing-01"
+    "rest-api-design",
+    "oauth2",
+    "load-balancing"
   ],
   "tags": [
     "api-gateway",

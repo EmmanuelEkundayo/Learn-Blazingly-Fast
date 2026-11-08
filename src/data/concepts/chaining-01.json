@@ -39,6 +39,6 @@
     ],
     "test_code": "t = ChainingTable(4)\nt.put('a',1); t.put('b',2); t.put('c',3)\nassert t.get('a') == 1\nt.delete('b')\ntry: t.get('b'); assert False\nexcept KeyError: pass\nassert t.get('a') == 1  # others unaffected\nassert t.get('c') == 3\ntry: t.delete('missing'); assert False\nexcept KeyError: pass\nprint('PASS')"
   },
-  "related": ["hash-table-internals-01", "open-addressing-01", "bloom-filter-01", "lru-cache-01"],
+  "related": ["hash-table-internals", "open-addressing", "bloom-filter", "lru-cache"],
   "tags": ["chaining", "separate-chaining", "hash-table", "collision-resolution", "linked-list"]
 }

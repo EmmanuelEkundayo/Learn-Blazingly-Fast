@@ -88,9 +88,9 @@
     "test_code": "def check(u, d): return u.upper() == \"ADD\" and d.upper() == \"DROP\"\nassert check(\"ADD\", \"DROP\")\nprint(\"PASS\")"
   },
   "related": [
-    "orm-patterns-01",
-    "sql-joins-01",
-    "database-normalization-01"
+    "orm-patterns",
+    "sql-joins",
+    "database-normalization"
   ],
   "tags": [
     "database",

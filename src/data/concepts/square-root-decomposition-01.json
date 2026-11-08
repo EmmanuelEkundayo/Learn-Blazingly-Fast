@@ -39,6 +39,6 @@
     ],
     "test_code": "arr = [1,2,3,4,5,6,7,8,9,10]\nsq = SqrtDecomp(arr)\nassert sq.query(0,9) == 55\nassert sq.query(0,2) == 6\nassert sq.query(3,7) == 30\nsq.update(4, 15)   # 5 -> 15\nassert sq.query(0,9) == 65\nassert sq.query(3,7) == 40\nassert sq.query(4,4) == 15\nprint('PASS')"
   },
-  "related": ["segment-tree-01", "fenwick-tree-01", "mos-algorithm-01", "sparse-table-01"],
+  "related": ["segment-tree", "fenwick-tree", "mos-algorithm", "sparse-table"],
   "tags": ["sqrt-decomposition", "block-decomposition", "range-query", "O(sqrt-n)", "point-update"]
 }

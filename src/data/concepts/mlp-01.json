@@ -39,6 +39,6 @@
     ],
     "test_code": "# Simple XOR-like test with fixed weights that solve it\n# W1: 2x2, b1: 2, W2: 1x2, b2: 1\nW1 = [[20.0, -20.0], [-20.0, 20.0]]\nb1 = [-10.0, -10.0]\nW2 = [[20.0, 20.0]]\nb2 = [-10.0]\n\npreds = [mlp_forward(x, W1, b1, W2, b2) for x in [[0,0],[0,1],[1,0],[1,1]]]\nassert preds[0] < 0.1, f'[0,0] should be ~0, got {preds[0]:.4f}'\nassert preds[1] > 0.9, f'[0,1] should be ~1, got {preds[1]:.4f}'\nassert preds[2] > 0.9, f'[1,0] should be ~1, got {preds[2]:.4f}'\nassert preds[3] < 0.1, f'[1,1] should be ~0, got {preds[3]:.4f}'\nprint('PASS')"
   },
-  "related": ["perceptron-01", "activation-functions-01", "weight-initialization-01", "batch-normalization-01", "dropout-01"],
+  "related": ["perceptron", "activation-functions", "weight-initialization", "batch-normalization", "dropout"],
   "tags": ["MLP", "multi-layer-perceptron", "forward-pass", "backpropagation", "universal-approximation", "deep-learning"]
 }

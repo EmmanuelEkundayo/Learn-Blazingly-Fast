@@ -38,9 +38,9 @@
     "test_code": "def check(ans): return ans.lower() == \"columns\"\nassert check(\"columns\")\nprint(\"PASS\")"
   },
   "related": [
-    "flexbox-algorithm-01",
-    "container-queries-01",
-    "responsive-design-01"
+    "flexbox-algorithm",
+    "container-queries",
+    "responsive-design"
   ],
   "tags": [
     "css",

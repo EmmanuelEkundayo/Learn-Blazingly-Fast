@@ -40,9 +40,9 @@
     "test_code": "assert \"nextTick\" in execution_order[0]\nassert \"setTimeout\" in execution_order[2]\nassert \"Immediate\" in execution_order[3]\nprint(\"PASS\")"
   },
   "related": [
-    "async-await-internals-01",
-    "worker-threads-01",
-    "threads-vs-processes-01"
+    "async-await-internals",
+    "worker-threads",
+    "threads-vs-processes"
   ],
   "tags": [
     "node.js",

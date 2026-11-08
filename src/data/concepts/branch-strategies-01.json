@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"trunk\"\nassert check(\"Trunk\")\nprint(\"PASS\")"
   },
   "related": [
-    "git-internals-dag-01",
-    "merge-vs-rebase-01",
-    "code-review-best-practices-01"
+    "git-internals-dag",
+    "merge-vs-rebase",
+    "code-review-best-practices"
   ],
   "tags": [
     "git",

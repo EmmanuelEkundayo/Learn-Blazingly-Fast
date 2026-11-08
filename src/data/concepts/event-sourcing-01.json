@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"replay\"\nassert check(\"Replay\")\nprint(\"PASS\")"
   },
   "related": [
-    "cqrs-01",
-    "saga-pattern-01",
-    "kafka-basics-01"
+    "cqrs",
+    "saga-pattern",
+    "kafka-architecture"
   ],
   "tags": [
     "event-sourcing",

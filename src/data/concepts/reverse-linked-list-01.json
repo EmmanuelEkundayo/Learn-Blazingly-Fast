@@ -40,6 +40,6 @@
     ],
     "test_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val; self.next = next\n\ndef make_list(vals):\n    d = ListNode(); c = d\n    for v in vals: c.next = ListNode(v); c = c.next\n    return d.next\n\ndef to_arr(head):\n    r = []\n    while head: r.append(head.val); head = head.next\n    return r\n\nassert to_arr(reverse_list(make_list([1,2,3,4,5]))) == [5,4,3,2,1]\nassert to_arr(reverse_list(make_list([1,2])))        == [2,1]\nassert to_arr(reverse_list(make_list([1])))          == [1]\nassert reverse_list(None) is None\nprint('PASS')"
   },
-  "related": ["fast-slow-pointers-01", "merge-linked-lists-01", "doubly-linked-list-01"],
+  "related": ["fast-slow-pointers", "merge-linked-lists", "doubly-linked-list"],
   "tags": ["reverse", "linked-list", "in-place", "three-pointer", "O(1)-space"]
 }

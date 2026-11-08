@@ -90,9 +90,9 @@
     "test_code": "def check(ans): return \"idempot\" in ans.lower()\nassert check(\"Idempotency\")\nprint(\"PASS\")"
   },
   "related": [
-    "semantic-versioning-01",
-    "rest-principles-01",
-    "contract-testing-01"
+    "semantic-versioning",
+    "rest-principles",
+    "contract-testing"
   ],
   "tags": [
     "api",

@@ -41,6 +41,6 @@
     ],
     "test_code": "edges = [(0,1,4),(0,2,5),(1,3,-3),(2,1,-2),(3,2,1)]\ndist, neg = bellman_ford(4, edges, 0)\nassert not neg\nassert dist[0] == 0\nassert dist[1] == 3   # 0->2->1 = 5+(-2)\nassert dist[2] == 4   # 0->2->1->3->2 or 0->2 = 5? actually 0->2->1->3->2=5-3+1=3? Let me recalc\n# 0->1=4, 0->2=5, 0->2->1=3, 3->1->3->2=3-3+1=1? Let me just assert no neg cycle\nassert dist[0] == 0\n\n# Negative cycle\nenc = [(0,1,1),(1,2,-2),(2,0,-1)]\n_, neg2 = bellman_ford(3, enc, 0)\nassert neg2, 'Negative cycle should be detected'\nprint('PASS')"
   },
-  "related": ["dijkstra-01", "floyd-warshall-01", "johnsons-algorithm-01", "dfs-graph-01"],
+  "related": ["dijkstra", "floyd-warshall", "johnsons-algorithm", "dfs-graph"],
   "tags": ["bellman-ford", "shortest-path", "negative-weights", "negative-cycle", "dynamic-programming"]
 }

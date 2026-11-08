@@ -7,8 +7,6 @@ import Layout from './components/ui/Layout.jsx'
 import { useConceptStore } from './store/conceptStore.js'
 import { useProjectStore } from './store/projectStore.js'
 import { initAnalytics } from './services/analytics.js'
-import concepts from './data/concepts/index.js'
-import projects from './data/projects/index.js'
 
 // Route components are lazy-loaded so heavy per-route deps (Monaco, D3) split
 // into their own chunks instead of bloating the initial bundle. The Suspense
@@ -42,15 +40,13 @@ export default function App() {
   useEffect(() => { 
     async function loadData() {
       try {
-        const conceptPromises = Object.values(concepts).map(load => load())
-        const conceptModules = await Promise.all(conceptPromises)
-        const conceptData = conceptModules.map(m => m.default ?? m)
-        setConcepts(conceptData)
-
-        const projectPromises = Object.values(projects).map(load => load())
-        const projectModules = await Promise.all(projectPromises)
-        const projectData = projectModules.map(m => m.default ?? m)
-        setProjects(projectData)
+        // Each catalog is one lazily loaded chunk (see src/data/*/index.js)
+        const [conceptModule, projectModule] = await Promise.all([
+          import('./data/concepts/index.js'),
+          import('./data/projects/index.js'),
+        ])
+        setConcepts(conceptModule.default)
+        setProjects(projectModule.default)
       } catch (err) {
         console.error('Failed to load data:', err)
       }

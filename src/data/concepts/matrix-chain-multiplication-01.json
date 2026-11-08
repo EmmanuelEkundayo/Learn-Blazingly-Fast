@@ -39,6 +39,6 @@
     ],
     "test_code": "# 4 matrices: 10x30, 30x5, 5x60 -> min = 27000\nassert matrix_chain([10,30,5,60]) == 27000\n# Classic: 40x20, 20x30, 30x10, 10x30\nassert matrix_chain([40,20,30,10,30]) == 26000\n# Single matrix\nassert matrix_chain([5,10]) == 0\n# Two matrices\nassert matrix_chain([2,3,4]) == 24  # 2*3*4 = 24\nprint('PASS')"
   },
-  "related": ["interval-dp-01", "dp-knapsack-01", "memoization-vs-tabulation-01", "divide-conquer-dp-01"],
+  "related": ["interval-dp", "dynamic-programming-knapsack", "memoization-vs-tabulation", "divide-conquer-dp"],
   "tags": ["matrix-chain", "interval-dp", "dynamic-programming", "O(n^3)", "parenthesisation"]
 }

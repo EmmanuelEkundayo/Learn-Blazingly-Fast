@@ -40,9 +40,9 @@
     "test_code": "assert \"Stack\" in components[0]\nassert \"APIs\" in components[1]\nassert \"Queue\" in components[2]\nprint(\"PASS\")"
   },
   "related": [
-    "microtasks-vs-macrotasks-01",
-    "promises-internals-01",
-    "web-workers-01"
+    "microtasks-vs-macrotasks",
+    "promises-internals",
+    "web-workers"
   ],
   "tags": [
     "event-loop",

@@ -88,9 +88,9 @@
     "test_code": "assert \"GET\" in api_design[\"Get a specific user\"]\nassert \"POST\" in api_design[\"Create a new post\"]\nassert \"PATCH\" in api_design.get(\"Update user bio\", \"PUT\") # allow PUT or PATCH for flexibility but PATCH preferred here\nassert \"DELETE\" in api_design[\"Delete a comment\"]\nprint(\"PASS\")"
   },
   "related": [
-    "graphql-basics-01",
-    "grpc-01",
-    "http-versions-01"
+    "graphql-basics",
+    "grpc",
+    "http-versions"
   ],
   "tags": [
     "rest",

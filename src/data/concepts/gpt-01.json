@@ -39,6 +39,6 @@
     ],
     "test_code": "import random\nrandom.seed(0)\nlogits = [1.0, 5.0, 2.0, 0.5, 3.0]  # token 1 has highest logit\n\n# Top-1 sampling should always return the argmax\nfor _ in range(20):\n    assert top_k_sample(logits, k=1, temperature=1.0) == 1\n\n# Top-k=2 should only return token 1 or 4 (top two)\ncounts = {}\nfor _ in range(500):\n    t = top_k_sample(logits, k=2, temperature=1.0)\n    counts[t] = counts.get(t, 0) + 1\nassert set(counts.keys()).issubset({1, 4}), f'Got unexpected tokens: {counts}'\nassert counts.get(1, 0) > counts.get(4, 0), 'Token 1 should be sampled more'\nprint('PASS')"
   },
-  "related": ["transformer-decoder-01", "attention-mechanism-01", "bert-01", "rlhf-01"],
+  "related": ["transformer-decoder", "attention-mechanism", "bert", "rlhf"],
   "tags": ["GPT", "decoder-only", "autoregressive", "causal-mask", "next-token-prediction", "scaling-laws", "top-k-sampling"]
 }

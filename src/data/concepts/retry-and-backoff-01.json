@@ -64,9 +64,9 @@
     "test_code": "assert \"8\" in delays[2]\nassert \"16\" in delays[3]\nprint(\"PASS\")"
   },
   "related": [
-    "circuit-breaker-01",
-    "rate-limiting-01",
-    "dead-letter-queues-01"
+    "circuit-breaker",
+    "rate-limiting",
+    "dead-letter-queues"
   ],
   "tags": [
     "reliability",

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"mark\" in ans.lower() and \"sweep\" in ans.lower()\nassert check(\"Mark and Sweep\")\nprint(\"PASS\")"
   },
   "related": [
-    "weakmap-weakref-01",
-    "closures-js-01",
-    "event-loop-browser-01"
+    "weakmap-weakref",
+    "closures-js",
+    "event-loop-browser"
   ],
   "tags": [
     "memory",

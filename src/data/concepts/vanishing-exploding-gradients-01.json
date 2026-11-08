@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Exploding gradient: norm >> max_norm\ngrads = [[3.0, 4.0]]  # norm = 5\nclipped = clip_grad_norm(grads, max_norm=1.0)\nnorm_after = math.sqrt(sum(g**2 for layer in clipped for g in layer))\nassert abs(norm_after - 1.0) < 1e-9, f'Norm after clipping: {norm_after}'\n# Direction preserved\nassert abs(clipped[0][0]/clipped[0][1] - 3/4) < 1e-9\n\n# Small gradient: unchanged\ngrads2 = [[0.1, 0.1]]\nclipped2 = clip_grad_norm(grads2, max_norm=10.0)\nassert clipped2 == grads2\n\n# Multiple layers\ngrads3 = [[1.0, 0.0], [0.0, 1.0]]  # norm = sqrt(2)\nclipped3 = clip_grad_norm(grads3, max_norm=1.0)\nnorm3 = math.sqrt(sum(g**2 for layer in clipped3 for g in layer))\nassert abs(norm3 - 1.0) < 1e-9\nprint('PASS')"
   },
-  "related": ["batch-normalization-01", "rnn-01", "lstm-01", "weight-initialization-01", "adam-optimizer-01"],
+  "related": ["batch-normalization", "rnn", "lstm", "weight-initialization", "adam-optimizer"],
   "tags": ["vanishing-gradient", "exploding-gradient", "gradient-clipping", "residual-connections", "backpropagation", "deep-learning"]
 }

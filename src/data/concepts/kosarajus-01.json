@@ -40,6 +40,6 @@
     ],
     "test_code": "adj = {0:[1], 1:[2,3], 2:[0], 3:[]}\nsccs = kosarajus_scc(4, adj)\nassert len(sccs) == 2\nassert [0,1,2] in sccs\nassert [3] in sccs\n\nadj2 = {0:[1],1:[2],2:[]}\nsccs2 = kosarajus_scc(3, adj2)\nassert len(sccs2) == 3\nassert all(len(s)==1 for s in sccs2)\nprint('PASS')"
   },
-  "related": ["tarjans-scc-01", "topological-sort-dfs-01", "dfs-graph-01", "cycle-detection-directed-01"],
+  "related": ["tarjans-scc", "topological-sort-dfs", "dfs-graph", "cycle-detection-directed"],
   "tags": ["kosarajus", "SCC", "strongly-connected-components", "two-pass-DFS", "transpose", "directed-graph"]
 }

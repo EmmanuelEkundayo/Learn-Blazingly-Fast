@@ -88,9 +88,9 @@
     "test_code": "def check(ans): return \"roll\" in ans.lower()\nassert check(\"Rolling\")\nprint(\"PASS\")"
   },
   "related": [
-    "kubernetes-basics-01",
-    "helm-basics-01",
-    "load-balancer-internals-01"
+    "kubernetes-basics",
+    "helm-basics",
+    "load-balancer-internals"
   ],
   "tags": [
     "kubernetes",

@@ -39,6 +39,6 @@
     ],
     "test_code": "# Two tight clusters + noise\ncluster1 = [[1,1],[1.1,1],[1,1.1],[0.9,1]]\ncluster2 = [[5,5],[5.1,5],[5,5.1],[4.9,5]]\nnoise    = [[10,10]]\nX = cluster1 + cluster2 + noise\nlabels = dbscan(X, eps=0.5, min_pts=2)\n# First 4 points same cluster, next 4 another, last is noise\nassert len(set(labels[:4])) == 1,       'Cluster 1 should be one cluster'\nassert len(set(labels[4:8])) == 1,      'Cluster 2 should be one cluster'\nassert labels[:4][0] != labels[4:8][0], 'Two different clusters'\nassert labels[8] == -1,                 'Noise point'\nprint('PASS')"
   },
-  "related": ["knn-01", "k-means-01", "hierarchical-clustering-01", "feature-scaling-01"],
+  "related": ["knn", "k-means", "hierarchical-clustering", "feature-scaling"],
   "tags": ["DBSCAN", "density-based", "clustering", "outlier-detection", "arbitrary-shape", "eps-minPts"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "actions = ['left','right']\nQ = {\n    's0': {'left': 0.0, 'right': 0.0},\n    's1': {'left': 0.0, 'right': 5.0}\n}\n# Take right from s0, reach s1, reward=1\nbellman_q_update(Q, 's0','right', r=1.0, s_next='s1', alpha=0.5, gamma=0.9, actions=actions)\n# TD target = 1 + 0.9*5 = 5.5; new Q = 0 + 0.5*(5.5-0) = 2.75\nassert abs(Q['s0']['right'] - 2.75) < 1e-9, f\"Got {Q['s0']['right']}\"\n\n# Repeated updates converge toward true value\nfor _ in range(200):\n    bellman_q_update(Q,'s0','right',1.0,'s1',0.5,0.9,actions)\nassert Q['s0']['right'] > 4.0, 'Should converge toward r+γ*max_next'\nprint('PASS')"
   },
-  "related": ["markov-decision-process-01", "q-learning-01", "deep-q-network-01", "actor-critic-01"],
+  "related": ["markov-decision-process", "q-learning", "deep-q-network", "actor-critic"],
   "tags": ["Bellman-equation", "Q-function", "TD-learning", "bootstrapping", "value-function", "reinforcement-learning"]
 }

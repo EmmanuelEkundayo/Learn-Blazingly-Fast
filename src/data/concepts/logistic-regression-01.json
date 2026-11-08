@@ -39,6 +39,6 @@
     ],
     "test_code": "# Linearly separable: class 1 if x1+x2 > 2, else 0\nX = [[0,0],[0,1],[1,0],[1,1],[2,2],[3,1],[1,3],[2,3]]\ny = [0,    0,    0,    0,    1,    1,    1,    1  ]\nw = logistic_regression(X, y, lr=0.5, epochs=1000)\npreds = predict(X, w)\nassert preds == y, f'Got {preds}'\nprint('PASS')"
   },
-  "related": ["linear-regression-01", "svm-linear-01", "cross-validation-01", "feature-scaling-01"],
+  "related": ["linear-regression", "svm-linear", "cross-validation", "feature-scaling"],
   "tags": ["logistic-regression", "sigmoid", "binary-classification", "cross-entropy", "supervised"]
 }

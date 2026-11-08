@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"private\"\nassert check(\"private\")\nprint(\"PASS\")"
   },
-  "related": ["factory-pattern-01", "solid-principles-01", "dependency-inversion-01"],
+  "related": ["factory-pattern", "solid-principles", "dependency-inversion"],
   "tags": ["design-patterns", "creational", "singleton", "oop", "global-state", "software-engineering"]
 }

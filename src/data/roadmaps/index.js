@@ -14,28 +14,28 @@ const roadmaps = [
         title: "Arrays, Strings & Sorting",
         duration: "Week 1-2",
         description: "Core techniques for manipulating linear data structures and searching.",
-        concepts: ["two-pointers-01", "sliding-window-01", "prefix-sum-01", "binary-search-01", "quicksort-01", "kadanes-algorithm-01"]
+        concepts: ["two-pointers", "sliding-window", "prefix-sum", "binary-search", "quicksort", "kadanes-algorithm"]
       },
       {
         id: "faang-p2",
         title: "Linked Lists & Trees",
         duration: "Week 3-4",
         description: "Moving from linear to hierarchical data structures.",
-        concepts: ["reverse-linked-list-01", "merge-linked-lists-01", "bfs-tree-01", "dfs-preorder-01", "lowest-common-ancestor-01", "bst-operations-01"]
+        concepts: ["reverse-linked-list", "merge-linked-lists", "bfs-tree", "dfs-preorder", "lowest-common-ancestor", "bst-operations"]
       },
       {
         id: "faang-p3",
         title: "Graphs & DP Mastery",
         duration: "Week 5-6",
         description: "Conquering the most challenging interview topics.",
-        concepts: ["dijkstra-01", "topological-sort-kahns-01", "trie-01", "memoization-vs-tabulation-01", "coin-change-01", "dp-knapsack-01", "longest-common-subsequence-01"]
+        concepts: ["dijkstra", "topological-sort-kahns", "trie", "memoization-vs-tabulation", "coin-change", "dynamic-programming-knapsack", "longest-common-subsequence"]
       },
       {
         id: "faang-p4",
         title: "System Design Basics",
         duration: "Week 7-8",
         description: "High-level architectural patterns for scale.",
-        concepts: ["consistent-hashing-01", "load-balancing-01", "database-sharding-01", "system-design-rate-limiter-01", "cap-theorem-01", "api-gateway-01"]
+        concepts: ["consistent-hashing", "load-balancing", "database-sharding", "system-design-rate-limiter", "cap-theorem", "api-gateway"]
       }
     ]
   },
@@ -54,28 +54,28 @@ const roadmaps = [
         title: "JS Core & Browser",
         duration: "Week 1",
         description: "How JavaScript and the browser execution environment work.",
-        concepts: ["closures-js-01", "event-loop-browser-01", "promises-internals-01", "this-binding-01", "dom-internals-01", "critical-rendering-path-01"]
+        concepts: ["closures-js", "event-loop-browser", "promises-internals", "this-binding", "dom-internals", "critical-rendering-path"]
       },
       {
         id: "fe-p2",
         title: "CSS & Visual Performance",
         duration: "Week 2",
         description: "Layout engines, grid systems, and rendering optimization.",
-        concepts: ["flexbox-algorithm-01", "css-grid-01", "reflow-vs-repaint-01", "css-custom-properties-01", "browser-caching-01"]
+        concepts: ["flexbox-algorithm", "css-grid", "reflow-vs-repaint", "css-custom-properties", "browser-caching"]
       },
       {
         id: "fe-p3",
         title: "React & State Mastery",
         duration: "Week 3",
         description: "Deep dive into React's reconciliation and hooks.",
-        concepts: ["virtual-dom-reconciliation-01", "usestate-internals-01", "useeffect-internals-01", "react-fiber-01", "context-api-01", "react-query-01"]
+        concepts: ["virtual-dom-reconciliation", "usestate-internals", "useeffect-internals", "react-fiber", "context-api", "react-query"]
       },
       {
         id: "fe-p4",
         title: "A11y, Testing & Perf",
         duration: "Week 4",
         description: "Making apps accessible, stable, and blazingly fast.",
-        concepts: ["color-contrast-wcag-01", "aria-roles-01", "keyboard-navigation-01", "testing-pyramid-frontend-01", "code-splitting-strategies-01", "core-web-vitals-01"]
+        concepts: ["color-contrast-wcag", "aria-roles", "keyboard-navigation", "testing-pyramid-frontend", "code-splitting-strategies", "core-web-vitals"]
       }
     ]
   },
@@ -94,28 +94,28 @@ const roadmaps = [
         title: "HTTP & API Design",
         duration: "Week 1",
         description: "Protocols, design principles, and modern communication.",
-        concepts: ["http-versions-01", "rest-principles-01", "api-design-principles-01", "api-pagination-01", "grpc-01", "websockets-01"]
+        concepts: ["http-versions", "rest-principles", "api-design-principles", "api-pagination", "grpc", "websockets"]
       },
       {
         id: "be-p2",
         title: "Databases & Storage",
         duration: "Week 2",
         description: "Optimizing queries and managing state at scale.",
-        concepts: ["database-indexing-01", "database-transactions-01", "acid-properties-01", "database-sharding-01", "redis-data-structures-01", "sql-joins-01"]
+        concepts: ["database-indexing", "database-transactions", "acid-properties", "database-sharding", "redis-data-structures", "sql-joins"]
       },
       {
         id: "be-p3",
         title: "Architecture & Queues",
         duration: "Week 3",
         description: "Decoupling services and handling async workloads.",
-        concepts: ["message-queue-concepts-01", "kafka-architecture-01", "load-balancing-01", "cdn-basics-01", "consistent-hashing-01", "caching-strategies-frontend-01"]
+        concepts: ["message-queue-concepts", "kafka-architecture", "load-balancing", "cdn-basics", "consistent-hashing", "caching-strategies-frontend"]
       },
       {
         id: "be-p4",
         title: "Security & Ops",
         duration: "Week 4",
         description: "Authentication, safety, and deployment pipelines.",
-        concepts: ["jwt-authentication-01", "owasp-top-10-01", "cors-01", "docker-internals-01", "cicd-pipelines-01", "secrets-management-01"]
+        concepts: ["jwt-authentication", "owasp-top-10", "cors", "docker-internals", "cicd-pipelines", "secrets-management"]
       }
     ]
   },
@@ -134,21 +134,21 @@ const roadmaps = [
         title: "Math & Linear Models",
         duration: "Week 1-2",
         description: "The statistical bread and butter of ML.",
-        concepts: ["linear-regression-01", "logistic-regression-01", "gradient-descent-01", "bias-variance-tradeoff-01", "feature-scaling-01"]
+        concepts: ["linear-regression", "logistic-regression", "gradient-descent", "bias-variance-tradeoff", "feature-scaling"]
       },
       {
         id: "ml-p2",
         title: "Classical ML & Evaluation",
         duration: "Week 3-4",
         description: "Mastering practical algorithms and how to test them.",
-        concepts: ["decision-tree-01", "random-forest-01", "xgboost-01", "svm-linear-01", "cross-validation-01", "overfitting-underfitting-01"]
+        concepts: ["decision-tree", "random-forest", "xgboost", "svm-linear", "cross-validation", "overfitting-underfitting"]
       },
       {
         id: "ml-p3",
         title: "Neural Networks Core",
         duration: "Week 5-6",
         description: "The jump from classical ML to Deep Learning.",
-        concepts: ["perceptron-01", "mlp-01", "backpropagation-01", "activation-functions-01", "loss-functions-01", "dropout-01"]
+        concepts: ["perceptron", "mlp", "backpropagation", "activation-functions", "loss-functions", "dropout"]
       }
     ]
   },
@@ -167,21 +167,21 @@ const roadmaps = [
         title: "Distributed Basics",
         duration: "Week 1",
         description: "Scalability, Consistency, and Availability.",
-        concepts: ["load-balancing-01", "consistent-hashing-system-01", "cap-theorem-01", "eventual-consistency-01", "dns-resolution-01"]
+        concepts: ["load-balancing", "consistent-hashing-system", "cap-theorem", "eventual-consistency", "dns-resolution"]
       },
       {
         id: "sd-p2",
         title: "Data & Caching",
         duration: "Week 2",
         description: "Managing state across distributed clusters.",
-        concepts: ["redis-caching-patterns-01", "database-replication-01", "database-sharding-01", "api-gateway-01", "reverse-proxy-01"]
+        concepts: ["redis-caching-patterns", "database-replication", "database-sharding", "api-gateway", "reverse-proxy"]
       },
       {
         id: "sd-p3",
         title: "Case Studies",
         duration: "Week 3-4",
         description: "Designing real-world high-traffic systems.",
-        concepts: ["system-design-news-feed-01", "system-design-chat-01", "system-design-url-shortener-01", "system-design-rate-limiter-01", "system-design-video-streaming-01"]
+        concepts: ["system-design-news-feed", "system-design-chat", "system-design-url-shortener", "system-design-rate-limiter", "system-design-video-streaming"]
       }
     ]
   },
@@ -200,28 +200,28 @@ const roadmaps = [
         title: "Web Foundation",
         duration: "Week 1-2",
         description: "JavaScript, HTML mechanics, and CSS layout.",
-        concepts: ["closures-js-01", "dom-internals-01", "flexbox-algorithm-01", "css-grid-01", "event-loop-browser-01"]
+        concepts: ["closures-js", "dom-internals", "flexbox-algorithm", "css-grid", "event-loop-browser"]
       },
       {
         id: "fs-p2",
         title: "React Frontend",
         duration: "Week 3-4",
         description: "Building reactive UIs with modern patterns.",
-        concepts: ["usestate-internals-01", "useeffect-internals-01", "context-api-01", "tailwind-internals-01", "core-web-vitals-01"]
+        concepts: ["usestate-internals", "useeffect-internals", "context-api", "tailwind-internals", "core-web-vitals"]
       },
       {
         id: "fs-p3",
         title: "Node & SQL/NoSQL",
         duration: "Week 5-6",
         description: "Server-side logic, storage, and security.",
-        concepts: ["rest-principles-01", "jwt-authentication-01", "database-transactions-01", "mongodb-aggregation-01", "owasp-top-10-01"]
+        concepts: ["rest-principles", "jwt-authentication", "database-transactions", "mongodb-aggregation", "owasp-top-10"]
       },
       {
         id: "fs-p4",
         title: "Deployment & Scale",
         duration: "Week 7-8",
         description: "Containerization and large-scale architectural patterns.",
-        concepts: ["docker-internals-01", "cicd-pipelines-01", "consistent-hashing-01", "redis-data-structures-01"]
+        concepts: ["docker-internals", "cicd-pipelines", "consistent-hashing", "redis-data-structures"]
       }
     ]
   },
@@ -240,28 +240,28 @@ const roadmaps = [
         title: "Basic Structures",
         duration: "Week 1",
         description: "Building blocks of memory storage.",
-        concepts: ["doubly-linked-list-01", "hash-table-internals-01", "priority-queue-01", "deque-01", "bubble-sort-01", "insertion-sort-01"]
+        concepts: ["doubly-linked-list", "hash-table-internals", "priority-queue", "deque", "bubble-sort", "insertion-sort"]
       },
       {
         id: "ds-p2",
         title: "Trees & Search",
         duration: "Week 2",
         description: "Hierarchical data and efficient lookup.",
-        concepts: ["bst-operations-01", "avl-tree-01", "red-black-tree-01", "binary-search-01", "quicksort-01"]
+        concepts: ["bst-operations", "avl-tree", "red-black-tree", "binary-search", "quicksort"]
       },
       {
         id: "ds-p3",
         title: "Graphs & Sets",
         duration: "Week 3",
         description: "Modeling connections and disjoint sets.",
-        concepts: ["union-find-01", "trie-01", "lru-cache-01", "sparse-table-01", "topological-sort-kahns-01"]
+        concepts: ["union-find", "trie", "lru-cache", "sparse-table", "topological-sort-kahns"]
       },
       {
         id: "ds-p4",
         title: "Advanced Data",
         duration: "Week 4-5",
         description: "Specialized structures for competitive programming and heavy scale.",
-        concepts: ["segment-tree-01", "fenwick-tree-01", "splay-tree-01", "treap-01", "persistent-segment-tree-01", "bloom-filter-01"]
+        concepts: ["segment-tree", "fenwick-tree", "splay-tree", "treap", "persistent-segment-tree", "bloom-filter"]
       }
     ]
   },
@@ -280,21 +280,21 @@ const roadmaps = [
         title: "Transformers & Seq2Seq",
         duration: "Week 1-2",
         description: "The architectural shift that powered modern AI.",
-        concepts: ["attention-mechanism-01", "transformer-attention-01", "transformer-encoder-01", "transformer-decoder-01", "seq2seq-01"]
+        concepts: ["attention-mechanism", "transformer-attention", "transformer-encoder", "transformer-decoder", "seq2seq"]
       },
       {
         id: "ai-p2",
         title: "The LLM Revolution",
         duration: "Week 3-4",
         description: "Training, finetuning, and scaling Large Language Models.",
-        concepts: ["gpt-01", "bert-01", "rlhf-01", "mixture-of-experts-01", "quantization-01", "finetuning-vs-prompting-01"]
+        concepts: ["gpt", "bert", "rlhf", "mixture-of-experts", "quantization", "finetuning-vs-prompting"]
       },
       {
         id: "ai-p3",
         title: "Production RAG & Agents",
         duration: "Week 5-6",
         description: "Building reliable, data-augmented AI systems.",
-        concepts: ["rag-retrieval-augmented-generation-01", "vector-databases-01", "vector-embeddings-faiss-01", "knowledge-distillation-01", "diffusion-models-01"]
+        concepts: ["rag-retrieval-augmented-generation", "vector-databases", "vector-embeddings-faiss", "knowledge-distillation", "diffusion-models"]
       }
     ]
   }

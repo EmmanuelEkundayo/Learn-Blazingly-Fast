@@ -39,6 +39,6 @@
     ],
     "test_code": "# Build:  2\n#        / \\\n#       1   3\nroot = Node(2)\nroot.left  = Node(1); root.left.parent  = root\nroot.right = Node(3); root.right.parent = root\n\n# rotate_right(root) should give 1 as new root with 2 as right child\nnew_root = rotate_right(root)\nassert new_root.key == 1\nassert new_root.right.key == 2\nassert new_root.right.right.key == 3\nassert new_root.parent is None\nassert new_root.right.parent is new_root\n\n# rotate_left restores\nnew_root2 = rotate_left(new_root)\nassert new_root2.key == 2\nassert new_root2.left.key == 1\nassert new_root2.right.key == 3\nprint('PASS')"
   },
-  "related": ["avl-tree-01", "treap-01", "red-black-tree-01", "bst-operations-01"],
+  "related": ["avl-tree", "treap", "red-black-tree", "bst-operations"],
   "tags": ["splay-tree", "amortised", "self-adjusting-BST", "rotation", "working-set"]
 }

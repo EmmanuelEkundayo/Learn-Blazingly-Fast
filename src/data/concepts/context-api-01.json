@@ -38,9 +38,9 @@
     "test_code": "assert \"Provider\" in components[0]\nassert \"useContext\" in components[1]\nprint(\"PASS\")"
   },
   "related": [
-    "zustand-redux-patterns-01",
-    "usestate-internals-01",
-    "react-query-01"
+    "zustand-redux-patterns",
+    "usestate-internals",
+    "react-query"
   ],
   "tags": [
     "react",

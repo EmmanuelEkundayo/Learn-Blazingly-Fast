@@ -39,6 +39,6 @@
     ],
     "test_code": "# dp[i] = min over j<i of (dp[j] + cost), with lines having slope=2*j, intercept=dp[j]+j^2\n# Simple test: lines y=2x+0, y=x+3, y=0x+10\ncht = MonotoneCHT()\ncht.add_line(2, 0)   # y = 2x\ncht.add_line(1, 3)   # y = x+3\ncht.add_line(0, 10)  # y = 10\nassert cht.query(0) == 0   # 2*0=0 wins\nassert cht.query(3) == 6   # 2*3=6, 1*3+3=6 (tie), 10 -> 6\nassert cht.query(4) == 7   # 2*4=8, 1*4+3=7 wins\nassert cht.query(8) == 10  # 2*8=16, 1*8+3=11, 10 wins\nprint('PASS')"
   },
-  "related": ["divide-conquer-dp-01", "interval-dp-01", "segment-tree-01", "memoization-vs-tabulation-01"],
+  "related": ["divide-conquer-dp", "interval-dp", "segment-tree", "memoization-vs-tabulation"],
   "tags": ["convex-hull-trick", "CHT", "DP-optimisation", "lower-envelope", "monotone", "advanced-dp"]
 }

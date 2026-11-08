@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return \"depth\" in ans.lower() and \"first\" in ans.lower()\nassert check(\"depth-first\")\nprint(\"PASS\")"
   },
-  "related": ["cssom-01", "render-pipeline-01", "shadow-dom-01"],
+  "related": ["cssom", "render-pipeline", "shadow-dom"],
   "tags": ["dom", "browser", "html", "parsing", "web-fundamentals", "frontend"]
 }

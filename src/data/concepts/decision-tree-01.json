@@ -43,6 +43,6 @@
     ],
     "test_code": "import numpy as np\nassert abs(gini_impurity([0,0,0,0]) - 0.0) < 1e-9, 'Pure node -> Gini=0'\nassert abs(gini_impurity([0,1])     - 0.5) < 1e-9, '50/50 -> Gini=0.5'\ng3 = gini_impurity([0,0,1,1,1])\nexp = 1-(0.4**2+0.6**2)\nassert abs(g3-exp) < 1e-9, f'Expected {exp:.4f}, got {g3:.4f}'\nassert gini_impurity([]) == 0.0, 'Empty node -> 0'\nprint('PASS')"
   },
-  "related": ["random-forest-01", "gradient-boosting-01", "information-gain-01"],
+  "related": ["random-forest", "gradient-boosting", "linear-regression"],
   "tags": ["decision-tree", "CART", "Gini", "classification", "supervised", "interpretable"]
 }

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.upper() == \"YAML\"\nassert check(\"YAML\")\nprint(\"PASS\")"
   },
   "related": [
-    "cicd-pipelines-01",
-    "docker-internals-01",
-    "kubernetes-basics-01"
+    "cicd-pipelines",
+    "docker-internals",
+    "kubernetes-basics"
   ],
   "tags": [
     "github",

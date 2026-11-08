@@ -41,6 +41,6 @@
     ],
     "test_code": "sa = build_suffix_array('banana')\n# Suffixes sorted: $a, $ana, $anana, $banana, $na, $nana (ignoring $)\n# Start indices:      5    3       1        0     4     2\nassert sa == [5,3,1,0,4,2], f'Expected [5,3,1,0,4,2], got {sa}'\n\nlcp = longest_common_prefix('banana', sa)\nassert lcp[0] == 0,  'First LCP is 0 by convention'\nassert lcp[1] == 1,  'LCP(\"a\", \"ana\") = 1'\nassert lcp[2] == 3,  'LCP(\"ana\", \"anana\") = 3'\nassert lcp[3] == 0,  'LCP(\"anana\", \"banana\") = 0'\nassert lcp[4] == 0,  'LCP(\"banana\", \"na\") = 0'\nassert lcp[5] == 2,  'LCP(\"na\", \"nana\") = 2'\nprint('PASS')"
   },
-  "related": ["string-hashing-01", "trie-01", "z-algorithm-01", "manachers-01"],
+  "related": ["string-hashing", "trie", "z-algorithm", "manachers"],
   "tags": ["suffix-array", "string", "sorting", "LCP", "substring-search", "advanced"]
 }

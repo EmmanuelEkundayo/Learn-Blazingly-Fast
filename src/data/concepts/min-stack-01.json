@@ -40,6 +40,6 @@
     ],
     "test_code": "ms = MinStack()\nms.push(-2); ms.push(0); ms.push(-3)\nassert ms.getMin() == -3, 'Min after [-2,0,-3] is -3'\nms.pop()\nassert ms.top()    ==  0, 'Top after pop is 0'\nassert ms.getMin() == -2, 'Min after pop is -2'\nms.push(1)\nassert ms.getMin() == -2, 'Min unchanged after push(1)'\nms.push(-5)\nassert ms.getMin() == -5, 'New min is -5'\nms.pop()\nassert ms.getMin() == -2, 'Min restored to -2'\nprint('PASS')"
   },
-  "related": ["monotonic-stack-01", "priority-queue-01", "deque-01"],
+  "related": ["monotonic-stack", "priority-queue", "deque"],
   "tags": ["min-stack", "stack", "O(1)-min", "design", "auxiliary-stack"]
 }

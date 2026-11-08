@@ -43,9 +43,9 @@
     "test_code": "class Connection:\n    def __init__(self, in_node, out_node, weight, innov):\n        self.in_node = in_node\n        self.out_node = out_node\n        self.weight = weight\n        self.innov = innov\n        self.enabled = True\n\nold_gene = Connection(1, 2, 0.75, 10)\ng1, g2 = split_connection(old_gene, 3, 20)\nassert not old_gene.enabled\nassert g1.weight == 1.0\nassert g2.weight == 0.75\nprint('PASS')"
   },
   "related": [
-    "genetic-algorithms-01",
-    "q-learning-01",
-    "deep-q-network-01"
+    "genetic-algorithms",
+    "q-learning",
+    "deep-q-network"
   ],
   "tags": [
     "ai",

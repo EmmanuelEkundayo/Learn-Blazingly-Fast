@@ -41,6 +41,6 @@
     ],
     "test_code": "dll = DoublyLinkedList()\na = dll.insert_after(dll.head, 1)\nb = dll.insert_after(a, 2)\nc = dll.insert_after(b, 3)\nassert dll.to_list() == [1,2,3], 'Insert three nodes'\nmid = dll.insert_after(a, 10)\nassert dll.to_list() == [1,10,2,3], 'Insert in middle'\nassert mid.prev.val == 1 and mid.next.val == 2, 'Prev/next pointers correct'\nprint('PASS')"
   },
-  "related": ["lru-cache-01", "reverse-linked-list-01", "xor-linked-list-01"],
+  "related": ["lru-cache", "reverse-linked-list", "xor-linked-list"],
   "tags": ["doubly-linked-list", "linked-list", "prev-next", "O(1)-delete", "deque"]
 }

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"db\" in ans.lower() or \"database\" in ans.lower()\nassert check(\"database\")\nprint(\"PASS\")"
   },
   "related": [
-    "horizontal-vs-vertical-scaling-01",
-    "session-authentication-01",
-    "redis-data-structures-01"
+    "horizontal-vs-vertical-scaling",
+    "session-authentication",
+    "redis-data-structures"
   ],
   "tags": [
     "architecture",

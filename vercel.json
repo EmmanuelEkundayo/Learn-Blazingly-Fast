@@ -1,16 +1,15 @@
 {
+  "git": {
+    "deploymentEnabled": { "autopost-state": false }
+  },
   "rewrites": [
     {
-      "source": "/api/v1/reviews",
-      "destination": "/api/v1/reviews"
+      "source": "/api/v1/reviews/:id",
+      "destination": "/api/v1/reviews?id=:id"
     },
     {
-      "source": "/api/v1/support-status",
-      "destination": "/api/v1/support-status"
-    },
-    {
-      "source": "/api/v1/leaderboard",
-      "destination": "/api/v1/leaderboard"
+      "source": "/api/v1/leaderboard/:action",
+      "destination": "/api/v1/leaderboard?action=:action"
     },
     {
       "source": "/api/og",

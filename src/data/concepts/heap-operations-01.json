@@ -39,6 +39,6 @@
     ],
     "test_code": "h = IndexedMinHeap()\nh.push('a', 10)\nh.push('b', 5)\nh.push('c', 8)\nassert h.heap[0][1] == 'b'   # b has lowest priority\nh.decrease_key('a', 2)        # a now has priority 2\nassert h.heap[0][1] == 'a'   # a should be at root\nk, p = h.pop()\nassert k == 'a' and p == 2\nk, p = h.pop()\nassert k == 'b' and p == 5\nprint('PASS')"
   },
-  "related": ["max-min-heap-01", "heapify-01", "dijkstra-01", "prims-01"],
+  "related": ["max-min-heap", "heapify", "dijkstra", "prims"],
   "tags": ["heap-operations", "decrease-key", "indexed-heap", "priority-update", "Dijkstra"]
 }

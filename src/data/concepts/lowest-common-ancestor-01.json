@@ -42,6 +42,6 @@
     ],
     "test_code": "class TreeNode:\n    def __init__(self,v,l=None,r=None): self.val=v;self.left=l;self.right=r\n\nn3=TreeNode(3); n5=TreeNode(5); n1=TreeNode(1)\nn6=TreeNode(6); n2=TreeNode(2,TreeNode(7),TreeNode(4)); n0=TreeNode(0); n8=TreeNode(8)\nn5.left=n6; n5.right=n2; n1.left=n0; n1.right=n8\nn3.left=n5; n3.right=n1\n\nassert lca(n3,n5,n1).val == 3, 'LCA(5,1) = 3'\nassert lca(n3,n5,n4:=n2.right).val == 5, 'LCA(5,4) = 5  (5 is ancestor of 4)'\nassert lca(n3,n6,n4).val == 5, 'LCA(6,4) = 5'\nprint('PASS')"
   },
-  "related": ["bfs-tree-01", "tree-diameter-01", "euler-tour-01", "dfs-postorder-01"],
+  "related": ["bfs-tree", "tree-diameter", "euler-tour", "dfs-postorder"],
   "tags": ["LCA", "lowest-common-ancestor", "tree", "DFS", "binary-lifting"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "X_tr = [[1,2],[1.5,1.8],[2,1],[5,5],[6,5],[5,6]]\ny_tr = ['A','A','A','B','B','B']\nknn  = KNN().fit(X_tr, y_tr)\nassert knn.predict([[1,1]],     k=3) == ['A']\nassert knn.predict([[5.5,5.5]], k=3) == ['B']\nassert knn.predict(X_tr,        k=3) == y_tr\nprint('PASS')"
   },
-  "related": ["dbscan-01", "feature-scaling-01", "naive-bayes-01", "svm-kernel-01"],
+  "related": ["dbscan", "feature-scaling", "naive-bayes", "svm-kernel"],
   "tags": ["KNN", "k-nearest-neighbours", "lazy-learner", "distance-based", "non-parametric"]
 }

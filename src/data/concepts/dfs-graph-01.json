@@ -39,6 +39,6 @@
     ],
     "test_code": "g = {0:[1,2], 1:[0,3,4], 2:[0,5], 3:[1], 4:[1], 5:[2]}\norder = dfs(g, 0)\nassert order[0] == 0, 'Start at 0'\nassert set(order) == {0,1,2,3,4,5}, 'All nodes visited'\nassert len(order) == 6\n# DFS from disconnected node still works via start param\ng2 = {0:[1], 1:[0], 2:[3], 3:[2]}\nassert set(dfs(g2, 0)) == {0,1}\nassert set(dfs(g2, 2)) == {2,3}\nprint('PASS')"
   },
-  "related": ["bfs-01", "topological-sort-dfs-01", "cycle-detection-directed-01", "tarjans-scc-01"],
+  "related": ["breadth-first-search", "topological-sort-dfs", "cycle-detection-directed", "tarjans-scc"],
   "tags": ["DFS", "graph-traversal", "depth-first-search", "iterative", "connectivity"]
 }

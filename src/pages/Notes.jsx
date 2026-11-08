@@ -85,5 +85,6 @@ function domainBadge(domain) {
     Frontend:             'bg-frontend-500/20 text-frontend-400 border-frontend-500/30',
     Backend:              'bg-backend-500/20 text-backend-400 border-backend-500/30',
     'Software Engineering': 'bg-se-500/20 text-se-400 border-se-500/30',
+    'Business Logic':     'bg-blue-600/20 text-blue-400 border-blue-500/30',
   }[domain] ?? 'bg-gray-500/20 text-gray-400 border-gray-500/30'
 }

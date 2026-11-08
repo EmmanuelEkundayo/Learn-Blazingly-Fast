@@ -39,6 +39,6 @@
     ],
     "test_code": "dh = DoubleHash('abcabc')\nassert dh.get(0,2) == dh.get(3,5), 'abc == abc'\nassert dh.get(0,0) == dh.get(3,3), 'a == a'\nassert dh.get(0,2) != dh.get(0,1), 'abc != ab (with overwhelming probability)'\n\n# Pattern matching: find all occurrences of 'ab' in 'ababab'\ntext = 'ababab'; pat = 'ab'\nth = DoubleHash(text); ph = DoubleHash(pat)\nph_hash = ph.get(0, len(pat)-1)\nmatches = [i for i in range(len(text)-len(pat)+1) if th.get(i, i+len(pat)-1) == ph_hash]\nassert matches == [0,2,4]\nprint('PASS')"
   },
-  "related": ["rolling-hash-01", "rabin-karp-01", "string-hashing-01", "kmp-01"],
+  "related": ["rolling-hash", "rabin-karp", "string-hashing", "kmp"],
   "tags": ["rolling-hash", "double-hash", "anti-hack", "string-hashing", "collision-resistance"]
 }

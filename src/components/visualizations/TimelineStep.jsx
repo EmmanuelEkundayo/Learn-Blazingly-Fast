@@ -145,11 +145,11 @@ function BackpropFallback({ progress, compact = false, readOnly = false }) {
   const cur = BP_STEPS[step]
 
   useInterval(
-    () => { if (step < BP_STEPS.length - 1) setStep(s => s + 1); else setPlaying(false) },
+    () => { if (step < BP_STEPS.length - 1) setInternalStep(s => s + 1); else setPlaying(false) },
     playing ? SPEED_MS[speed] : null,
   )
 
-  const handleReset = useCallback(() => { setStep(0); setPlaying(false) }, [])
+  const handleReset = useCallback(() => { setInternalStep(0); setPlaying(false) }, [])
   const isForward  = cur.phase === 'forward'
   const isBackward = cur.phase === 'backward'
 
@@ -226,8 +226,8 @@ function BackpropFallback({ progress, compact = false, readOnly = false }) {
       <StepControls
         step={step} totalSteps={BP_STEPS.length} playing={playing} speed={speed}
         annotation={cur?.annotation}
-        onPrev={() => { setPlaying(false); setStep(s => Math.max(0, s - 1)) }}
-        onNext={() => { setPlaying(false); setStep(s => Math.min(BP_STEPS.length - 1, s + 1)) }}
+        onPrev={() => { setPlaying(false); setInternalStep(s => Math.max(0, s - 1)) }}
+        onNext={() => { setPlaying(false); setInternalStep(s => Math.min(BP_STEPS.length - 1, s + 1)) }}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onReset={handleReset}

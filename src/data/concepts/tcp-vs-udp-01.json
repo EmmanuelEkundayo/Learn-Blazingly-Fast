@@ -94,9 +94,9 @@
     "test_code": "assert select_protocol(\"file_transfer\") == \"TCP\", \"File transfer needs reliability\"\nassert select_protocol(\"video_stream\") == \"UDP\", \"Real-time video needs speed\"\nprint(\"PASS\")"
   },
   "related": [
-    "http-versions-01",
-    "dns-resolution-01",
-    "tls-ssl-handshake-01"
+    "http-versions",
+    "dns-resolution",
+    "tls-ssl-handshake"
   ],
   "tags": [
     "networking",

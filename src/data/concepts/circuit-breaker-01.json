@@ -39,9 +39,9 @@
     "test_code": "assert states[\"Requests flow normally\"] == \"Closed\"\nassert states[\"Requests fail immediately (blocked)\"] == \"Open\"\nprint(\"PASS\")"
   },
   "related": [
-    "retry-and-backoff-01",
-    "api-gateway-01",
-    "load-balancing-01"
+    "retry-and-backoff",
+    "api-gateway",
+    "load-balancing"
   ],
   "tags": [
     "stability",

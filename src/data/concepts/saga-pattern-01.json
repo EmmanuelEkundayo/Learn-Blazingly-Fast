@@ -63,9 +63,9 @@
     "test_code": "assert \"Orchestration\" in saga_types[0]\nassert \"Choreography\" in saga_types[1]\nprint(\"PASS\")"
   },
   "related": [
-    "event-sourcing-01",
-    "cqrs-01",
-    "database-transactions-01"
+    "event-sourcing",
+    "cqrs",
+    "database-transactions"
   ],
   "tags": [
     "saga",

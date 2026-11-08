@@ -39,6 +39,6 @@
     ],
     "test_code": "# Classifier A: always predict 0\ndef clf_a(Xtr, ytr, Xte): return [0]*len(Xte)\n# Classifier B: always predict 1\ndef clf_b(Xtr, ytr, Xte): return [1]*len(Xte)\n\n# Complementary distributions\np1 = [([],[],[0,1],[0,0])]  # all label 0: A wins, B loses\np2 = [([],[],[0,1],[1,1])]  # all label 1: B wins, A loses\n\nerr_a_p1 = evaluate_on_distribution(clf_a, p1)  # 0.0\nerr_b_p1 = evaluate_on_distribution(clf_b, p1)  # 1.0\nerr_a_p2 = evaluate_on_distribution(clf_a, p2)  # 1.0\nerr_b_p2 = evaluate_on_distribution(clf_b, p2)  # 0.0\n\n# Averaged over both distributions: both equal\navg_a = (err_a_p1 + err_a_p2) / 2\navg_b = (err_b_p1 + err_b_p2) / 2\nassert avg_a == avg_b == 0.5, f'avg_a={avg_a}, avg_b={avg_b}'\nprint('PASS')"
   },
-  "related": ["bias-variance-tradeoff-01", "vc-dimension-01", "pac-learning-01", "cross-validation-01"],
+  "related": ["bias-variance-tradeoff", "vc-dimension", "pac-learning", "cross-validation"],
   "tags": ["no-free-lunch", "NFL-theorem", "inductive-bias", "algorithm-comparison", "ML-theory", "generalization"]
 }

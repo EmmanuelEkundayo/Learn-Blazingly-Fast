@@ -39,6 +39,6 @@
     ],
     "test_code": "import math, random\nrandom.seed(0)\n# Tight normal cluster\nX_train = [[random.gauss(0,0.5), random.gauss(0,0.5)] for _ in range(60)]\noc = OneClassSVM(nu=0.05, gamma=1.0, max_iter=300).fit(X_train)\n\n# Inliers near origin\ninlier_preds = oc.predict([[0,0],[0.2,-0.1],[-0.3,0.2]])\n# Outliers far away\noutlier_preds = oc.predict([[5,5],[-5,5],[5,-5]])\n\nassert all(p == 1  for p in inlier_preds),  f'Expected inliers +1, got {inlier_preds}'\nassert all(p == -1 for p in outlier_preds), f'Expected outliers -1, got {outlier_preds}'\nassert oc.rho != 0.0, 'rho should be fitted'\nprint('PASS')"
   },
-  "related": ["svm-kernel-01", "isolation-forest-01", "gmm-em-01", "svm-linear-01"],
+  "related": ["svm-kernel", "isolation-forest", "gmm-em", "svm-linear"],
   "tags": ["one-class-svm", "SVDD", "novelty-detection", "anomaly-detection", "kernel", "nu-SVM"]
 }

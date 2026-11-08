@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"key\"\nassert check(\"key\")\nprint(\"PASS\")"
   },
-  "related": ["react-fiber-01", "dom-internals-01", "component-lifecycle-01"],
+  "related": ["react-fiber", "dom-internals", "component-lifecycle"],
   "tags": ["react", "vdom", "reconciliation", "diffing", "performance", "frontend"]
 }

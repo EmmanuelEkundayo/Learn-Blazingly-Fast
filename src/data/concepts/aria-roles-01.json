@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return ans.lower() == \"live\"\nassert check(\"live\")\nprint(\"PASS\")"
   },
   "related": [
-    "screen-reader-compatibility-01",
-    "keyboard-navigation-01",
-    "react-testing-library-01"
+    "screen-reader-compatibility",
+    "keyboard-navigation",
+    "react-testing-library"
   ],
   "tags": [
     "accessibility",

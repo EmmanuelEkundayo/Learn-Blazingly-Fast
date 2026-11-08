@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return ans.upper() == \"YAGNI\"\nassert check(\"YAGNI\")\nprint(\"PASS\")"
   },
   "related": [
-    "solid-principles-01",
-    "clean-architecture-01",
-    "code-review-best-practices-01"
+    "solid-principles",
+    "clean-architecture",
+    "code-review-best-practices"
   ],
   "tags": [
     "design-principles",

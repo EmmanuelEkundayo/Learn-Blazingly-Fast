@@ -64,9 +64,9 @@
     "test_code": "import asyncio\nasync def mock_fetch(u): return u\ndef run_mock():\n    loop = asyncio.new_event_loop()\n    tasks = [mock_fetch(\"a\"), mock_fetch(\"b\")]\n    return loop.run_until_complete(asyncio.gather(*tasks))\nassert run_mock() == [\"a\", \"b\"]\nprint(\"PASS\")"
   },
   "related": [
-    "event-loop-nodejs-01",
-    "threads-vs-processes-01",
-    "worker-threads-01"
+    "event-loop-nodejs",
+    "threads-vs-processes",
+    "worker-threads"
   ],
   "tags": [
     "async",

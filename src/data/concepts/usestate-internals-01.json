@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"lambda\"\nassert check(\"lambda\")\nprint(\"PASS\")"
   },
-  "related": ["useeffect-internals-01", "component-lifecycle-01", "react-fiber-01"],
+  "related": ["useeffect-internals", "component-lifecycle", "react-fiber"],
   "tags": ["react", "useState", "hooks", "state", "batching", "frontend"]
 }

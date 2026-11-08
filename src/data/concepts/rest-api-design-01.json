@@ -64,9 +64,9 @@
     "test_code": "assert \"/users/42\" in operation.values()\nassert \"PATCH\" in operation.values()\nprint(\"PASS\")"
   },
   "related": [
-    "rest-principles-01",
-    "api-versioning-01",
-    "idempotency-01"
+    "rest-principles",
+    "api-versioning",
+    "idempotency"
   ],
   "tags": [
     "api",

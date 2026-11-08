@@ -39,6 +39,6 @@
     ],
     "test_code": "# Convex functions\nassert is_convex_1d(lambda x: x**2,     -5, 5)\nassert is_convex_1d(lambda x: abs(x),   -3, 3)\nassert is_convex_1d(lambda x: x,        -10, 10)  # linear\n\n# Non-convex functions\nimport math\nassert not is_convex_1d(lambda x: math.sin(x),  0, 4)\nassert not is_convex_1d(lambda x: -x**2,        -3, 3)\nassert not is_convex_1d(lambda x: x**3,         -2, 2)\nprint('PASS')"
   },
-  "related": ["saddle-points-01", "vanishing-exploding-gradients-01", "adam-optimizer-01", "stochastic-gradient-descent-01"],
+  "related": ["saddle-points", "vanishing-exploding-gradients", "adam-optimizer", "stochastic-gradient-descent"],
   "tags": ["convex", "non-convex", "optimization", "local-minima", "saddle-points", "loss-landscape", "deep-learning"]
 }

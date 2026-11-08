@@ -64,9 +64,9 @@
     "test_code": "assert libraries[\"Python\"].lower() == \"celery\"\nassert libraries[\"JavaScript/Node\"].lower() in [\"bull\", \"bullmq\"]\nprint(\"PASS\")"
   },
   "related": [
-    "message-queue-concepts-01",
-    "worker-threads-01",
-    "retry-and-backoff-01"
+    "message-queue-concepts",
+    "worker-threads",
+    "retry-and-backoff"
   ],
   "tags": [
     "job-queue",

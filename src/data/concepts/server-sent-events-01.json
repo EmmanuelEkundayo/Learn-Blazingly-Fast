@@ -64,9 +64,9 @@
     "test_code": "def check_sse(ctype, msg):\n    return \"event-stream\" in ctype and msg.startswith(\"data:\")\n\nassert check_sse(\"text/event-stream\", \"data: hello\")\nprint(\"PASS\")"
   },
   "related": [
-    "websockets-01",
-    "http-versions-01",
-    "rest-principles-01"
+    "websockets",
+    "http-versions",
+    "rest-principles"
   ],
   "tags": [
     "sse",

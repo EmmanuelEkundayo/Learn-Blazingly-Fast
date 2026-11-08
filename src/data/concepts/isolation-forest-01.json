@@ -39,6 +39,6 @@
     ],
     "test_code": "random.seed(42)\n# Normal cluster around origin, one anomaly far away\nX_normal = [[random.gauss(0,1), random.gauss(0,1)] for _ in range(100)]\nX_anom   = [[10.0, 10.0]]\nX_all    = X_normal + X_anom\n\nscores = anomaly_score(X_all, X_all, n_trees=100, max_depth=8)\n\n# Anomaly (last point) should have higher score than median of normals\nimport statistics\nnormal_scores = scores[:100]\nmed = statistics.median(normal_scores)\nassert scores[100] > med, f'Anomaly score {scores[100]:.4f} should exceed median {med:.4f}'\n# Most normal points should score below 0.6\nassert sum(s < 0.6 for s in normal_scores) > 70, 'Most normal points should have low anomaly score'\nprint('PASS')"
   },
-  "related": ["dbscan-01", "one-class-svm-01", "gmm-em-01", "knn-01"],
+  "related": ["dbscan", "one-class-svm", "gmm-em", "knn"],
   "tags": ["isolation-forest", "anomaly-detection", "unsupervised", "path-length", "random-trees", "outlier"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"etag\"\nassert check(\"ETag\")\nprint(\"PASS\")"
   },
-  "related": ["service-workers-01", "critical-rendering-path-01", "cdn-basics-01"],
+  "related": ["service-workers", "critical-rendering-path", "cdn-basics"],
   "tags": ["caching", "http", "performance", "optimization", "browser", "frontend"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "X = [[1],[2],[3],[4],[5]]\ny = [2.0, 4.0, 6.0, 8.0, 10.0]\npredict, F_final = gradient_boosting_regression(X, y, n_trees=50, lr=0.5)\n# Final predictions should be close to y\nfor i in range(len(y)):\n    assert abs(F_final[i] - y[i]) < 0.5, f'F[{i}]={F_final[i]:.2f} vs y={y[i]}'\npreds = predict(X)\nassert len(preds) == len(X)\nprint('PASS')"
   },
-  "related": ["random-forest-01", "xgboost-01", "adaboost-01", "bias-variance-tradeoff-01"],
+  "related": ["random-forest", "xgboost", "adaboost", "bias-variance-tradeoff"],
   "tags": ["gradient-boosting", "boosting", "residuals", "ensemble", "sequential", "GBM"]
 }

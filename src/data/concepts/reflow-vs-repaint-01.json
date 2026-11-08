@@ -64,9 +64,9 @@
     "test_code": "assert actions[\"Changing background-color\"].lower() == \"repaint\"\nassert actions[\"Changing width\"].lower() == \"reflow\"\nprint(\"PASS\")"
   },
   "related": [
-    "render-pipeline-01",
-    "dom-internals-01",
-    "request-animation-frame-01"
+    "render-pipeline",
+    "dom-internals",
+    "request-animation-frame"
   ],
   "tags": [
     "performance",

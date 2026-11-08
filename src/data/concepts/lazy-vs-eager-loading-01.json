@@ -59,9 +59,9 @@
     "test_code": "assert select_loading_strategy(\"You need to display a list of 50 users AND their 50 profile pictures\") == \"Eager Loading\"\nassert select_loading_strategy(\"You load a user but only 1% of users click to see their 'Privacy Settings' table\") == \"Lazy Loading\"\nprint(\"PASS\")"
   },
   "related": [
-    "n-plus-one-query-01",
-    "sql-joins-01",
-    "orm-patterns-01"
+    "n-plus-one-query",
+    "sql-joins",
+    "orm-patterns"
   ],
   "tags": [
     "orm",

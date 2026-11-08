@@ -64,9 +64,9 @@
     "test_code": "assert identify_cap_choice(\"System remains functional but may return stale data\") == \"AP\"\nassert identify_cap_choice(\"System returns an error if it cannot guarantee the latest data\") == \"CP\"\nprint(\"PASS\")"
   },
   "related": [
-    "eventual-consistency-01",
-    "database-replication-01",
-    "acid-properties-01"
+    "eventual-consistency",
+    "database-replication",
+    "acid-properties"
   ],
   "tags": [
     "distributed-systems",

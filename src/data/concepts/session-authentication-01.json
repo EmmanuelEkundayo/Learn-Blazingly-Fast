@@ -39,9 +39,9 @@
     "test_code": "class MockStore:\n    def get(self, k): return {\"name\": \"Alice\"} if k == \"123\" else None\nsession_store = MockStore()\nclass MockReq:\n    def __init__(self, c): self.cookies = c\nassert \"Alice\" in check_auth(MockReq({\"sessionid\": \"123\"}))\nprint(\"PASS\")"
   },
   "related": [
-    "jwt-authentication-01",
-    "oauth2-01",
-    "redis-data-structures-01"
+    "jwt-authentication",
+    "oauth2",
+    "redis-data-structures"
   ],
   "tags": [
     "authentication",

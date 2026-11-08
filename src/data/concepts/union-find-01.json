@@ -45,6 +45,6 @@
     ],
     "test_code": "uf = UnionFind(5)\nassert uf.find(0) != uf.find(1), '0 and 1 start separate'\nuf.union(0,1)\nassert uf.find(0) == uf.find(1), 'After union(0,1) same root'\nuf.union(1,2)\nassert uf.find(0) == uf.find(2), 'Transitivity: 0 and 2 share root'\nassert uf.find(3) != uf.find(0), '3 still isolated'\nassert uf.union(0,2) == False, 'union of already-connected nodes returns False'\nuf.union(3,4)\nassert uf.find(3) == uf.find(4), 'After union(3,4) same root'\nprint('PASS')"
   },
-  "related": ["bfs-01", "kruskal-01", "cycle-detection-undirected-01"],
+  "related": ["breadth-first-search", "kruskals", "cycle-detection-undirected"],
   "tags": ["graph", "disjoint-set", "union-find", "DSU", "connected-components", "MST"]
 }

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"shrink\" in ans.lower()\nassert check(\"Shrinking\")\nprint(\"PASS\")"
   },
   "related": [
-    "mutation-testing-01",
-    "tdd-cycle-01",
-    "technical-debt-01"
+    "mutation-testing",
+    "tdd-cycle",
+    "technical-debt"
   ],
   "tags": [
     "testing",

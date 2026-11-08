@@ -42,9 +42,9 @@
     "test_code": "def mock_server(header, msg):\n    if header == \"websocket\":\n        return f\"Echo: {msg}\"\n    return \"Error\"\n\nassert mock_server(\"websocket\", \"hello\") == \"Echo: hello\"\nprint(\"PASS\")"
   },
   "related": [
-    "server-sent-events-01",
-    "http-versions-01",
-    "tcp-vs-udp-01"
+    "server-sent-events",
+    "http-versions",
+    "tcp-vs-udp"
   ],
   "tags": [
     "websockets",

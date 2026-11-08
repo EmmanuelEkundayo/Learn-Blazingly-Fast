@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return \"exec\" in ans.lower()\nassert check(\"execution\")\nprint(\"PASS\")"
   },
-  "related": ["tailwind-internals-01", "css-custom-properties-01", "render-pipeline-01"],
+  "related": ["tailwind-internals", "css-custom-properties", "render-pipeline"],
   "tags": ["css", "javascript", "styling", "performance", "architecture", "frontend"]
 }

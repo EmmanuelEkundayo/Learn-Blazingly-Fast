@@ -38,9 +38,9 @@
     "test_code": "assert \"Pending\" in states[0]\nassert \"Fulfilled\" in states[1]\nassert \"Rejected\" in states[2]\nprint(\"PASS\")"
   },
   "related": [
-    "event-loop-browser-01",
-    "microtasks-vs-macrotasks-01",
-    "async-await-js-01"
+    "event-loop-browser",
+    "microtasks-vs-macrotasks",
+    "async-await-js"
   ],
   "tags": [
     "promise",

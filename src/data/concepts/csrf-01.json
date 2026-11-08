@@ -88,9 +88,9 @@
     "test_code": "def check(ans): return ans.lower() == \"csrf\"\nassert check(\"csrf\")\nprint(\"PASS\")"
   },
   "related": [
-    "xss-cross-site-scripting-01",
-    "session-authentication-01",
-    "owasp-top-10-01"
+    "xss-cross-site-scripting",
+    "session-authentication",
+    "owasp-top-10"
   ],
   "tags": [
     "security",

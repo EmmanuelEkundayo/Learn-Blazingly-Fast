@@ -65,9 +65,9 @@
     "test_code": "assert identify_property(\"All or nothing\") == \"Atomicity\"\nassert identify_property(\"Committed data is permanent even after crash\") == \"Durability\"\nassert identify_property(\"Concurrent transactions don't interfere\") == \"Isolation\"\nprint(\"PASS\")"
   },
   "related": [
-    "database-transactions-01",
-    "cap-theorem-01",
-    "eventual-consistency-01"
+    "database-transactions",
+    "cap-theorem",
+    "eventual-consistency"
   ],
   "tags": [
     "database",

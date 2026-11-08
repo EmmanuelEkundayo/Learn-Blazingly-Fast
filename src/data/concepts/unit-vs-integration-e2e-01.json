@@ -65,9 +65,9 @@
     "test_code": "assert \"Unit\" in tools.values()\nassert \"E2E\" in tools.values()\nprint(\"PASS\")"
   },
   "related": [
-    "testing-pyramid-frontend-01",
-    "react-testing-library-01",
-    "mocking-strategies-frontend-01"
+    "testing-pyramid-frontend",
+    "react-testing-library",
+    "mocking-strategies-frontend"
   ],
   "tags": [
     "testing",

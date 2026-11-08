@@ -41,6 +41,6 @@
     ],
     "test_code": "lru = LRUCache(2)\nlru.put(1,1); lru.put(2,2)\nassert lru.get(1)   == 1,  'get(1) = 1'\nlru.put(3,3)                # evicts key 2\nassert lru.get(2)   == -1, 'key 2 evicted'\nlru.put(4,4)                # evicts key 1\nassert lru.get(1)   == -1, 'key 1 evicted'\nassert lru.get(3)   == 3,  'get(3) = 3'\nassert lru.get(4)   == 4,  'get(4) = 4'\n\nlru2 = LRUCache(1)\nlru2.put(1,10); lru2.put(2,20)\nassert lru2.get(1) == -1, 'Capacity 1: key 1 evicted'\nassert lru2.get(2) == 20, 'Capacity 1: key 2 present'\nprint('PASS')"
   },
-  "related": ["doubly-linked-list-01", "cycle-detection-01", "monotonic-queue-01"],
+  "related": ["doubly-linked-list", "cycle-detection", "monotonic-queue"],
   "tags": ["lru-cache", "doubly-linked-list", "hash-map", "O(1)", "cache", "eviction"]
 }

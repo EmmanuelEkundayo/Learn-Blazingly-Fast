@@ -63,9 +63,9 @@
     "test_code": "assert \"logs\" in solution.lower()\nassert \"metrics\" in solution.lower()\nprint(\"PASS\")"
   },
   "related": [
-    "distributed-tracing-01",
-    "system-design-notifications-01",
-    "canary-releases-01"
+    "distributed-tracing",
+    "system-design-notifications",
+    "canary-releases"
   ],
   "tags": [
     "devops",

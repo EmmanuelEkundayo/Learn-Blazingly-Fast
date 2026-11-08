@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return ans.lower() == \"route\"\nassert check(\"Route\")\nprint(\"PASS\")"
   },
   "related": [
-    "code-splitting-react-01",
-    "bundlers-internals-01",
-    "bundle-analysis-01"
+    "code-splitting-react",
+    "bundlers-internals",
+    "bundle-analysis"
   ],
   "tags": [
     "performance",

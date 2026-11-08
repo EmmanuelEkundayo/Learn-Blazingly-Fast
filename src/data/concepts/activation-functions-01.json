@@ -40,6 +40,6 @@
     ],
     "test_code": "import math\n\n# Basic softmax\np = softmax([1.0, 2.0, 3.0])\nassert abs(sum(p) - 1.0) < 1e-9, 'Probabilities must sum to 1'\nassert p[2] > p[1] > p[0], 'Higher logit = higher probability'\n\n# Numerical stability: very large logits\np2 = softmax([1000.0, 1001.0, 1002.0])\nassert abs(sum(p2) - 1.0) < 1e-9\nassert all(0 <= pi <= 1 for pi in p2)\n\n# ReLU\nassert relu(-3.0) == 0.0\nassert relu(2.0)  == 2.0\n\n# Sigmoid range\nassert 0 < sigmoid(0) < 1\nassert sigmoid(0) == 0.5\nprint('PASS')"
   },
-  "related": ["mlp-01", "batch-normalization-01", "vanishing-exploding-gradients-01", "perceptron-01"],
+  "related": ["mlp", "batch-normalization", "vanishing-exploding-gradients", "perceptron"],
   "tags": ["activation-functions", "ReLU", "sigmoid", "softmax", "GELU", "non-linearity", "deep-learning"]
 }

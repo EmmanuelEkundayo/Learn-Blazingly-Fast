@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.upper() == \"DAG\"\nassert check(\"DAG\")\nprint(\"PASS\")"
   },
-  "related": ["merge-vs-rebase-01", "semantic-versioning-01", "cherry-pick-01"],
+  "related": ["merge-vs-rebase", "semantic-versioning", "cherry-pick"],
   "tags": ["git", "internals", "dag", "graph", "vcs", "software-engineering"]
 }

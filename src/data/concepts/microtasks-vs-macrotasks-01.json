@@ -63,9 +63,9 @@
     "test_code": "def check(ans1, ans2): return ans1 == \"Promise\" and ans2 == \"Timeout\"\nassert check(\"Promise\", \"Timeout\")\nprint(\"PASS\")"
   },
   "related": [
-    "event-loop-browser-01",
-    "promises-internals-01",
-    "async-await-js-01"
+    "event-loop-browser",
+    "promises-internals",
+    "async-await-js"
   ],
   "tags": [
     "event-loop",

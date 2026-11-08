@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"defer\" or ans.lower() == \"async\"\nassert check(\"defer\")\nprint(\"PASS\")"
   },
   "related": [
-    "render-pipeline-01",
-    "dom-internals-01",
-    "browser-caching-01"
+    "render-pipeline",
+    "dom-internals",
+    "browser-caching"
   ],
   "tags": [
     "performance",

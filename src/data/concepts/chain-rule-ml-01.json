@@ -40,6 +40,6 @@
     ],
     "test_code": "import math\n# Check: gradient should point in the direction that reduces loss\nx, w, b, y = 2.0, 0.5, 0.1, 3.0\nloss, dw, db = forward_backward(x, w, b, y)\nassert loss > 0\n\n# Numerical gradient check\neps = 1e-5\ndef f(w_): return forward_backward(x, w_, b, y)[0]\ndef g(b_): return forward_backward(x, w, b_, y)[0]\nnumerical_dw = (f(w+eps) - f(w-eps)) / (2*eps)\nnumerical_db = (g(b+eps) - g(b-eps)) / (2*eps)\nassert math.isclose(dw, numerical_dw, rel_tol=1e-4), f'dw: {dw:.6f} vs {numerical_dw:.6f}'\nassert math.isclose(db, numerical_db, rel_tol=1e-4), f'db: {db:.6f} vs {numerical_db:.6f}'\nprint('PASS')"
   },
-  "related": ["backpropagation-01", "gradient-descent-01", "loss-functions-01", "stochastic-gradient-descent-01"],
+  "related": ["backpropagation", "gradient-descent", "loss-functions", "stochastic-gradient-descent"],
   "tags": ["chain-rule", "backpropagation", "gradient", "calculus", "automatic-differentiation", "ReLU"]
 }

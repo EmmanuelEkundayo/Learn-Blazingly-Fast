@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\nmeans  = [0.0, 5.0]\nvars_  = [1.0, 1.0]\nweights = [0.5, 0.5]\n\n# Point x=0: close to cluster 0\nr = em_e_step([0.0], means, vars_, weights)\nassert r[0][0] > 0.99, f'r[0][0]={r[0][0]:.4f}'\nassert r[0][1] < 0.01\n\n# Point x=2.5: midpoint, roughly equal\nr2 = em_e_step([2.5], means, vars_, weights)\nassert abs(r2[0][0] - 0.5) < 0.1\nassert abs(r2[0][1] - 0.5) < 0.1\n\n# Responsibilities sum to 1\nassert all(abs(sum(ri) - 1.0) < 1e-9 for ri in r + r2)\nprint('PASS')"
   },
-  "related": ["k-means-01", "hierarchical-clustering-01", "naive-bayes-01", "dbscan-01"],
+  "related": ["k-means", "hierarchical-clustering", "naive-bayes", "dbscan"],
   "tags": ["GMM", "EM", "expectation-maximisation", "soft-clustering", "Gaussian-mixture", "unsupervised"]
 }

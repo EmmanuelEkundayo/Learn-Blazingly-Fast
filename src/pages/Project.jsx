@@ -22,15 +22,29 @@ const DOMAIN_CHIPS = {
   'Frontend':             'bg-frontend-500/20 text-frontend-400',
   'Backend':              'bg-backend-500/20 text-backend-400',
   'Software Engineering': 'bg-se-500/20 text-se-400',
+  'Business Logic':       'bg-blue-600/20 text-blue-400',
 }
 
 export default function Project() {
   const { slug } = useParams()
   const navigate = useNavigate()
   const project = useProjectStore(s => s.getProjectBySlug(slug))
+  const loaded = useProjectStore(s => s.loaded)
   const conceptStore = useConceptStore()
 
   const [activeFileIdx, setActiveFileIdx] = useState(0)
+
+  // The catalog loads asynchronously after first paint; don't report "not found" before it arrives
+  if (!project && !loaded) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-6 space-y-6 animate-pulse">
+        <div className="h-4 w-32 bg-surface-700 rounded" />
+        <div className="h-8 w-2/3 bg-surface-700 rounded" />
+        <div className="h-24 bg-surface-700 rounded" />
+        <div className="h-64 bg-surface-700 rounded-lg" />
+      </div>
+    )
+  }
 
   if (!project) {
     return (

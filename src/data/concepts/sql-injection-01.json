@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower().startswith(\"para\")\nassert check(\"Parametrized\")\nprint(\"PASS\")"
   },
   "related": [
-    "database-transactions-01",
-    "input-validation-01",
-    "owasp-top-10-01"
+    "database-transactions",
+    "input-validation",
+    "owasp-top-10"
   ],
   "tags": [
     "security",

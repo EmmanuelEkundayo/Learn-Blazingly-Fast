@@ -195,11 +195,12 @@ export default function Roadmap() {
             initial={{ y: 100 }}
             animate={{ y: 0 }}
             exit={{ y: 100 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-lg px-4 z-50"
+            // Centered with inset-x-0 + mx-auto: framer-motion owns `transform` here, so a translate-x class would be overwritten
+            className="fixed bottom-8 inset-x-0 mx-auto w-full max-w-lg px-4 z-50"
           >
             <button 
               onClick={handleStartRoadmap}
-              className="w-full p-4 bg-surface-900 text-gray-100 rounded-2xl font-black shadow-2xl flex items-center justify-between group overflow-hidden relative"
+              className="w-full p-4 bg-surface-900 border border-surface-600 text-gray-100 rounded-2xl font-black shadow-2xl flex items-center justify-between group overflow-hidden relative"
             >
               <div className="relative z-10 flex flex-col items-start">
                 <span className="text-[10px] uppercase tracking-tighter opacity-60">Continue Roadmap</span>

@@ -39,6 +39,6 @@
     ],
     "test_code": "import math, random\nrandom.seed(42)\n\n# Reparameterisation preserves expected value\nmu      = [1.0, -2.0]\nlog_var = [0.0,  0.0]  # std=1\n\nsamples = [reparameterise(mu, log_var) for _ in range(2000)]\nmean_z  = [sum(s[i] for s in samples)/2000 for i in range(2)]\nassert abs(mean_z[0] - 1.0) < 0.1, f'E[z0] ≈ mu[0]: {mean_z[0]:.3f}'\nassert abs(mean_z[1] - (-2.0)) < 0.1\n\n# KL for standard normal (mu=0, log_var=0) should be 0\nassert abs(kl_divergence([0.0],[0.0])) < 1e-9\n\n# KL positive for non-standard\nassert kl_divergence([1.0],[0.0]) > 0\n\n# VAE loss is non-negative for reasonable inputs\nx = [0.5, 0.3]; xr = [0.5, 0.3]  # perfect recon\nloss = vae_loss(x, xr, [0.0], [0.0])\nassert loss >= 0\nprint('PASS')"
   },
-  "related": ["gan-01", "diffusion-models-01", "mlp-01", "activation-functions-01"],
+  "related": ["gan", "diffusion-models", "mlp", "activation-functions"],
   "tags": ["VAE", "variational-autoencoder", "reparameterisation", "ELBO", "KL-divergence", "latent-space", "generative-model"]
 }

@@ -64,9 +64,9 @@
     "test_code": "assert \"Performance\" in categories[0]\nassert \"Accessibility\" in categories[1]\nprint(\"PASS\")"
   },
   "related": [
-    "core-web-vitals-01",
-    "bundle-analysis-01",
-    "image-optimization-01"
+    "core-web-vitals",
+    "bundle-analysis",
+    "image-optimization"
   ],
   "tags": [
     "performance",

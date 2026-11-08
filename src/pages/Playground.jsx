@@ -290,8 +290,10 @@ export default function Playground() {
   }, [mode, code, codeB, language]);
 
   return (
-    <div className="flex flex-col bg-surface-950 text-white h-[calc(100vh-64px)] overflow-hidden">
+    // 3.5rem = the h-14 site header in Layout.jsx
+    <div className="flex flex-col bg-surface-950 text-white h-[calc(100vh-3.5rem)] overflow-hidden">
       <SEO {...getPageMeta('/playground')} />
+      <h1 className="sr-only">Code Playground</h1>
       {/* --- Toolbar --- */}
       <div className="h-14 border-b border-surface-800 bg-surface-900/50 backdrop-blur flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-6">

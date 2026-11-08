@@ -40,6 +40,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"downsampling\"\nassert check(\"Downsampling\")\nprint(\"PASS\")"
   },
-  "related": ["database-indexing-01", "cap-theorem-01", "redis-data-structures-01"],
+  "related": ["database-indexing", "cap-theorem", "redis-data-structures"],
   "tags": ["timeseries", "database", "influxdb", "prometheus", "monitoring", "backend"]
 }

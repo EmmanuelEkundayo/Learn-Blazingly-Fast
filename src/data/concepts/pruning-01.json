@@ -39,6 +39,6 @@
     ],
     "test_code": "weights = [0.1, -0.5, 0.3, -0.02, 0.8, -0.15]\n\n# Prune 50% (3 smallest by magnitude)\npruned, mask = magnitude_prune(weights, sparsity=0.5)\nassert sum(m == 0 for m in mask) == 3\nassert pruned[4] == 0.8   # largest kept\nassert pruned[3] == 0.0   # smallest zeroed\nassert sum(m for m in mask) == 3  # 3 non-zero\n\n# Sparsity 0 -> no change\npruned0, mask0 = magnitude_prune(weights, sparsity=0)\nassert pruned0 == weights\nassert all(m == 1 for m in mask0)\n\n# Actual sparsity matches requested\nfor target_s in [0.0, 0.33, 0.5, 0.83]:\n    p, m = magnitude_prune(weights, sparsity=target_s)\n    zeros = sum(v == 0 for v in p)\n    assert zeros == int(len(weights)*target_s), f'target={target_s}, zeros={zeros}'\nprint('PASS')"
   },
-  "related": ["quantization-01", "knowledge-distillation-01", "transfer-learning-01", "dropout-01"],
+  "related": ["quantization", "knowledge-distillation", "transfer-learning", "dropout"],
   "tags": ["pruning", "magnitude-pruning", "sparsity", "model-compression", "lottery-ticket", "structured-pruning"]
 }

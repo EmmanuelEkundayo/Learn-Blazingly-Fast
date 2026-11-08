@@ -75,9 +75,9 @@
     "test_code": "def check(ans): return \"abstra\" in ans.lower()\nassert check(\"abstraction\")\nprint(\"PASS\")"
   },
   "related": [
-    "solid-principles-01",
-    "service-mesh-01",
-    "clean-architecture-01"
+    "solid-principles",
+    "service-mesh",
+    "clean-architecture"
   ],
   "tags": [
     "design-principles",

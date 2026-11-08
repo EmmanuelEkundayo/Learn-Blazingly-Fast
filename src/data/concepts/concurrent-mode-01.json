@@ -68,9 +68,9 @@
     "test_code": "def check(ans): return \"transition\" in ans.lower()\nassert check(\"useTransition\")\nprint(\"PASS\")"
   },
   "related": [
-    "react-fiber-01",
-    "suspense-react-01",
-    "virtual-dom-reconciliation-01"
+    "react-fiber",
+    "suspense-react",
+    "virtual-dom-reconciliation"
   ],
   "tags": [
     "react",

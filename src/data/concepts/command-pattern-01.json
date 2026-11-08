@@ -78,9 +78,9 @@
     "test_code": "assert \"undo\" in solution.lower()\nassert \"redo\" in solution.lower()\nprint(\"PASS\")"
   },
   "related": [
-    "strategy-pattern-01",
-    "observer-pattern-01",
-    "factory-pattern-01"
+    "strategy-pattern",
+    "observer-pattern",
+    "factory-pattern"
   ],
   "tags": [
     "design-patterns",

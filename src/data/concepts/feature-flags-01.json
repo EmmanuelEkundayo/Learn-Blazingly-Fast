@@ -38,9 +38,9 @@
     "test_code": "assert \"deploy\" in solution.lower()\nassert \"release\" in solution.lower()\nprint(\"PASS\")"
   },
   "related": [
-    "trunk-based-development-01",
-    "canary-releases-01",
-    "ci-cd-pipelines-01"
+    "trunk-based-development",
+    "canary-releases",
+    "cicd-pipelines"
   ],
   "tags": [
     "feature-flags",

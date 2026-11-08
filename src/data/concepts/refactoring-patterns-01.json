@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"unchange\" in ans.lower()\nassert check(\"unchanged\")\nprint(\"PASS\")"
   },
   "related": [
-    "technical-debt-01",
-    "tdd-cycle-01",
-    "solid-principles-01"
+    "technical-debt",
+    "tdd-cycle",
+    "solid-principles"
   ],
   "tags": [
     "refactoring",

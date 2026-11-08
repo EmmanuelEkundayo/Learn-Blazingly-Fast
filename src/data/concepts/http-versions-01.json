@@ -81,9 +81,9 @@
     "test_code": "assert identify_http_version(\"Single TCP connection, binary framing, multiplexing\") == \"HTTP/2\"\nassert identify_http_version(\"Uses QUIC over UDP for faster handshakes and no HOL blocking\") == \"HTTP/3\"\nassert identify_http_version(\"Text-based, one request per connection (unless Keep-Alive)\") == \"HTTP/1.1\"\nprint(\"PASS\")"
   },
   "related": [
-    "tcp-vs-udp-01",
-    "tls-ssl-handshake-01",
-    "websockets-01"
+    "tcp-vs-udp",
+    "tls-ssl-handshake",
+    "websockets"
   ],
   "tags": [
     "http",

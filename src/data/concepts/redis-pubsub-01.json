@@ -40,6 +40,6 @@
     ],
     "test_code": "sub, pub = redis_messaging()\nassert sub.upper().startswith(\"SUBSCRIBE\")\nassert pub.upper().startswith(\"PUBLISH\")\nprint(\"PASS\")"
   },
-  "related": ["websockets-01", "redis-data-structures-01", "event-sourcing-01"],
+  "related": ["websockets", "redis-data-structures", "event-sourcing"],
   "tags": ["redis", "pubsub", "messaging", "real-time", "backend"]
 }

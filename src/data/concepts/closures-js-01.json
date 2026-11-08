@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"nonlocal\"\nassert check(\"nonlocal\")\nprint(\"PASS\")"
   },
   "related": [
-    "event-loop-browser-01",
-    "memory-management-gc-01",
-    "this-binding-01"
+    "event-loop-browser",
+    "memory-management-gc",
+    "this-binding"
   ],
   "tags": [
     "javascript",

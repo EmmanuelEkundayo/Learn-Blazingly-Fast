@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return \"branch\" in ans.lower()\nassert check(\"Branch\")\nprint(\"PASS\")"
   },
   "related": [
-    "mutation-testing-01",
-    "tdd-cycle-01",
-    "static-analysis-01"
+    "mutation-testing",
+    "tdd-cycle",
+    "static-analysis"
   ],
   "tags": [
     "testing",

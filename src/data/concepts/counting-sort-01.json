@@ -39,6 +39,6 @@
     ],
     "test_code": "assert counting_sort([4,2,2,8,3,3,1]) == [1,2,2,3,3,4,8]\nassert counting_sort([1]) == [1]\nassert counting_sort([]) == []\nassert counting_sort([0,0,0]) == [0,0,0]\nassert counting_sort([5,4,3,2,1,0]) == [0,1,2,3,4,5]\nprint('PASS')"
   },
-  "related": ["radix-sort-01", "bucket-sort-01", "bubble-sort-01", "prefix-sum-01"],
+  "related": ["radix-sort", "bucket-sort", "bubble-sort", "prefix-sum"],
   "tags": ["counting-sort", "sorting", "non-comparison", "integer-sort", "O(n+k)"]
 }

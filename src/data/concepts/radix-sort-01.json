@@ -39,6 +39,6 @@
     ],
     "test_code": "assert radix_sort([170,45,75,90,802,24,2,66]) == [2,24,45,66,75,90,170,802]\nassert radix_sort([1]) == [1]\nassert radix_sort([]) == []\nassert radix_sort([3,2,1,0]) == [0,1,2,3]\nassert radix_sort([100,10,1]) == [1,10,100]\nprint('PASS')"
   },
-  "related": ["counting-sort-01", "bucket-sort-01", "prefix-sum-01", "quicksort-01"],
+  "related": ["counting-sort", "bucket-sort", "prefix-sum", "quicksort"],
   "tags": ["radix-sort", "LSD", "sorting", "non-comparison", "stable-sort", "digit-sort"]
 }

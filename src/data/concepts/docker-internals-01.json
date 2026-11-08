@@ -90,9 +90,9 @@
     "test_code": "assert \"cgroup\" in isolation[\"Resource Limits (CPU/RAM)\"].lower()\nassert \"namespace\" in isolation[\"Visibility (PID/Network)\"].lower()\nprint(\"PASS\")"
   },
   "related": [
-    "docker-networking-01",
-    "kubernetes-basics-01",
-    "cicd-pipelines-01"
+    "docker-networking",
+    "kubernetes-basics",
+    "cicd-pipelines"
   ],
   "tags": [
     "docker",

@@ -42,9 +42,9 @@
     "test_code": "def check(ans): return ans.lower() in [\"joinedload\", \"include\", \"prefetch_related\"]\nassert check(\"joinedload\")\nprint(\"PASS\")"
   },
   "related": [
-    "sql-joins-01",
-    "query-optimization-01",
-    "lazy-vs-eager-loading-01"
+    "sql-joins",
+    "query-optimization",
+    "lazy-vs-eager-loading"
   ],
   "tags": [
     "orm",

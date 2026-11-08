@@ -41,6 +41,6 @@
     ],
     "test_code": "assert pipeline[0].get(\"$match\")\nassert pipeline[1].get(\"$group\")\nassert pipeline[1][\"$group\"][\"avgPrice\"][\"$avg\"] == \"$price\"\nprint(\"PASS\")"
   },
-  "related": ["sql-joins-01", "query-optimization-01", "database-indexing-01"],
+  "related": ["sql-joins", "query-optimization", "database-indexing"],
   "tags": ["mongodb", "nosql", "aggregation", "pipeline", "backend"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "arr = [2,4,3,1,6,7,8,9,1,7]\nst  = SparseTable(arr)\nassert st.query(0,9) == 1\nassert st.query(0,3) == 1\nassert st.query(4,8) == 1\nassert st.query(4,7) == 6\nassert st.query(0,2) == 2\nassert st.query(2,2) == 3   # single element\n\n# Brute force verification\nimport random; random.seed(7)\nfor _ in range(200):\n    l = random.randint(0, 9); r = random.randint(l, 9)\n    assert st.query(l, r) == min(arr[l:r+1])\nprint('PASS')"
   },
-  "related": ["segment-tree-01", "fenwick-tree-01", "euler-tour-01", "lowest-common-ancestor-01"],
+  "related": ["segment-tree", "fenwick-tree", "euler-tour", "lowest-common-ancestor"],
   "tags": ["sparse-table", "RMQ", "range-minimum-query", "O(1)-query", "static", "idempotent"]
 }

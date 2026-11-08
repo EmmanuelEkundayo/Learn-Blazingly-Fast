@@ -88,9 +88,9 @@
     "test_code": "def check(ans): return \"deploy\" in ans.lower()\nassert check(\"Deployment\")\nprint(\"PASS\")"
   },
   "related": [
-    "github-actions-01",
-    "docker-internals-01",
-    "testing-pyramid-frontend-01"
+    "github-actions",
+    "docker-internals",
+    "testing-pyramid-frontend"
   ],
   "tags": [
     "devops",

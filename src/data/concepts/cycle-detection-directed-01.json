@@ -39,6 +39,6 @@
     ],
     "test_code": "# DAG — no cycle\nadj1 = {0:[1,2], 1:[3], 2:[3], 3:[]}\nassert not has_cycle_directed(4, adj1)\n\n# Cycle: 0->1->2->0\nadj2 = {0:[1], 1:[2], 2:[0]}\nassert has_cycle_directed(3, adj2)\n\n# Self-loop\nadj3 = {0:[0]}\nassert has_cycle_directed(1, adj3)\n\n# Disconnected, one component cyclic\nadj4 = {0:[1], 1:[0], 2:[3], 3:[]}\nassert has_cycle_directed(4, adj4)\nprint('PASS')"
   },
-  "related": ["topological-sort-dfs-01", "topological-sort-kahns-01", "tarjans-scc-01", "cycle-detection-undirected-01"],
+  "related": ["topological-sort-dfs", "topological-sort-kahns", "tarjans-scc", "cycle-detection-undirected"],
   "tags": ["cycle-detection", "directed-graph", "DFS", "three-color", "back-edge", "DAG"]
 }

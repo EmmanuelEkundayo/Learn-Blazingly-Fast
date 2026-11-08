@@ -87,9 +87,9 @@
     "test_code": "assert \"most\" in guarantees.values() or \"MOST\" in guarantees.values()\nassert \"least\" in guarantees.values() or \"LEAST\" in guarantees.values()\nprint(\"PASS\")"
   },
   "related": [
-    "idempotency-01",
-    "message-queue-concepts-01",
-    "kafka-architecture-01"
+    "idempotency",
+    "message-queue-concepts",
+    "kafka-architecture"
   ],
   "tags": [
     "messaging",

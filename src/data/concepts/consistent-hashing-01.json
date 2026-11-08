@@ -39,6 +39,6 @@
     ],
     "test_code": "ch = ConsistentHash(vnodes=50)\nch.add_node('A')\nch.add_node('B')\nch.add_node('C')\n\n# Each key maps to some node\nnodes = set(ch.get_node(f'key{i}') for i in range(100))\nassert nodes <= {'A','B','C'}\nassert len(nodes) >= 2, 'Keys should distribute to multiple nodes'\n\n# Remove a node — remaining keys still map to valid nodes\nch.remove_node('B')\nfor i in range(100):\n    assert ch.get_node(f'key{i}') in {'A','C'}\nprint('PASS')"
   },
-  "related": ["hash-table-internals-01", "open-addressing-01", "bloom-filter-01", "rolling-hash-advanced-01"],
+  "related": ["hash-table-internals", "open-addressing", "bloom-filter", "rolling-hash-advanced"],
   "tags": ["consistent-hashing", "hash-ring", "virtual-nodes", "distributed-systems", "partitioning"]
 }

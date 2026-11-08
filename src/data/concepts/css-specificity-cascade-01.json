@@ -42,9 +42,9 @@
     "test_code": "def check(ans): return ans.lower() == \"green\"\nassert check(\"green\")\nprint(\"PASS\")"
   },
   "related": [
-    "stacking-context-01",
-    "css-custom-properties-01",
-    "tailwind-internals-01"
+    "stacking-context",
+    "css-custom-properties",
+    "tailwind-internals"
   ],
   "tags": [
     "css",

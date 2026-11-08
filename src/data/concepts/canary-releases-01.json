@@ -87,9 +87,9 @@
     "test_code": "def check(ans): return \"incre\" in ans.lower() or \"step\" in ans.lower()\nassert check(\"incremental\")\nprint(\"PASS\")"
   },
   "related": [
-    "blue-green-deployment-01",
-    "observability-logs-metrics-traces-01",
-    "service-mesh-01"
+    "blue-green-deployment",
+    "observability-logs-metrics-traces",
+    "service-mesh"
   ],
   "tags": [
     "devops",

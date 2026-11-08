@@ -42,6 +42,6 @@
     ],
     "test_code": "assert compute_lps('abcabc')    == [0,0,0,1,2,3], 'abcabc LPS'\nassert compute_lps('aabaaab')   == [0,1,0,1,2,2,3], 'aabaaab LPS'\nassert compute_lps('aaaa')      == [0,1,2,3],        'All same'\nassert compute_lps('abcde')     == [0,0,0,0,0],      'No repeats'\nassert compute_lps('aabaa')     == [0,1,0,1,2],      'aabaa LPS'\nassert compute_lps('a')         == [0],               'Single char'\nprint('PASS')"
   },
-  "related": ["z-algorithm-01", "rabin-karp-01", "aho-corasick-01"],
+  "related": ["z-algorithm", "rabin-karp", "aho-corasick"],
   "tags": ["KMP", "string-matching", "failure-function", "LPS", "prefix-suffix", "O(n)"]
 }

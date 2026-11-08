@@ -42,6 +42,6 @@
     ],
     "test_code": "BASE, MOD = 131, 10**9 + 7\n\ndef manual_hash(s, base, mod):\n    h = 0\n    for c in s: h = (h * base + ord(c)) % mod\n    return h\n\nhashes = all_window_hashes('abcde', 3, BASE, MOD)\nassert len(hashes) == 3,                                    'n-m+1 = 3 windows'\nassert hashes[0] == manual_hash('abc', BASE, MOD),          'Window 0: \"abc\"'\nassert hashes[1] == manual_hash('bcd', BASE, MOD),          'Window 1: \"bcd\"'\nassert hashes[2] == manual_hash('cde', BASE, MOD),          'Window 2: \"cde\"'\n\nhashes2 = all_window_hashes('aaaa', 2, BASE, MOD)\nassert hashes2[0] == hashes2[1] == hashes2[2],              'All \"aa\" windows equal'\nprint('PASS')"
   },
-  "related": ["rabin-karp-01", "string-hashing-01", "sliding-window-01"],
+  "related": ["rabin-karp", "string-hashing", "sliding-window"],
   "tags": ["rolling-hash", "hashing", "sliding-window", "string", "O(1)-update"]
 }

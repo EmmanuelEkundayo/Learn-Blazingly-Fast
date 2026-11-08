@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"animation\" in ans.lower() and \"frame\" in ans.lower()\nassert check(\"requestAnimationFrame\")\nprint(\"PASS\")"
   },
   "related": [
-    "render-pipeline-01",
-    "reflow-vs-repaint-01",
-    "event-loop-browser-01"
+    "render-pipeline",
+    "reflow-vs-repaint",
+    "event-loop-browser"
   ],
   "tags": [
     "animation",

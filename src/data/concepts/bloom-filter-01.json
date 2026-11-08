@@ -40,6 +40,6 @@
     ],
     "test_code": "bf = BloomFilter(m=500, k=3)\nfor word in ['apple','banana','cherry','date','elderberry']:\n    bf.add(word)\n# No false negatives\nfor word in ['apple','banana','cherry','date','elderberry']:\n    assert bf.might_contain(word), f'{word} should be present'\n# Most non-members should return False\nnon_members = ['fig','grape','honeydew','kiwi','lemon']\nfp = sum(bf.might_contain(w) for w in non_members)\nassert fp <= 2, f'Too many false positives: {fp}/{len(non_members)}'\nprint('PASS')"
   },
-  "related": ["hash-table-internals-01", "rolling-hash-advanced-01", "consistent-hashing-01", "open-addressing-01"],
+  "related": ["hash-table-internals", "rolling-hash-advanced", "consistent-hashing", "open-addressing"],
   "tags": ["bloom-filter", "probabilistic", "false-positive", "bit-array", "space-efficient"]
 }

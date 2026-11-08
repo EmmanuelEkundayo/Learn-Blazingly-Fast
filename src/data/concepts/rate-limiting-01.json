@@ -87,9 +87,9 @@
     "test_code": "class MockRedis: \n    def __init__(self): self.c=0\n    def incr(self, k, v): self.c += v\n    def get(self, k): return self.c\nredis = MockRedis()\nassert is_allowed(\"user1\") == True\nredis.c = 100\nassert is_allowed(\"user1\") == False\nprint(\"PASS\")"
   },
   "related": [
-    "cdn-basics-01",
-    "redis-data-structures-01",
-    "cors-01"
+    "cdn-basics",
+    "redis-data-structures",
+    "cors"
   ],
   "tags": [
     "rate-limiting",

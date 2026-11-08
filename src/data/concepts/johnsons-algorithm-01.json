@@ -40,6 +40,6 @@
     ],
     "test_code": "edges = [(0,1,3),(0,3,7),(1,0,8),(1,2,2),(2,0,5),(2,3,1),(3,0,2)]\nresult = johnsons(4, edges)\nassert result is not None\nassert result[0][0] == 0\nassert result[0][2] == 5   # same as floyd-warshall result\nassert result[0][3] == 6\nassert result[3][0] == 2\n\n# Negative cycle -> None\nneg = [(0,1,1),(1,2,-2),(2,0,-1)]\nassert johnsons(3, neg) is None\nprint('PASS')"
   },
-  "related": ["dijkstra-01", "bellman-ford-01", "floyd-warshall-01", "prims-01"],
+  "related": ["dijkstra", "bellman-ford", "floyd-warshall", "prims"],
   "tags": ["johnsons", "all-pairs-shortest-paths", "reweighting", "potentials", "Dijkstra", "Bellman-Ford"]
 }

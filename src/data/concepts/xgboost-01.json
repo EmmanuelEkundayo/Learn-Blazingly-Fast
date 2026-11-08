@@ -40,6 +40,6 @@
     ],
     "test_code": "import math\n# Leaf value\nassert math.isclose(xgb_leaf_value(-3.0, 6.0, lam=0.0), 0.5)\nassert math.isclose(xgb_leaf_value(-3.0, 6.0, lam=1.0), 3/7)\n\n# Split gain\n# Perfect split: all gradients go left\ngain = xgb_split_gain(G_L=-4, H_L=4, G_R=0, H_R=0.01, lam=1.0, gamma=0)\nassert gain > 0, 'Good split should have positive gain'\n\n# No gain: equal split\ngain2 = xgb_split_gain(G_L=-1, H_L=1, G_R=-1, H_R=1, lam=1.0, gamma=0)\nassert math.isclose(gain2, 0.0, abs_tol=1e-9), f'Equal split gain={gain2}'\nprint('PASS')"
   },
-  "related": ["gradient-boosting-01", "lightgbm-01", "random-forest-01", "decision-tree-01"],
+  "related": ["gradient-boosting", "lightgbm", "random-forest", "decision-tree"],
   "tags": ["XGBoost", "gradient-boosting", "second-order", "Hessian", "regularisation", "split-gain"]
 }

@@ -38,9 +38,9 @@
     "test_code": "def check(ans): return ans.lower() == \"reducer\"\nassert check(\"reducer\")\nprint(\"PASS\")"
   },
   "related": [
-    "context-api-01",
-    "react-query-01",
-    "usestate-internals-01"
+    "context-api",
+    "react-query",
+    "usestate-internals"
   ],
   "tags": [
     "redux",

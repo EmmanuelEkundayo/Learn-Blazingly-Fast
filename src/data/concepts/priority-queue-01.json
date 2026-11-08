@@ -41,6 +41,6 @@
     ],
     "test_code": "import heapq\n\nh = []\nheap_push(h, 5); heap_push(h, 3); heap_push(h, 8); heap_push(h, 1); heap_push(h, 4)\nassert h[0] == 1, f'Min-heap root must be 1, got {h[0]}'\n\n# Verify heap property: every parent <= its children\nfor i in range(1, len(h)):\n    parent = (i-1)//2\n    assert h[parent] <= h[i], f'Heap violated at i={i}: h[{parent}]={h[parent]} > h[{i}]={h[i]}'\n\n# Compare with stdlib heapq\nfor v in [5,3,8,1,4]:\n    import heapq\nref = [5,3,8,1,4]; heapq.heapify(ref)\nassert sorted(h) == sorted(ref), 'Must contain same elements'\nprint('PASS')"
   },
-  "related": ["monotonic-queue-01", "min-stack-01", "merge-linked-lists-01"],
+  "related": ["monotonic-queue", "min-stack", "merge-linked-lists"],
   "tags": ["priority-queue", "heap", "min-heap", "max-heap", "heapify", "O(log-n)"]
 }

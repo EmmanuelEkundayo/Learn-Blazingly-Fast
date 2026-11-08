@@ -87,9 +87,9 @@
     "test_code": "assert \"Client\" in roles\nassert \"Authorization\" in roles\nprint(\"PASS\")"
   },
   "related": [
-    "jwt-authentication-01",
-    "session-authentication-01",
-    "api-gateway-01"
+    "jwt-authentication",
+    "session-authentication",
+    "api-gateway"
   ],
   "tags": [
     "oauth2",

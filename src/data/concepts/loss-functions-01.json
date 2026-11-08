@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\ny_true = [1, 2, 3, 4, 5]\ny_pred = [1.1, 2.2, 2.8, 3.9, 5.3]\nassert math.isclose(mse(y_true, y_pred), 0.038, abs_tol=0.005)\nassert math.isclose(mae(y_true, y_pred), 0.18,  abs_tol=0.02)\n\n# BCE\ny_bin  = [1, 0, 1, 0]\ny_prob = [0.9, 0.1, 0.8, 0.2]\nbce = binary_cross_entropy(y_bin, y_prob)\nassert bce < 0.3, f'BCE too high: {bce}'  # good predictions -> low loss\n\n# Perfect prediction\ny_perf = [0.9999, 0.9999]\nassert binary_cross_entropy([1,1], y_perf) < 0.01\nprint('PASS')"
   },
-  "related": ["gradient-descent-01", "l1-l2-regularization-01", "bias-variance-tradeoff-01", "logistic-regression-01"],
+  "related": ["gradient-descent", "l1-l2-regularization", "bias-variance-tradeoff", "logistic-regression"],
   "tags": ["loss-functions", "MSE", "MAE", "cross-entropy", "regression", "classification"]
 }

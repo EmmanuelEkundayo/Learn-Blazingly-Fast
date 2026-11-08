@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"object\"\nassert check(\"Object\")\nprint(\"PASS\")"
   },
-  "related": ["this-binding-01", "closures-js-01", "esm-vs-cjs-01"],
+  "related": ["this-binding", "closures-js", "esm-vs-cjs"],
   "tags": ["javascript", "inheritance", "prototype", "oop", "frontend"]
 }

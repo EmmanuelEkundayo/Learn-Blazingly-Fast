@@ -64,9 +64,9 @@
     "test_code": "assert \"Val\" in tasks[\"Check if the email contains an @ symbol\"]\nassert \"San\" in tasks[\"Strip <script> tags from a comment string\"]\nprint(\"PASS\")"
   },
   "related": [
-    "sql-injection-01",
-    "xss-cross-site-scripting-01",
-    "owasp-top-10-01"
+    "sql-injection",
+    "xss-cross-site-scripting",
+    "owasp-top-10"
   ],
   "tags": [
     "security",

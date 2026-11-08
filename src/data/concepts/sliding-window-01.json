@@ -42,6 +42,6 @@
     ],
     "test_code": "assert max_subarray_sum([2,1,5,1,3,2], 3) == 9,  'Window [5,1,3] sums to 9'\nassert max_subarray_sum([1,2,3,4,5], 2)    == 9,  'Window [4,5] sums to 9'\nassert max_subarray_sum([1,1,1,1], 4)      == 4,  'Only one window of size 4'\nassert max_subarray_sum([3], 1)             == 3,  'Single element'\nassert max_subarray_sum([1,2], 3)          is None, 'k > n returns None'\nprint('PASS')"
   },
-  "related": ["two-pointers-01", "prefix-sum-01", "kadanes-algorithm-01"],
+  "related": ["two-pointers", "prefix-sum", "kadanes-algorithm"],
   "tags": ["sliding-window", "arrays", "subarray", "O(n)", "two-pointers"]
 }

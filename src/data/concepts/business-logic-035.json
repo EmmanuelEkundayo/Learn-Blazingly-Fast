@@ -41,7 +41,7 @@
     "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
   },
   "related": [
-    "bl-related-3"
+    "business-logic-006"
   ],
   "tags": [
     "strategy",

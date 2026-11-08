@@ -39,6 +39,6 @@
     ],
     "test_code": "import heapq, random\nheap = MinHeap()\nvals = [5,3,8,1,9,2,7,4,6]\nfor v in vals:\n    heap.push(v)\nassert heap.peek() == 1\nresult = [heap.pop() for _ in range(len(vals))]\nassert result == sorted(vals)\n\n# Compare with Python heapq\npq = vals[:]\nheapq.heapify(pq)\npy_result = [heapq.heappop(pq) for _ in range(len(vals))]\nassert result == py_result\nprint('PASS')"
   },
-  "related": ["heap-operations-01", "heapify-01", "priority-queue-01", "k-way-merge-01"],
+  "related": ["heap-operations", "heapify", "priority-queue", "k-way-merge"],
   "tags": ["min-heap", "max-heap", "priority-queue", "sift-up", "sift-down", "array-tree"]
 }

@@ -40,6 +40,6 @@
     ],
     "test_code": "random.seed(42)\nsl = SkipList()\n\ndef insert(sl, key, val):\n    update = [None] * (MAX_LEVEL + 1)\n    cur = sl.head\n    for i in range(sl.level, -1, -1):\n        while cur.next[i] and cur.next[i].key < key: cur = cur.next[i]\n        update[i] = cur\n    lvl = sl._random_level()\n    if lvl > sl.level:\n        for i in range(sl.level+1, lvl+1): update[i] = sl.head\n        sl.level = lvl\n    node = SkipNode(key, val, lvl)\n    for i in range(lvl+1): node.next[i]=update[i].next[i]; update[i].next[i]=node\n\ninsert(sl,1,'a'); insert(sl,3,'c'); insert(sl,5,'e'); insert(sl,7,'g')\nassert sl.search(1) == 'a', 'search(1)'\nassert sl.search(3) == 'c', 'search(3)'\nassert sl.search(5) == 'e', 'search(5)'\nassert sl.search(2) == -1, 'search(2) missing'\nassert sl.search(9) == -1, 'search(9) missing'\nprint('PASS')"
   },
-  "related": ["doubly-linked-list-01", "bst-operations-01", "avl-tree-01"],
+  "related": ["doubly-linked-list", "bst-operations", "avl-tree"],
   "tags": ["skip-list", "probabilistic", "ordered-map", "O(log-n)", "linked-list"]
 }

@@ -41,6 +41,6 @@
     ],
     "test_code": "assert rabin_karp('abcdefg', 'cde')        == 2,  'Pattern at index 2'\nassert rabin_karp('hello world', 'world')  == 6,  'Pattern at index 6'\nassert rabin_karp('aaaa', 'aa')            == 0,  'Overlapping: first occurrence'\nassert rabin_karp('abc', 'xyz')            == -1, 'Pattern not found'\nassert rabin_karp('abc', 'abcd')           == -1, 'Pattern longer than text'\nassert rabin_karp('a', 'a')               == 0,  'Single char match'\nprint('PASS')"
   },
-  "related": ["kmp-01", "z-algorithm-01", "rolling-hash-01", "string-hashing-01"],
+  "related": ["kmp", "z-algorithm", "rolling-hash", "string-hashing"],
   "tags": ["rabin-karp", "rolling-hash", "string-search", "hashing", "pattern-matching"]
 }

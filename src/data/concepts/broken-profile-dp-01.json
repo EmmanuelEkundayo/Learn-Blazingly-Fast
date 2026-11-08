@@ -39,6 +39,6 @@
     ],
     "test_code": "assert count_tilings_2xn(1)  == 1\nassert count_tilings_2xn(2)  == 2\nassert count_tilings_2xn(3)  == 3\nassert count_tilings_2xn(4)  == 5\nassert count_tilings_2xn(10) == 89   # Fibonacci(12)\nassert count_tilings_2xn(0)  == 1\nprint('PASS')"
   },
-  "related": ["bitmask-dp-01", "sos-dp-01", "segment-tree-01", "memoization-vs-tabulation-01"],
+  "related": ["bitmask-dp", "sos-dp", "segment-tree", "memoization-vs-tabulation"],
   "tags": ["broken-profile-dp", "profile-dp", "tiling", "bitmask", "dynamic-programming", "grid"]
 }

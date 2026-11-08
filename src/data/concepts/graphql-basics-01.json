@@ -65,9 +65,9 @@
     "test_code": "assert \"type User\" in typedefs\nassert \"posts: [Post]\" in typedefs\nassert \"type Post\" in typedefs\nprint(\"PASS\")"
   },
   "related": [
-    "rest-principles-01",
-    "grpc-01",
-    "query-optimization-01"
+    "rest-principles",
+    "grpc",
+    "query-optimization"
   ],
   "tags": [
     "graphql",

@@ -42,6 +42,6 @@
     ],
     "test_code": "from collections import deque\ngoto, fail, output = build_aho_corasick(['he','she','his','hers'])\n\ndef search(text, goto, fail, output):\n    results = []\n    state = 0\n    for i, ch in enumerate(text):\n        while state and ch not in goto[state]: state = fail[state]\n        state = goto[state].get(ch, 0)\n        for pid in output[state]:\n            results.append(pid)\n    return results\n\nmatches = search('ushers', goto, fail, output)\nassert 1 in matches, '\"she\" must be found'\nassert 0 in matches, '\"he\" must be found'\nassert 3 in matches, '\"hers\" must be found'\nassert len(matches) == 3, f'Expected 3 matches, got {len(matches)}'\nprint('PASS')"
   },
-  "related": ["trie-01", "kmp-01", "rabin-karp-01"],
+  "related": ["trie", "kmp", "rabin-karp"],
   "tags": ["aho-corasick", "multi-pattern", "string-matching", "automaton", "trie", "failure-links"]
 }

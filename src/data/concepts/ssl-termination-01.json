@@ -85,9 +85,9 @@
     "test_code": "def check(ans): return ans.upper() == \"HTTP\"\nassert check(\"HTTP\")\nprint(\"PASS\")"
   },
   "related": [
-    "tls-ssl-handshake-01",
-    "reverse-proxy-01",
-    "nginx-config-01"
+    "tls-ssl-handshake",
+    "reverse-proxy",
+    "nginx-config"
   ],
   "tags": [
     "ssl",

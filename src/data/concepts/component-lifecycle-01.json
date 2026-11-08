@@ -39,9 +39,9 @@
     "test_code": "assert \"[]\" in stages.values()\nassert \"id\" in stages.values()\nprint(\"PASS\")"
   },
   "related": [
-    "useeffect-internals-01",
-    "usestate-internals-01",
-    "virtual-dom-reconciliation-01"
+    "useeffect-internals",
+    "usestate-internals",
+    "virtual-dom-reconciliation"
   ],
   "tags": [
     "react",

@@ -84,9 +84,9 @@
     "test_code": "def check(ans): return \"dynam\" in ans.lower()\nassert check(\"dynamically\")\nprint(\"PASS\")"
   },
   "related": [
-    "strategy-pattern-01",
-    "adapter-pattern-01",
-    "proxy-pattern-01"
+    "strategy-pattern",
+    "adapter-pattern",
+    "proxy-pattern"
   ],
   "tags": [
     "design-patterns",

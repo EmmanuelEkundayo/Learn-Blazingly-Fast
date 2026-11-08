@@ -42,6 +42,6 @@
     ],
     "test_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val=val; self.next=next\n# No cycle\ndef make(vs):\n    d=ListNode(); c=d\n    for v in vs: c.next=ListNode(v); c=c.next\n    return d.next\nassert has_cycle(make([1,2,3,4])) == False, 'No cycle'\nassert has_cycle(make([])) == False, 'Empty list'\nassert has_cycle(make([1])) == False, 'Single node, no cycle'\n# With cycle: 1->2->3->4->2\nn1=ListNode(1); n2=ListNode(2); n3=ListNode(3); n4=ListNode(4)\nn1.next=n2; n2.next=n3; n3.next=n4; n4.next=n2\nassert has_cycle(n1) == True, 'Cycle at node 2'\n# Self-loop\nn=ListNode(1); n.next=n\nassert has_cycle(n) == True, 'Self-loop'\nprint('PASS')"
   },
-  "related": ["fast-slow-pointers-01", "reverse-linked-list-01", "lru-cache-01"],
+  "related": ["fast-slow-pointers", "reverse-linked-list", "lru-cache"],
   "tags": ["cycle-detection", "floyd", "fast-slow", "linked-list", "O(1)-space"]
 }

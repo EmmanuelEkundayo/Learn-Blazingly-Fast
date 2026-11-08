@@ -39,6 +39,6 @@
     ],
     "test_code": "arr = [0.78, 0.17, 0.39, 0.26, 0.72, 0.94, 0.21, 0.12, 0.23, 0.68]\nassert bucket_sort(arr) == sorted(arr)\nassert bucket_sort([0.5]) == [0.5]\nassert bucket_sort([]) == []\nassert bucket_sort([0.0, 0.1, 0.9, 0.5]) == [0.0, 0.1, 0.5, 0.9]\nassert bucket_sort([0.3, 0.3, 0.3]) == [0.3, 0.3, 0.3]\nprint('PASS')"
   },
-  "related": ["counting-sort-01", "radix-sort-01", "quicksort-01", "insertion-sort-01"],
+  "related": ["counting-sort", "radix-sort", "quicksort", "insertion-sort"],
   "tags": ["bucket-sort", "sorting", "distribution-sort", "float-sort", "O(n)-average"]
 }

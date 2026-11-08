@@ -39,6 +39,6 @@
     ],
     "test_code": "pts = [(0,0),(1,0),(0,1),(1,1)]  # 4 corners\n\n# Label corners {00,11}=1, {01,10}=0 (XOR — cannot shatter with rectangle)\nassert not can_shatter_with_rectangle(pts, [1,0,0,1])\n\n# Label top-right corner only = 1 (rectangle around one point)\nassert can_shatter_with_rectangle(pts, [0,0,0,1])\n\n# All positive: large bounding box\nassert can_shatter_with_rectangle(pts, [1,1,1,1])\n\n# All negative: empty rectangle\nassert can_shatter_with_rectangle(pts, [0,0,0,0])\nprint('PASS')"
   },
-  "related": ["pac-learning-01", "no-free-lunch-theorem-01", "bias-variance-tradeoff-01", "svm-linear-01"],
+  "related": ["pac-learning", "no-free-lunch-theorem", "bias-variance-tradeoff", "svm-linear"],
   "tags": ["VC-dimension", "shattering", "statistical-learning-theory", "generalisation", "complexity", "PAC-learning"]
 }

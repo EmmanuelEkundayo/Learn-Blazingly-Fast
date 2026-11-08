@@ -75,9 +75,9 @@
     "test_code": "def check(ans): return \"lazy\" in ans.lower()\nassert check(\"Lazy\")\nprint(\"PASS\")"
   },
   "related": [
-    "decorator-pattern-01",
-    "adapter-pattern-01",
-    "facade-pattern-01"
+    "decorator-pattern",
+    "adapter-pattern",
+    "facade-pattern"
   ],
   "tags": [
     "design-patterns",

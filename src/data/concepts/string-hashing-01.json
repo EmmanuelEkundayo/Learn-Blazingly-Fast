@@ -42,6 +42,6 @@
     ],
     "test_code": "BASE, MOD = 131, 10**9 + 7\nget = build_hash('abcabc', BASE, MOD)\nassert get(0, 2) == get(3, 5),  '\"abc\" == \"abc\" at positions 0-2 and 3-5'\nassert get(0, 0) != get(1, 1),  '\"a\" != \"b\"'\nassert get(0, 5) == get(0, 5),  'Same range returns same hash'\n\nget2 = build_hash('aaaa', BASE, MOD)\nassert get2(0, 1) == get2(1, 2) == get2(2, 3), 'All substrings of length 2 equal in \"aaaa\"'\nprint('PASS')"
   },
-  "related": ["rabin-karp-01", "rolling-hash-01", "z-algorithm-01", "suffix-array-01"],
+  "related": ["rabin-karp", "rolling-hash", "z-algorithm", "suffix-array"],
   "tags": ["string-hashing", "polynomial-hash", "rolling-hash", "substring-equality", "fingerprinting"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "X     = [[1.0,2.0],[3.0,4.0],[5.0,6.0],[7.0,8.0]]  # 4x2 batch\ngamma = [1.0, 1.0]\nbeta  = [0.0, 0.0]\nY, mean_, var_ = batch_norm_forward(X, gamma, beta)\n\n# With gamma=1, beta=0: output should be standardised\ncol0 = [Y[i][0] for i in range(4)]\ncol1 = [Y[i][1] for i in range(4)]\nmean_out0 = sum(col0)/4\nmean_out1 = sum(col1)/4\nassert abs(mean_out0) < 1e-5, f'Mean col0 should be ~0: {mean_out0}'\nassert abs(mean_out1) < 1e-5, f'Mean col1 should be ~0: {mean_out1}'\n\n# With learned gamma/beta\ngamma2 = [2.0, 0.5]; beta2 = [1.0, -1.0]\nY2, _, _ = batch_norm_forward(X, gamma2, beta2)\nassert abs(sum(Y2[i][0] for i in range(4))/4 - 1.0) < 1e-5  # mean = beta2[0]\nprint('PASS')"
   },
-  "related": ["mlp-01", "dropout-01", "weight-initialization-01", "vanishing-exploding-gradients-01"],
+  "related": ["mlp", "dropout", "weight-initialization", "vanishing-exploding-gradients"],
   "tags": ["batch-normalization", "internal-covariate-shift", "normalisation", "gamma-beta", "deep-learning"]
 }

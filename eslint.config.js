@@ -40,6 +40,14 @@ export default [
     },
   },
 
+  // Tests run under Vitest in Node, so they may use Node globals such as process
+  {
+    files: ['src/**/*.{test,spec}.{js,jsx}'],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
+
   // TypeScript files
   {
     files: ['src/**/*.{ts,tsx}'],

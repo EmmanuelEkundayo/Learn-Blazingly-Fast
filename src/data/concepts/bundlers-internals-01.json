@@ -40,9 +40,9 @@
     "test_code": "assert \"Reso\" in stages[0] or \"Graph\" in stages[0]\nassert \"Gen\" in stages[1] or \"Bundle\" in stages[1]\nprint(\"PASS\")"
   },
   "related": [
-    "esm-vs-cjs-01",
-    "tree-shaking-01",
-    "render-pipeline-01"
+    "esm-vs-cjs",
+    "tree-shaking",
+    "render-pipeline"
   ],
   "tags": [
     "bundler",

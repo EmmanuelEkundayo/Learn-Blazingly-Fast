@@ -91,9 +91,9 @@
     "test_code": "order = tls_handshake_order()\nassert order[0] == \"ClientHello\"\nassert \"Client\" in order[2]\nassert \"Finished\" in order[4]\nprint(\"PASS\")"
   },
   "related": [
-    "http-versions-01",
-    "dns-resolution-01",
-    "tcp-vs-udp-01"
+    "http-versions",
+    "dns-resolution",
+    "tcp-vs-udp"
   ],
   "tags": [
     "tls",

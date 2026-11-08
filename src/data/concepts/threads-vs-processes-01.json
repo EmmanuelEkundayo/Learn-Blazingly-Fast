@@ -42,9 +42,9 @@
     "test_code": "assert \"Process\" in characteristics[\"Own memory space, high isolation\"]\nassert \"Thread\" in characteristics[\"Shared memory space, low overhead\"]\nprint(\"PASS\")"
   },
   "related": [
-    "worker-threads-01",
-    "async-await-internals-01",
-    "event-loop-nodejs-01"
+    "worker-threads",
+    "async-await-internals",
+    "event-loop-nodejs"
   ],
   "tags": [
     "concurrency",

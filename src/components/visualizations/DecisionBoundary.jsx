@@ -166,11 +166,11 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
   const cur = steps[Math.min(step, steps.length - 1)]
 
   useInterval(
-    () => { if (step < steps.length - 1) setStep(s => s + 1); else setPlaying(false) },
+    () => { if (step < steps.length - 1) setInternalStep(s => s + 1); else setPlaying(false) },
     playing ? SPEED_MS[speed] : null,
   )
 
-  const handleReset = useCallback(() => { setStep(0); setPlaying(false) }, [])
+  const handleReset = useCallback(() => { setInternalStep(0); setPlaying(false) }, [])
 
   // Chart geometry
   const W = 480, H = 340
@@ -248,12 +248,6 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
     return { cx: xScale(5), cy: yScale(5), rx: xScale(3) - xScale(0), ry: yScale(2) - yScale(5) }
   }, [cur, mode, xScale, yScale])
 
-  // Kernel SVM curved boundary (approximated as ellipse)
-  const kernelBoundary = useMemo(() => {
-    if (mode !== 'svm-kernel' || !cur.showBoundary) return null
-    return null // rendered as SVG path below
-  }, [cur, mode])
-
   return (
     <div className="flex flex-col gap-3">
       {/* Stat pill */}
@@ -281,7 +275,6 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
             {points.map((p, idx) => {
               const color = pointColor(p, idx)
               const isSV = svIds && svIds.has(p.id) && cur.showSV
-              const isOutlier = mode === 'one-class-svm' && p.cls === 1
 
               return (
                 <g key={p.id}>

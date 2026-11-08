@@ -64,9 +64,9 @@
     "test_code": "assert identify_chart(\"Visualization of stack traces over time\") == \"Flame Graph\"\nprint(\"PASS\")"
   },
   "related": [
-    "memory-leaks-backend-01",
-    "query-optimization-01",
-    "load-balancing-01"
+    "memory-leaks-backend",
+    "query-optimization",
+    "load-balancing"
   ],
   "tags": [
     "performance",

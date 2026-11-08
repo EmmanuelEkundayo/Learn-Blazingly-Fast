@@ -39,6 +39,6 @@
     ],
     "test_code": "# f(x,y)=x^2+y^2: H=[[2,0],[0,2]], det=4>0, trace=4>0 -> min\nassert classify_critical_point_2d([[2,0],[0,2]]) == 'minimum'\n\n# f(x,y)=-x^2-y^2: H=[[-2,0],[0,-2]], det=4>0, trace=-4<0 -> max\nassert classify_critical_point_2d([[-2,0],[0,-2]]) == 'maximum'\n\n# f(x,y)=x^2-y^2: H=[[2,0],[0,-2]], det=-4<0 -> saddle\nassert classify_critical_point_2d([[2,0],[0,-2]]) == 'saddle'\n\n# xy: H=[[0,1],[1,0]], det=-1<0 -> saddle\nassert classify_critical_point_2d([[0,1],[1,0]]) == 'saddle'\nprint('PASS')"
   },
-  "related": ["convex-vs-nonconvex-01", "vanishing-exploding-gradients-01", "adam-optimizer-01", "stochastic-gradient-descent-01"],
+  "related": ["convex-vs-nonconvex", "vanishing-exploding-gradients", "adam-optimizer", "stochastic-gradient-descent"],
   "tags": ["saddle-points", "Hessian", "critical-points", "non-convex", "loss-landscape", "eigenvalues", "optimization"]
 }

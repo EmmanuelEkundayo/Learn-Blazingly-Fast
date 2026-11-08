@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return \"analyze\" in ans.lower()\nassert check(\"Analyzer\")\nprint(\"PASS\")"
   },
   "related": [
-    "tree-shaking-01",
-    "bundlers-internals-01",
-    "code-splitting-strategies-01"
+    "tree-shaking",
+    "bundlers-internals",
+    "code-splitting-strategies"
   ],
   "tags": [
     "performance",

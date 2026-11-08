@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n# Minimal 2-hidden, 2-input LSTM\nd_h, d_in = 2, 2\ndim = d_h + d_in  # 4\n\ndef zeros(r, c): return [[0.0]*c for _ in range(r)]\ndef eye2(): return [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0]]\n\n# All-zero weights: gates = sigmoid(0)=0.5, g=tanh(0)=0\nh0, c0 = [0.0,0.0], [0.0,0.0]\nWf = Wi = Wg = Wo = zeros(d_h, dim)\nbf = bi = bg = bo = [0.0]*d_h\nh1, c1 = lstm_cell([1.0,0.0], h0, c0, Wf,Wi,Wg,Wo, bf,bi,bg,bo)\nassert len(h1) == 2 and len(c1) == 2\nassert all(-1 <= v <= 1 for v in h1)\n# With c_prev=0 and g=0: c_next=0, h_next=0\nassert all(abs(v) < 1e-9 for v in c1)\nprint('PASS')"
   },
-  "related": ["rnn-01", "gru-01", "seq2seq-01", "vanishing-exploding-gradients-01"],
+  "related": ["rnn", "gru", "seq2seq", "vanishing-exploding-gradients"],
   "tags": ["LSTM", "long-short-term-memory", "cell-state", "gates", "forget-gate", "sequence-modeling"]
 }

@@ -64,9 +64,9 @@
     "test_code": "def check(ans): return ans.lower() == \"alt\"\nassert check(\"alt\")\nprint(\"PASS\")"
   },
   "related": [
-    "aria-roles-01",
-    "keyboard-navigation-01",
-    "color-contrast-wcag-01"
+    "aria-roles",
+    "keyboard-navigation",
+    "color-contrast-wcag"
   ],
   "tags": [
     "accessibility",

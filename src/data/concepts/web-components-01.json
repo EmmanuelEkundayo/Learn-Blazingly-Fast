@@ -64,9 +64,9 @@
     "test_code": "assert \"Custom\" in pillars[0]\nassert \"DOM\" in pillars[1]\nprint(\"PASS\")"
   },
   "related": [
-    "shadow-dom-01",
-    "dom-internals-01",
-    "event-delegation-01"
+    "shadow-dom",
+    "dom-internals",
+    "event-delegation"
   ],
   "tags": [
     "web-components",

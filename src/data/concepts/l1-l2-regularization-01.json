@@ -40,6 +40,6 @@
     ],
     "test_code": "X = [[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1]]\ny  = [2.0, 3.0, 5.0, 0.1, 2.1]  # last feature irrelevant (coeff~0)\nw_ridge = ridge_regression(X, y, lam=0.01, lr=0.05, epochs=1000)\nassert abs(w_ridge[0]-2.0) < 0.5 and abs(w_ridge[1]-3.0) < 0.5\n\nw_lasso = lasso_regression(X, y, lam=0.1, lr=0.05, epochs=1000)\nassert abs(w_lasso[0]-2.0) < 0.5 and abs(w_lasso[1]-3.0) < 0.5\n# Lasso should drive the irrelevant feature closer to 0\nassert abs(w_lasso[2]) < abs(w_ridge[2]) + 0.3\nprint('PASS')"
   },
-  "related": ["loss-functions-01", "bias-variance-tradeoff-01", "linear-regression-01", "gradient-descent-01"],
+  "related": ["loss-functions", "bias-variance-tradeoff", "linear-regression", "gradient-descent"],
   "tags": ["L1", "L2", "regularization", "Ridge", "Lasso", "sparsity", "overfitting"]
 }

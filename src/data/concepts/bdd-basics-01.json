@@ -68,9 +68,9 @@
     "test_code": "assert \"given\" in solution.lower()\nassert \"when\" in solution.lower()\nassert \"then\" in solution.lower()\nprint(\"PASS\")"
   },
   "related": [
-    "tdd-cycle-01",
-    "contract-testing-01",
-    "technical-debt-01"
+    "tdd-cycle",
+    "contract-testing",
+    "technical-debt"
   ],
   "tags": [
     "bdd",

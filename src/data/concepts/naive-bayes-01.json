@@ -39,6 +39,6 @@
     ],
     "test_code": "X_tr = [[1,2],[1.5,1.8],[2,1],[6,5],[7,6],[6.5,5.5]]\ny_tr = [0,0,0,1,1,1]\ngnb = GaussianNB().fit(X_tr, y_tr)\npreds = gnb.predict(X_tr)\nassert preds == y_tr\n# Test on new points\nassert gnb.predict([[1,1]])[0] == 0\nassert gnb.predict([[7,5]])[0] == 1\nprint('PASS')"
   },
-  "related": ["logistic-regression-01", "knn-01", "cross-validation-01", "feature-scaling-01"],
+  "related": ["logistic-regression", "knn", "cross-validation", "feature-scaling"],
   "tags": ["naive-bayes", "Gaussian-NB", "Bayes-theorem", "independence-assumption", "generative-model"]
 }

@@ -63,9 +63,9 @@
     "test_code": "assert int(hours) <= 24\nprint(\"PASS\")"
   },
   "related": [
-    "feature-flags-01",
-    "cicd-pipelines-01",
-    "branch-strategies-01"
+    "feature-flags",
+    "cicd-pipelines",
+    "branch-strategies"
   ],
   "tags": [
     "git",

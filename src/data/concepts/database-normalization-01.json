@@ -44,9 +44,9 @@
     "test_code": "assert get_required_nf(\"No repeating groups, every cell has a single value\") == \"1NF\"\nassert get_required_nf(\"No partial functional dependencies (attributes depend on full PK)\") == \"2NF\"\nassert get_required_nf(\"No transitive dependencies (attributes only depend on PK)\") == \"3NF\"\nprint(\"PASS\")"
   },
   "related": [
-    "sql-joins-01",
-    "database-indexing-01",
-    "database-sharding-01"
+    "sql-joins",
+    "database-indexing",
+    "database-sharding"
   ],
   "tags": [
     "database",

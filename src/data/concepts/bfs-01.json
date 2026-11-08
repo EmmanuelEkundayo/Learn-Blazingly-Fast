@@ -44,6 +44,6 @@
     ],
     "test_code": "g = {0:[1,2],1:[0,3,4],2:[0,5],3:[1,7],4:[1,7],5:[2,6],6:[5],7:[3,4]}\nresult = bfs(g, 0)\nassert isinstance(result, list), 'bfs() must return a list'\nassert len(result) == 8, f'Expected 8 nodes, got {len(result)}: {result}'\nassert result[0] == 0, f'First node must be start=0, got {result[0]}'\nassert set(result) == set(range(8)), f'All 8 nodes must appear, missing: {set(range(8)) - set(result)}'\nassert result[1] in {1,2} and result[2] in {1,2}, 'Nodes 1 and 2 must be at level 1 (positions 1-2)'\nprint('PASS')"
   },
-  "related": ["dfs-01", "dijkstra-01", "topological-sort-01"],
+  "related": ["dfs-graph", "dijkstra", "topological-sort-kahns"],
   "tags": ["graph", "traversal", "queue", "BFS", "shortest-path"]
 }

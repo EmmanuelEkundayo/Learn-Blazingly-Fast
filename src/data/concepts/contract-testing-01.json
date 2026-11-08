@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"pact\"\nassert check(\"Pact\")\nprint(\"PASS\")"
   },
   "related": [
-    "bdd-basics-01",
-    "distributed-tracing-01",
-    "api-design-principles-01"
+    "bdd-basics",
+    "distributed-tracing",
+    "api-design-principles"
   ],
   "tags": [
     "testing",

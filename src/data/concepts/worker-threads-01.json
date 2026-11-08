@@ -42,9 +42,9 @@
     "test_code": "def check(pm, m): return pm == \"postMessage\" and m == \"message\"\nassert check(\"postMessage\", \"message\")\nprint(\"PASS\")"
   },
   "related": [
-    "threads-vs-processes-01",
-    "event-loop-nodejs-01",
-    "async-await-internals-01"
+    "threads-vs-processes",
+    "event-loop-nodejs",
+    "async-await-internals"
   ],
   "tags": [
     "node.js",

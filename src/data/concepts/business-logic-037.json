@@ -41,7 +41,7 @@
     "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
   },
   "related": [
-    "bl-related-1"
+    "business-logic-018"
   ],
   "tags": [
     "event",

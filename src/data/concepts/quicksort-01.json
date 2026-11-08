@@ -44,9 +44,9 @@
     "test_code": "a1 = [7,2,9,4,1,8,3,6,5,10]; e1 = sorted(a1[:])\nquicksort(a1, 0, len(a1)-1)\nassert a1 == e1, f'Expected {e1}, got {a1}'\na2 = [3,1,2]; quicksort(a2,0,2)\nassert a2 == [1,2,3], f'Expected [1,2,3], got {a2}'\na3 = [5]; quicksort(a3,0,0)\nassert a3 == [5]\na4 = [2,1]; quicksort(a4,0,1)\nassert a4 == [1,2], f'Two-element: {a4}'\nprint('PASS')"
   },
   "related": [
-    "merge-sort-01",
-    "heap-sort-01",
-    "binary-search-01"
+    "binary-search",
+    "bubble-sort",
+    "insertion-sort"
   ],
   "tags": [
     "sorting",

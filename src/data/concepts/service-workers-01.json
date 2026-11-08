@@ -39,9 +39,9 @@
     "test_code": "assert \"Install\" in lifecycle[1]\nassert \"Activate\" in lifecycle[2]\nprint(\"PASS\")"
   },
   "related": [
-    "web-workers-01",
-    "browser-caching-01",
-    "web-components-01"
+    "web-workers",
+    "browser-caching",
+    "web-components"
   ],
   "tags": [
     "pwa",

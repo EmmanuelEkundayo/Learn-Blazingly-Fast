@@ -78,9 +78,9 @@
     "test_code": "def check(ans): return ans.lower() == \"pod\"\nassert check(\"Pod\")\nprint(\"PASS\")"
   },
   "related": [
-    "kubernetes-services-deployments-01",
-    "docker-internals-01",
-    "helm-basics-01"
+    "kubernetes-services-deployments",
+    "docker-internals",
+    "helm-basics"
   ],
   "tags": [
     "kubernetes",

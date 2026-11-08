@@ -6,6 +6,8 @@ const ACCENT_COLORS = {
   Frontend: '#8b5cf6', // violet
   Backend: '#10b981', // emerald
   'Software Engineering': '#f43f5e', // rose
+  AI: '#06b6d4', // cyan
+  'Business Logic': '#2563eb', // blue
 };
 
 /**

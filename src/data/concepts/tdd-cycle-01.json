@@ -38,9 +38,9 @@
     "test_code": "assert \"red\" in solution.lower()\nassert \"green\" in solution.lower()\nassert \"refactor\" in solution.lower()\nprint(\"PASS\")"
   },
   "related": [
-    "bdd-basics-01",
-    "refactoring-patterns-01",
-    "code-coverage-01"
+    "bdd-basics",
+    "refactoring-patterns",
+    "code-coverage"
   ],
   "tags": [
     "tdd",

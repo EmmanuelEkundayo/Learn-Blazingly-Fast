@@ -39,6 +39,6 @@
     ],
     "test_code": "# Items: weights=[1,3,4,5], values=[1,4,5,7], capacity=7\nw=[1,3,4,5]; v=[1,4,5,7]\nassert unbounded_knapsack(w, v, 7) == 9   # use item 1 (w=3,v=4) twice + item 0 = 4+4+1=9? No: 3+3+1=7 -> 4+4+1=9 ✓\nassert unbounded_knapsack(w, v, 0) == 0\nassert unbounded_knapsack([2],[5], 6) == 15  # 3 copies of weight-2 item\nassert unbounded_knapsack([3],[4], 5) == 4   # only one fits\nprint('PASS')"
   },
-  "related": ["dp-knapsack-01", "coin-change-01", "subset-sum-01", "memoization-vs-tabulation-01"],
+  "related": ["dynamic-programming-knapsack", "coin-change", "subset-sum", "memoization-vs-tabulation"],
   "tags": ["knapsack", "unbounded-knapsack", "dynamic-programming", "1D-DP", "reuse"]
 }

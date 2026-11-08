@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return \"screen\" in ans.lower()\nassert check(\"Screenshot\")\nprint(\"PASS\")"
   },
-  "related": ["snapshot-testing-01", "unit-vs-integration-e2e-01", "react-testing-library-01"],
+  "related": ["snapshot-testing", "unit-vs-integration-e2e", "react-testing-library"],
   "tags": ["testing", "visual", "regression", "design", "playwright", "percy", "frontend"]
 }

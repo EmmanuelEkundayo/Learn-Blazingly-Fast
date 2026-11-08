@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"event\"\nassert check(\"Event\")\nprint(\"PASS\")"
   },
   "related": [
-    "message-queue-concepts-01",
-    "pubsub-pattern-01",
-    "kafka-architecture-01"
+    "message-queue-concepts",
+    "pubsub-pattern",
+    "kafka-architecture"
   ],
   "tags": [
     "architecture",

@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"terraform\"\nassert check(\"Terraform\")\nprint(\"PASS\")"
   },
-  "related": ["environment-management-01", "kubernetes-basics-01", "cicd-pipelines-01"],
+  "related": ["environment-management", "kubernetes-basics", "cicd-pipelines"],
   "tags": ["devops", "iac", "terraform", "automation", "cloud", "software-engineering"]
 }

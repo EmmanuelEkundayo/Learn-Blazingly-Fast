@@ -39,6 +39,6 @@
     ],
     "test_code": "# Tree — no cycle\nadj1 = {0:[1,2], 1:[0,3], 2:[0], 3:[1]}\nassert not has_cycle_undirected(4, adj1)\n\n# Cycle: 0-1-2-0\nadj2 = {0:[1,2], 1:[0,2], 2:[0,1]}\nassert has_cycle_undirected(3, adj2)\n\n# Disconnected, one component cyclic\nadj3 = {0:[1], 1:[0], 2:[3,4], 3:[2,4], 4:[2,3]}\nassert has_cycle_undirected(5, adj3)\n\n# Single node\nassert not has_cycle_undirected(1, {0:[]})\nprint('PASS')"
   },
-  "related": ["cycle-detection-directed-01", "dfs-graph-01", "union-find-01", "bipartite-check-01"],
+  "related": ["cycle-detection-directed", "dfs-graph", "union-find", "bipartite-check"],
   "tags": ["cycle-detection", "undirected-graph", "DFS", "parent-tracking", "union-find"]
 }

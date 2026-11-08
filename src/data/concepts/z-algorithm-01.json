@@ -42,6 +42,6 @@
     ],
     "test_code": "z = z_function('aabxaa')\nassert z[0] == 6,        'z[0] always equals len(s)'\nassert z[1] == 1,        'z[1]: \"abxaa\" matches \"a\" at start'\nassert z[2] == 0,        'z[2]: \"bxaa\" no prefix match'\nassert z[4] == 2,        'z[4]: \"aa\" matches prefix \"aa\"'\n\nz2 = z_function('aaaa')\nassert z2 == [4,3,2,1],  'All-same string: z[i] = n-i'\n\nz3 = z_function('abcabc')\nassert z3[3] == 3,       'z[3]: \"abc\" matches 3-char prefix'\nprint('PASS')"
   },
-  "related": ["kmp-01", "rabin-karp-01", "string-hashing-01"],
+  "related": ["kmp", "rabin-karp", "string-hashing"],
   "tags": ["z-algorithm", "z-function", "string-matching", "prefix", "O(n)"]
 }

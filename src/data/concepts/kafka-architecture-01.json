@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower().startswith(\"partition\")\nassert check(\"partition\")\nprint(\"PASS\")"
   },
-  "related": ["event-sourcing-01", "message-queue-concepts-01", "pubsub-pattern-01"],
+  "related": ["event-sourcing", "message-queue-concepts", "pubsub-pattern"],
   "tags": ["kafka", "distributed-systems", "streaming", "big-data", "backend"]
 }

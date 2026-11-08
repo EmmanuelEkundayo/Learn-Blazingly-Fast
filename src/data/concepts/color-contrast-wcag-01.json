@@ -65,9 +65,9 @@
     "test_code": "assert get_min_ratio() == 4.5\nprint(\"PASS\")"
   },
   "related": [
-    "keyboard-navigation-01",
-    "aria-roles-01",
-    "screen-reader-compatibility-01"
+    "keyboard-navigation",
+    "aria-roles",
+    "screen-reader-compatibility"
   ],
   "tags": [
     "accessibility",

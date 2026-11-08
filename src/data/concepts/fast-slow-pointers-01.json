@@ -42,6 +42,6 @@
     ],
     "test_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val; self.next = next\n\ndef make_list(vals):\n    dummy = ListNode()\n    cur = dummy\n    for v in vals: cur.next = ListNode(v); cur = cur.next\n    return dummy.next\n\nassert find_middle(make_list([1,2,3,4,5])).val == 3,   'Odd length: middle is 3'\nassert find_middle(make_list([1,2,3,4])).val   == 3,   'Even length: second middle'\nassert find_middle(make_list([1])).val          == 1,   'Single node'\nassert find_middle(make_list([1,2])).val        == 2,   'Two nodes: return second'\nprint('PASS')"
   },
-  "related": ["cycle-detection-01", "reverse-linked-list-01", "two-pointers-01"],
+  "related": ["cycle-detection", "reverse-linked-list", "two-pointers"],
   "tags": ["fast-slow-pointers", "floyd", "linked-list", "cycle", "middle", "O(1)-space"]
 }

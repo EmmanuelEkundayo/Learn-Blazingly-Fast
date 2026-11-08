@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"fallback\"\nassert check(\"fallback\")\nprint(\"PASS\")"
   },
   "related": [
-    "concurrent-mode-01",
-    "react-fiber-01",
-    "code-splitting-react-01"
+    "concurrent-mode",
+    "react-fiber",
+    "code-splitting-react"
   ],
   "tags": [
     "react",

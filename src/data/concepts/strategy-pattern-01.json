@@ -76,9 +76,9 @@
     "test_code": "def check(ans): return \"open\" in ans.lower() and \"close\" in ans.lower()\nassert check(\"Open-Closed\")\nprint(\"PASS\")"
   },
   "related": [
-    "observer-pattern-01",
-    "decorator-pattern-01",
-    "solid-principles-01"
+    "observer-pattern",
+    "decorator-pattern",
+    "solid-principles"
   ],
   "tags": [
     "design-patterns",

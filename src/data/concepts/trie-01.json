@@ -42,6 +42,6 @@
     ],
     "test_code": "t = Trie()\nt.insert('apple')\nt.insert('app')\nt.insert('apply')\nt.insert('banana')\nassert t.search('apple')  == True,  'apple was inserted'\nassert t.search('app')    == True,  'app was inserted'\nassert t.search('ap')     == False, 'ap was not inserted'\nassert t.search('appl')   == False, 'appl was not inserted'\nassert t.starts_with('app') == True,  'prefix app exists'\nassert t.starts_with('ban') == True,  'prefix ban exists'\nassert t.starts_with('xyz') == False, 'prefix xyz missing'\nassert t.search('banana') == True,  'banana was inserted'\nprint('PASS')"
   },
-  "related": ["aho-corasick-01", "suffix-array-01", "string-hashing-01", "kmp-01"],
+  "related": ["aho-corasick", "suffix-array", "string-hashing", "kmp"],
   "tags": ["trie", "prefix-tree", "string", "autocomplete", "dictionary"]
 }

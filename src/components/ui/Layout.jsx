@@ -131,7 +131,7 @@ export default function Layout() {
         <nav className="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
 
           {/* Logo */}
-          <Link to="/" className="text-base sm:text-lg font-bold tracking-tight select-none shrink-0 mr-4 flex items-center">
+          <Link to="/" aria-label="Learn Blazingly Fast home" className="text-base sm:text-lg font-bold tracking-tight select-none shrink-0 mr-4 flex items-center">
             <span className="text-dsa-500">Learn</span>
             <span className="text-ml-500">&nbsp;Blazingly</span>
             <span className="text-white">&nbsp;Fast</span>
@@ -253,8 +253,9 @@ export default function Layout() {
         </Suspense>
       </main>
 
-      <footer className="bg-surface-900 border-surface-700 py-10 px-6 text-gray-400">
-        <div className="max-w-7xl mx-auto">
+      <footer className="bg-surface-900 border-t border-surface-700 py-10 text-sm text-gray-400">
+        {/* Same container as the header nav so both share one left edge */}
+        <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-8 md:gap-0 md:justify-between">
             {/* Left */}
             <div>
@@ -262,7 +263,7 @@ export default function Layout() {
               <p className="text-gray-400 mb-2">Built for developers who learn fast.</p>
               <a
                 href="https://learnblazinglyfast.tech"
-                className="text-gray-400 hover:text-white transition-colors text-sm"
+                className="text-gray-400 hover:text-white transition-colors"
               >
                 learnblazinglyfast.tech
               </a>
@@ -317,7 +318,7 @@ export default function Layout() {
           </div>
 
           {/* Bottom bar */}
-          <div className="border-surface-700 mt-6 pt-4 flex flex-col md:flex-row items-center justify-between gap-2 text-gray-400">
+          <div className="border-t border-surface-700 mt-6 pt-4 flex flex-col md:flex-row items-center justify-between gap-2 text-gray-400">
             <span>© 2026 Learn Blazingly Fast. All rights reserved.</span>
             <span>
               Built with love by{' '}

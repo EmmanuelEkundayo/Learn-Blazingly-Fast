@@ -39,6 +39,6 @@
     ],
     "test_code": "# Numbers 0..99 with digit sum == 10: 19,28,37,46,55,64,73,82,91 = 9 numbers\nassert count_digit_sum(99, 10) == 9\nassert count_digit_sum(100, 1) == 2   # 1 and 10\nassert count_digit_sum(20, 2)  == 3   # 2, 11, 20\nassert count_digit_sum(0, 0)   == 1   # only 0\nassert count_digit_sum(9, 9)   == 1   # only 9\nprint('PASS')"
   },
-  "related": ["bitmask-dp-01", "memoization-vs-tabulation-01", "dp-knapsack-01", "sos-dp-01"],
+  "related": ["bitmask-dp", "memoization-vs-tabulation", "dynamic-programming-knapsack", "sos-dp"],
   "tags": ["digit-dp", "dynamic-programming", "counting", "tight-constraint", "digit-sum"]
 }

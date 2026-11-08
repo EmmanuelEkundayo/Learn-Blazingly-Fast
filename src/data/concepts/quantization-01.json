@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\ntensor = [0.5, -0.3, 1.2, -1.0, 0.0]\nq, scale = quantize_int8(tensor)\n\n# INT8 range\nassert all(-128 <= v <= 127 for v in q)\n# Scale = 1.2/127\nassert abs(scale - 1.2/127) < 1e-6\n\n# Dequantize\nrecon = dequantize_int8(q, scale)\nfor orig, r in zip(tensor, recon):\n    assert abs(orig - r) < 0.02, f'Quantization error too large: {orig:.4f} vs {r:.4f}'\n\n# Zero maps to zero\nassert dequantize_int8([0], scale)[0] == 0.0\nprint('PASS')"
   },
-  "related": ["pruning-01", "knowledge-distillation-01", "transfer-learning-01", "few-shot-vs-zero-shot-01"],
+  "related": ["pruning", "knowledge-distillation", "transfer-learning", "few-shot-vs-zero-shot"],
   "tags": ["quantization", "INT8", "INT4", "PTQ", "QAT", "model-compression", "inference-acceleration"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "# Identity kernel\nI = [[0,0,0,0,0],[0,1,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]\nK_id = [[1]]\nassert conv2d(I, K_id) == I\n\n# Edge detection (horizontal Sobel)\nimg = [[1,1,1,1],[1,1,1,1],[0,0,0,0],[0,0,0,0]]\nsobel = [[-1,-2,-1],[0,0,0],[1,2,1]]\nout = conv2d(img, sobel)\nassert out[0][0] == -4  # top edge: no change (all 1s)\nassert out[1][0] == -8  # crossing edge\n\n# Stride 2\nX5 = [[float(i*5+j) for j in range(5)] for i in range(5)]\nK3 = [[1,0,0],[0,1,0],[0,0,1]]\nout2 = conv2d(X5, K3, stride=2)\nassert len(out2) == 2 and len(out2[0]) == 2\nprint('PASS')"
   },
-  "related": ["cnn-pooling-01", "mlp-01", "batch-normalization-01", "weight-initialization-01"],
+  "related": ["cnn-pooling", "mlp", "batch-normalization", "weight-initialization"],
   "tags": ["CNN", "convolution", "filter", "feature-map", "parameter-sharing", "translation-equivariance"]
 }

@@ -40,6 +40,6 @@
     ],
     "test_code": "# Graph: 0-1-2-3, with 1-2 also reachable via back-edge 2->0? No — let's use:\n# 0-1, 1-2, 2-0 (triangle), 2-3 (bridge)\nadj = {0:[1,2], 1:[0,2], 2:[0,1,3], 3:[2]}\nbr = find_bridges(4, adj)\nassert br == [(2,3)], f'Only bridge is (2,3), got {br}'\n\n# Path graph: every edge is a bridge\nadj2 = {0:[1], 1:[0,2], 2:[1,3], 3:[2]}\nbr2 = find_bridges(4, adj2)\nassert br2 == [(0,1),(1,2),(2,3)]\nprint('PASS')"
   },
-  "related": ["tarjans-scc-01", "dfs-graph-01", "bipartite-check-01", "cycle-detection-undirected-01"],
+  "related": ["tarjans-scc", "dfs-graph", "bipartite-check", "cycle-detection-undirected"],
   "tags": ["bridges", "articulation-points", "tarjans", "lowlink", "connectivity", "DFS"]
 }

@@ -44,6 +44,6 @@
     ],
     "test_code": "assert cache_prefix_length(\"ABCD\", \"ABCD\") == 4\nassert cache_prefix_length(\"ABCD\", \"ABCX\") == 3\nassert cache_prefix_length(\"ABCD\", \"AXCD\") == 1\nprint('PASS')"
   },
-  "related": ["cache-tokens", "input-tokens", "model-provider-request", "model-provider", "compaction"],
+  "related": ["input-tokens", "model-provider-request", "model-provider", "compaction"],
   "tags": ["prefix-cache", "caching", "billing", "latency", "requests"]
 }

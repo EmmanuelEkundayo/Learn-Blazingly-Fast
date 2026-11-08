@@ -39,6 +39,6 @@
     ],
     "test_code": "assert max_coins([3,1,5,8]) == 167\nassert max_coins([1,5]) == 10\nassert max_coins([5]) == 5\nassert max_coins([1]) == 1\nassert max_coins([2,4,3,5]) == 54\nprint('PASS')"
   },
-  "related": ["matrix-chain-multiplication-01", "palindrome-dp-01", "divide-conquer-dp-01", "memoization-vs-tabulation-01"],
+  "related": ["matrix-chain-multiplication", "palindrome-dp", "divide-conquer-dp", "memoization-vs-tabulation"],
   "tags": ["interval-dp", "burst-balloons", "dynamic-programming", "O(n^3)", "split-point"]
 }

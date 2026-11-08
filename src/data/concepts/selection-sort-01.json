@@ -39,6 +39,6 @@
     ],
     "test_code": "assert selection_sort([64,25,12,22,11]) == [11,12,22,25,64]\nassert selection_sort([1]) == [1]\nassert selection_sort([]) == []\nassert selection_sort([3,2,1]) == [1,2,3]\nassert selection_sort([1,2,3]) == [1,2,3]\nprint('PASS')"
   },
-  "related": ["bubble-sort-01", "insertion-sort-01", "counting-sort-01", "binary-search-01"],
+  "related": ["bubble-sort", "insertion-sort", "counting-sort", "binary-search"],
   "tags": ["selection-sort", "sorting", "comparison-sort", "in-place", "O(n^2)", "minimum-swaps"]
 }

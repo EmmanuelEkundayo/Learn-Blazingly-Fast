@@ -40,6 +40,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"cosine\"\nassert check(\"Cosine\")\nprint(\"PASS\")"
   },
-  "related": ["rag-retrieval-augmented-generation-01", "vector-embeddings-faiss-01", "database-indexing-01"],
+  "related": ["rag-retrieval-augmented-generation", "vector-embeddings-faiss", "database-indexing"],
   "tags": ["vector-db", "ai", "llm", "semantic-search", "embeddings", "backend"]
 }

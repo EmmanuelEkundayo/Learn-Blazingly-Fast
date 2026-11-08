@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return \"down\" in ans.lower()\nassert check(\"downtime\")\nprint(\"PASS\")"
   },
-  "related": ["canary-releases-01", "load-balancer-internals-01", "environment-management-01"],
+  "related": ["canary-releases", "load-balancer-internals", "environment-management"],
   "tags": ["devops", "deployment", "blue-green", "availability", "high-availability", "software-engineering"]
 }

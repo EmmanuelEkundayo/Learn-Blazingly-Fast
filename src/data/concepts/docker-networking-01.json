@@ -86,9 +86,9 @@
     "test_code": "def check(ans): return ans.lower() == \"overlay\"\nassert check(\"Overlay\")\nprint(\"PASS\")"
   },
   "related": [
-    "docker-internals-01",
-    "kubernetes-basics-01",
-    "reverse-proxy-01"
+    "docker-internals",
+    "kubernetes-basics",
+    "reverse-proxy"
   ],
   "tags": [
     "docker",

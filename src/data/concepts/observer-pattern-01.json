@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"many\"\nassert check(\"many\")\nprint(\"PASS\")"
   },
-  "related": ["strategy-pattern-01", "pubsub-pattern-01", "solid-principles-01"],
+  "related": ["strategy-pattern", "pubsub-pattern", "solid-principles"],
   "tags": ["design-patterns", "behavioral", "observer", "events", "pub-sub", "software-engineering"]
 }

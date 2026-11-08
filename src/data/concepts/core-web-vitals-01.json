@@ -64,9 +64,9 @@
     "test_code": "assert \"LCP\" in vitals[0]\nassert \"CLS\" in vitals[1]\nassert \"INP\" in vitals[2]\nprint(\"PASS\")"
   },
   "related": [
-    "lighthouse-scoring-01",
-    "render-pipeline-01",
-    "lazy-loading-frontend-01"
+    "lighthouse-scoring",
+    "render-pipeline",
+    "lazy-loading-frontend"
   ],
   "tags": [
     "performance",

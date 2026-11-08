@@ -70,9 +70,9 @@
     "test_code": "assert jwt_structure[\"part1\"].lower() == \"header\"\nassert jwt_structure[\"part3\"].lower() == \"signature\"\nassert jwt_structure[\"separator\"] == \".\"\nprint(\"PASS\")"
   },
   "related": [
-    "oauth2-01",
-    "session-authentication-01",
-    "tls-ssl-handshake-01"
+    "oauth2",
+    "session-authentication",
+    "tls-ssl-handshake"
   ],
   "tags": [
     "jwt",

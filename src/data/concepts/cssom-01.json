@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"parallel\"\nassert check(\"parallel\")\nprint(\"PASS\")"
   },
-  "related": ["dom-internals-01", "render-pipeline-01", "critical-rendering-path-01"],
+  "related": ["dom-internals", "render-pipeline", "critical-rendering-path"],
   "tags": ["cssom", "css", "browser", "parsing", "rendering", "frontend"]
 }

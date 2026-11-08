@@ -39,6 +39,6 @@
     ],
     "test_code": "idx = FlatIndex()\nvecs = [[0,0],[1,0],[2,0],[3,0],[4,0]]\nidx.add(vecs, ids=[10,11,12,13,14])\n\ndists, ids = idx.search(query=[1.5,0], k=2)\nassert set(ids) == {11,12}, f'Expected ids 11,12, got {ids}'\nassert all(d >= 0 for d in dists)\nassert dists[0] <= dists[1]  # sorted ascending\n\n# Query exactly on a vector\ndists2, ids2 = idx.search([0,0], k=1)\nassert ids2 == [10] and dists2[0] == 0.0\nprint('PASS')"
   },
-  "related": ["rag-retrieval-augmented-generation-01", "word2vec-cbow-01", "umap-01", "curse-of-dimensionality-01"],
+  "related": ["rag-retrieval-augmented-generation", "word2vec-cbow", "umap", "curse-of-dimensionality"],
   "tags": ["FAISS", "vector-embeddings", "ANN", "nearest-neighbour", "IVF", "HNSW", "semantic-search"]
 }

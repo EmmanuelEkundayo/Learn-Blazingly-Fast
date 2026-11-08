@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\nd_h, d_in = 2, 2\ndim = d_h + d_in\ndef zeros(r,c): return [[0.0]*c for _ in range(r)]\n\nh0 = [0.0, 0.0]\nx  = [1.0, 0.0]\nWz = Wr = Wh = zeros(d_h, dim)\nbz = br = bh = [0.0]*d_h\n\nh1 = gru_cell(x, h0, Wz,Wr,Wh, bz,br,bh)\nassert len(h1) == d_h\nassert all(-1 <= v <= 1 for v in h1)\n# With all-zero weights: z=0.5, r=0.5, h_cand=tanh(0)=0\n# h_next = (1-0.5)*0 + 0.5*0 = 0\nassert all(abs(v) < 1e-9 for v in h1)\nprint('PASS')"
   },
-  "related": ["lstm-01", "rnn-01", "seq2seq-01", "vanishing-exploding-gradients-01"],
+  "related": ["lstm", "rnn", "seq2seq", "vanishing-exploding-gradients"],
   "tags": ["GRU", "gated-recurrent-unit", "update-gate", "reset-gate", "sequence-modeling", "recurrent"]
 }

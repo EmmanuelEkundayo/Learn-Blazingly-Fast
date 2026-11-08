@@ -78,9 +78,9 @@
     "test_code": "assert get_db_instance(\"create_user\") == \"Leader\"\nassert get_db_instance(\"fetch_user_profile\") == \"Follower\"\nprint(\"PASS\")"
   },
   "related": [
-    "database-sharding-01",
-    "cap-theorem-01",
-    "acid-properties-01"
+    "database-sharding",
+    "cap-theorem",
+    "acid-properties"
   ],
   "tags": [
     "database",

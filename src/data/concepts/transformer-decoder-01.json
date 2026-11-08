@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\nmask = causal_mask(4)\n# Lower-triangular structure\nfor i in range(4):\n    for j in range(4):\n        if j <= i:\n            assert mask[i][j] == 0.0, f'mask[{i}][{j}] should be 0'\n        else:\n            assert mask[i][j] == float('-inf'), f'mask[{i}][{j}] should be -inf'\n\n# Applying mask: future scores become -inf\nscores = [[1.0]*4 for _ in range(4)]\nmasked = apply_causal_mask(scores, mask)\nassert masked[0][1] == float('-inf')\nassert masked[2][1] == 1.0   # past position allowed\nassert masked[3][3] == 1.0   # diagonal allowed\nprint('PASS')"
   },
-  "related": ["transformer-encoder-01", "attention-mechanism-01", "gpt-01", "bert-01"],
+  "related": ["transformer-encoder", "attention-mechanism", "gpt", "bert"],
   "tags": ["transformer", "decoder", "causal-mask", "autoregressive", "cross-attention", "KV-cache"]
 }

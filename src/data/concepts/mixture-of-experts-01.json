@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# 3 experts: identity, double, negate\nexpert_fns = [\n    lambda x: x,\n    lambda x: [2*v for v in x],\n    lambda x: [-v for v in x]\n]\n\n# Router strongly prefers expert 0\nW_router = [[10,0,0],[0,1,0],[0,0,1]]  # 3 experts, 3-dim input\nx = [1.0, 0.0, 0.0]\n\nout = moe_route(x, W_router, expert_fns, top_k=1)\n# Top-1 selects expert 0 (identity): output ≈ x\nassert abs(out[0] - 1.0) < 0.01, f'Expected ~1, got {out[0]}'\n\n# Top-2 with equal routing\nW_eq = [[1,0,0],[1,0,0],[-10,0,0]]  # experts 0,1 tied\nout2 = moe_route(x, W_eq, expert_fns, top_k=2)\nassert all(v >= 0 for v in out2)  # blend of identity and double\nprint('PASS')"
   },
-  "related": ["gpt-01", "transformer-encoder-01", "knowledge-distillation-01", "finetuning-vs-prompting-01"],
+  "related": ["gpt", "transformer-encoder", "knowledge-distillation", "finetuning-vs-prompting"],
   "tags": ["mixture-of-experts", "MoE", "sparse-routing", "top-k", "load-balancing", "Mixtral", "scaling"]
 }

@@ -1,28 +1,13 @@
-import fs from 'fs';
-import path from 'path';
+import { readList, writeList } from '../_lib/store.js';
 
-const DATA_FILE = path.join(process.cwd(), 'data', 'leaderboard.json');
 const MAX_ENTRIES = 200;
 
 function readLeaderboard() {
-  try {
-    if (fs.existsSync(DATA_FILE)) {
-      const raw = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-      return Array.isArray(raw) ? raw : [];
-    }
-  } catch {
-    // ignore corrupted file
-  }
-  return [];
+  return readList('leaderboard');
 }
 
 function writeLeaderboard(entries) {
-  try {
-    fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-    fs.writeFileSync(DATA_FILE, JSON.stringify(entries, null, 2));
-  } catch {
-    // ignore write errors
-  }
+  return writeList('leaderboard', entries);
 }
 
 function sanitizeString(value, maxLength = 200) {
@@ -42,6 +27,8 @@ function cleanEmail(value) {
 
 function getAction(req) {
   const q = req.query || {};
+  // vercel.json rewrites /api/v1/leaderboard/:action to ?action=:action
+  if (q.action === 'submit' || q.action === 'opt-out') return q.action;
   if (q.submit !== undefined) return 'submit';
   if (q['opt-out'] !== undefined) return 'opt-out';
   const segments = (req.url || '').split('?')[0].replace(/\/+$/, '').split('/').filter(Boolean);
@@ -65,7 +52,7 @@ function sortedPublic(entries) {
     }));
 }
 
-export default async function handler(req, res) {
+async function handle(req, res) {
   const { method } = req;
   const action = getAction(req);
 
@@ -82,7 +69,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'name and email are required' });
     }
 
-    let leaderboard = readLeaderboard();
+    let leaderboard = await readLeaderboard();
     const entryIndex = leaderboard.findIndex(e => e.email === cleanEmailAddress);
 
     const entry = {
@@ -102,7 +89,7 @@ export default async function handler(req, res) {
     }
 
     leaderboard = leaderboard.sort((a, b) => b.concepts_passed - a.concepts_passed).slice(0, MAX_ENTRIES);
-    writeLeaderboard(leaderboard);
+    await writeLeaderboard(leaderboard);
 
     return res.status(200).json({ message: 'Stats updated', status: 'success' });
   }
@@ -112,16 +99,25 @@ export default async function handler(req, res) {
     const cleanEmailAddress = cleanEmail((req.body || {}).email);
     if (!cleanEmailAddress) return res.status(400).json({ error: 'email is required' });
 
-    const remaining = readLeaderboard().filter(e => e.email !== cleanEmailAddress);
-    writeLeaderboard(remaining);
+    const remaining = (await readLeaderboard()).filter(e => e.email !== cleanEmailAddress);
+    await writeLeaderboard(remaining);
     return res.status(200).json({ message: 'Removed from leaderboard' });
   }
 
   // ── GET /api/v1/leaderboard — public top-50 listing ─────────────────────
   if (method === 'GET') {
-    return res.status(200).json(sortedPublic(readLeaderboard()));
+    return res.status(200).json(sortedPublic(await readLeaderboard()));
   }
 
   res.setHeader('Allow', ['GET', 'POST']);
   return res.status(405).json({ error: `Method ${method} Not Allowed` });
+}
+
+export default async function handler(req, res) {
+  try {
+    return await handle(req, res);
+  } catch (err) {
+    console.error('Leaderboard API error:', err.message);
+    return res.status(err.status === 503 ? 503 : 500).json({ error: err.status === 503 ? err.message : 'Internal error' });
+  }
 }

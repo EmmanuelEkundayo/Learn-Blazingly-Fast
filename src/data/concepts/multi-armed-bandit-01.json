@@ -39,6 +39,6 @@
     ],
     "test_code": "import random\nrandom.seed(42)\n\n# Arm 2 has best mean reward=0.9, others 0.1\nmeans = [0.1, 0.1, 0.9]\nbandit = UCB1Bandit(k=3)\n\nfor _ in range(500):\n    arm = bandit.select()\n    reward = random.gauss(means[arm], 0.1)\n    bandit.update(arm, reward)\n\n# Best arm should be pulled the most\nassert bandit.counts[2] > bandit.counts[0]\nassert bandit.counts[2] > bandit.counts[1]\nassert bandit.values[2] > 0.7, f'Best arm value: {bandit.values[2]:.3f}'\nprint('PASS')"
   },
-  "related": ["monte-carlo-tree-search-01", "thompson-sampling-01", "q-learning-01", "markov-decision-process-01"],
+  "related": ["monte-carlo-tree-search", "thompson-sampling", "q-learning", "markov-decision-process"],
   "tags": ["multi-armed-bandit", "UCB1", "exploration-exploitation", "regret", "online-learning", "reinforcement-learning"]
 }

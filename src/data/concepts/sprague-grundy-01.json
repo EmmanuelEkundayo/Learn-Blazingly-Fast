@@ -39,6 +39,6 @@
     ],
     "test_code": "# Nim with moves {1,2,3}: Grundy numbers cycle 0,1,2,3,0,1,2,3,...\nG = grundy_subtraction(7, {1,2,3})\nassert G == [0,1,2,3,0,1,2,3]\nassert wins_subtraction(4, {1,2,3}) == False  # pile 4 -> Grundy 0 -> lose\nassert wins_subtraction(5, {1,2,3}) == True\n\n# Multi-game: two piles of size 3 and 5, moves {1,2,3}\n# XOR of Grundy values: G[3] XOR G[5] = 3 XOR 1 = 2 != 0 -> first player wins\ng = grundy_subtraction(5, {1,2,3})\nassert (g[3] ^ g[5]) != 0\nprint('PASS')"
   },
-  "related": ["bitmask-dp-01", "dp-on-graphs-01", "memoization-vs-tabulation-01", "sos-dp-01"],
+  "related": ["bitmask-dp", "dp-on-graphs", "memoization-vs-tabulation", "sos-dp"],
   "tags": ["sprague-grundy", "game-theory", "grundy-number", "MEX", "nimber", "impartial-game"]
 }

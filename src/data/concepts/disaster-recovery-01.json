@@ -88,9 +88,9 @@
     "test_code": "def check(ans): return ans.upper() == \"RTO\"\nassert check(\"RTO\")\nprint(\"PASS\")"
   },
   "related": [
-    "backup-strategies-01",
-    "sla-design-01",
-    "chaos-engineering-01"
+    "backup-strategies",
+    "sla-design",
+    "chaos-engineering"
   ],
   "tags": [
     "reliability",

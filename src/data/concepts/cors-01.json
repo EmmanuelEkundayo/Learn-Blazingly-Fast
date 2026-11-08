@@ -88,9 +88,9 @@
     "test_code": "assert response_headers[\"Access-Control-Allow-Origin\"] == \"https://myapp.com\"\nassert \"Headers\" in [k.split(\"-\")[-1] for k in response_headers.keys()]\nprint(\"PASS\")"
   },
   "related": [
-    "http-versions-01",
-    "tls-ssl-handshake-01",
-    "rest-principles-01"
+    "http-versions",
+    "tls-ssl-handshake",
+    "rest-principles"
   ],
   "tags": [
     "cors",

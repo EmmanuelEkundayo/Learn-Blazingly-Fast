@@ -39,6 +39,6 @@
     ],
     "test_code": "# AND gate — linearly separable\nX = [[0,0],[0,1],[1,0],[1,1]]\ny = [0,0,0,1]\np = Perceptron(2, lr=0.1).fit(X, y, epochs=100)\nassert p.predict(X) == y, f'AND gate failed: {p.predict(X)}'\n\n# OR gate\ny2 = [0,1,1,1]\np2 = Perceptron(2, lr=0.1).fit(X, y2, epochs=100)\nassert p2.predict(X) == y2, f'OR gate failed: {p2.predict(X)}'\nprint('PASS')"
   },
-  "related": ["mlp-01", "logistic-regression-01", "activation-functions-01", "weight-initialization-01"],
+  "related": ["mlp", "logistic-regression", "activation-functions", "weight-initialization"],
   "tags": ["perceptron", "linear-classifier", "online-learning", "step-function", "neural-network-basics"]
 }

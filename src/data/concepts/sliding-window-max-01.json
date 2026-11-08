@@ -41,6 +41,6 @@
     ],
     "test_code": "assert sliding_window_min([1,3,-1,-3,5,3,6,7], 3) == [-1,-3,-3,-3,3,3]\nassert sliding_window_min([1,2,3,4,5], 3)           == [1,2,3]\nassert sliding_window_min([5,4,3,2,1], 2)           == [4,3,2,1]\nassert sliding_window_min([4], 1)                   == [4]\nassert sliding_window_min([2,1,5,3], 2)             == [1,1,3]\nprint('PASS')"
   },
-  "related": ["monotonic-queue-01", "monotonic-stack-01", "sliding-window-01"],
+  "related": ["monotonic-queue", "monotonic-stack", "sliding-window"],
   "tags": ["sliding-window-max", "monotonic-deque", "O(n)", "window", "deque"]
 }

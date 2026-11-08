@@ -87,9 +87,9 @@
     "test_code": "assert \"v1\" in versioning_methods[0]\nassert \"Header\" in versioning_methods[2]\nprint(\"PASS\")"
   },
   "related": [
-    "rest-api-design-01",
-    "rest-principles-01",
-    "idempotency-01"
+    "rest-api-design",
+    "rest-principles",
+    "idempotency"
   ],
   "tags": [
     "api",

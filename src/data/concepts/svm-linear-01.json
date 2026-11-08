@@ -40,6 +40,6 @@
     ],
     "test_code": "# Linearly separable: y=+1 if x0>x1, y=-1 otherwise\nX = [[2,0],[3,1],[4,0],[0,2],[1,3],[0,4]]\ny = [1, 1, 1, -1, -1, -1]\nw = linear_svm_sgd(X, y, C=1.0, lr=0.1, epochs=200)\npreds = predict_svm(X, w)\nassert preds == y, f'Got {preds}'\nprint('PASS')"
   },
-  "related": ["svm-kernel-01", "logistic-regression-01", "feature-scaling-01", "l1-l2-regularization-01"],
+  "related": ["svm-kernel", "logistic-regression", "feature-scaling", "l1-l2-regularization"],
   "tags": ["SVM", "linear-SVM", "hinge-loss", "max-margin", "support-vectors", "classification"]
 }

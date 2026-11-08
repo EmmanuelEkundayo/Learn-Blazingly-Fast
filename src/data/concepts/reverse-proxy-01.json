@@ -77,9 +77,9 @@
     "test_code": "def check(ans): return \"back\" in ans.lower()\nassert check(\"backend\")\nprint(\"PASS\")"
   },
   "related": [
-    "nginx-config-01",
-    "load-balancer-internals-01",
-    "ssl-termination-01"
+    "nginx-config",
+    "load-balancer-internals",
+    "ssl-termination"
   ],
   "tags": [
     "proxy",

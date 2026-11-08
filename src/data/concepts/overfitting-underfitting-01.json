@@ -65,10 +65,10 @@
     "test_code": "# Simulated: val loss decreases then increases (overfitting)\ndef make_val_fn(best_epoch):\n    def val_fn(epoch):\n        if epoch <= best_epoch: return 1.0 - 0.05*epoch\n        return 1.0 - 0.05*best_epoch + 0.02*(epoch - best_epoch)\n    return val_fn\n\nstop = early_stopping_train(\n    train_fn=lambda e: max(0, 1.0 - 0.1*e),\n    val_fn=make_val_fn(10),\n    patience=5\n)\nassert 10 < stop <= 16, f'Expected stop near epoch 15, got {stop}'\n\n# If val always improves, train all epochs\nstop2 = early_stopping_train(\n    train_fn=lambda e: 1.0-e*0.01,\n    val_fn=lambda e: 1.0-e*0.005,\n    max_epochs=50, patience=5\n)\nassert stop2 == 49\nprint('PASS')"
   },
   "related": [
-    "bias-variance-tradeoff-01",
-    "cross-validation-01",
-    "l1-l2-regularization-01",
-    "learning-rate-scheduling-01"
+    "bias-variance-tradeoff",
+    "cross-validation",
+    "l1-l2-regularization",
+    "learning-rate-scheduling"
   ],
   "tags": [
     "overfitting",

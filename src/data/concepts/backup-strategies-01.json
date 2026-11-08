@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return \"increm\" in ans.lower()\nassert check(\"Incremental\")\nprint(\"PASS\")"
   },
-  "related": ["disaster-recovery-01", "sql-joins-01", "database-scaling-patterns-01"],
+  "related": ["disaster-recovery", "sql-joins", "database-scaling-patterns"],
   "tags": ["backup", "data-safety", "reliability", "storage", "software-engineering"]
 }

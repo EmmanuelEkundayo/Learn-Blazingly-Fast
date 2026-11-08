@@ -38,9 +38,9 @@
     "test_code": "def check(ans): return ans.lower() == \"align\"\nassert check(\"align\")\nprint(\"PASS\")"
   },
   "related": [
-    "css-grid-01",
-    "responsive-design-01",
-    "stacking-context-01"
+    "css-grid",
+    "responsive-design",
+    "stacking-context"
   ],
   "tags": [
     "css",

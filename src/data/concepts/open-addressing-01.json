@@ -39,6 +39,6 @@
     ],
     "test_code": "t = LinearProbingTable(8)\nt.put('x', 1); t.put('y', 2); t.put('z', 3)\nassert t.get('x') == 1\nassert t.get('y') == 2\nt.delete('y')\ntry: t.get('y'); assert False\nexcept KeyError: pass\n# Probe chain must not break after tombstone\nt.put('a', 4)\nassert t.get('x') == 1\nassert t.get('z') == 3\nassert t.get('a') == 4\nprint('PASS')"
   },
-  "related": ["hash-table-internals-01", "chaining-01", "bloom-filter-01", "consistent-hashing-01"],
+  "related": ["hash-table-internals", "chaining", "bloom-filter", "consistent-hashing"],
   "tags": ["open-addressing", "linear-probing", "tombstone", "hash-table", "collision-resolution"]
 }

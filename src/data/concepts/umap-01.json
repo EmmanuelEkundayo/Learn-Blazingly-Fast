@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\ndists = [0.5, 0.8, 1.2, 2.0]  # sorted distances\nrho   = 0.5  # nearest neighbour distance\nsigma = 0.5\n\nmemberships = umap_membership(dists, rho, sigma)\n\n# Nearest neighbour: membership = 1\nassert abs(memberships[0] - 1.0) < 1e-9\n# Membership decreases with distance\nassert memberships[0] >= memberships[1] >= memberships[2] >= memberships[3]\n# All values in [0, 1]\nassert all(0 <= m <= 1 for m in memberships)\n# No negative values (clamp)\ndists2 = [0.1, 0.5]\nmemb2 = umap_membership(dists2, rho=0.5, sigma=0.3)\nassert memb2[0] == 0.0  # d < rho -> clamped to 0\nprint('PASS')"
   },
-  "related": ["curse-of-dimensionality-01", "vector-embeddings-faiss-01", "dbscan-01", "word2vec-cbow-01"],
+  "related": ["curse-of-dimensionality", "vector-embeddings-faiss", "dbscan", "word2vec-cbow"],
   "tags": ["UMAP", "dimensionality-reduction", "manifold-learning", "fuzzy-simplicial-set", "kNN-graph", "t-SNE", "visualisation"]
 }

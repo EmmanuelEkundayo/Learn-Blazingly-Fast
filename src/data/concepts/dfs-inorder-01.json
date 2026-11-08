@@ -41,6 +41,6 @@
     ],
     "test_code": "class TreeNode:\n    def __init__(self,v,l=None,r=None): self.val=v;self.left=l;self.right=r\n# BST: in-order should give sorted output\nroot=TreeNode(4,TreeNode(2,TreeNode(1),TreeNode(3)),TreeNode(6,TreeNode(5),TreeNode(7)))\nassert inorder(root) == [1,2,3,4,5,6,7], 'BST in-order = sorted'\nassert inorder(TreeNode(1)) == [1], 'Single'\nassert inorder(None) == [], 'Empty'\nroot2=TreeNode(1,None,TreeNode(2,None,TreeNode(3)))\nassert inorder(root2) == [1,2,3], 'Right-skewed'\nprint('PASS')"
   },
-  "related": ["dfs-preorder-01", "dfs-postorder-01", "bst-operations-01", "morris-traversal-01"],
+  "related": ["dfs-preorder", "dfs-postorder", "bst-operations", "morris-traversal"],
   "tags": ["DFS", "in-order", "BST", "traversal", "sorted", "tree"]
 }

@@ -40,6 +40,6 @@
     ],
     "test_code": "g = {\n    0:[(1,2),(3,6)],\n    1:[(0,2),(2,3),(3,8),(4,5)],\n    2:[(1,3),(4,7)],\n    3:[(0,6),(1,8),(4,9)],\n    4:[(1,5),(2,7),(3,9)]\n}\nassert prims(g, 0) == 16  # edges: (0,1,2),(1,2,3),(1,4,5),(0,3,6) = 16\n\n# Single node\nassert prims({0:[]}, 0) == 0\nprint('PASS')"
   },
-  "related": ["kruskals-01", "dijkstra-01", "union-find-01", "dfs-graph-01"],
+  "related": ["kruskals", "dijkstra", "union-find", "dfs-graph"],
   "tags": ["prims", "MST", "minimum-spanning-tree", "greedy", "heap"]
 }

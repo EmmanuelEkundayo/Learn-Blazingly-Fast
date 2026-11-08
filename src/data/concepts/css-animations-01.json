@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"keyframes\"\nassert check(\"keyframes\")\nprint(\"PASS\")"
   },
   "related": [
-    "render-pipeline-01",
-    "reflow-vs-repaint-01",
-    "request-animation-frame-01"
+    "render-pipeline",
+    "reflow-vs-repaint",
+    "request-animation-frame"
   ],
   "tags": [
     "css",

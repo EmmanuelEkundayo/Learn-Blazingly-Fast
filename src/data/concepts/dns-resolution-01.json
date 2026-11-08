@@ -90,9 +90,9 @@
     "test_code": "steps = dns_lookup_flow()\nassert \"Recursive\" in steps[2]\nassert \"Root\" in steps[3]\nassert \"TLD\" in steps[4]\nassert \"Authoritative\" in steps[5]\nprint(\"PASS\")"
   },
   "related": [
-    "cdn-basics-01",
-    "http-versions-01",
-    "tcp-vs-udp-01"
+    "cdn-basics",
+    "http-versions",
+    "tcp-vs-udp"
   ],
   "tags": [
     "dns",

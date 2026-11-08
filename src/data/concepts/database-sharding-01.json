@@ -94,9 +94,9 @@
     "test_code": "assert get_shard_id(10, 3) == 1, \"10 % 3 = 1\"\nassert get_shard_id(15, 3) == 0, \"15 % 3 = 0\"\nprint(\"PASS\")"
   },
   "related": [
-    "database-replication-01",
-    "cap-theorem-01",
-    "database-indexing-01"
+    "database-replication",
+    "cap-theorem",
+    "database-indexing"
   ],
   "tags": [
     "database",

@@ -41,6 +41,6 @@
     ],
     "test_code": "arr = [3, 1, 4, 1, 5, 9, 2, 6]\npre = build_prefix(arr)\nassert len(pre) == len(arr) + 1,          'Prefix array must have length n+1'\nassert pre[0] == 0,                        'Sentinel: prefix[0] must be 0'\nassert range_sum(pre, 0, 0) == 3,          'Single element: arr[0]=3'\nassert range_sum(pre, 0, 7) == sum(arr),   'Full range must equal sum(arr)'\nassert range_sum(pre, 2, 5) == 4+1+5+9,   'arr[2..5] = 4+1+5+9 = 19'\nassert range_sum(pre, 4, 4) == 5,          'arr[4..4] = 5'\nprint('PASS')"
   },
-  "related": ["sliding-window-01", "kadanes-algorithm-01", "dp-knapsack-01"],
+  "related": ["sliding-window", "kadanes-algorithm", "dynamic-programming-knapsack"],
   "tags": ["prefix-sum", "arrays", "range-query", "O(1)-query", "cumulative"]
 }

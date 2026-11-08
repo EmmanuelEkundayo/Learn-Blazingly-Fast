@@ -40,6 +40,6 @@
     ],
     "test_code": "assert sliding_window_max([1,3,-1,-3,5,3,6,7], 3) == [3,3,5,5,6,7]\nassert sliding_window_max([1], 1)                   == [1]\nassert sliding_window_max([1,2,3,4,5], 3)           == [3,4,5]\nassert sliding_window_max([5,4,3,2,1], 3)           == [5,4,3]\nassert sliding_window_max([1,3,1,2,0,5], 3)         == [3,3,2,5]\nprint('PASS')"
   },
-  "related": ["monotonic-stack-01", "sliding-window-01", "deque-01"],
+  "related": ["monotonic-stack", "sliding-window", "deque"],
   "tags": ["monotonic-deque", "sliding-window", "max", "deque", "O(n)"]
 }

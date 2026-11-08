@@ -77,9 +77,9 @@
     "test_code": "def check(ans): return \"decoup\" in ans.lower()\nassert check(\"decoupling\")\nprint(\"PASS\")"
   },
   "related": [
-    "singleton-pattern-01",
-    "solid-principles-01",
-    "adapter-pattern-01"
+    "singleton-pattern",
+    "solid-principles",
+    "adapter-pattern"
   ],
   "tags": [
     "design-patterns",

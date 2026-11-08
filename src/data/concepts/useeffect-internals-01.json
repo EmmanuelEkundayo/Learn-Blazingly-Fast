@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"clean\" in ans.lower()\nassert check(\"cleanup\")\nprint(\"PASS\")"
   },
   "related": [
-    "usestate-internals-01",
-    "component-lifecycle-01",
-    "usememo-usecallback-01"
+    "usestate-internals",
+    "component-lifecycle",
+    "usememo-usecallback"
   ],
   "tags": [
     "react",

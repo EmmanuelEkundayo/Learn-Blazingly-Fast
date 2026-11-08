@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"webp\"\nassert check(\"WebP\")\nprint(\"PASS\")"
   },
   "related": [
-    "lazy-loading-frontend-01",
-    "core-web-vitals-01",
-    "browser-caching-01"
+    "lazy-loading-frontend",
+    "core-web-vitals",
+    "browser-caching"
   ],
   "tags": [
     "performance",

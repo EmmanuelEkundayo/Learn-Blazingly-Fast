@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { Link } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { searchProjects } from '../utils/search.js'
+import { useProjectStore } from '../store/projectStore.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getPageMeta } from '../utils/seo'
 
@@ -36,12 +37,13 @@ const CAT_ACCENTS = {
 export default function Projects() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
+  const projects = useProjectStore(s => s.projects)
 
   const filtered = useMemo(() => {
     const searchResults = searchProjects(query)
     if (category === 'All') return searchResults
     return searchResults.filter(p => p.category === category)
-  }, [category, query])
+  }, [category, query, projects]) // projects: the catalog may arrive after mount
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">

@@ -40,6 +40,6 @@
     ],
     "test_code": "assert lcs('ABCBDAB', 'BDCAB') == 4   # 'BCAB' or 'BDAB'\nassert lcs('AGGTAB',  'GXTXAYB') == 4  # 'GTAB'\nassert lcs('',  'ABC') == 0\nassert lcs('ABC', '') == 0\nassert lcs('ABC', 'ABC') == 3\nassert lcs('A', 'B') == 0\nprint('PASS')"
   },
-  "related": ["edit-distance-01", "longest-increasing-subsequence-01", "memoization-vs-tabulation-01", "palindrome-dp-01"],
+  "related": ["edit-distance", "longest-increasing-subsequence", "memoization-vs-tabulation", "palindrome-dp"],
   "tags": ["LCS", "longest-common-subsequence", "dynamic-programming", "string-dp", "subsequence"]
 }

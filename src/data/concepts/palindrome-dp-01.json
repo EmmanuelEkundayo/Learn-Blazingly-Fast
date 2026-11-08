@@ -39,6 +39,6 @@
     ],
     "test_code": "result = longest_palindrome('babad')\nassert result in ('bab', 'aba'), f'Got {result}'\nassert longest_palindrome('cbbd') == 'bb'\nassert longest_palindrome('a') == 'a'\nassert longest_palindrome('ac') in ('a','c')\nassert longest_palindrome('racecar') == 'racecar'\nprint('PASS')"
   },
-  "related": ["longest-common-subsequence-01", "edit-distance-01", "manachers-01", "interval-dp-01"],
+  "related": ["longest-common-subsequence", "edit-distance", "manachers", "interval-dp"],
   "tags": ["palindrome", "dynamic-programming", "longest-palindromic-substring", "string-dp", "O(n^2)"]
 }

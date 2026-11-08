@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"stale\" in ans.lower() and \"revalidate\" in ans.lower()\nassert check(\"Stale while Revalidate\")\nprint(\"PASS\")"
   },
   "related": [
-    "service-workers-01",
-    "browser-caching-01",
-    "pwa-basics-01"
+    "service-workers",
+    "browser-caching",
+    "pwa-basics"
   ],
   "tags": [
     "caching",

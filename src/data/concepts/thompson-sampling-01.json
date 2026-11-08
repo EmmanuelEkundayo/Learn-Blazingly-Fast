@@ -39,6 +39,6 @@
     ],
     "test_code": "import random\nrandom.seed(99)\n\n# Arm 1 has p=0.8, others p=0.2\nprobs = [0.2, 0.8, 0.2]\nbandit = ThompsonBandit(k=3)\n\nfor _ in range(600):\n    arm = bandit.select()\n    reward = 1 if random.random() < probs[arm] else 0\n    bandit.update(arm, reward)\n\n# Best arm (1) should have most successes\nassert bandit.alpha[1] > bandit.alpha[0]\nassert bandit.alpha[1] > bandit.alpha[2]\n# Posterior mean for arm 1 should be close to 0.8\nmean1 = bandit.alpha[1] / (bandit.alpha[1] + bandit.beta[1])\nassert mean1 > 0.65, f'Posterior mean for best arm: {mean1:.3f}'\nprint('PASS')"
   },
-  "related": ["multi-armed-bandit-01", "monte-carlo-tree-search-01", "markov-decision-process-01", "gmm-em-01"],
+  "related": ["multi-armed-bandit", "monte-carlo-tree-search", "markov-decision-process", "gmm-em"],
   "tags": ["thompson-sampling", "Bayesian-bandit", "Beta-distribution", "posterior", "exploration-exploitation", "A/B-testing"]
 }

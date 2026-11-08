@@ -39,6 +39,6 @@
     ],
     "test_code": "h1 = FibHeap()\nh1.insert(5); h1.insert(3); h1.insert(8)\nassert h1.find_min() == 3\n\nh2 = FibHeap()\nh2.insert(1); h2.insert(7)\nassert h2.find_min() == 1\n\nmerged = h1.merge(h2)\nassert merged.find_min() == 1\nassert merged.n == 5\nprint('PASS')"
   },
-  "related": ["max-min-heap-01", "heap-operations-01", "dijkstra-01", "prims-01"],
+  "related": ["max-min-heap", "heap-operations", "dijkstra", "prims"],
   "tags": ["fibonacci-heap", "amortised", "decrease-key", "O(1)-insert", "lazy-heap"]
 }

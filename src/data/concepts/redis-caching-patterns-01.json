@@ -40,6 +40,6 @@
     ],
     "test_code": "def check(h, s): return h.lower() == \"hit\" and s.lower() == \"set\"\nassert check(\"Hit\", \"set\")\nprint(\"PASS\")"
   },
-  "related": ["redis-data-structures-01", "database-indexing-01", "cdn-basics-01"],
+  "related": ["redis-data-structures", "database-indexing", "cdn-basics"],
   "tags": ["redis", "caching", "patterns", "performance", "scalability", "backend"]
 }

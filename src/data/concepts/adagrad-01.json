@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\nparams = [3.0]; G = [0.0]\nfor _ in range(500):\n    g = [2.0 * params[0]]\n    params, G = adagrad_step(params, g, G, lr=0.5)\nassert abs(params[0]) < 0.2, f'Should converge: {params[0]:.4f}'\nassert G[0] > 0  # G monotonically grows\nprint('PASS')"
   },
-  "related": ["rmsprop-01", "adam-optimizer-01", "stochastic-gradient-descent-01", "learning-rate-scheduling-01"],
+  "related": ["rmsprop", "adam-optimizer", "stochastic-gradient-descent", "learning-rate-scheduling"],
   "tags": ["Adagrad", "adaptive-learning-rate", "sparse-gradients", "optimizer", "monotonic-decay", "deep-learning"]
 }

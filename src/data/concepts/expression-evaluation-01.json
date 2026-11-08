@@ -42,6 +42,6 @@
     ],
     "test_code": "assert evaluate('3+2*2')       == 7\nassert evaluate(' 3/2 ')       == 1\nassert evaluate(' 3+5 / 2 ')   == 5\nassert evaluate('10-3-2')      == 5\nassert evaluate('2*3+4*5')     == 26\nassert evaluate('100*2+12')    == 212\nprint('PASS')"
   },
-  "related": ["monotonic-stack-01", "min-stack-01", "deque-01"],
+  "related": ["monotonic-stack", "min-stack", "deque"],
   "tags": ["expression-evaluation", "shunting-yard", "stack", "operator-precedence", "parsing"]
 }

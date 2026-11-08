@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"babel\"\nassert check(\"Babel\")\nprint(\"PASS\")"
   },
   "related": [
-    "source-maps-01",
-    "bundlers-internals-01",
-    "tree-shaking-01"
+    "source-maps",
+    "bundlers-internals",
+    "tree-shaking"
   ],
   "tags": [
     "javascript",

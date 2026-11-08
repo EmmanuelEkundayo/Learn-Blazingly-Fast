@@ -45,7 +45,7 @@ export default function Home() {
 
   // "Start Here" — one beginner per domain (priority order), fill to 4
   const startHereConcepts = useMemo(() => {
-    const DOMAINS = ['DSA', 'ML', 'AI', 'Frontend', 'Backend', 'Software Engineering']
+    const DOMAINS = ['DSA', 'ML', 'AI', 'Frontend', 'Backend', 'Software Engineering', 'Business Logic']
     const picked  = new Set()
     const result  = []
     // Prefer one representative per domain
@@ -710,6 +710,7 @@ function DailyConceptCard({ concepts, viewedSlugs, progress }) {
     Frontend: 'border-frontend-500',
     Backend: 'border-backend-500',
     'Software Engineering': 'border-se-500',
+    'Business Logic': 'border-blue-500',
   }
 
   const handleSkip = () => {

@@ -39,6 +39,6 @@
     ],
     "test_code": "import math, random\nrandom.seed(42)\n\n# Xavier: values in [-limit, limit]\nW_x = xavier_uniform(128, 64)\nlimit = math.sqrt(6.0 / (128 + 64))\nassert all(-limit <= W_x[i][j] <= limit for i in range(128) for j in range(64))\n\n# He: check std approx sqrt(2/fan_in)\nW_h = he_normal(128, 64)\nvals = [W_h[i][j] for i in range(128) for j in range(64)]\nmean = sum(vals)/len(vals)\nvar  = sum((v-mean)**2 for v in vals)/len(vals)\nexpected_std = math.sqrt(2.0/128)\nassert abs(math.sqrt(var) - expected_std) < 0.02, f'std mismatch: {math.sqrt(var):.4f} vs {expected_std:.4f}'\nassert len(W_h) == 128 and len(W_h[0]) == 64\nprint('PASS')"
   },
-  "related": ["mlp-01", "batch-normalization-01", "vanishing-exploding-gradients-01", "activation-functions-01"],
+  "related": ["mlp", "batch-normalization", "vanishing-exploding-gradients", "activation-functions"],
   "tags": ["weight-initialization", "Xavier", "He-init", "Glorot", "symmetry-breaking", "deep-learning"]
 }

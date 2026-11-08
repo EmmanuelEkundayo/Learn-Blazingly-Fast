@@ -86,9 +86,9 @@
     "test_code": "def check(ans): return ans.lower() == \"exchange\"\nassert check(\"Exchange\")\nprint(\"PASS\")"
   },
   "related": [
-    "message-queue-concepts-01",
-    "pubsub-pattern-01",
-    "dead-letter-queues-01"
+    "message-queue-concepts",
+    "pubsub-pattern",
+    "dead-letter-queues"
   ],
   "tags": [
     "rabbitmq",

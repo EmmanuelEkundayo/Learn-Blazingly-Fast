@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.upper() == \"JIT\"\nassert check(\"JIT\")\nprint(\"PASS\")"
   },
-  "related": ["css-in-js-tradeoffs-01", "bundlers-internals-01", "tree-shaking-01"],
+  "related": ["css-in-js-tradeoffs", "bundlers-internals", "tree-shaking"],
   "tags": ["css", "tailwind", "utility-first", "jit", "purging", "frontend"]
 }

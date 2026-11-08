@@ -39,6 +39,6 @@
     ],
     "test_code": "# dp[i] = min over j<i of (dp[j] + (i-j)^2)  (convex cost => monotone opt)\ndef cost(j, i): return (i - j) ** 2\nresult = dc_dp(5, cost)\n# Brute force for verification\nINF = float('inf')\ndp_bf = [INF] * 6; dp_bf[0] = 0\nfor i in range(1, 6):\n    for j in range(i):\n        dp_bf[i] = min(dp_bf[i], dp_bf[j] + cost(j, i))\nassert result == dp_bf[5], f'Got {result}, expected {dp_bf[5]}'\nprint('PASS')"
   },
-  "related": ["matrix-chain-multiplication-01", "interval-dp-01", "convex-hull-trick-01", "memoization-vs-tabulation-01"],
+  "related": ["matrix-chain-multiplication", "interval-dp", "convex-hull-trick", "memoization-vs-tabulation"],
   "tags": ["divide-conquer-dp", "DP-optimisation", "monotone-opt", "O(n-log-n)", "advanced-dp"]
 }

@@ -41,6 +41,6 @@
     ],
     "test_code": "assert longest_palindrome('babad')   == 3, '\"bab\" or \"aba\" length 3'\nassert longest_palindrome('cbbd')    == 2, '\"bb\" length 2'\nassert longest_palindrome('a')       == 1, 'Single char'\nassert longest_palindrome('racecar') == 7, 'Whole string is palindrome'\nassert longest_palindrome('abcba')   == 5, 'Whole string'\nassert longest_palindrome('aacecaaa') == 7, '\"aacecaa\" length 7'\nprint('PASS')"
   },
-  "related": ["z-algorithm-01", "string-hashing-01", "kmp-01"],
+  "related": ["z-algorithm", "string-hashing", "kmp"],
   "tags": ["manachers", "palindrome", "string", "O(n)", "center-expansion"]
 }

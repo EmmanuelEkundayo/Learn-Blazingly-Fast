@@ -64,9 +64,9 @@
     "test_code": "assert actions[\"GetAccountBalance\"] == \"Query\"\nassert actions[\"TransferMoney\"] == \"Command\"\nprint(\"PASS\")"
   },
   "related": [
-    "event-sourcing-01",
-    "saga-pattern-01",
-    "eventual-consistency-01"
+    "event-sourcing",
+    "saga-pattern",
+    "eventual-consistency"
   ],
   "tags": [
     "cqrs",

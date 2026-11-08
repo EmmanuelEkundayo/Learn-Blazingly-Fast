@@ -40,6 +40,6 @@
     ],
     "test_code": "import math\n# Step decay\nassert step_decay(0.1, 0) == 0.1\nassert step_decay(0.1, 10) == 0.05\nassert step_decay(0.1, 20) == 0.025\n\n# Cosine annealing\nassert math.isclose(cosine_annealing(0.1, 0, 100), 0.1, rel_tol=1e-6)\nassert math.isclose(cosine_annealing(0.1, 100, 100), 0.0, abs_tol=1e-9)\nassert cosine_annealing(0.1, 50, 100) < 0.1  # decreasing\n\n# Warmup + decay\nassert warmup_then_decay(0.1, 0, 10, 100) == 0.0\nassert math.isclose(warmup_then_decay(0.1, 10, 10, 100), 0.1)\nassert warmup_then_decay(0.1, 100, 10, 100) == 0.0\nprint('PASS')"
   },
-  "related": ["stochastic-gradient-descent-01", "gradient-descent-01", "mini-batch-gradient-descent-01", "overfitting-underfitting-01"],
+  "related": ["stochastic-gradient-descent", "gradient-descent", "mini-batch-gradient-descent", "overfitting-underfitting"],
   "tags": ["learning-rate", "lr-schedule", "cosine-annealing", "warmup", "step-decay", "optimisation"]
 }

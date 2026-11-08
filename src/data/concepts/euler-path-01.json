@@ -39,6 +39,6 @@
     ],
     "test_code": "# 0->1->2->3->0 (circuit)\nedges1 = [(0,1),(1,2),(2,3),(3,0)]\np1 = eulerian_path(4, edges1)\nassert p1[0] == p1[-1], 'Circuit: start==end'\nassert len(p1) == 5  # 4 edges + 1\nused = set(zip(p1, p1[1:]))\nassert used == {(0,1),(1,2),(2,3),(3,0)}\n\n# 0->1->2 (path, not circuit)\nedges2 = [(0,1),(1,2)]\np2 = eulerian_path(3, edges2)\nassert p2 == [0,1,2]\nprint('PASS')"
   },
-  "related": ["dfs-graph-01", "euler-tour-01", "bridges-articulation-points-01", "network-flow-ford-fulkerson-01"],
+  "related": ["dfs-graph", "euler-tour", "bridges-articulation-points", "network-flow-ford-fulkerson"],
   "tags": ["eulerian-path", "eulerian-circuit", "hierholzer", "graph", "edge-traversal"]
 }

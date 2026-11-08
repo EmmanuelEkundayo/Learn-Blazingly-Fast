@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"usequery\"\nassert check(\"useQuery\")\nprint(\"PASS\")"
   },
-  "related": ["context-api-01", "zustand-redux-patterns-01", "useeffect-internals-01"],
+  "related": ["context-api", "zustand-redux-patterns", "useeffect-internals"],
   "tags": ["react-query", "data-fetching", "caching", "async", "swr", "frontend"]
 }

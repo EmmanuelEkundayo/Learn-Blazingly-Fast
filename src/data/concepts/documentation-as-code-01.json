@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return \"markdown\" in ans.lower()\nassert check(\"Markdown\")\nprint(\"PASS\")"
   },
   "related": [
-    "cicd-pipelines-01",
-    "github-actions-01",
-    "branch-strategies-01"
+    "cicd-pipelines",
+    "github-actions",
+    "branch-strategies"
   ],
   "tags": [
     "documentation",

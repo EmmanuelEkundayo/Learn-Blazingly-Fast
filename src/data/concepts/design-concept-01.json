@@ -44,6 +44,6 @@
     ],
     "test_code": "qs = [{\"asked\": True, \"key\": \"refund\", \"expected\": True}]\nassert has_shared_design_concept({\"refund\": True}, qs) is True\nassert has_shared_design_concept({\"refund\": False}, qs) is False\nqs2 = [{\"asked\": False, \"key\": \"refund\", \"expected\": False}]\nassert has_shared_design_concept({}, qs2) is True\nprint('PASS')"
   },
-  "related": ["grilling", "prototyping", "spec", "handoff-artifact", "human-in-the-loop", "agent"],
+  "related": ["spec", "handoff-artifact", "human-in-the-loop", "agent"],
   "tags": ["design-concept", "shared-understanding", "spec", "alignment", "assumptions"]
 }

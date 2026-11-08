@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"staging\"\nassert check(\"Staging\")\nprint(\"PASS\")"
   },
   "related": [
-    "cicd-pipelines-01",
-    "infrastructure-as-code-01",
-    "docker-internals-01"
+    "cicd-pipelines",
+    "infrastructure-as-code",
+    "docker-internals"
   ],
   "tags": [
     "devops",

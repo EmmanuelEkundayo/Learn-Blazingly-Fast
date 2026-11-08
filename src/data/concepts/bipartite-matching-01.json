@@ -39,6 +39,6 @@
     ],
     "test_code": "# Workers 0,1,2 -> Jobs 0,1,2\nadj = [[0,1],[1,2],[0,2]]\nassert bipartite_matching(3, 3, adj) == 3  # perfect matching\n\n# Only 2 matches possible\nadj2 = [[0],[0],[0,1]]\nassert bipartite_matching(3, 2, adj2) == 2\n\n# No matching\nadj3 = [[],[]]\nassert bipartite_matching(2, 2, adj3) == 0\nprint('PASS')"
   },
-  "related": ["network-flow-ford-fulkerson-01", "bipartite-check-01", "union-find-01", "dijkstra-01"],
+  "related": ["network-flow-ford-fulkerson", "bipartite-check", "union-find", "dijkstra"],
   "tags": ["bipartite-matching", "augmenting-path", "Hopcroft-Karp", "matching", "graph"]
 }

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"match\" in ans.lower() and \"snap\" in ans.lower()\nassert check(\"MatchSnapshot\")\nprint(\"PASS\")"
   },
   "related": [
-    "visual-regression-testing-01",
-    "unit-vs-integration-e2e-01",
-    "react-testing-library-01"
+    "visual-regression-testing",
+    "unit-vs-integration-e2e",
+    "react-testing-library"
   ],
   "tags": [
     "testing",

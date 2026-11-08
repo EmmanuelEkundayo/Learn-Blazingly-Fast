@@ -39,6 +39,6 @@
     ],
     "test_code": "assert coin_change([1,5,10,25], 36) == 3   # 25+10+1\nassert coin_change([1,5,11], 15) == 3       # 11+1+1+1+1? No: 5+5+5=3 ✓\nassert coin_change([2], 3) == -1            # impossible\nassert coin_change([1], 0) == 0\nassert coin_change([1,2,5], 11) == 3        # 5+5+1\nprint('PASS')"
   },
-  "related": ["knapsack-unbounded-01", "subset-sum-01", "dp-knapsack-01", "memoization-vs-tabulation-01"],
+  "related": ["knapsack-unbounded", "subset-sum", "dynamic-programming-knapsack", "memoization-vs-tabulation"],
   "tags": ["coin-change", "dynamic-programming", "unbounded-knapsack", "minimum-coins", "1D-DP"]
 }

@@ -39,6 +39,6 @@
     ],
     "test_code": "# Simple 3-step episode\nrewards = [1.0, 0.0, 2.0]\nG = compute_returns(rewards, gamma=0.9)\n\n# G[2] = 2.0\nassert abs(G[2] - 2.0) < 1e-9\n# G[1] = 0 + 0.9*2 = 1.8\nassert abs(G[1] - 1.8) < 1e-9\n# G[0] = 1 + 0.9*1.8 = 2.62\nassert abs(G[0] - 2.62) < 1e-9\n\n# gamma=0: returns equal immediate rewards\nG0 = compute_returns(rewards, gamma=0.0)\nassert G0 == rewards\nprint('PASS')"
   },
-  "related": ["actor-critic-01", "ppo-01", "markov-decision-process-01", "deep-q-network-01"],
+  "related": ["actor-critic", "ppo", "markov-decision-process", "deep-q-network"],
   "tags": ["policy-gradient", "REINFORCE", "score-function", "baseline", "variance-reduction", "reinforcement-learning"]
 }

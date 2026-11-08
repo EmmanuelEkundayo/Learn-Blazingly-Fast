@@ -78,9 +78,9 @@
     "test_code": "proto = \"\"\"\nmessage HelloReply { string message = 1; }\nservice Greeter { rpc SayHello (HelloRequest) returns (HelloReply) {} }\n\"\"\"\nassert \"HelloReply\" in proto\nassert \"service Greeter\" in proto\nprint(\"PASS\")"
   },
   "related": [
-    "rest-principles-01",
-    "graphql-basics-01",
-    "http-versions-01"
+    "rest-principles",
+    "graphql-basics",
+    "http-versions"
   ],
   "tags": [
     "grpc",

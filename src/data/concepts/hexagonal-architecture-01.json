@@ -100,9 +100,9 @@
     "test_code": "assert \"port\" in solution.lower()\nassert \"adapter\" in solution.lower()\nprint(\"PASS\")"
   },
   "related": [
-    "clean-architecture-01",
-    "adapter-pattern-01",
-    "domain-driven-design-01"
+    "clean-architecture",
+    "adapter-pattern",
+    "domain-driven-design"
   ],
   "tags": [
     "architecture",

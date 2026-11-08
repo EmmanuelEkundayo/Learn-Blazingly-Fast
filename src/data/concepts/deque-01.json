@@ -41,6 +41,6 @@
     ],
     "test_code": "d = Deque()\nassert d.is_empty() == True\nd.append(1); d.append(2); d.append(3)\nassert len(d) == 3\nassert d.popleft() == 1\nassert d.pop()     == 3\nassert len(d) == 1\nd.appendleft(0)\nassert d.popleft() == 0\nassert d.popleft() == 2\nassert d.is_empty() == True\n# Wrap-around test\nfor i in range(6): d.append(i)\nfor i in range(6): assert d.popleft() == i, f'Expected {i}'\nprint('PASS')"
   },
-  "related": ["monotonic-queue-01", "min-stack-01", "sliding-window-max-01"],
+  "related": ["monotonic-queue", "min-stack", "sliding-window-max"],
   "tags": ["deque", "double-ended-queue", "circular-buffer", "O(1)", "stack", "queue"]
 }

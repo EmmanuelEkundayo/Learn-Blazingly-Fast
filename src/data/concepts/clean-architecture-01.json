@@ -89,9 +89,9 @@
     "test_code": "def check(ans): return ans.lower() == \"inward\"\nassert check(\"inward\")\nprint(\"PASS\")"
   },
   "related": [
-    "solid-principles-01",
-    "hexagonal-architecture-01",
-    "domain-driven-design-01"
+    "solid-principles",
+    "hexagonal-architecture",
+    "domain-driven-design"
   ],
   "tags": [
     "architecture",

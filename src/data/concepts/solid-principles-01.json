@@ -94,9 +94,9 @@
     "test_code": "def check(ans): return ans.lower() == \"single\"\nassert check(\"Single\")\nprint(\"PASS\")"
   },
   "related": [
-    "dry-kiss-yagni-01",
-    "dependency-inversion-01",
-    "clean-architecture-01"
+    "dry-kiss-yagni",
+    "dependency-inversion",
+    "clean-architecture"
   ],
   "tags": [
     "design-principles",

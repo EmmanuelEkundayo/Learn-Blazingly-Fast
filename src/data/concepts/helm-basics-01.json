@@ -87,9 +87,9 @@
     "test_code": "def check(ans): return ans.lower() == \"values\"\nassert check(\"values\")\nprint(\"PASS\")"
   },
   "related": [
-    "kubernetes-basics-01",
-    "kubernetes-services-deployments-01",
-    "cicd-pipelines-01"
+    "kubernetes-basics",
+    "kubernetes-services-deployments",
+    "cicd-pipelines"
   ],
   "tags": [
     "helm",

@@ -40,6 +40,6 @@
     ],
     "test_code": "fibs = [0,1,1,2,3,5,8,13,21,34,55]\nfor i, expected in enumerate(fibs):\n    assert fib_memo(i, {}) == expected, f'fib_memo({i})'\n    assert fib_tab(i)       == expected, f'fib_tab({i})'\nassert fib_memo(30, {}) == fib_tab(30) == 832040\nprint('PASS')"
   },
-  "related": ["dp-knapsack-01", "coin-change-01", "longest-common-subsequence-01", "subset-sum-01"],
+  "related": ["dynamic-programming-knapsack", "coin-change", "longest-common-subsequence", "subset-sum"],
   "tags": ["memoization", "tabulation", "dynamic-programming", "top-down", "bottom-up", "fibonacci"]
 }

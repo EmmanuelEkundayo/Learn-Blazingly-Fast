@@ -89,9 +89,9 @@
     "test_code": "def check(ans): return \"ubiquit\" in ans.lower()\nassert check(\"Ubiquitous\")\nprint(\"PASS\")"
   },
   "related": [
-    "clean-architecture-01",
-    "hexagonal-architecture-01",
-    "microservices-basics-01"
+    "clean-architecture",
+    "hexagonal-architecture",
+    "solid-principles"
   ],
   "tags": [
     "architecture",

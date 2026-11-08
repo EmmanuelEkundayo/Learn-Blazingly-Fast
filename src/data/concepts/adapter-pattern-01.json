@@ -74,9 +74,9 @@
     "test_code": "def check(ans): return \"incomp\" in ans.lower()\nassert check(\"incompatible\")\nprint(\"PASS\")"
   },
   "related": [
-    "facade-pattern-01",
-    "decorator-pattern-01",
-    "proxy-pattern-01"
+    "facade-pattern",
+    "decorator-pattern",
+    "proxy-pattern"
   ],
   "tags": [
     "design-patterns",

@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n# RBF kernel properties\nassert rbf_kernel([0],[0]) == 1.0                         # K(x,x)=1\nassert rbf_kernel([0],[10]) < 1e-10                        # far apart -> ~0\nassert rbf_kernel([1],[2], gamma=0.1) > rbf_kernel([1],[2], gamma=10)  # small gamma = wider\n\n# Simple classification: XOR-like\n# Support vectors and weights from a pre-trained model\nsv = [[-1,-1],[1,1],[-1,1],[1,-1]]\nalphas = [0.5,0.5,0.5,0.5]\ny_sv = [1,1,-1,-1]\nbias = 0.0\nX_test = [[-1,-1],[1,1],[-1,1],[1,-1]]\npreds = kernel_svm_predict(X_test, sv, alphas, y_sv, bias, gamma=1.0)\nassert preds[:2] == [1,1]\nassert preds[2:] == [-1,-1]\nprint('PASS')"
   },
-  "related": ["svm-linear-01", "feature-scaling-01", "knn-01", "logistic-regression-01"],
+  "related": ["svm-linear", "feature-scaling", "knn", "logistic-regression"],
   "tags": ["kernel-SVM", "RBF-kernel", "kernel-trick", "non-linear", "support-vectors", "dual-formulation"]
 }

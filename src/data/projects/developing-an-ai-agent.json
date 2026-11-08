@@ -28,8 +28,8 @@
     }
   ],
   "concepts_used": [
-    "agents",
-    "prompt-engineering",
+    "agent",
+    "system-prompt",
     "few-shot-vs-zero-shot"
   ],
   "tags": [

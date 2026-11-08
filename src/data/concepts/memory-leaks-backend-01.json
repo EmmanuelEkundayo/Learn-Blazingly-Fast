@@ -64,9 +64,9 @@
     "test_code": "def check(ans): return ans.lower() in [\"linearly\", \"continuously\", \"infinitely\"]\nassert check(\"linearly\")\nprint(\"PASS\")"
   },
   "related": [
-    "profiling-benchmarking-01",
-    "event-loop-nodejs-01",
-    "worker-threads-01"
+    "profiling-benchmarking",
+    "event-loop-nodejs",
+    "worker-threads"
   ],
   "tags": [
     "performance",

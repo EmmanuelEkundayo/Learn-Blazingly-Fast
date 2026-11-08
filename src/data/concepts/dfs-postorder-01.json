@@ -41,6 +41,6 @@
     ],
     "test_code": "class TreeNode:\n    def __init__(self,v,l=None,r=None): self.val=v;self.left=l;self.right=r\nroot=TreeNode(1,TreeNode(2,TreeNode(4),TreeNode(5)),TreeNode(3))\nassert postorder(root) == [4,5,2,3,1], 'Standard post-order'\nassert postorder(TreeNode(1)) == [1], 'Single'\nassert postorder(None) == [], 'Empty'\nroot2=TreeNode(1,TreeNode(2,TreeNode(3)))\nassert postorder(root2) == [3,2,1], 'Left-skewed'\nprint('PASS')"
   },
-  "related": ["dfs-preorder-01", "dfs-inorder-01", "tree-dp-01"],
+  "related": ["dfs-preorder", "dfs-inorder", "tree-dp"],
   "tags": ["DFS", "post-order", "tree", "traversal", "bottom-up"]
 }

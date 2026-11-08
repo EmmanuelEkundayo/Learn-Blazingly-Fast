@@ -64,9 +64,9 @@
     "test_code": "def check(ans): return \"effort\" in ans.lower() or \"time\" in ans.lower()\nassert check(\"effort\")\nprint(\"PASS\")"
   },
   "related": [
-    "refactoring-patterns-01",
-    "dry-kiss-yagni-01",
-    "code-coverage-01"
+    "refactoring-patterns",
+    "dry-kiss-yagni",
+    "code-coverage"
   ],
   "tags": [
     "debt",

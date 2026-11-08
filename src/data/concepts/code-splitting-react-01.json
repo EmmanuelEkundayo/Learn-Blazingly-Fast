@@ -41,9 +41,9 @@
     "test_code": "def check(l, i): return l.lower() == \"lazy\" and i.lower() == \"import\"\nassert check(\"lazy\", \"import\")\nprint(\"PASS\")"
   },
   "related": [
-    "suspense-react-01",
-    "bundlers-internals-01",
-    "tree-shaking-01"
+    "suspense-react",
+    "bundlers-internals",
+    "tree-shaking"
   ],
   "tags": [
     "react",

@@ -45,6 +45,6 @@
     ],
     "test_code": "import numpy as np\nnp.random.seed(0)\nseq,dk = 4,8\nQ=np.random.randn(seq,dk); K=np.random.randn(seq,dk); V=np.random.randn(seq,dk)\nout = scaled_dot_product_attention(Q,K,V)\nassert out.shape==(seq,dk), f'Expected ({seq},{dk}), got {out.shape}'\nassert not np.any(np.isnan(out)), 'Output has NaN'\nassert not np.any(np.isinf(out)), 'Output has Inf'\nprint('PASS')"
   },
-  "related": ["backpropagation-01", "transformer-positional-encoding-01", "bert-01"],
+  "related": ["backpropagation", "bert", "attention-mechanism"],
   "tags": ["transformer", "attention", "self-attention", "QKV", "NLP", "deep-learning"]
 }

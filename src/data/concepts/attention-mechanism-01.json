@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n# 2 queries, 3 keys/values, d_k=4, d_v=2\nQ = [[1,0,0,0],[0,1,0,0]]\nK = [[1,0,0,0],[0,1,0,0],[0,0,1,0]]\nV = [[1,0],[0,1],[0,0]]\nout, w = scaled_dot_product_attention(Q, K, V)\nassert len(out) == 2 and len(out[0]) == 2\n# Q[0] matches K[0] best -> w[0][0] highest\nassert w[0][0] > w[0][1] > w[0][2]\n# Q[1] matches K[1] best\nassert w[1][1] > w[1][0]\n# Weights sum to 1\nassert all(abs(sum(row)-1.0) < 1e-9 for row in w)\nprint('PASS')"
   },
-  "related": ["seq2seq-01", "transformer-encoder-01", "transformer-decoder-01", "bert-01"],
+  "related": ["seq2seq", "transformer-encoder", "transformer-decoder", "bert"],
   "tags": ["attention", "scaled-dot-product", "query-key-value", "self-attention", "cross-attention", "transformers"]
 }

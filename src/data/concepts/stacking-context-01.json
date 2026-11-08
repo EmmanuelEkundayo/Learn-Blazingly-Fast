@@ -64,9 +64,9 @@
     "test_code": "assert \"B\" in winner\nprint(\"PASS\")"
   },
   "related": [
-    "css-specificity-cascade-01",
-    "dom-internals-01",
-    "flexbox-algorithm-01"
+    "css-specificity-cascade",
+    "dom-internals",
+    "flexbox-algorithm"
   ],
   "tags": [
     "css",

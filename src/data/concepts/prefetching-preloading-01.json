@@ -64,9 +64,9 @@
     "test_code": "assert \"preload\" in tags[0]\nassert \"prefetch\" in tags[1]\nprint(\"PASS\")"
   },
   "related": [
-    "lazy-loading-frontend-01",
-    "browser-caching-01",
-    "font-optimization-01"
+    "lazy-loading-frontend",
+    "browser-caching",
+    "font-optimization"
   ],
   "tags": [
     "performance",

@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"mock\"\nassert check(\"Mock\")\nprint(\"PASS\")"
   },
   "related": [
-    "tdd-cycle-01",
-    "contract-testing-01",
-    "dependency-inversion-01"
+    "tdd-cycle",
+    "contract-testing",
+    "dependency-inversion"
   ],
   "tags": [
     "testing",

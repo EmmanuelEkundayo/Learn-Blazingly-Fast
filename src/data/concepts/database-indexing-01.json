@@ -40,6 +40,6 @@
     ],
     "test_code": "def check_idx(sql):\n    return \"CREATE INDEX\" in sql.upper() and \"ON users\" in sql.upper()\n\nassert check_idx(\"CREATE INDEX test ON users(email)\")\nprint(\"PASS\")"
   },
-  "related": ["query-optimization-01", "sql-joins-01", "postgresql-internals-01"],
+  "related": ["query-optimization", "sql-joins", "postgresql-internals"],
   "tags": ["database", "index", "b-tree", "performance", "backend"]
 }

@@ -40,6 +40,6 @@
     ],
     "test_code": "arr = [1,3,5,7,9,11]\nst  = SegmentTree(arr)\nassert st.query(0,2)  == 9,   'sum [0,2] = 1+3+5'\nassert st.query(0,5)  == 36,  'sum all'\nassert st.query(3,5)  == 27,  'sum [3,5] = 7+9+11'\nassert st.query(1,1)  == 3,   'single element'\nst.update(1, 10)\nassert st.query(0,2)  == 16,  'after update: 1+10+5'\nassert st.query(0,5)  == 43,  'full sum after update'\nprint('PASS')"
   },
-  "related": ["fenwick-tree-01", "prefix-sum-01", "avl-tree-01"],
+  "related": ["fenwick-tree", "prefix-sum", "avl-tree"],
   "tags": ["segment-tree", "range-query", "range-update", "O(log-n)", "tree"]
 }

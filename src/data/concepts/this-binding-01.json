@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower().startswith(\"explicit\")\nassert check(\"Explicit\")\nprint(\"PASS\")"
   },
   "related": [
-    "prototypal-inheritance-01",
-    "closures-js-01",
-    "async-await-js-01"
+    "prototypal-inheritance",
+    "closures-js",
+    "async-await-js"
   ],
   "tags": [
     "javascript",

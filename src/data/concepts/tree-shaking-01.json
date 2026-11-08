@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.upper() == \"ESM\"\nassert check(\"ESM\")\nprint(\"PASS\")"
   },
   "related": [
-    "esm-vs-cjs-01",
-    "bundlers-internals-01",
-    "memory-management-gc-01"
+    "esm-vs-cjs",
+    "bundlers-internals",
+    "memory-management-gc"
   ],
   "tags": [
     "optimization",

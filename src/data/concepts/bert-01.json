@@ -39,6 +39,6 @@
     ],
     "test_code": "random.seed(42)\nids = [101, 7592, 2003, 1037, 3231, 102]  # [CLS] hello is a test [SEP]\nmasked, labels = mlm_mask(ids, vocab_size=30522, seed=42)\n\n# CLS and SEP should never be masked\nassert masked[0] == 101 and labels[0] == -100\nassert masked[-1] == 102 and labels[-1] == -100\n\n# Masked positions have non -100 labels\nmasked_positions = [i for i in range(len(labels)) if labels[i] != -100]\nassert all(labels[i] == ids[i] for i in masked_positions)\n\n# Masked tokens are MASK_ID, random, or unchanged\nfor i in masked_positions:\n    assert masked[i] in [MASK_ID] + list(range(30522)) or masked[i] == ids[i]\nprint('PASS')"
   },
-  "related": ["transformer-encoder-01", "attention-mechanism-01", "gpt-01", "finetuning-vs-prompting-01"],
+  "related": ["transformer-encoder", "attention-mechanism", "gpt", "finetuning-vs-prompting"],
   "tags": ["BERT", "masked-language-model", "MLM", "NSP", "bidirectional", "pre-training", "fine-tuning"]
 }

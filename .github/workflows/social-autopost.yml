@@ -1,0 +1,153 @@
+# Posts concepts to TikTok / YouTube / Pinterest on a schedule. See docs/social-autopost.md.
+#
+# Security (this repo is public):
+# - Only schedule + manual triggers. Never add pull_request / pull_request_target here: the job runs with
+#   posting credentials, so it must only ever run code that is already on main.
+# - Tokens live only in encrypted Secrets; the autopost-state branch holds just the public post ledger.
+# - Forks never post: the job is skipped unless the repository variable AUTOPOST_ENABLED is 'true'.
+name: Social autopost
+
+on:
+  schedule:
+    - cron: '7,37 * * * *' # every 30 min, off the top of the hour; each platform posts only when its interval is up
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render what is due without posting
+        type: boolean
+        default: false
+      force:
+        description: Post now even if the interval has not passed
+        type: boolean
+        default: false
+      platform:
+        description: Limit to platforms (e.g. tiktok or tiktok,youtube). Empty = all enabled
+        type: string
+        default: ''
+
+permissions:
+  contents: write # push the ledger to the autopost-state branch
+
+concurrency:
+  group: social-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: vars.AUTOPOST_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Non-secret settings (repository Variables); empty values fall back to the defaults in scripts/social/config.js
+      TIKTOK_ENABLED: ${{ vars.TIKTOK_ENABLED }}
+      TIKTOK_INTERVAL_HOURS: ${{ vars.TIKTOK_INTERVAL_HOURS }}
+      TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+      TIKTOK_FORMATS: ${{ vars.TIKTOK_FORMATS }}
+      YOUTUBE_ENABLED: ${{ vars.YOUTUBE_ENABLED }}
+      YOUTUBE_INTERVAL_HOURS: ${{ vars.YOUTUBE_INTERVAL_HOURS }}
+      YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS }}
+      PINTEREST_ENABLED: ${{ vars.PINTEREST_ENABLED }}
+      PINTEREST_INTERVAL_HOURS: ${{ vars.PINTEREST_INTERVAL_HOURS }}
+      PINTEREST_BOARD_ID: ${{ vars.PINTEREST_BOARD_ID }}
+      PINTEREST_API_BASE: ${{ vars.PINTEREST_API_BASE }}
+      SOCIAL_VIDEO_SECONDS: ${{ vars.SOCIAL_VIDEO_SECONDS }}
+      SOCIAL_SITE_URL: ${{ vars.SOCIAL_SITE_URL }}
+      # Ticks are 30 min apart and cron can run late, so count a platform as due 25 min early
+      SOCIAL_GRACE_MINUTES: '25'
+      # Workflow inputs pass through env (not inline ${{ }} in scripts) to avoid shell injection
+      INPUT_DRY_RUN: ${{ inputs.dry_run }}
+      INPUT_FORCE: ${{ inputs.force }}
+      INPUT_PLATFORM: ${{ inputs.platform }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Validate inputs
+        run: |
+          if [ -n "$INPUT_PLATFORM" ] && ! [[ "$INPUT_PLATFORM" =~ ^(tiktok|youtube|pinterest)(,(tiktok|youtube|pinterest))*$ ]]; then
+            echo "::error::platform must be a comma-separated list of tiktok, youtube, pinterest"
+            exit 1
+          fi
+
+      - name: Load ledger from autopost-state
+        run: node scripts/social/cloud.js state-pull
+
+      - name: Check what is due
+        id: due
+        run: |
+          flags=()
+          [ "$INPUT_DRY_RUN" = "true" ] && flags+=(--dry-run)
+          [ "$INPUT_FORCE" = "true" ] && flags+=(--force)
+          [ -n "$INPUT_PLATFORM" ] && flags+=(--platform "$INPUT_PLATFORM")
+          node scripts/social/cloud.js due "${flags[@]}" >> "$GITHUB_OUTPUT"
+
+      # Everything below only runs when something is due, so idle ticks finish in seconds
+
+      - uses: actions/setup-node@v5
+        if: steps.due.outputs.due == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and Chromium
+        if: steps.due.outputs.due == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Restore tokens
+        if: steps.due.outputs.due == 'true'
+        env:
+          SOCIAL_TOKENS: ${{ secrets.SOCIAL_TOKENS }}
+        run: |
+          mkdir -p .social
+          if [ -n "$SOCIAL_TOKENS" ]; then
+            umask 077
+            printf '%s' "$SOCIAL_TOKENS" > .social/tokens.json
+            cp .social/tokens.json .social/tokens.before.json
+            node scripts/social/cloud.js mask
+          elif [ "$INPUT_DRY_RUN" != "true" ]; then
+            echo "::warning::SOCIAL_TOKENS secret is empty; run 'node scripts/social/cloud.js setup' locally"
+          fi
+
+      - name: Render and post
+        if: steps.due.outputs.due == 'true'
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+          PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+        run: |
+          flags=()
+          [ "$INPUT_DRY_RUN" = "true" ] && flags+=(--dry-run)
+          [ "$INPUT_FORCE" = "true" ] && flags+=(--force)
+          [ -n "$INPUT_PLATFORM" ] && flags+=(--platform "$INPUT_PLATFORM")
+          node scripts/social/autopost.js run "${flags[@]}"
+
+      - name: Save rotated tokens
+        if: always() && steps.due.outputs.due == 'true' && hashFiles('.social/tokens.before.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.AUTOPOST_SECRETS_PAT }}
+        run: node scripts/social/cloud.js tokens-save --since .social/tokens.before.json
+
+      - name: Save ledger to autopost-state
+        if: always() && steps.due.outputs.due == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node scripts/social/cloud.js state-push
+
+      - name: Upload renders for debugging
+        if: failure() && steps.due.outputs.due == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autopost-media
+          path: .social/media/
+          retention-days: 3
+          if-no-files-found: ignore

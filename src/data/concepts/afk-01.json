@@ -44,6 +44,6 @@
     ],
     "test_code": "results = [('fast', True), ('migration', False), ('refactor', False)]\nassert flag_afk_for_review(results, lambda p: p) == ['migration', 'refactor']\nassert flag_afk_for_review([('lints', True), ('types', True)], lambda p: p) == []\nprint('PASS')"
   },
-  "related": ["human-in-the-loop", "automated-check", "automated-review", "human-review", "ax", "sandbox", "permission-request"],
+  "related": ["human-in-the-loop", "automated-check", "automated-review", "human-review", "sandbox", "permission-request"],
   "tags": ["afk", "unattended", "automation", "parallelism", "human-review", "sandboxing"]
 }

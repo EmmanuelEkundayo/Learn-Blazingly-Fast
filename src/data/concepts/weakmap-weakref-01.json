@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"weakmap\"\nassert check(\"WeakMap\")\nprint(\"PASS\")"
   },
-  "related": ["memory-management-gc-01", "closures-js-01", "dom-internals-01"],
+  "related": ["memory-management-gc", "closures-js", "dom-internals"],
   "tags": ["memory", "javascript", "weakmap", "gc", "optimization", "frontend"]
 }

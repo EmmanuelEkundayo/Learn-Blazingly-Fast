@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"server\"\nassert check(\"server\")\nprint(\"PASS\")"
   },
-  "related": ["reverse-proxy-01", "load-balancer-internals-01", "ssl-termination-01"],
+  "related": ["reverse-proxy", "load-balancer-internals", "ssl-termination"],
   "tags": ["nginx", "web-server", "proxy", "devops", "performance", "networking", "software-engineering"]
 }

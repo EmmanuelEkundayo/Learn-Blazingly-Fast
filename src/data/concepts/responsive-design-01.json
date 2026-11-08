@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"media\"\nassert check(\"media\")\nprint(\"PASS\")"
   },
   "related": [
-    "container-queries-01",
-    "flexbox-algorithm-01",
-    "css-grid-01"
+    "container-queries",
+    "flexbox-algorithm",
+    "css-grid"
   ],
   "tags": [
     "css",

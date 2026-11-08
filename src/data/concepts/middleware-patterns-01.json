@@ -106,9 +106,9 @@
     "test_code": "def check(n): return n == \"next\"\nassert check(\"next\")\nprint(\"PASS\")"
   },
   "related": [
-    "rest-principles-01",
-    "dependency-injection-01",
-    "jwt-authentication-01"
+    "rest-principles",
+    "dependency-injection",
+    "jwt-authentication"
   ],
   "tags": [
     "middleware",

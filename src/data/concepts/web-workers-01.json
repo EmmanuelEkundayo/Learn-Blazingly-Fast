@@ -38,9 +38,9 @@
     "test_code": "def check(pm, om): return pm == \"postMessage\" and om == \"onmessage\"\nassert check(\"postMessage\", \"onmessage\")\nprint(\"PASS\")"
   },
   "related": [
-    "service-workers-01",
-    "worker-threads-01",
-    "event-loop-browser-01"
+    "service-workers",
+    "worker-threads",
+    "event-loop-browser"
   ],
   "tags": [
     "web-worker",

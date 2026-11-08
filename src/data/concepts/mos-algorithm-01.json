@@ -39,6 +39,6 @@
     ],
     "test_code": "arr = [1,2,1,3,2,1,4,3,2,1]\nqs  = [(0,3),(1,5),(3,8),(0,9)]\nans = mos_distinct(arr, qs)\nassert ans[0] == 3  # [1,2,1,3] -> {1,2,3}\nassert ans[1] == 3  # [2,1,3,2,1] -> {1,2,3}\nassert ans[2] == 4  # [3,2,1,4,3,2] -> {1,2,3,4}\nassert ans[3] == 4  # whole array -> {1,2,3,4}\nprint('PASS')"
   },
-  "related": ["square-root-decomposition-01", "segment-tree-01", "sparse-table-01", "fenwick-tree-01"],
+  "related": ["square-root-decomposition", "segment-tree", "sparse-table", "fenwick-tree"],
   "tags": ["mos-algorithm", "offline-queries", "range-queries", "sqrt-decomp", "distinct-elements"]
 }

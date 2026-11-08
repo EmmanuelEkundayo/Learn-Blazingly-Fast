@@ -40,6 +40,6 @@
     ],
     "test_code": "class TreeNode:\n    def __init__(self,v,l=None,r=None): self.val=v;self.left=l;self.right=r\nroot=TreeNode(4,TreeNode(2,TreeNode(1),TreeNode(3)),TreeNode(6,TreeNode(5),TreeNode(7)))\nassert morris_inorder(root) == [1,2,3,4,5,6,7], 'BST in-order'\nassert morris_inorder(TreeNode(1)) == [1], 'Single'\nassert morris_inorder(None) == [], 'Empty'\n# Verify tree not permanently modified\nassert root.left.left.right is None, 'Thread must be removed'\nprint('PASS')"
   },
-  "related": ["dfs-inorder-01", "bst-operations-01", "dfs-preorder-01"],
+  "related": ["dfs-inorder", "bst-operations", "dfs-preorder"],
   "tags": ["morris-traversal", "O(1)-space", "in-order", "threading", "tree"]
 }

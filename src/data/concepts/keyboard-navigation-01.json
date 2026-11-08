@@ -64,9 +64,9 @@
     "test_code": "def check(ans): return ans.lower() == \"tabindex\"\nassert check(\"tabindex\")\nprint(\"PASS\")"
   },
   "related": [
-    "aria-roles-01",
-    "screen-reader-compatibility-01",
-    "color-contrast-wcag-01"
+    "aria-roles",
+    "screen-reader-compatibility",
+    "color-contrast-wcag"
   ],
   "tags": [
     "accessibility",

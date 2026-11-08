@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"cherry\" in ans.lower()\nassert check(\"cherry-pick\")\nprint(\"PASS\")"
   },
   "related": [
-    "merge-vs-rebase-01",
-    "git-internals-dag-01",
-    "interactive-rebase-01"
+    "merge-vs-rebase",
+    "git-internals-dag",
+    "interactive-rebase"
   ],
   "tags": [
     "git",

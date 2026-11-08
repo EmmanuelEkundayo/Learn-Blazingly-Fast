@@ -40,6 +40,6 @@
     ],
     "test_code": "assert \"Memo\" in goals.values()\nassert \"Callback\" in goals.values()\nprint(\"PASS\")"
   },
-  "related": ["usestate-internals-01", "virtual-dom-reconciliation-01", "useeffect-internals-01"],
+  "related": ["usestate-internals", "virtual-dom-reconciliation", "useeffect-internals"],
   "tags": ["react", "memoization", "hooks", "performance", "optimization", "frontend"]
 }

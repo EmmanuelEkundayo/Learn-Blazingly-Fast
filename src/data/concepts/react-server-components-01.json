@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.lower() == \"client\"\nassert check(\"client\")\nprint(\"PASS\")"
   },
   "related": [
-    "hydration-islands-01",
-    "react-fiber-01",
-    "bundlers-internals-01"
+    "hydration-islands",
+    "react-fiber",
+    "bundlers-internals"
   ],
   "tags": [
     "react",

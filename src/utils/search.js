@@ -5,6 +5,9 @@ import cheatsheets from '../data/cheatsheets/index.js';
 
 let conceptFuseInstance = null;
 let projectFuseInstance = null;
+// Fuse doesn't expose its source array, so remember which list each index was built from
+let conceptFuseSource = null;
+let projectFuseSource = null;
 let cheatsheetFuseInstance = null;
 
 const cheatsheetItems = cheatsheets.flatMap(sheet =>
@@ -24,7 +27,8 @@ export function searchConcepts(query) {
   const concepts = useConceptStore.getState().concepts;
   if (!concepts || concepts.length === 0) return [];
   
-  if (!conceptFuseInstance || conceptFuseInstance.list !== concepts) {
+  if (!conceptFuseInstance || conceptFuseSource !== concepts) {
+    conceptFuseSource = concepts;
     conceptFuseInstance = new Fuse(concepts, {
       keys: [
         { name: 'title', weight: 0.4 },
@@ -45,7 +49,8 @@ export function searchProjects(query) {
   const projects = useProjectStore.getState().projects;
   if (!projects || projects.length === 0) return [];
 
-  if (!projectFuseInstance || projectFuseInstance.list !== projects) {
+  if (!projectFuseInstance || projectFuseSource !== projects) {
+    projectFuseSource = projects;
     projectFuseInstance = new Fuse(projects, {
       keys: [
         { name: 'title', weight: 0.4 },

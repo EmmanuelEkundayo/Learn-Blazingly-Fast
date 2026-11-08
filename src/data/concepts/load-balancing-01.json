@@ -79,9 +79,9 @@
     "test_code": "def check(ans): return ans.lower() == \"round robin\"\nassert check(\"Round Robin\")\nprint(\"PASS\")"
   },
   "related": [
-    "api-gateway-01",
-    "database-replication-01",
-    "dns-resolution-01"
+    "api-gateway",
+    "database-replication",
+    "dns-resolution"
   ],
   "tags": [
     "load-balancing",

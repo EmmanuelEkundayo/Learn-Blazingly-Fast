@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\nX_train = [[1,100],[2,200],[3,300],[4,400]]\nX_test  = [[2.5, 250]]\n\nss = StandardScaler()\nXtr, Xte = fit_transform(ss, X_train, X_test)\nassert math.isclose(sum(r[0] for r in Xtr)/len(Xtr), 0, abs_tol=1e-9)\nassert math.isclose(sum(r[1] for r in Xtr)/len(Xtr), 0, abs_tol=1e-9)\nassert math.isclose(Xte[0][0], 0.0, abs_tol=1e-6)  # 2.5 is the mean\n\nmm = MinMaxScaler()\nXtr2, Xte2 = fit_transform(mm, X_train, X_test)\nassert Xtr2[0] == [0.0, 0.0]\nassert Xtr2[-1] == [1.0, 1.0]\nassert Xte2[0][0] == 0.5  # (2.5-1)/(4-1)\nprint('PASS')"
   },
-  "related": ["stochastic-gradient-descent-01", "knn-01", "svm-linear-01", "logistic-regression-01"],
+  "related": ["stochastic-gradient-descent", "knn", "svm-linear", "logistic-regression"],
   "tags": ["feature-scaling", "standardisation", "z-score", "min-max", "normalisation", "preprocessing"]
 }

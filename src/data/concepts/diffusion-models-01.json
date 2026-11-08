@@ -39,6 +39,6 @@
     ],
     "test_code": "import math, random\nrandom.seed(42)\n\n# Linear beta schedule\nT = 100\nbetas = [0.0001 + 0.02 * i / (T-1) for i in range(T)]\n\nx0 = [1.0, 0.5, -0.5, 2.0]\n\n# t=1: very little noise\nxt_low, eps_low = ddpm_forward(x0, t=1, betas=betas)\nfor orig, noisy in zip(x0, xt_low):\n    assert abs(orig - noisy) < 0.1, 'Small t should barely change signal'\n\n# t=T: mostly noise\nxt_high, _ = ddpm_forward(x0, t=T, betas=betas)\nalpha_bar_T = 1.0\nfor b in betas: alpha_bar_T *= (1-b)\nassert abs(math.sqrt(alpha_bar_T)) < 0.1, 'At t=T signal should be almost gone'\n\n# Output length matches input\nassert len(xt_low) == len(x0)\nprint('PASS')"
   },
-  "related": ["vae-01", "gan-01", "umap-01", "score-based-generative-models"],
+  "related": ["vae", "gan", "umap"],
   "tags": ["diffusion-models", "DDPM", "DDIM", "stable-diffusion", "forward-process", "denoising", "generative-model"]
 }

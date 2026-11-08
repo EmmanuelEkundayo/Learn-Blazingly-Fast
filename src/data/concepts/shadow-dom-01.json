@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"attach\" in ans.lower() and \"shadow\" in ans.lower()\nassert check(\"attachShadow\")\nprint(\"PASS\")"
   },
   "related": [
-    "web-components-01",
-    "dom-internals-01",
-    "cssom-01"
+    "web-components",
+    "dom-internals",
+    "cssom"
   ],
   "tags": [
     "dom",

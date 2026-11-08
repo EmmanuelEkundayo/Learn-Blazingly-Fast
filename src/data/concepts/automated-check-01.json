@@ -44,6 +44,6 @@
     ],
     "test_code": "called = []\ndef check(c): return c >= 5\ndef fix(c): called.append(c); return c + 1\nassert self_correcting_loop(0, check, fix, 10) == 5 and called == [0, 1, 2, 3, 4]\nassert self_correcting_loop(0, check, fix, 2) == 'unverifiable'\nprint('PASS')"
   },
-  "related": ["automated-review", "human-review", "ax", "tool-call", "afk", "sandbox"],
+  "related": ["automated-review", "human-review", "tool-call", "afk", "sandbox"],
   "tags": ["automated-check", "deterministic", "tests", "typecheck", "lint", "self-correction"]
 }

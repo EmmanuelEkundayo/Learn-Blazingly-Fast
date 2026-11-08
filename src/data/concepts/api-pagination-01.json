@@ -88,9 +88,9 @@
     "test_code": "assert identify_pagination(\"api/items?offset=100\") == \"Offset Pagination\"\nassert identify_pagination(\"api/items?after=node_abcd\") == \"Cursor Pagination\"\nprint(\"PASS\")"
   },
   "related": [
-    "rest-api-design-01",
-    "database-indexing-01",
-    "query-optimization-01"
+    "rest-api-design",
+    "database-indexing",
+    "query-optimization"
   ],
   "tags": [
     "pagination",

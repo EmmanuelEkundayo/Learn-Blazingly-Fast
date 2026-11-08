@@ -39,6 +39,6 @@
     ],
     "test_code": "assert \"Producer\" in components[0]\nassert \"Broker\" in components[1]\nassert \"Consumer\" in components[2]\nprint(\"PASS\")"
   },
-  "related": ["job-queues-01", "rabbitmq-01", "kafka-architecture-01"],
+  "related": ["job-queues", "rabbitmq", "kafka-architecture"],
   "tags": ["messaging", "async", "decoupling", "broker", "backend"]
 }

@@ -88,9 +88,9 @@
     "test_code": "def check(e, status): return e == \"succeeded\" and status == 200\nassert check(\"succeeded\", 200)\nprint(\"PASS\")"
   },
   "related": [
-    "websockets-01",
-    "rest-principles-01",
-    "event-sourcing-01"
+    "websockets",
+    "rest-principles",
+    "event-sourcing"
   ],
   "tags": [
     "webhooks",

@@ -63,9 +63,9 @@
     "test_code": "assert \"Unit\" in layers[0]\nassert \"Integration\" in layers[1]\nassert \"E2E\" in layers[2]\nprint(\"PASS\")"
   },
   "related": [
-    "unit-vs-integration-e2e-01",
-    "mocking-strategies-frontend-01",
-    "react-testing-library-01"
+    "unit-vs-integration-e2e",
+    "mocking-strategies-frontend",
+    "react-testing-library"
   ],
   "tags": [
     "testing",

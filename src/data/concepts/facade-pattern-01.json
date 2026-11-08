@@ -77,9 +77,9 @@
     "test_code": "def check(ans): return \"simpl\" in ans.lower()\nassert check(\"simplified\")\nprint(\"PASS\")"
   },
   "related": [
-    "adapter-pattern-01",
-    "proxy-pattern-01",
-    "singleton-pattern-01"
+    "adapter-pattern",
+    "proxy-pattern",
+    "singleton-pattern"
   ],
   "tags": [
     "design-patterns",

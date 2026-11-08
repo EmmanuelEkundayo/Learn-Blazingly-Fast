@@ -41,6 +41,6 @@
     ],
     "test_code": "assert next_greater_element([2,1,2])        == [  -1, 2,-1], '[2,1,2]'\nassert next_greater_element([4,1,2])        == [  -1, 2,-1], '[4,1,2]'\nassert next_greater_element([1,3,2,4])      == [3,4,4,-1],   '[1,3,2,4]'\nassert next_greater_element([1,2,3,4])      == [2,3,4,-1],   'ascending'\nassert next_greater_element([4,3,2,1])      == [-1,-1,-1,-1],'descending'\nassert next_greater_element([1])            == [-1],          'single'\nprint('PASS')"
   },
-  "related": ["next-greater-element-01", "monotonic-queue-01", "sliding-window-max-01"],
+  "related": ["next-greater-element", "monotonic-queue", "sliding-window-max"],
   "tags": ["monotonic-stack", "stack", "next-greater", "O(n)", "histogram"]
 }

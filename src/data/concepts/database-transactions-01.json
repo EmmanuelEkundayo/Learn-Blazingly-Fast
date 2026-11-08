@@ -41,9 +41,9 @@
     "test_code": "def check(start, end): return start.upper() == \"BEGIN\" and end.upper() == \"COMMIT\"\nassert check(\"BEGIN\", \"COMMIT\")\nprint(\"PASS\")"
   },
   "related": [
-    "acid-properties-01",
-    "postgresql-internals-01",
-    "database-indexing-01"
+    "acid-properties",
+    "postgresql-internals",
+    "database-indexing"
   ],
   "tags": [
     "database",

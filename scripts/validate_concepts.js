@@ -73,6 +73,40 @@ files.forEach(file => {
   }
 });
 
+// Cross-references must name an existing concept by its slug (the key used for URLs and progress)
+const slugs = new Set(
+  files.map(f => {
+    try { return JSON.parse(fs.readFileSync(path.join(conceptsDir, f), 'utf-8')).slug; } catch { return null; }
+  })
+);
+
+function checkRefs(where, refs) {
+  for (const ref of refs || []) {
+    if (!slugs.has(ref)) {
+      console.error(`Error in ${where}: "${ref}" is not an existing concept slug`);
+      errors++;
+    }
+  }
+}
+
+files.forEach(file => {
+  try {
+    checkRefs(`${file} related`, JSON.parse(fs.readFileSync(path.join(conceptsDir, file), 'utf-8')).related);
+  } catch {
+    // parse errors already reported above
+  }
+});
+
+const projectsDir = path.resolve('src/data/projects');
+for (const file of fs.readdirSync(projectsDir).filter(f => f.endsWith('.json'))) {
+  checkRefs(`projects/${file} concepts_used`, JSON.parse(fs.readFileSync(path.join(projectsDir, file), 'utf-8')).concepts_used);
+}
+
+const { default: roadmaps } = await import(new URL('../src/data/roadmaps/index.js', import.meta.url));
+for (const roadmap of roadmaps) {
+  for (const phase of roadmap.phases || []) checkRefs(`roadmap ${roadmap.slug}/${phase.id}`, phase.concepts);
+}
+
 if (errors === 0) {
   console.log(`Successfully validated ${files.length} concepts.`);
   process.exit(0);

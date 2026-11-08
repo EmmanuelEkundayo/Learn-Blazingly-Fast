@@ -39,6 +39,6 @@
     ],
     "test_code": "ht = HashTable()\nht.put('a', 1); ht.put('b', 2); ht.put('c', 3)\nassert ht.get('a') == 1\nassert ht.get('b') == 2\nht.put('a', 99)           # update\nassert ht.get('a') == 99\n# Force resize by inserting many keys\nfor i in range(20): ht.put(i, i*2)\nfor i in range(20): assert ht.get(i) == i*2\ntry:\n    ht.get('missing')\n    assert False, 'Should raise'\nexcept KeyError:\n    pass\nprint('PASS')"
   },
-  "related": ["open-addressing-01", "chaining-01", "rolling-hash-01", "consistent-hashing-01"],
+  "related": ["open-addressing", "chaining", "rolling-hash", "consistent-hashing"],
   "tags": ["hash-table", "chaining", "load-factor", "rehashing", "collision"]
 }

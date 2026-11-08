@@ -41,6 +41,6 @@
     ],
     "test_code": "# Build a valid RB tree manually: 2(B) -> 1(R), 3(R)\nroot = RBNode(2, BLACK)\nroot.left  = RBNode(1, RED)\nroot.right = RBNode(3, RED)\nassert black_height(root) == 2, 'Valid tree: bh=2 (root + NIL)'\n\n# Invalid tree: unequal black heights\nroot2 = RBNode(2, BLACK)\nroot2.left = RBNode(1, BLACK)  # adds extra black on left\nroot2.right = RBNode(3, RED)\ntry:\n    black_height(root2)\n    assert False, 'Should have raised ValueError'\nexcept ValueError:\n    pass\nprint('PASS')"
   },
-  "related": ["avl-tree-01", "bst-operations-01", "skip-list-01"],
+  "related": ["avl-tree", "bst-operations", "skip-list"],
   "tags": ["red-black-tree", "self-balancing", "BST", "coloring", "O(log-n)"]
 }

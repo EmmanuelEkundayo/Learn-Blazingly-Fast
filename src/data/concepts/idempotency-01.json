@@ -65,9 +65,9 @@
     "test_code": "assert is_idempotent[\"GET\"] == True\nassert is_idempotent[\"POST\"] == False\nassert is_idempotent[\"PUT\"] == True\nprint(\"PASS\")"
   },
   "related": [
-    "rest-api-design-01",
-    "api-versioning-01",
-    "database-transactions-01"
+    "rest-api-design",
+    "api-versioning",
+    "database-transactions"
   ],
   "tags": [
     "idempotency",

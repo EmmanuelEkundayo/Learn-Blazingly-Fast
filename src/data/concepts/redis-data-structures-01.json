@@ -41,6 +41,6 @@
     ],
     "test_code": "assert \"SET\" in redis_actions[\"Set a simple string value\"]\nassert \"RPUSH\" in redis_actions[\"Push to the end of a list\"] or \"LPUSH\" in redis_actions.values()\nassert \"ZADD\" in redis_actions[\"Add to a sorted set with a score\"]\nassert \"INCR\" in redis_actions[\"Increment a counter\"]\nprint(\"PASS\")"
   },
-  "related": ["rate-limiting-01", "lru-cache-01", "database-indexing-01"],
+  "related": ["rate-limiting", "lru-cache", "database-indexing"],
   "tags": ["redis", "nosql", "caching", "data-structures", "in-memory", "backend"]
 }

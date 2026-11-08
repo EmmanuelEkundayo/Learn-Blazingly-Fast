@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n# Minimise f(x) = x^2, grad = 2x\nparams = [4.0]; cache = [0.0]\nfor _ in range(300):\n    g = [2.0 * params[0]]\n    params, cache = rmsprop_step(params, g, cache, lr=0.05)\nassert abs(params[0]) < 0.1, f'Should converge, got {params[0]:.4f}'\n\n# Cache should be positive\nassert cache[0] > 0\nprint('PASS')"
   },
-  "related": ["adam-optimizer-01", "adagrad-01", "stochastic-gradient-descent-01", "learning-rate-scheduling-01"],
+  "related": ["adam-optimizer", "adagrad", "stochastic-gradient-descent", "learning-rate-scheduling"],
   "tags": ["RMSprop", "adaptive-learning-rate", "EMA", "squared-gradients", "optimizer", "deep-learning"]
 }

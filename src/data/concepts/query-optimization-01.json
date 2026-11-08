@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return ans.upper() == \"EXPLAIN\"\nassert check(\"EXPLAIN\")\nprint(\"PASS\")"
   },
   "related": [
-    "database-indexing-01",
-    "sql-joins-01",
-    "postgresql-internals-01"
+    "database-indexing",
+    "sql-joins",
+    "postgresql-internals"
   ],
   "tags": [
     "database",

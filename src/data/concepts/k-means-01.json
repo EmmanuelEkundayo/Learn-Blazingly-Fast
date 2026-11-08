@@ -45,6 +45,6 @@
     ],
     "test_code": "import numpy as np\nX = np.array([[1.,0.],[0.,1.],[10.,0.],[10.,1.]])\nc = np.array([[0.,0.],[10.,0.]])\nL = assign_clusters(X,c)\nassert L.shape == (4,), f'Shape must be (4,): {L.shape}'\nassert L[0]==0, f'[1,0]->c0, got {L[0]}'\nassert L[1]==0, f'[0,1]->c0, got {L[1]}'\nassert L[2]==1, f'[10,0]->c1, got {L[2]}'\nassert L[3]==1, f'[10,1]->c1, got {L[3]}'\nprint('PASS')"
   },
-  "related": ["dbscan-01", "gmm-01", "pca-01"],
+  "related": ["dbscan", "gmm-em", "hierarchical-clustering"],
   "tags": ["clustering", "unsupervised", "k-means", "centroid", "EM"]
 }

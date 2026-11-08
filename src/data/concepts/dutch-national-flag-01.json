@@ -40,6 +40,6 @@
     ],
     "test_code": "assert sort_colors([2,0,2,1,1,0]) == [0,0,1,1,2,2], 'Standard case'\nassert sort_colors([2,0,1])        == [0,1,2],       '3 elements'\nassert sort_colors([0])             == [0],            'Single 0'\nassert sort_colors([2,2,2])        == [2,2,2],        'All same'\nassert sort_colors([1,0,2,1,0])    == [0,0,1,1,2],   'Mixed'\nprint('PASS')"
   },
-  "related": ["two-pointers-01", "quicksort-01", "boyer-moore-voting-01"],
+  "related": ["two-pointers", "quicksort", "boyer-moore-voting"],
   "tags": ["dutch-national-flag", "three-pointers", "in-place", "partitioning", "sorting"]
 }

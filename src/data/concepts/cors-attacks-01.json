@@ -87,9 +87,9 @@
     "test_code": "def check(ans): return ans.upper() == \"OPTIONS\"\nassert check(\"OPTIONS\")\nprint(\"PASS\")"
   },
   "related": [
-    "cors-01",
-    "csrf-01",
-    "owasp-top-10-01"
+    "cors",
+    "csrf",
+    "owasp-top-10"
   ],
   "tags": [
     "security",

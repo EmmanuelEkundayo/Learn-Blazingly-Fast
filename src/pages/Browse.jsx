@@ -44,7 +44,7 @@ export default function Browse() {
       if (difficulty !== 'All' && c.difficulty !== difficulty) return false
       return true
     })
-  }, [query, domain, category, difficulty])
+  }, [query, domain, category, difficulty, concepts]) // concepts: the catalog may arrive after mount
 
   const totalShown = filtered.length
   const totalAll   = concepts.length

@@ -39,6 +39,6 @@
     ],
     "test_code": "adj = {\n    0: [(1,3),(2,2)],\n    1: [(3,4)],\n    2: [(3,1),(4,2)],\n    3: [(5,1)],\n    4: [(5,3)],\n    5: []\n}\nassert longest_path_dag(6, adj) == 8  # 0->1->3->5 = 3+4+1=8\n\n# Single node\nassert longest_path_dag(1, {0:[]}) == 0\n\n# Two nodes, one edge\nassert longest_path_dag(2, {0:[(1,5)], 1:[]}) == 5\nprint('PASS')"
   },
-  "related": ["topological-sort-kahns-01", "bitmask-dp-01", "bellman-ford-01", "memoization-vs-tabulation-01"],
+  "related": ["topological-sort-kahns", "bitmask-dp", "bellman-ford", "memoization-vs-tabulation"],
   "tags": ["DAG-dp", "longest-path", "topological-sort", "dynamic-programming", "graph-dp"]
 }

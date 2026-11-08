@@ -40,9 +40,9 @@
     "test_code": "def check(ans): return \"hydra\" in ans.lower()\nassert check(\"hydration\")\nprint(\"PASS\")"
   },
   "related": [
-    "react-server-components-01",
-    "render-pipeline-01",
-    "web-components-01"
+    "react-server-components",
+    "render-pipeline",
+    "web-components"
   ],
   "tags": [
     "architecture",

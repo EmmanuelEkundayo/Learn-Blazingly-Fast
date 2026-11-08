@@ -64,9 +64,9 @@
     "test_code": "def check(ans): return \"broken\" in ans.lower() and \"access\" in ans.lower()\nassert check(\"Broken Access\")\nprint(\"PASS\")"
   },
   "related": [
-    "sql-injection-01",
-    "csrf-01",
-    "xss-cross-site-scripting-01"
+    "sql-injection",
+    "csrf",
+    "xss-cross-site-scripting"
   ],
   "tags": [
     "security",

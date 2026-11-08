@@ -17,7 +17,6 @@ import {
   getYouTubeShortsTitle,
   getYouTubeShortsDescription
 } from '../../utils/tiktokExport.js'
-import { generatePinterestCard } from '../../utils/shareCard.js'
 import { trackShare } from '../../services/analytics.js'
 import LBFLogo from './LBFLogo.jsx'
 import AnimatedSlideVisualizer from './AnimatedSlideVisualizer.jsx'
@@ -347,13 +346,15 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
 
   const handleExportPinterestCard = async () => {
     try {
-      const el = document.getElementById('concept-card-target') || document.querySelector('[data-concept-card]') || slideRefs[0]?.current || document.getElementById('tiktok-preview-slide')
+      // The pin is the cover slide rendered at 1080x1350 (renderCardCanvas in shareCard.js is
+      // sized for the concept page card and leaves black margins around a slide)
+      const el = slideRefs[0]?.current || document.getElementById('tiktok-preview-slide')
       if (!el) {
-        toast.error('Concept card element not found.')
+        toast.error('Slides are still preparing, please try again in a moment.')
         return
       }
       toast.loading('Generating high-resolution Pinterest Pin Card...', { id: 'pin-card' })
-      const success = await generatePinterestCard(el, concept?.slug)
+      const success = await downloadSlidePNG(el, `${concept?.slug || 'concept'}-pinterest-pin.png`)
       if (success) {
         toast.success('Pinterest Pin Card downloaded! Opening Pinterest...', { id: 'pin-card', duration: 4000 })
         trackShare({ slug: concept?.slug, title: concept?.title, platform: 'pinterest_card_png', method: 'download_card' })
@@ -1081,7 +1082,7 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
                       {exportingVideo ? (
                         <>
                           <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          <span>Encoding ({videoProgress.currentSec || 0}s / ${videoProgress.totalSec || 17}.0s)...</span>
+                          <span>Encoding ({videoProgress.currentSec || 0}s / {videoProgress.totalSec || 17}.0s)...</span>
                         </>
                       ) : (
                         <>
@@ -1238,7 +1239,7 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
                     {exportingVideo ? (
                       <>
                         <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        <span>Encoding ({videoProgress.currentSec || 0}s / ${videoProgress.totalSec || 17}.0s)...</span>
+                        <span>Encoding ({videoProgress.currentSec || 0}s / {videoProgress.totalSec || 17}.0s)...</span>
                       </>
                     ) : (
                       <>
@@ -1438,7 +1439,7 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
                       {exportingVideo ? (
                         <>
                           <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          <span>Encoding ({videoProgress.currentSec || 0}s / ${videoProgress.totalSec || 17}.0s)...</span>
+                          <span>Encoding ({videoProgress.currentSec || 0}s / {videoProgress.totalSec || 17}.0s)...</span>
                         </>
                       ) : (
                         <>

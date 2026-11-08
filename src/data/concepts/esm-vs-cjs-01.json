@@ -63,9 +63,9 @@
     "test_code": "res = identify_systems()\nassert \"common\" in res['require(\"module\")'].lower()\nassert \"esm\" in res['import x from \"module\"'].lower()\nprint(\"PASS\")"
   },
   "related": [
-    "tree-shaking-01",
-    "bundlers-internals-01",
-    "javascript-core-01"
+    "tree-shaking",
+    "bundlers-internals",
+    "async-await-js"
   ],
   "tags": [
     "modules",

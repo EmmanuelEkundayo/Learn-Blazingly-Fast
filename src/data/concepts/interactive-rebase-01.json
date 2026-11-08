@@ -64,9 +64,9 @@
     "test_code": "assert \"-i\" in cmd\nprint(\"PASS\")"
   },
   "related": [
-    "merge-vs-rebase-01",
-    "git-internals-dag-01",
-    "code-review-best-practices-01"
+    "merge-vs-rebase",
+    "git-internals-dag",
+    "code-review-best-practices"
   ],
   "tags": [
     "git",

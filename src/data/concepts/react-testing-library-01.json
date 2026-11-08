@@ -63,9 +63,9 @@
     "test_code": "def check(ans): return \"role\" in ans.lower()\nassert check(\"getByRole\")\nprint(\"PASS\")"
   },
   "related": [
-    "unit-vs-integration-e2e-01",
-    "aria-roles-01",
-    "mocking-strategies-frontend-01"
+    "unit-vs-integration-e2e",
+    "aria-roles",
+    "mocking-strategies-frontend"
   ],
   "tags": [
     "testing",

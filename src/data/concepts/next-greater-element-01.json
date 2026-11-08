@@ -41,6 +41,6 @@
     ],
     "test_code": "assert daily_temperatures([73,74,75,71,69,72,76,73]) == [1,1,4,2,1,1,0,0]\nassert daily_temperatures([30,40,50,60])              == [1,1,1,0]\nassert daily_temperatures([30,60,90])                 == [1,1,0]\nassert daily_temperatures([90,80,70,60])              == [0,0,0,0]\nassert daily_temperatures([70])                       == [0]\nprint('PASS')"
   },
-  "related": ["monotonic-stack-01", "monotonic-queue-01", "sliding-window-max-01"],
+  "related": ["monotonic-stack", "monotonic-queue", "sliding-window-max"],
   "tags": ["next-greater-element", "monotonic-stack", "temperatures", "stack", "O(n)"]
 }

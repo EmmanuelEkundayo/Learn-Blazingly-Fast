@@ -167,15 +167,15 @@ export default function CheatSheet() {
             <Link to="/cheatsheets" className="text-gray-400 hover:text-gray-300 text-sm shrink-0">
               ← Back
             </Link>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2 min-w-0">
               {/* Search */}
-              <div className="relative">
+              <div className="relative min-w-0">
                 <input
                   type="text"
                   placeholder="Search…"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
-                  className="bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-8 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 w-36 sm:w-48"
+                  className="bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-8 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 w-28 sm:w-48"
                 />
                 <svg className="absolute left-2.5 top-2 w-3.5 h-3.5 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
@@ -186,17 +186,18 @@ export default function CheatSheet() {
               </div>
               <button
                 onClick={copyAll}
-                className={`text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg text-white transition-colors shrink-0 ${a.btn}`}
+                className={`text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-transparent text-white transition-colors shrink-0 ${a.btn}`}
               >
                 {copiedAll ? 'Copied!' : 'Copy All'}
               </button>
               <button
                 onClick={handleExportPdf}
                 disabled={exporting}
-                className="flex items-center gap-2 px-4 py-2 bg-surface-800 hover:bg-surface-700 border border-surface-600 rounded-xl text-sm text-gray-300 hover:text-white transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-label="Export PDF"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-800 hover:bg-surface-700 border border-surface-600 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download className="w-4 h-4" />
-                {exporting ? 'Exporting…' : 'Export PDF'}
+                <span className="hidden sm:inline">{exporting ? 'Exporting…' : 'Export PDF'}</span>
               </button>
             </div>
           </div>

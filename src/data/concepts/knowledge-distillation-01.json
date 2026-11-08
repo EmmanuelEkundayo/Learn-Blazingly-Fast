@@ -39,6 +39,6 @@
     ],
     "test_code": "import math\n\n# Temperature=1: standard softmax\np1 = softmax_temperature([1,2,3], temperature=1)\np_std = softmax_temperature([1,2,3], temperature=1)\nassert all(abs(a-b) < 1e-9 for a,b in zip(p1, p_std))\n\n# Higher temperature: more uniform\np_cold = softmax_temperature([1,2,3], temperature=0.1)\np_warm = softmax_temperature([1,2,3], temperature=10.0)\nassert p_warm[2] - p_warm[0] < p_cold[2] - p_cold[0]  # more spread\n\n# Perfect match: KL = 0\np = [0.1, 0.7, 0.2]\nassert abs(kl_divergence_distill(p, p)) < 1e-6\n\n# Non-negative KL\nq = [0.3, 0.4, 0.3]\nassert kl_divergence_distill(p, q) >= 0\nprint('PASS')"
   },
-  "related": ["pruning-01", "quantization-01", "transfer-learning-01", "mixture-of-experts-01"],
+  "related": ["pruning", "quantization", "transfer-learning", "mixture-of-experts"],
   "tags": ["knowledge-distillation", "soft-targets", "temperature", "KL-divergence", "model-compression", "teacher-student"]
 }

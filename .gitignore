@@ -16,3 +16,9 @@ test-results/
 playwright-report/
 server/data/
 .submissions/
+
+# Social autopost state (OAuth tokens, ledger, rendered media)
+.social/
+
+# Local fallback storage for reviews/leaderboard (api/_lib/store.js)
+/data/

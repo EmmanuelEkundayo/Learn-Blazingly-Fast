@@ -45,9 +45,9 @@
     "test_code": "print('PASS')"
   },
   "related": [
-    "neat-01",
-    "q-learning-01",
-    "markov-decision-process-01"
+    "neat",
+    "q-learning",
+    "markov-decision-process"
   ],
   "tags": [
     "ai",

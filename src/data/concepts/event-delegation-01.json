@@ -39,6 +39,6 @@
     ],
     "test_code": "def check(ans): return ans.lower() == \"target\"\nassert check(\"target\")\nprint(\"PASS\")"
   },
-  "related": ["dom-internals-01", "event-loop-browser-01", "web-components-01"],
+  "related": ["dom-internals", "event-loop-browser", "web-components"],
   "tags": ["dom", "events", "performance", "bubbling", "javascript", "frontend"]
 }
