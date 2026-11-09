@@ -523,6 +523,13 @@ export function SheetIcon({ id, className }) {
     'web-performance':     <PerformanceIcon className={className} />,
     'behavioral-interview': <InterviewIcon   className={className} />,
     'regex':               <RegexIcon       className={className} />,
+    'machine-learning':    <BrainIcon       className={className} />,
+    'deep-learning':       <BrainIcon       className={className} />,
+    'numpy-pandas':        <ChartIcon       className={className} />,
+    'ml-math':             <TargetIcon      className={className} />,
+    'llm-agents':          <RobotIcon       className={className} />,
+    'concurrency':         <ClockIcon       className={className} />,
+    'ci-cd':               <RefreshIcon     className={className} />,
   }
   return map[id] ?? <BookIcon className={className} />
 }

@@ -17,6 +17,12 @@ const accentMap = {
   emerald: { border: 'border-emerald-500/30',text: 'text-emerald-400', badge: 'bg-emerald-500/15 text-emerald-300',btn: 'bg-emerald-600 hover:bg-emerald-500',active: 'bg-emerald-500/20 text-emerald-300 border-l-2 border-emerald-400' },
   violet:  { border: 'border-violet-500/30', text: 'text-violet-400',  badge: 'bg-violet-500/15 text-violet-300', btn: 'bg-violet-600 hover:bg-violet-500', active: 'bg-violet-500/20 text-violet-300 border-l-2 border-violet-400' },
   rose:    { border: 'border-rose-500/30',   text: 'text-rose-400',    badge: 'bg-rose-500/15 text-rose-300',     btn: 'bg-rose-600 hover:bg-rose-500',     active: 'bg-rose-500/20 text-rose-300 border-l-2 border-rose-400' },
+  cyan:    { border: 'border-cyan-500/30', text: 'text-cyan-400', badge: 'bg-cyan-500/15 text-cyan-300', btn: 'bg-cyan-600 hover:bg-cyan-500', active: 'bg-cyan-500/20 text-cyan-300 border-l-2 border-cyan-400' },
+  indigo:  { border: 'border-indigo-500/30', text: 'text-indigo-400', badge: 'bg-indigo-500/15 text-indigo-300', btn: 'bg-indigo-600 hover:bg-indigo-500', active: 'bg-indigo-500/20 text-indigo-300 border-l-2 border-indigo-400' },
+  amber:   { border: 'border-amber-500/30', text: 'text-amber-400', badge: 'bg-amber-500/15 text-amber-300', btn: 'bg-amber-600 hover:bg-amber-500', active: 'bg-amber-500/20 text-amber-300 border-l-2 border-amber-400' },
+  green:   { border: 'border-green-500/30', text: 'text-green-400', badge: 'bg-green-500/15 text-green-300', btn: 'bg-green-600 hover:bg-green-500', active: 'bg-green-500/20 text-green-300 border-l-2 border-green-400' },
+  lime:    { border: 'border-lime-500/30', text: 'text-lime-400', badge: 'bg-lime-500/15 text-lime-300', btn: 'bg-lime-600 hover:bg-lime-500', active: 'bg-lime-500/20 text-lime-300 border-l-2 border-lime-400' },
+  red:     { border: 'border-red-500/30', text: 'text-red-400', badge: 'bg-red-500/15 text-red-300', btn: 'bg-red-600 hover:bg-red-500', active: 'bg-red-500/20 text-red-300 border-l-2 border-red-400' },
 }
 
 // ─── CodeBlock ────────────────────────────────────────────────────────────────

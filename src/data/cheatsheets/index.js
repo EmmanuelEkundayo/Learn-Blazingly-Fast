@@ -26,6 +26,13 @@ import designPatterns from './design-patterns'
 import testing from './testing'
 import webPerformance from './web-performance'
 import behavioralInterview from './behavioral-interview'
+import machineLearning from './machine-learning'
+import deepLearning from './deep-learning'
+import numpyPandas from './numpy-pandas'
+import mlMath from './ml-math'
+import llmAgents from './llm-agents'
+import concurrency from './concurrency'
+import ciCd from './ci-cd'
 
 const cheatsheets = [
   typescript,
@@ -43,6 +50,11 @@ const cheatsheets = [
   algorithms,
   bigO,
   dataStructures,
+  machineLearning,
+  deepLearning,
+  numpyPandas,
+  mlMath,
+  llmAgents,
   java,
   cpp,
   restApi,
@@ -54,6 +66,8 @@ const cheatsheets = [
   networkFundamentals,
   designPatterns,
   testing,
+  concurrency,
+  ciCd,
   webPerformance,
   behavioralInterview
 ]

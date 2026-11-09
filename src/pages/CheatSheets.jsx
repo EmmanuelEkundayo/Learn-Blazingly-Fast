@@ -15,9 +15,14 @@ const accentMap = {
   rose:    { bg: 'bg-rose-500/10',    border: 'border-rose-500/20',    text: 'text-rose-400',    btn: 'bg-rose-500 hover:bg-rose-400',    glow: 'shadow-rose-500/20' },
   cyan:    { bg: 'bg-cyan-500/10',    border: 'border-cyan-500/20',    text: 'text-cyan-400',    btn: 'bg-cyan-500 hover:bg-cyan-400',    glow: 'shadow-cyan-500/20' },
   indigo:  { bg: 'bg-indigo-500/10',  border: 'border-indigo-500/20',  text: 'text-indigo-400',  btn: 'bg-indigo-500 hover:bg-indigo-400',  glow: 'shadow-indigo-500/20' },
+  amber:   { bg: 'bg-amber-500/10', border: 'border-amber-500/20', text: 'text-amber-400', btn: 'bg-amber-500 hover:bg-amber-400', glow: 'shadow-amber-500/20' },
+  green:   { bg: 'bg-green-500/10', border: 'border-green-500/20', text: 'text-green-400', btn: 'bg-green-500 hover:bg-green-400', glow: 'shadow-green-500/20' },
+  lime:    { bg: 'bg-lime-500/10', border: 'border-lime-500/20', text: 'text-lime-400', btn: 'bg-lime-500 hover:bg-lime-400', glow: 'shadow-lime-500/20' },
+  red:     { bg: 'bg-red-500/10', border: 'border-red-500/20', text: 'text-red-400', btn: 'bg-red-500 hover:bg-red-400', glow: 'shadow-red-500/20' },
 }
 
-const CATEGORIES = ['All', 'Frontend', 'Backend', 'DevOps', 'Languages', 'Fundamentals', 'Interview']
+// Built from the sheets themselves so every category has a filter and no filter is empty
+const CATEGORIES = ['All', ...new Set(cheatsheets.map(s => s.category))]
 
 export default function CheatSheets() {
   const [activeCategory, setActiveCategory] = useState('All')
@@ -45,7 +50,7 @@ export default function CheatSheets() {
             Learn <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Blazingly</span> Fast
           </h1>
           <p className="text-gray-400 text-xl max-w-2xl mx-auto font-medium">
-            28+ high-density syntax cheat sheets for the modern developer.
+            {cheatsheets.length} high-density cheat sheets for the modern developer.
           </p>
         </motion.div>
 

@@ -86,7 +86,7 @@ const pages: Record<string, PageMeta> = {
   '/projects': { title: `Projects — ${SITE_NAME}`, description: 'Hands-on projects to practice your skills.' },
   '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python and JavaScript in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },
-  '/cheatsheets': { title: `Cheat Sheets — ${SITE_NAME}`, description: 'Quick reference guides for 28+ topics.' },
+  '/cheatsheets': { title: `Cheat Sheets — ${SITE_NAME}`, description: 'Quick reference guides for programming languages, DSA, system design, ML, AI agents, and DevOps.' },
   '/leaderboard': { title: `Leaderboard — ${SITE_NAME}`, description: 'Top learners on the platform.' },
   '/math': { title: `Math Tricks — ${SITE_NAME}`, description: 'Interactive math visualizations.' },
 }
