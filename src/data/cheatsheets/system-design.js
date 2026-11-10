@@ -939,7 +939,7 @@ Status codes:
         },
         {
           label: 'GraphQL',
-          language: 'javascript',
+          language: 'graphql',
           code: `// Single endpoint: POST /graphql
 
 // Query (read)

@@ -2815,6 +2815,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://learnblazinglyfast.tech/cheatsheets/interview-patterns</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learnblazinglyfast.tech/cheatsheets/reinforcement-learning</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learnblazinglyfast.tech/cheatsheets/accessibility</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://learnblazinglyfast.tech/cheatsheets/big-o</loc>
     <lastmod>2026-04-05</lastmod>
     <changefreq>monthly</changefreq>

@@ -50,7 +50,7 @@ const algorithms = {
       title: 'Greedy Algorithms',
       items: [
         { label: 'Fractional Knapsack', language: 'javascript', code: `items.sort((a, b) => (b.val/b.wt) - (a.val/a.wt));\nfor (let item of items) {\n  if (W >= item.wt) { W -= item.wt; totalValue += item.val; }\n  else { totalValue += item.val * (W / item.wt); break; }\n}`, note: 'Locally optimal choice leads to globally optimal solution (unlike 0/1 Knapsack)' },
-        { label: "Prim's Algorithm (MST)", language: 'javascript', code: `pq.push(start, 0);\nwhile (!pq.isEmpty()) {\n  u = pq.pop();\n  if (visited[u]) continue;\n  visited[u] = true;\n  for (v, w in adj[u]) if (!visited[v]) pq.push(v, w);\n}`, note: 'Constructs Minimum Spanning Tree' },
+        { label: "Prim's Algorithm (MST)", language: 'javascript', code: `// pq: min-heap of [weight, node]; adj[u] = [[v, w], ...]\npq.push([0, start]);\nlet total = 0;\nwhile (pq.size > 0) {\n  const [w, u] = pq.pop();          // cheapest edge into the tree\n  if (visited[u]) continue;\n  visited[u] = true;\n  total += w;\n  for (const [v, wt] of adj[u]) if (!visited[v]) pq.push([wt, v]);\n}`, note: 'Grows a Minimum Spanning Tree from one node, always adding the cheapest edge that reaches a new node. O(E log V)' },
         { label: 'Huffman Coding', language: 'javascript', code: `while (nodes.size > 1) {\n  left = pq.pop(); right = pq.pop();\n  pq.push(new Node(left.freq + right.freq, left, right));\n}`, note: 'Used for lossless data compression' }
       ]
     },

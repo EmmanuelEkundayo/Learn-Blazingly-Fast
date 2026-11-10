@@ -20,13 +20,13 @@ const testing = {
         { label: 'Basic Test', language: 'javascript', code: `test('description', () => {\n  // Arrange, Act, Assert\n});` },
         { label: 'Describe Blocks', language: 'javascript', code: `describe('math module', () => {\n  test('add', () => { ... });\n  test('sub', () => { ... });\n});`, note: 'Groups related tests for better reporting and lifecycle management' },
         { label: 'Lifecycles', language: 'javascript', code: `beforeEach(() => { ... });\nafterEach(() => { ... });\nbeforeAll(() => { ... });\nafterAll(() => { ... });`, note: 'Setup and teardown logic for each test or the whole suite' },
-        { label: 'Skipping & Focusing', language: 'javascript', code: `test.only('...', () => {});   -- run ONLY this test\ntest.skip('...', () => {});   -- skip this test` }
+        { label: 'Skipping & Focusing', language: 'javascript', code: `test.only('...', () => {});   // run ONLY this test\ntest.skip('...', () => {});   // skip this test` }
       ]
     },
     {
       title: 'Jest Matchers',
       items: [
-        { label: 'Equality', language: 'javascript', code: `expect(v).toBe(42);         -- partial equality (===)\nexpect(obj).toEqual({ a: 1 }); -- deep equality` },
+        { label: 'Equality', language: 'javascript', code: `expect(v).toBe(42);         // partial equality (===)\nexpect(obj).toEqual({ a: 1 }); // deep equality` },
         { label: 'Truthiness', language: 'javascript', code: `expect(v).toBeNull();\nexpect(v).toBeDefined();\nexpect(v).toBeTruthy();\nexpect(v).toBeFalsy();` },
         { label: 'Numbers & Strings', language: 'javascript', code: `expect(v).toBeGreaterThan(10);\nexpect(v).toMatch(/regex/);\nexpect(arr).toContain('item');` },
         { label: 'Exceptions', language: 'javascript', code: `expect(() => call()).toThrow();`, note: 'The function must be wrapped in a closure to catch the error' }
@@ -45,7 +45,7 @@ const testing = {
       title: 'React Testing Library',
       items: [
         { label: 'Rendering', language: 'jsx', code: `render(<Button>Click</Button>);\nconst btn = screen.getByRole('button');`, note: 'Renders the component into a virtual DOM (JSDOM)' },
-        { label: 'Querying', language: 'jsx', code: `getByRole('button')      -- Throws if not found\nqueryByText('Log out')   -- returns null if not found\nfindByLabelText('User') -- returns Promise (async)` },
+        { label: 'Querying', language: 'jsx', code: `getByRole('button')      // Throws if not found\nqueryByText('Log out')   // returns null if not found\nfindByLabelText('User') // returns Promise (async)` },
         { label: 'Events', language: 'jsx', code: `fireEvent.click(btn);\n// Recommended (use-event package)\nawait user.type(input, 'hello');`, note: 'Use user-event for more realistic event simulation' },
         { label: 'Waiting (Async)', language: 'jsx', code: `await waitFor(() => expect(screen.getByText('Done')).toBeInTheDocument());` }
       ]

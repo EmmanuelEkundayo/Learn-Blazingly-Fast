@@ -21,8 +21,11 @@ rng.normal(0, 1, size=100)
 rng.integers(0, 10, size=5)   # high is exclusive
 rng.choice(arr, size=3, replace=False)
 rng.permutation(arr)`, note: 'default_rng is the modern API; prefer it over np.random.seed' },
-        { label: 'Inspecting', language: 'python', code: `a.shape   a.ndim   a.size   a.dtype
-a.astype(np.float32)` },
+        { label: 'Inspecting', language: 'python', code: `a.shape                 # (rows, cols)
+a.ndim                  # number of dimensions
+a.size                  # total elements
+a.dtype                 # element type
+a.astype(np.float32)    # convert (returns a copy)` },
       ]
     },
     {

@@ -60,19 +60,19 @@ const regex = {
     {
       title: 'JavaScript',
       items: [
-        { label: 'Creating regex', language: 'javascript', code: `const re = /pattern/g;           -- literal\nconst re = new RegExp('pat', 'g'); -- constructor` },
-        { label: 'test() and exec()', language: 'javascript', code: `re.test('string');               -- returns true/false\nconst match = re.exec('string'); -- returns match array or null` },
-        { label: 'String methods', language: 'javascript', code: `'abc'.match(/a/);                 -- ['a']\n'abc'.replace(/a/, 'x');           -- 'xbc'\n'a,b,c'.split(/,/);              -- ['a', 'b', 'c']\n'abc'.search(/b/);                -- 1` },
-        { label: 'Flags', language: 'javascript', code: `g -- global (all matches)\ni -- case-insensitive\nm -- multiline (^/$ match start/end of line)\ns -- dotAll (. matches \\n)\nu -- unicode support\ny -- sticky (matches from lastIndex)` }
+        { label: 'Creating regex', language: 'javascript', code: `const re = /pattern/g;           // literal\nconst re = new RegExp('pat', 'g'); // constructor` },
+        { label: 'test() and exec()', language: 'javascript', code: `re.test('string');               // returns true/false\nconst match = re.exec('string'); // returns match array or null` },
+        { label: 'String methods', language: 'javascript', code: `'abc'.match(/a/);                 // ['a']\n'abc'.replace(/a/, 'x');           // 'xbc'\n'a,b,c'.split(/,/);              // ['a', 'b', 'c']\n'abc'.search(/b/);                // 1` },
+        { label: 'Flags', language: 'text', code: `g  global (all matches)\ni  case-insensitive\nm  multiline (^/$ match start/end of line)\ns  dotAll (. matches \\n)\nu  unicode support\ny  sticky (matches from lastIndex)` }
       ]
     },
     {
       title: 'Python',
       items: [
         { label: 're module', language: 'python', code: `import re\npattern = re.compile(r'pattern')\nmatch = pattern.search('string')` },
-        { label: 'Common methods', language: 'python', code: `re.search(pat, str)     -- first match anywhere\nre.match(pat, str)      -- match only from start\nre.findall(pat, str)    -- list of all match strings\nre.finditer(pat, str)   -- iterator of match objects` },
-        { label: 'Substitution', language: 'python', code: `re.sub(r'\\d', '#', 'Age 25')  -- 'Age ##'\nre.subn(...)                 -- returns (new_str, num_subs)` },
-        { label: 'Raw strings', language: 'python', code: `r'\\d\\s'                    -- use r prefix to avoid escaping backslashes`, note: 'Always use r"" for regex in Python to prevent escaping issues' }
+        { label: 'Common methods', language: 'python', code: `re.search(pat, str)     # first match anywhere\nre.match(pat, str)      # match only from start\nre.findall(pat, str)    # list of all match strings\nre.finditer(pat, str)   # iterator of match objects` },
+        { label: 'Substitution', language: 'python', code: `re.sub(r'\\d', '#', 'Age 25')  # 'Age ##'\nre.subn(...)                 # returns (new_str, num_subs)` },
+        { label: 'Raw strings', language: 'python', code: `r'\\d\\s'                    # use r prefix to avoid escaping backslashes`, note: 'Always use r"" for regex in Python to prevent escaping issues' }
       ]
     },
     {

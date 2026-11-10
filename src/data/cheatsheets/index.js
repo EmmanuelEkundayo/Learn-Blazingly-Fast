@@ -33,6 +33,9 @@ import mlMath from './ml-math'
 import llmAgents from './llm-agents'
 import concurrency from './concurrency'
 import ciCd from './ci-cd'
+import interviewPatterns from './interview-patterns'
+import reinforcementLearning from './reinforcement-learning'
+import accessibility from './accessibility'
 
 const cheatsheets = [
   typescript,
@@ -50,11 +53,13 @@ const cheatsheets = [
   algorithms,
   bigO,
   dataStructures,
+  interviewPatterns,
   machineLearning,
   deepLearning,
   numpyPandas,
   mlMath,
   llmAgents,
+  reinforcementLearning,
   java,
   cpp,
   restApi,
@@ -69,6 +74,7 @@ const cheatsheets = [
   concurrency,
   ciCd,
   webPerformance,
+  accessibility,
   behavioralInterview
 ]
 

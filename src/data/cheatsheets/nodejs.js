@@ -167,7 +167,7 @@ fs.writeFile('output.txt', 'Hello World', 'utf8', (err) => {
 })
 
 // Append to file (creates if not exists)
-fs.appendFile('log.txt', 'New log entry\n', (err) => {
+fs.appendFile('log.txt', 'New log entry\\n', (err) => {
   if (err) throw err
 })`
         },

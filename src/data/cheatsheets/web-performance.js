@@ -26,7 +26,7 @@ const webPerformance = {
     {
       title: 'Resource Loading',
       items: [
-        { label: 'Async vs Defer', language: 'html', code: `<script async src="...">   -- executes as soon as it's ready\n<script defer src="...">   -- executes after HTML is parsed (ordered)`, note: 'Use defer for most scripts to keep parsing smooth' },
+        { label: 'Async vs Defer', language: 'html', code: `<script async src="...">   <!-- executes as soon as it's ready -->\n<script defer src="...">   <!-- executes after HTML is parsed (ordered) -->`, note: 'Use defer for most scripts to keep parsing smooth' },
         { label: 'Pre-loading', language: 'html', code: `<link rel="preload" href="..." as="font" crossorigin>\n<link rel="prefetch" href="...">`, note: 'Preload for critical resources (fonts/hero); prefetch for future page navigation' },
         { label: 'Critical Path CSS', language: 'html', code: `<style>/* inline critical styles */</style>\n<link rel="preload" href="full.css" as="style">`, note: 'Inline small, critical CSS into the <head> to speed up first paint' }
       ]

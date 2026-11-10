@@ -493,6 +493,16 @@ export function RoadmapIcon({ id, className }) {
 }
 
 /** Map cheatsheet id -> icon component */
+export function AccessibilityIcon({ className = 'w-6 h-6' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="7" r="1.25" />
+      <path d="M7 10l5 1 5-1M12 11v3l-2.5 4.5M12 14l2.5 4.5" />
+    </svg>
+  )
+}
+
 export function SheetIcon({ id, className }) {
   const map = {
     'html':                <HtmlIcon        className={className} />,
@@ -510,11 +520,11 @@ export function SheetIcon({ id, className }) {
     'algorithms':          <AlgorithmIcon   className={className} />,
     'big-o':               <ChartIcon       className={className} />,
     'data-structures':     <DatabaseIcon    className={className} />,
-    'java':                <NodeIcon        className={className} />,
+    'java':                <CodeIcon        className={className} />,
     'system-design':       <PatternIcon     className={className} />,
     'api-security':        <SecurityIcon    className={className} />,
-    'rest-api':            <HtmlIcon        className={className} />,
-    'cpp':                 <TsIcon          className={className} />,
+    'rest-api':            <LinkIcon        className={className} />,
+    'cpp':                 <CodeIcon        className={className} />,
     'react-hooks':         <ReactIcon       className={className} />,
     'database-design':     <SqlIcon         className={className} />,
     'network-fundamentals': <NetworkIcon     className={className} />,
@@ -530,6 +540,9 @@ export function SheetIcon({ id, className }) {
     'llm-agents':          <RobotIcon       className={className} />,
     'concurrency':         <ClockIcon       className={className} />,
     'ci-cd':               <RefreshIcon     className={className} />,
+    'interview-patterns':  <LightbulbIcon   className={className} />,
+    'reinforcement-learning': <TrophyIcon   className={className} />,
+    'accessibility':       <AccessibilityIcon className={className} />,
   }
   return map[id] ?? <BookIcon className={className} />
 }
