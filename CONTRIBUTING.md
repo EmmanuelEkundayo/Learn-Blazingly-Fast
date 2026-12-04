@@ -30,12 +30,12 @@ We are committed to providing a welcoming, inclusive, and harassment-free experi
 
 ## 🎯 Good First Issues
 
-Looking for an easy way to get started? Check out our beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/Learning-Platform/labels/good%20first%20issue)**:
+Looking for an easy way to get started? Check out our beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/labels/good%20first%20issue)**:
 
-- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/1)
-- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/2)
-- [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/3)
-- [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/4)
+- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/1)
+- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/2)
+- [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/3)
+- [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/4)
 
 Feel free to comment on any issue to claim it!
 
@@ -52,8 +52,8 @@ Feel free to comment on any issue to claim it!
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/EmmanuelEkundayo/Learning-Platform.git
-cd Learning-Platform
+git clone https://github.com/EmmanuelEkundayo/learn-blazingly-fast.git
+cd learn-blazingly-fast
 ```
 
 ### 2. Install Dependencies
@@ -89,7 +89,7 @@ npm run build
 Here's an overview of how the codebase is organized:
 
 ```text
-Learning-Platform/
+learn-blazingly-fast/
 ├── src/
 │   ├── components/
 │   │   ├── visualizations/   # 14 interactive visualization engines (SVG, Canvas, D3, DOM)
