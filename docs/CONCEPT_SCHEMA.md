@@ -1,0 +1,341 @@
+# 📝 Content Schema Reference
+
+The contracts for every piece of learning content in **Learn Blazingly Fast**. Follow these schemas and `scripts/validate_concepts.js` will keep your PR green.
+
+> **Audience:** content contributors (new concepts, cheatsheets, roadmaps, projects, math tricks).
+> For code changes, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+---
+
+## TL;DR — add a concept in 4 steps
+
+```bash
+# 1. Create the file (slug + numeric suffix)
+#    src/data/concepts/my-topic-01.json
+
+# 2. Validate schema + cross-references
+node scripts/validate_concepts.js
+node scripts/validate_prerequisites.js   # only if you set prerequisites
+
+# 3. Preview
+npm run dev   # → /concept/my-topic
+
+# 4. Ship
+npm test && npm run lint
+```
+
+Catalogs auto-load: `src/data/concepts/index.js` globs every `*.json` — **no manual registry edit needed.**
+
+---
+
+## 1. Concepts (`src/data/concepts/*.json`)
+
+**556 concepts** across 7 domains. Filename convention: `<slug>-01.json` (the numeric suffix is stripped when resolving slugs).
+
+### Required top-level fields
+
+| Field | Type | Rules |
+| :--- | :--- | :--- |
+| `id` | string | Unique. Conventionally `<slug>-01` |
+| `slug` | string | **URL + progress key.** Unique, lowercase, hyphenated. All cross-refs use this |
+| `title` | string | Display title |
+| `domain` | enum | `DSA` · `ML` · `AI` · `Frontend` · `Backend` · `Software Engineering` · `Business Logic` |
+| `category` | string | Sub-topic (e.g. `Databases`, `Graphs`, `State Management`) |
+| `difficulty` | enum | `beginner` · `intermediate` · `advanced` |
+| `card` | object | See below — **all 6 sub-fields required** |
+| `visualization` | object | `{ "type": <engine>, "config": { … } }` — `type` required |
+| `exercise` | object | See below — **all 6 sub-fields required** |
+| `related` | string[] | Slugs of related concepts (**must exist** or validator fails) |
+| `tags` | string[] | Search keywords |
+
+### Optional fields
+
+| Field | Type | Notes |
+| :--- | :--- | :--- |
+| `prerequisites` | string[] | Slugs that should be learned first; validated by `validate_prerequisites.js`; rendered as prerequisite cards on the concept page |
+
+### `card` (required — all fields)
+
+```json
+"card": {
+  "intuition": "A short, memorable 1–2 sentence explanation.",
+  "analogy": "A real-world analogy that builds the mental model.",
+  "time_complexity": "O(V + E log V)",
+  "space_complexity": "O(V)",
+  "when_to_use": [
+    "Single-source shortest path on non-negative weights",
+    "…"
+  ],
+  "gotchas": [
+    "Doesn't work with negative edge weights — use Bellman-Ford",
+    "…"
+  ]
+}
+```
+
+- `when_to_use` and `gotchas` **must be arrays** (validator enforces this).
+
+### `visualization`
+
+```json
+"visualization": {
+  "type": "graph-traversal",
+  "config": { }
+}
+```
+
+**Supported `type` values** (map to components in `src/components/visualizations/`):
+
+| `type` | Component | Typical `config` shape |
+| :--- | :--- | :--- |
+| `timeline-step` | `TimelineStep` | `steps: [{ label, sub, annotation }]` |
+| `architecture-diagram` | `ArchDiagram` | tiered nodes/edges |
+| `array-bars` | `ArrayBars` | array + highlight phases |
+| `state-diagram` | `StateDiagram` | states + transitions |
+| `matrix-grid` | `MatrixGrid` | 2D grid + fill order |
+| `tree-canvas` | `TreeCanvas` | tree ops sequence |
+| `heatmap-grid` | `HeatmapGrid` | matrix values + labels |
+| `graph-traversal` | `GraphCanvas` | nodes + edges + algo steps |
+| `loss-landscape` | `LossLandscape` | descent trace |
+| `decision-boundary` | `DecisionBoundary` | points + boundary |
+| `array-pointers` | `ArrayPointers` | pointer positions per step |
+| `neural-net-diagram` | `NeuralNetDiagram` | layer sizes |
+| `cluster-plot` | `ClusterPlot` | points + centroids |
+| `vector-space` | `VectorSpace` | vectors + projections |
+
+> Match an existing concept of the same type and copy its `config` shape — the engines are config-driven. Playback (play/pause/speed/annotations) is provided automatically via `StepControls`.
+
+### `exercise`
+
+```json
+"exercise": {
+  "type": "fill-in-the-blank",
+  "prompt": "Fill in the blank to relax the distance:",
+  "starter_code": "dist[v] = min(dist[v], dist[u] + ______)",
+  "solution": "weight(u, v)",
+  "hints": ["Think about edge weights", "…"],
+  "test_code": "assert relax(...) == ...\nprint(\"PASS\")"
+}
+```
+
+| Field | Rules |
+| :--- | :--- |
+| `type` | `fill-in-the-blank` (524) or `code-completion` (32) |
+| `prompt` | **required** — the instruction shown to the learner |
+| `starter_code` | **required** — editor content (Python for Pyodide validation) |
+| `solution` | **required** — reference answer |
+| `hints` | **required array** — progressive nudges (also feeds AI-hint context) |
+| `test_code` | **required** — Python asserts; must end with `print("PASS")` |
+
+Exercise engines on the page also include `SpotTheBug`, `OrderSteps`, `TraceOutput`, and `ComplexityQuiz` (rendered when configured by `Concept.jsx`).
+
+### Full example
+
+```json
+{
+  "id": "my-topic-01",
+  "slug": "my-topic",
+  "title": "My Topic",
+  "domain": "DSA",
+  "category": "Graphs",
+  "difficulty": "intermediate",
+  "tags": ["graph", "shortest-path"],
+  "card": {
+    "intuition": "One sentence that makes it click.",
+    "analogy": "Real-world comparison.",
+    "time_complexity": "O(V + E)",
+    "space_complexity": "O(V)",
+    "when_to_use": ["When …"],
+    "gotchas": ["Watch out for …"]
+  },
+  "visualization": {
+    "type": "graph-traversal",
+    "config": { }
+  },
+  "exercise": {
+    "type": "fill-in-the-blank",
+    "prompt": "…",
+    "starter_code": "…",
+    "solution": "…",
+    "hints": ["…"],
+    "test_code": "assert True\nprint(\"PASS\")"
+  },
+  "prerequisites": ["breadth-first-search"],
+  "related": ["dijkstra", "topological-sort-kahns"]
+}
+```
+
+### Validation rules (enforced by `scripts/validate_concepts.js`)
+
+1. All required top-level and `card`/`exercise` fields present.
+2. `card.when_to_use`, `card.gotchas`, `exercise.hints`, `related`, `tags` are arrays.
+3. `visualization.type` present.
+4. **Every `related` slug exists** among concept slugs.
+5. **Every project `concepts_used` slug exists.**
+6. **Every roadmap phase `concepts` slug exists.**
+
+```bash
+node scripts/validate_concepts.js         # → "Successfully validated 556 concepts."
+node scripts/validate_prerequisites.js    # → "N / N concepts with prerequisites validated."
+```
+
+> ⚠️ **Slug, not id.** `related`, `prerequisites`, roadmap `concepts`, and project `concepts_used` must use the `slug` field. Using `id` breaks links and progress counting (this caused a platform-wide bug in Nov 2026).
+
+---
+
+## 2. Cheatsheets (`src/data/cheatsheets/*.js`)
+
+ES modules exporting a single object. Register by creating the file — `index.js` globs/exports the collection (and `cheatsheets.test.js` asserts integrity).
+
+```js
+const mySheet = {
+  id: 'my-topic',            // unique, kebab-case (URL key)
+  title: 'My Topic',
+  color: 'emerald',          // Tailwind accent (emerald, blue, violet, …)
+  category: 'Algorithms',    // grouping in the list UI
+  description: 'One-line summary',
+  sections: [
+    {
+      title: 'Section heading',
+      items: [
+        {
+          label: 'What it is',
+          language: 'javascript',   // syntax-highlight language
+          code: `// code or reference text\n`,
+          note: 'Optional explanation shown under the snippet'
+        }
+      ]
+    }
+  ]
+}
+
+export default mySheet
+```
+
+- 37 sheets today (Python, JS, TS, SQL, Docker, Git, System Design, ML, …).
+- UI provides search/filter, one-click copy, and **Export PDF** (`html2canvas` + `jsPDF`).
+- Adding a sheet: create the file → ensure it's exported from `index.js` → `npm test` (integrity test) → `npm run dev` → `/cheatsheets`.
+
+---
+
+## 3. Roadmaps (`src/data/roadmaps/index.js`)
+
+A roadmap is an object in the exported array:
+
+```js
+{
+  id: 'frontend-engineer-30days',
+  slug: 'frontend-engineer-30days',   // URL key
+  title: 'Frontend Engineer in 30 Days',
+  description: '…',
+  estimated_weeks: 4,
+  difficulty: 'intermediate',
+  category: 'Frontend',
+  color: 'violet',                    // accent
+  phases: [
+    {
+      id: 'fe-p1',                    // unique within roadmap
+      title: 'JS Core & Browser',
+      duration: 'Week 1',
+      description: '…',
+      concepts: ['closures-js', 'event-loop-browser']   // ← SLUGS
+    }
+  ]
+}
+```
+
+- **4 roadmaps** ship: FAANG interviews, Frontend 30 days, plus Backend/ML/DevOps tracks (see file).
+- `concepts` entries must be valid slugs (validator enforces).
+- Progress per roadmap is stored in `progressStore` (`active_roadmap_slug`); completing steps feeds the **certificate generator**.
+
+---
+
+## 4. Projects (`src/data/projects/*.json`)
+
+Guided build projects with in-browser code:
+
+```json
+{
+  "id": "agents-with-tools",
+  "slug": "agents-with-tools",
+  "title": "Autonomous AI Agents",
+  "category": "AI",
+  "difficulty": "advanced",
+  "stack": ["Python", "LangChain"],
+  "estimated_time": "180 mins",
+  "overview": {
+    "what": "What you'll build",
+    "how_it_works": "The pattern/approach",
+    "what_you_learn": ["Bullet", "…"]
+  },
+  "files": [
+    {
+      "filename": "agent.py",
+      "language": "python",
+      "description": "Agent initialization",
+      "code": "…full file contents…"
+    }
+  ],
+  "concepts_used": ["gpt", "few-shot-vs-zero-shot"],   // ← SLUGS
+  "tags": ["agents", "automation"]
+}
+```
+
+**27 projects** today. `concepts_used` must reference existing slugs.
+
+---
+
+## 5. Math tricks (`src/data/mathTricks/index.js`)
+
+Animated mental-math entries rendered via Pyodide + matplotlib:
+
+```js
+{
+  id: 'collatz-conjecture',
+  slug: 'collatz-conjecture',
+  title: 'The Collatz Conjecture',
+  tagline: 'One-line hook',
+  category: 'Number Theory',
+  difficulty: 'beginner',
+  visualization_type: 'animated',
+  wow_factor: 'Why it's mind-blowing',
+  explanation: 'Markdown-ish prose…',
+  tags: ['collatz', 'sequences'],
+  python_code: `# matplotlib script that prints IMG:<base64> frames`
+}
+```
+
+> `python_code` must print frames as `IMG:<base64-png>` (see existing entries for the `emit(fig)` helper pattern).
+
+---
+
+## 6. Domains & taxonomy quick reference
+
+| Domain | Count | Color (approx) |
+| :--- | ---: | :--- |
+| DSA | 117 | blue |
+| Software Engineering | 85 | rose |
+| ML | 83 | amber |
+| Backend | 75 | emerald |
+| Frontend | 72 | violet |
+| AI | 66 | cyan |
+| Business Logic | 58 | (see `--domain-*` CSS vars) |
+
+Difficulty: `beginner` · `intermediate` · `advanced`.
+
+---
+
+## 7. Quality checklist before PR
+
+- [ ] `node scripts/validate_concepts.js` passes
+- [ ] `node scripts/validate_prerequisites.js` passes (if you added `prerequisites`)
+- [ ] Cross-references use **slugs**
+- [ ] `card.intuition` is genuinely 1–2 sentences (not an essay)
+- [ ] `card.analogy` is a real-world mental model
+- [ ] `exercise.test_code` actually passes against `solution` (run it mentally or in the playground)
+- [ ] `related` points at *topically* related concepts (not random)
+- [ ] Preview at `/concept/<slug>` on mobile width (375px)
+- [ ] `npm test && npm run lint` green
+- [ ] Screenshots/GIF attached if the visualization is new
+
+See also: [../CONTRIBUTING.md](../CONTRIBUTING.md) · [TESTING.md](TESTING.md) · [DEVELOPMENT.md](DEVELOPMENT.md)
