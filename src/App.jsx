@@ -7,7 +7,7 @@ import Layout from './components/ui/Layout.jsx'
 import { useConceptStore } from './store/conceptStore.js'
 import { useProjectStore } from './store/projectStore.js'
 import { initAnalytics } from './services/analytics.js'
-
+ //Hi 
 // Route components are lazy-loaded so heavy per-route deps (Monaco, D3) split
 // into their own chunks instead of bloating the initial bundle. The Suspense
 // boundary lives in Layout, around <Outlet />, so the nav/footer stay put.
