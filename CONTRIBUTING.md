@@ -6,7 +6,7 @@ Whether you're fixing a typo, adding a new interactive visualization, writing a 
 
 ---
 
-## 🧭 Table of Contents
+## 📚 Table of Contents
 
 1. [Code of Conduct](#code-of-conduct)
 2. [Good First Issues](#good-first-issues)
@@ -20,6 +20,9 @@ Whether you're fixing a typo, adding a new interactive visualization, writing a 
 7. [Submitting a Pull Request](#submitting-a-pull-request)
 8. [Questions or Help](#questions-or-help)
 
+> **📖 Deeper guides:** this document is the short path. Full documentation lives in [`docs/`](docs/README.md):
+> [Development](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Content Schema](docs/CONCEPT_SCHEMA.md) · [API](docs/API.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
+
 ---
 
 ## 🤝 Code of Conduct
@@ -30,12 +33,12 @@ We are committed to providing a welcoming, inclusive, and harassment-free experi
 
 ## 🎯 Good First Issues
 
-Looking for an easy way to get started? Check out our beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/labels/good%20first%20issue)**:
+Looking for an easy way to get started? Check out our beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/labels/good%20first%20issue)**:
 
-- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/1)
-- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/2)
-- [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/3)
-- [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/learn-blazingly-fast/issues/4)
+- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/1)
+- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/2)
+- [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/3)
+- [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/4)
 
 Feel free to comment on any issue to claim it!
 
@@ -52,8 +55,8 @@ Feel free to comment on any issue to claim it!
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/EmmanuelEkundayo/learn-blazingly-fast.git
-cd learn-blazingly-fast
+git clone https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast.git
+cd Learn-Blazingly-Fast
 ```
 
 ### 2. Install Dependencies
@@ -86,10 +89,10 @@ npm run build
 
 ## 📂 Project Architecture
 
-Here's an overview of how the codebase is organized:
+Here's an overview of how the codebase is organized (deep-dive: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**):
 
 ```text
-learn-blazingly-fast/
+Learn-Blazingly-Fast/
 ├── src/
 │   ├── components/
 │   │   ├── visualizations/   # 14 interactive visualization engines (SVG, Canvas, D3, DOM)
@@ -162,6 +165,8 @@ Each concept lives in `src/data/concepts/<slug>-01.json`.
 
 Once added, register it in `src/data/concepts/index.js` (or ensure your JSON file is imported in the registry).
 
+> **Full field-by-field reference** (required fields, visualization types, exercise types, validation rules): **[docs/CONCEPT_SCHEMA.md](docs/CONCEPT_SCHEMA.md)**
+
 ---
 
 ### 2. Enhancing or Adding a Visualization
@@ -187,12 +192,25 @@ Visualizations are self-contained React components in `src/components/visualizat
 Before committing and submitting your PR, ensure all tests pass and the production bundle builds cleanly:
 
 ```bash
-# 1. Run unit tests
+# 1. Validate content (required for concept/cheatsheet/roadmap PRs)
+node scripts/validate_concepts.js
+node scripts/validate_prerequisites.js
+
+# 2. Run unit tests
 npm test
 
-# 2. Verify production build
+# 3. Lint + typecheck
+npm run lint
+npm run typecheck
+
+# 4. Verify production build
 npm run build
+
+# 5. E2E tests (if you touched UI or routing)
+npm run test:e2e
 ```
+
+Full details, debugging tips, and a copy-paste PR checklist: **[docs/TESTING.md](docs/TESTING.md)**.
 
 ---
 
