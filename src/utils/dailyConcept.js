@@ -5,6 +5,13 @@ export function hashDate(dateStr) {
   return dateStr.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
 }
 
+function localDateKey() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
 /**
  * Returns the daily concept for the user.
  * Prioritizes concepts the user hasn't viewed yet.
@@ -12,7 +19,7 @@ export function hashDate(dateStr) {
 export function getDailyConcept(concepts, viewedSlugs = []) {
   if (!concepts || concepts.length === 0) return null;
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateKey();
   const cacheKey = `lbf_daily_${today}`;
   const cachedSlug = localStorage.getItem(cacheKey);
 
@@ -41,7 +48,7 @@ export function getDailyConcept(concepts, viewedSlugs = []) {
  * Checks if the daily concept card is hidden for today.
  */
 export function isDailyHidden() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateKey();
   return localStorage.getItem(`lbf_daily_hidden_${today}`) === 'true';
 }
 
@@ -49,6 +56,6 @@ export function isDailyHidden() {
  * Hides the daily concept card for the remainder of today.
  */
 export function hideDailyForToday() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDateKey();
   localStorage.setItem(`lbf_daily_hidden_${today}`, 'true');
 }
