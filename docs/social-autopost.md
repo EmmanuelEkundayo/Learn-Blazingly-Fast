@@ -2,7 +2,7 @@
 
 Posts a concept to TikTok, YouTube Shorts and Pinterest on a fixed cadence, unattended.
 Media is rendered by the same export modal used on concept pages (`TikTokCarouselModal`),
-driven headlessly with Playwright, then published through each platform's official API.
+driven headlessly with Playwright, then published through each platform's official API (TikTok goes through Buffer; see below).
 
 ```
 launchd (every 15 min) ──► autopost.js run
@@ -16,7 +16,7 @@ launchd (every 15 min) ──► autopost.js run
 
 | Platform  | What gets posted                         | Default cadence | API |
 |-----------|------------------------------------------|-----------------|-----|
-| TikTok    | 17s motion video (alternates with the 7-slide photo carousel when configured) | every 2h | Content Posting API, Direct Post |
+| TikTok    | 17s motion video (alternates with the 7-slide photo carousel when configured) | every 2h | Buffer API (or TikTok's Content Posting API) |
 | YouTube   | 9:16 Short                               | every 4h        | Data API v3 `videos.insert` |
 | Pinterest | 1080×1350 summary card (slide 1), linking to the concept page | every 3h | API v5 `POST /pins` |
 
@@ -37,7 +37,36 @@ node scripts/social/autopost.js daemon                # alternative to launchd: 
 
 ## Setup
 
-### 1. TikTok
+### 1. TikTok (through Buffer)
+
+TikTok's own API is not usable for a personal posting pipeline: posts from an unaudited app are private
+(`SELF_ONLY`, and the account itself must be private), and TikTok's audit rejects tools that only upload to
+accounts you manage ([Content Sharing Guidelines](https://developers.tiktok.com/doc/content-sharing-guidelines)).
+Buffer's TikTok integration is already audited, its API is included in the free plan, and it publishes
+automatically, so TikTok posts go through Buffer by default.
+
+1. Create a Buffer account at <https://buffer.com> and connect your TikTok account as a channel.
+   In the channel's settings, make sure TikTok posts publish automatically (not by phone reminder).
+2. Create a personal API key at <https://publish.buffer.com/settings/api>.
+3. In `.env`: `TIKTOK_ENABLED=1`, `TIKTOK_VIA=buffer`, `BUFFER_API_KEY=...`
+4. `node scripts/social/autopost.js buffer-channels` and copy the TikTok row's id into `BUFFER_TIKTOK_CHANNEL_ID`.
+5. `node scripts/social/autopost.js run --force --platform tiktok` to send a first real post.
+
+**Where the video is hosted.** Buffer has no upload endpoint; it fetches the video from a public URL. By default
+each render is pushed to the `autopost-media` branch of this repository and served through jsDelivr
+(`cdn.jsdelivr.net/gh/<owner>/<repo>@<commit>/...`). The branch is rewritten as one commit holding only the last
+24 hours of renders, so the repository does not grow. This needs the repository to be public and push access from
+wherever the script runs. To use your own storage instead, set `SOCIAL_MEDIA_URL_PREFIX` (files must appear at
+`<prefix>/<slug>/<file>`) and `SOCIAL_UPLOAD_CMD` (a command that uploads `{dir}` there).
+
+**Limits.** Buffer's free plan allows about 1,000 API requests per connected channel per 30 days (up to 3,000).
+A post costs 2 to 3 requests, so the default of one post every 2h (about 360 posts a month) fits with one channel;
+don't lower `TIKTOK_INTERVAL_HOURS` below 2 on the free plan. Buffer posts videos only here; carousels are skipped.
+A post still sending when the run ends is recorded as pending and settled at the start of the next TikTok run.
+
+### 1b. TikTok's own API (`TIKTOK_VIA=api`)
+
+Only useful if you get an app through TikTok's audit. Until then every post is private.
 
 1. Create an app at <https://developers.tiktok.com>, add **Login Kit** and **Content Posting API**
    (enable *Direct Post*), request scopes `user.info.basic` and `video.publish`.
@@ -132,6 +161,10 @@ post. Contributors can reuse the workflow with their own accounts by running set
 commit the ledger back to `autopost-state` (normal push, never force). If the state branch can't be read, the run
 fails instead of starting from an empty ledger, so it never reposts everything. Renders from failed runs are kept
 as a workflow artifact for 3 days.
+
+With `TIKTOK_VIA=buffer`, `cloud.js setup` copies `BUFFER_API_KEY` as a secret and the channel id as a variable;
+no OAuth tokens or PAT are needed for TikTok. The runner pushes renders to `autopost-media` with the workflow's
+own token.
 
 **Things to know**
 

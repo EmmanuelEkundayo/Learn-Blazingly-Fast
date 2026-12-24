@@ -33,6 +33,15 @@ export function readLedger() {
   return readJson(LEDGER_FILE, { posts: [] })
 }
 
+/** Merges patch into the ledger entry with this post id (used to settle posts recorded as pending). */
+export function updatePost(id, patch) {
+  const ledger = readLedger()
+  const entry = ledger.posts.find(p => p.id === id)
+  if (!entry) return
+  Object.assign(entry, patch)
+  writeJson(LEDGER_FILE, ledger)
+}
+
 export function recordPost(entry) {
   const ledger = readLedger()
   ledger.posts.push({ at: new Date().toISOString(), ...entry })
@@ -55,7 +64,8 @@ export function isDue(ledger, platform, now = Date.now()) {
 /** Formats this platform can actually publish with the current config. */
 export function activeFormats(platform) {
   const cfg = PLATFORMS[platform]
-  return cfg.formats.filter(f => !(platform === 'tiktok' && f === 'carousel' && !cfg.photoUrlPrefix))
+  // Carousels only go out through TikTok's own API, and only with a verified photo URL prefix
+  return cfg.formats.filter(f => !(platform === 'tiktok' && f === 'carousel' && (cfg.via === 'buffer' || !cfg.photoUrlPrefix)))
 }
 
 /**

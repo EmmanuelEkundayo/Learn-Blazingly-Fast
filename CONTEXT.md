@@ -220,6 +220,7 @@ Audit of code originally written by another agent that invented references. Foun
 - Caption builders moved to DOM-free `src/utils/socialCaptions.js` (re-exported from `tiktokExport.js`).
 - State (OAuth tokens, ledger, renders, log) lives in gitignored `.social/`. Scheduled via a LaunchAgent (`autopost.js launchd`).
 - Cloud option: `.github/workflows/social-autopost.yml` (every 30 min, opt-in via repo variable `AUTOPOST_ENABLED`) + `scripts/social/cloud.js` (setup, due check, token masking/rotation write-back, ledger on the `autopost-state` branch). Tokens only ever in GitHub Secrets; repo is public.
+- **TikTok via Buffer (2026-11-15):** TikTok's API keeps unaudited-app posts private and its audit rejects personal upload tools, so TikTok now posts through Buffer's GraphQL API (`platforms/buffer.js`, `TIKTOK_VIA=buffer`, `BUFFER_API_KEY`, `BUFFER_TIKTOK_CHANNEL_ID`). Renders are hosted on the single-commit `autopost-media` branch via jsDelivr (`media-host.js`) or `SOCIAL_MEDIA_URL_PREFIX`. Tested against a mocked Buffer API and a local git remote only; no real post yet (needs the owner's Buffer account + key).
 - **Status:** dry run verified (renders all formats); publishing tested against mocked APIs only. Needs developer-app credentials per platform; see `docs/social-autopost.md`. The workflow has not run on GitHub yet.
 
 ---
