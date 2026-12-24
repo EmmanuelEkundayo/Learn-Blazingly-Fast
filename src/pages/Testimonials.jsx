@@ -1,18 +1,23 @@
 import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import SEO from '../components/ui/SEO.jsx'
+import { getPageMeta } from '../utils/seo'
 
 export default function Testimonials() {
   const [reviews, setReviews] = useState([])
   const [filter, setFilter] = useState('All')
   const [loading, setLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
 
   useEffect(() => {
     async function fetchReviews() {
       try {
         const res = await fetch('/api/v1/reviews')
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const data = await res.json()
         setReviews(data)
       } catch {
+        setLoadFailed(true)
         console.error('Failed to fetch reviews')
       } finally {
         setLoading(false)
@@ -24,7 +29,7 @@ export default function Testimonials() {
   const filtered = useMemo(() => {
     if (filter === 'All') return reviews
     return reviews.filter(r => {
-      const occ = r.occupation.toLowerCase()
+      const occ = (r.occupation || '').toLowerCase()
       if (filter === 'Student') return occ.includes('student') || occ.includes('university') || occ.includes('college')
       if (filter === 'Engineer') return occ.includes('engineer') || occ.includes('developer') || occ.includes('architect')
       if (filter === 'Data Scientist') return occ.includes('data') || occ.includes('ml') || occ.includes('ai')
@@ -44,15 +49,16 @@ export default function Testimonials() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-16 space-y-12">
+      <SEO {...getPageMeta('/testimonials')} />
       <header className="text-center space-y-4 max-w-2xl mx-auto">
         <h1 className="text-4xl font-bold text-white tracking-tight">Developers learning with Learn Blazingly Fast</h1>
         <p className="text-gray-400 text-lg">
-          Real reviews from real developers. Unfiltered, anonymous.
+          Real feedback from developers learning here.
         </p>
       </header>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap justify-center gap-2">
+      {reviews.length > 0 && <div className="flex flex-wrap justify-center gap-2">
         {categories.map(cat => (
           <button
             key={cat}
@@ -66,7 +72,7 @@ export default function Testimonials() {
             {cat}
           </button>
         ))}
-      </div>
+      </div>}
 
       {/* Masonry Grid */}
       <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
@@ -82,12 +88,6 @@ export default function Testimonials() {
               className="break-inside-avoid"
             >
               <div className="bg-surface-800 border border-surface-700 p-6 rounded-2xl flex flex-col space-y-4 hover:border-surface-600 transition-colors shadow-xl">
-                <div className="flex gap-0.5 text-yellow-500">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-xs">★</span>
-                  ))}
-                </div>
-
                 <p className="text-gray-300 text-base italic leading-relaxed">
                   "{r.review_text}"
                 </p>
@@ -115,8 +115,10 @@ export default function Testimonials() {
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-20 text-gray-400 italic">
-          No testimonials found for this category yet.
+        <div className="text-center py-20 text-gray-400">
+          {loadFailed ? "We couldn't load testimonials right now. Please try again later."
+            : reviews.length === 0 ? 'No testimonials yet. Finish a few concepts and share yours!'
+            : 'No testimonials in this category yet.'}
         </div>
       )}
     </div>

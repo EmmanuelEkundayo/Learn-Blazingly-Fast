@@ -335,6 +335,7 @@ export default function Playground() {
               <Type size={14} />
               <select 
                 value={fontSize} 
+                aria-label="Editor font size"
                 onChange={(e) => setFontSize(Number(e.target.value))}
                 className="bg-surface-800 text-xs border-none rounded py-1 pl-2 pr-6 outline-none"
               >
@@ -441,7 +442,8 @@ export default function Playground() {
               <div className="w-[40%] border-r border-surface-800 flex flex-col bg-surface-900/30 overflow-hidden">
                 <div className="p-4 border-b border-surface-800 bg-surface-900 flex items-center gap-3">
                   <select 
-                    className="flex-1 bg-black/40 border-surface-700 text-sm p-1.5 rounded outline-none"
+                    className="flex-1 bg-black/40 border border-surface-700 text-sm p-1.5 rounded outline-none"
+                    aria-label="Challenge"
                     onChange={(e) => {
                       const c = playgroundChallenges[language].find(x => x.id === e.target.value);
                       setCurrentChallenge(c);

@@ -9,6 +9,7 @@ import { getPageMeta } from '../utils/seo'
 export default function Leaderboard() {
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
   const [showOptInModal, setShowOptInModal] = useState(false)
   const [firstName, setFirstName] = useState('')
 
@@ -32,9 +33,12 @@ export default function Leaderboard() {
   async function fetchLeaderboard() {
     try {
       const res = await fetch('/api/v1/leaderboard')
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const data = await res.json()
       setEntries(data)
+      setLoadFailed(false)
     } catch {
+      setLoadFailed(true)
       console.error('Failed to fetch leaderboard')
     } finally {
       setLoading(false)
@@ -78,7 +82,6 @@ export default function Leaderboard() {
 
   const myEntry = entries.find(e => e.name === defaultName.split(' ')[0] && e.concepts_passed === conceptsPassed)
   const myRank = myEntry?.rank
-  const percentile = myRank ? Math.round((1 - myRank / Math.max(entries.length, 100)) * 100) : null
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 space-y-10">
@@ -102,7 +105,10 @@ export default function Leaderboard() {
             <div>
               <h3 className="text-xl font-bold text-white">Your Rank</h3>
               <p className="text-gray-400 text-sm">
-                {percentile ? `You're in the top ${percentile}% of learners!` : 'Refreshing your position...'}
+                {myRank ? `#${myRank} of ${entries.length} on the board`
+                  : loading ? 'Refreshing your position...'
+                  : loadFailed ? "We couldn't load your position right now."
+                  : "You're not on the board yet. Keep going!"}
               </p>
             </div>
           </div>
@@ -163,12 +169,25 @@ export default function Leaderboard() {
                     </td>
                   </tr>
                 ))
-              ) : (
-                <tr><td colSpan="5" className="px-6 py-20 text-center text-gray-400 italic">Leaderboard is empty. Be the first to join!</td></tr>
-              )}
+              ) : null}
             </tbody>
           </table>
         </div>
+        {/* Outside the scrolling table so the message isn't cut off on phones */}
+        {!loading && entries.length === 0 && (
+          <div className="px-6 py-16 text-center text-gray-400">
+            {loadFailed ? (
+              <>
+                <p>We couldn't load the leaderboard.</p>
+                <button onClick={fetchLeaderboard} className="mt-3 text-sm font-bold text-blue-400 hover:text-blue-300 transition-colors">
+                  Try again
+                </button>
+              </>
+            ) : (
+              <p>Leaderboard is empty. Be the first to join!</p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* CTA */}

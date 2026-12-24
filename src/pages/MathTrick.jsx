@@ -441,6 +441,7 @@ function SliderControl({ slider, value, onChange }) {
       </div>
       <input
         type="range"
+        aria-label={slider.label}
         min={slider.min}
         max={slider.max}
         step={slider.step ?? 1}

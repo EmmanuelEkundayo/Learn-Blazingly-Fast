@@ -6,6 +6,8 @@ import { useProgressStore } from '../store/progressStore.js'
 import { generateCertificate } from '../utils/generateCertificate.js'
 import { getLearnerName, setLearnerName } from '../utils/learnerName.js'
 import NameModal from '../components/ui/NameModal.jsx'
+import SEO from '../components/ui/SEO.jsx'
+import { getPageMeta } from '../utils/seo'
 
 export default function Certificates() {
   const concepts = useConceptStore(s => s.concepts)
@@ -42,6 +44,7 @@ export default function Certificates() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-16 space-y-12">
+      <SEO {...getPageMeta('/certificates')} />
       <header className="text-center space-y-4 max-w-2xl mx-auto">
         <h1 className="text-4xl font-bold text-white tracking-tight">Mastery Certificates</h1>
         <p className="text-gray-400 text-lg">

@@ -1,5 +1,3 @@
-import { jsPDF } from 'jspdf';
-
 const ACCENT_COLORS = {
   DSA: '#3b82f6', // blue
   ML: '#f59e0b', // amber
@@ -18,6 +16,8 @@ const ACCENT_COLORS = {
  * @param {number} timestamp - Completion timestamp.
  */
 export async function generateCertificate(domain, userName, conceptCount, timestamp) {
+  // Loaded on demand: the PDF library is far too heavy to ship with every page view
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({
     orientation: 'landscape',
     unit: 'mm',

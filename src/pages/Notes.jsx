@@ -2,6 +2,8 @@ import { useNotesStore } from '../store/notesStore.js'
 import { useConceptStore } from '../store/conceptStore.js'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
+import SEO from '../components/ui/SEO.jsx'
+import { getPageMeta } from '../utils/seo'
 
 export default function Notes() {
   const notes = useNotesStore(s => s.notes)
@@ -20,6 +22,7 @@ export default function Notes() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 space-y-12">
+      <SEO {...getPageMeta('/notes')} />
       <header className="space-y-2">
         <h1 className="text-4xl font-bold text-white tracking-tight">My Notes</h1>
         <p className="text-gray-400 text-lg">

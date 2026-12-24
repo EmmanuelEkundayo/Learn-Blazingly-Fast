@@ -4,7 +4,7 @@
 > flight, what's verified, and how to pick up** — so an interrupted session doesn't
 > start from a blank slate. Update it at the end of any meaningful work chunk.
 
-**Last updated:** 2026-11-07
+**Last updated:** 2026-12-24
 **Repo:** `/Users/emmanuelekundayo/Documents/Learning-Platform` (macOS) · branch `main`
 **See also:** [`MINDMAP.md`](./MINDMAP.md) for architecture.
 
@@ -14,7 +14,7 @@
 
 | Check | Result |
 |---|---|
-| `npm test` (`vitest run`) | **108 tests / 12 files passing** |
+| `npm test` (`vitest run`) | **165 tests / 16 files passing** |
 | `node scripts/validate_concepts.js` | **556 / 556 concepts valid; all related/roadmap/project references resolve** |
 | `node scripts/validate_prerequisites.js` | **18 / 18 concepts with prerequisites validated** |
 | `npm run build` (`vite build`) | **passes**; concept catalog is one lazy chunk (40 assets, was ~600) |
@@ -22,7 +22,7 @@
 | `npm audit` | **8 vulnerabilities** (down from 15; remaining are dev-only or require breaking upgrades) |
 | `npm run server` | Express API on port 3001 with auth, Helmet, rate limiting, CORS, input validation |
 | `npm run dev` | Frontend on port 5173; `/api/*` proxied to `npm run server` (3001) |
-| `npx playwright test` | **16 / 16 e2e passing** (stable across 3 runs, retries off) |
+| `npx playwright test` | **23 / 23 e2e passing** (retries off; runs against a fresh production build on port 4174) |
 
 ---
 
@@ -210,6 +210,19 @@ Audit of code originally written by another agent that invented references. Foun
 - **UI:** cheatsheet header overflowed 66px on phones and its buttons were mismatched sizes; footer was 16px off the header's left edge, at a larger text size, with invisible dividers; roadmap "Continue" bar was off-centre (framer-motion overwrote the translate) and blended into the page; Playground height assumed a 64px header (it's 56px) and had no h1; search palette had no dialog/option roles and Escape only worked with the input focused; Business Logic domain missing from colour maps / Home "Start Here"; Pinterest Pin Card used invented selectors and rendered with black margins; stray `$` in encoding label; ESLint now knows test files run in Node.
 
 **Needs the owner:** set `REVIEWS_ADMIN_TOKEN` and `ANTHROPIC_API_KEY` in Vercel env vars; add the Upstash for Redis integration in Vercel so reviews/leaderboard persist.
+
+---
+
+## Care Pass (2026-12-24)
+
+- **Theme-strip damage:** `Layout.jsx` had lost border widths and small text sizes (invisible page spinner, no header/drawer edge). Restored; daily card shows its domain colour again.
+- **First load:** cheat sheets (`loadCheatsheets()` in `utils/search.js`), PostHog and jsPDF now load on demand. Entry chunk 894 kB → ~91 kB. PostHog calls are queued until it loads; `initAnalytics()` runs in `main.jsx` before render, so landing page views are now counted (they were dropped before).
+- **SEO:** every page declared the homepage as canonical. `<SEO>` now sets a per-page canonical/og:url; `index.html` keeps only `data-rh` defaults. `scripts/generate_sitemap.js` runs in `npm run build` (509 → 652 URLs; 134 concepts had been missing).
+- **Outages:** Leaderboard and Testimonials crashed when the API returned an error; both now show a message.
+- **Correctness:** KNN lesson highlighted the wrong points and predicted the wrong class (now computed from the data); Stats "Completed" was always 0; the leaderboard's inverted "top N%" is now a plain rank.
+- **UX/a11y:** new pages open at the top, ⌘K label on Apple devices, skip link, input labels, reduced-motion support.
+
+**Testimonials:** removed the hard-coded five stars (the review form never asks for a rating). Subtitle no longer claims reviews are "Unfiltered, anonymous" (they are moderated and show first names).
 
 ---
 

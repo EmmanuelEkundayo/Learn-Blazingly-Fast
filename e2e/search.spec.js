@@ -33,7 +33,7 @@ test('search palette closes with Escape', async ({ page }) => {
 
 test('click search result navigates to concept', async ({ page }) => {
   await page.goto('/')
-  // Concepts load just after first paint; cheat sheets are bundled, so wait or the first hit may be a sheet
+  // Concepts load just after first paint; wait for them or the first hit may be a cheat sheet
   await expect(page.getByText(/of \d+ completed/)).toBeVisible()
   await openPalette(page)
   await palette(page).getByRole('textbox', { name: 'Search' }).fill('binary search')

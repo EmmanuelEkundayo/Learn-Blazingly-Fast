@@ -22,7 +22,7 @@ const CLUSTER_COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#a78bfa']
 const UNASSIGNED     = '#4b5563'
 const NOISE_COLOR    = '#ef4444'
 const QUERY_COLOR    = '#ef4444'
-const KNN_COLOR      = '#22c55e'
+const KNN_COLOR      = '#fbbf24' // ring; must differ from every class color
 
 // ─── Mode-specific data generators ───────────────────────────────────────────
 
@@ -164,21 +164,26 @@ function generateKnnSteps() {
   }
   // Query point
   const query = { id: 999, x: 5.5, y: 5.5, cluster: -3, isQuery: true }
-  // k=5 nearest: distances pre-computed
-  const knnIds = new Set([3, 7, 12, 18, 22])
+  // k=5 nearest, measured from the plotted points so the lesson always matches the picture
+  const nearest = [...points]
+    .sort((a, b) => Math.hypot(a.x - query.x, a.y - query.y) - Math.hypot(b.x - query.x, b.y - query.y))
+    .slice(0, 5)
+  const knnIds = new Set(nearest.map(p => p.id))
+  const votes = [0, 1].map(c => nearest.filter(p => p.cluster === c).length)
+  const predicted = votes[1] > votes[0] ? 1 : 0
 
   const stepsPoints = [
     points.map(p => ({ ...p, cluster: -1 })),
     points,
-    [...points.map(p => knnIds.has(p.id) ? { ...p, cluster: -4 } : p)],
-    [...points.map(p => knnIds.has(p.id) ? { ...p, cluster: -4 } : p)],
+    [...points.map(p => knnIds.has(p.id) ? { ...p, isNeighbor: true } : p)],
+    [...points.map(p => knnIds.has(p.id) ? { ...p, isNeighbor: true } : p)],
   ]
 
   const steps = [
     { points: stepsPoints[0], centroids: null, query: null, annotation: 'KNN: k=5 nearest neighbors. 36 points, 2 classes. Query point will be classified.' },
     { points: stepsPoints[1], centroids: null, query, annotation: 'Query point (red star) placed at (5.5, 5.5). Finding 5 nearest neighbors by Euclidean distance.' },
-    { points: stepsPoints[2], centroids: null, query, annotation: 'k=5 nearest neighbors highlighted (green). 3 from class 0, 2 from class 1. Majority vote → Class 0.' },
-    { points: stepsPoints[2], centroids: null, query: { ...query, predicted: 0 }, annotation: 'Prediction: Class 0 (3 votes vs 2). KNN is non-parametric — no training phase, just distance.' },
+    { points: stepsPoints[2], centroids: null, query, annotation: `k=5 nearest neighbors ringed in amber. ${votes[0]} from class 0, ${votes[1]} from class 1. Majority vote → Class ${predicted}.` },
+    { points: stepsPoints[2], centroids: null, query: { ...query, predicted }, annotation: `Prediction: Class ${predicted} (${votes[predicted]} votes vs ${votes[1 - predicted]}). KNN is non-parametric — no training phase, just distance.` },
   ]
   return { steps, mode: 'knn', legend: ['Class 0', 'Class 1', 'k-NN neighbor', 'Query'], showCentroids: false }
 }
@@ -260,7 +265,6 @@ export default function ClusterPlot({ config = {}, progress, compact = false, re
   function pointColor(p) {
     if (p.isQuery) return QUERY_COLOR
     if (p.cluster === -2) return NOISE_COLOR
-    if (p.cluster === -4) return KNN_COLOR
     if (p.cluster === -3) return QUERY_COLOR
     if (p.cluster < 0) return UNASSIGNED
     return CLUSTER_COLORS[p.cluster % CLUSTER_COLORS.length]
@@ -301,10 +305,11 @@ export default function ClusterPlot({ config = {}, progress, compact = false, re
               const color = pointColor(p)
               return (
                 <motion.circle key={p.id}
+                  initial={false}
                   animate={{ cx: xScale(p.x), cy: yScale(p.y), fill: color }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
                   r={p.cluster === -2 ? 3 : 4} fillOpacity={0.85}
-                  stroke={color} strokeWidth={p.cluster === -4 ? 1.5 : 0.5} strokeOpacity={0.5}
+                  stroke={p.isNeighbor ? KNN_COLOR : color} strokeWidth={p.isNeighbor ? 2.5 : 0.5} strokeOpacity={p.isNeighbor ? 1 : 0.5}
                 />
               )
             })}

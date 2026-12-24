@@ -3,6 +3,8 @@ import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import { useConceptStore }  from '../store/conceptStore.js'
 import { useProgressStore } from '../store/progressStore.js'
+import SEO from '../components/ui/SEO.jsx'
+import { getPageMeta } from '../utils/seo'
 
 // ─── helpers ───────────────────────────────────────────────────────────────
 
@@ -59,6 +61,7 @@ export default function Review() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-10">
+      <SEO {...getPageMeta('/review')} />
 
       {/* Header */}
       <div>

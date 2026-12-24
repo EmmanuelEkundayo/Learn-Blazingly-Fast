@@ -179,6 +179,7 @@ export default function CheatSheet() {
                 <input
                   type="text"
                   placeholder="Search…"
+                  aria-label="Search this cheat sheet"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                   className="bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-8 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 w-28 sm:w-48"
@@ -258,6 +259,7 @@ export default function CheatSheet() {
           <div className="lg:hidden mb-4">
             <select
               className="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none"
+              aria-label="Jump to section"
               value={activeSection}
               onChange={e => scrollTo(Number(e.target.value))}
             >

@@ -1,6 +1,6 @@
 const SITE_NAME = 'Learn Blazingly Fast'
 const DEFAULT_DESCRIPTION = 'Master algorithms, system design, and software engineering with interactive visualizations and hands-on exercises.'
-const BASE_URL = 'https://learnblazinglyfast.tech'
+export const BASE_URL = 'https://learnblazinglyfast.tech'
 
 interface Concept {
   title: string
@@ -81,13 +81,17 @@ export function getRoadmapMeta(roadmap: Roadmap): ArticleMeta {
 }
 
 const pages: Record<string, PageMeta> = {
-  '/': { title: SITE_NAME, description: DEFAULT_DESCRIPTION },
-  '/browse': { title: `Browse Concepts — ${SITE_NAME}`, description: 'Browse all 400+ computer science concepts.' },
+  '/': { title: `${SITE_NAME} — 550+ CS & ML Concepts Visualized`, description: DEFAULT_DESCRIPTION },
+  '/browse': { title: `Browse Concepts — ${SITE_NAME}`, description: 'Browse 550+ computer science and machine learning concepts by topic and difficulty.' },
   '/projects': { title: `Projects — ${SITE_NAME}`, description: 'Hands-on projects to practice your skills.' },
   '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python and JavaScript in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },
   '/cheatsheets': { title: `Cheat Sheets — ${SITE_NAME}`, description: 'Quick reference guides for programming languages, DSA, system design, ML, AI agents, and DevOps.' },
   '/leaderboard': { title: `Leaderboard — ${SITE_NAME}`, description: 'Top learners on the platform.' },
+  '/review': { title: `Review — ${SITE_NAME}`, description: 'Revisit concepts you missed, skipped, or have not seen in a while.' },
+  '/notes': { title: `My Notes — ${SITE_NAME}`, description: 'Your personal notes on every concept, saved in your browser.' },
+  '/certificates': { title: `Certificates — ${SITE_NAME}`, description: 'Earn a certificate for every domain you complete.' },
+  '/testimonials': { title: `Testimonials — ${SITE_NAME}`, description: 'What developers say about learning with Learn Blazingly Fast.' },
   '/math': { title: `Math Tricks — ${SITE_NAME}`, description: 'Interactive math visualizations.' },
 }
 
