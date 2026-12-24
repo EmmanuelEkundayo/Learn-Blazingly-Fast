@@ -77,7 +77,7 @@
 | **In-Browser Python** | [Pyodide](https://pyodide.org/) (WebAssembly) |
 | **State Management** | [Zustand](https://zustand-demo.pmnd.rs/) with LocalStorage persistence |
 | **Card Generation** | [html2canvas](https://html2canvas.hertzen.com/) |
-| **Unit Testing** | [Vitest](https://vitest.dev/) (66 automated tests) |
+| **Unit Testing** | [Vitest](https://vitest.dev/) (100+ automated tests) + [Playwright](https://playwright.dev/) E2E |
 | **Deployment** | [Vercel](https://vercel.com/) |
 
 ---
@@ -89,8 +89,8 @@ Follow these steps to run the platform locally on your machine:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/EmmanuelEkundayo/Learning-Platform.git
-cd Learning-Platform
+git clone https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast.git
+cd Learn-Blazingly-Fast
 ```
 
 ### 2. Install dependencies
@@ -122,7 +122,7 @@ npm run build
 ## 📂 Project Structure
 
 ```text
-Learning-Platform/
+Learn-Blazingly-Fast/
 ├── src/
 │   ├── components/
 │   │   ├── visualizations/   # 14 custom visual simulation engines
@@ -136,8 +136,27 @@ Learning-Platform/
 │   ├── utils/                # Pyodide runtime, SEO helpers, share cards
 │   └── pages/                # Route views (Home, Browse, Concept, etc.)
 ├── public/                   # Static icons, favicons, OG preview cards
-└── docs/                     # Documentation images and previews
+└── docs/                     # Documentation, guides, and preview images
 ```
+
+---
+
+## 📚 Documentation
+
+Full docs live in the **[`docs/`](docs/)** folder:
+
+| Guide | Description |
+| :--- | :--- |
+| [📚 Docs Hub](docs/README.md) | Start here — index of all documentation |
+| [🛠️ Development](docs/DEVELOPMENT.md) | Local setup, environment variables, npm scripts, troubleshooting |
+| [🏗️ Architecture](docs/ARCHITECTURE.md) | System design: frontend, data layer, visualization/exercise engines, backend |
+| [📝 Concept Schema](docs/CONCEPT_SCHEMA.md) | JSON contracts for concepts, cheatsheets, roadmaps & projects |
+| [🔌 API Reference](docs/API.md) | REST endpoints: reviews, leaderboard, AI hints, OG images |
+| [🚀 Deployment](docs/DEPLOYMENT.md) | Vercel setup, env vars, serverless functions, Redis persistence |
+| [🧪 Testing](docs/TESTING.md) | Vitest, Playwright, data validators & pre-PR checklist |
+| [📊 Analytics](docs/ANALYTICS_GUIDE.md) | PostHog + GoatCounter setup and event tracking |
+| [🤖 Social Autopost](docs/social-autopost.md) | Automated TikTok/YouTube/Pinterest pipeline |
+| [🤝 Contributing](CONTRIBUTING.md) | Good first issues, PR guidelines, code of conduct |
 
 ---
 
@@ -146,13 +165,13 @@ Learning-Platform/
 We welcome contributions of all kinds! Whether you want to add new concept visualizations, write cheat sheets, improve performance, or fix bugs, your help is appreciated.
 
 ### Good First Issues
-Check out beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/Learning-Platform/labels/good%20first%20issue)**:
-- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/1)
-- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/2)
-- [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/3)
-- [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/Learning-Platform/issues/4)
+Check out beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/labels/good%20first%20issue)**:
+- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/1)
+- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/2)
+- [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/3)
+- [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/4)
 
-Please read our **[CONTRIBUTING.md](CONTRIBUTING.md)** guide for instructions on local setup, schema specifications, and pull request guidelines.
+Please read our **[CONTRIBUTING.md](CONTRIBUTING.md)** guide for instructions on local setup, schema specifications, and pull request guidelines — and see the **[docs/](docs/)** folder for deep-dive guides on [architecture](docs/ARCHITECTURE.md), [content schema](docs/CONCEPT_SCHEMA.md), and [testing](docs/TESTING.md).
 
 ---
 
