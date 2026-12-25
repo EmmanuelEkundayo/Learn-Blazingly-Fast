@@ -730,6 +730,11 @@ int binarySearch(std::vector<int>& arr, int target) {
         else high = mid - 1;
     }
     return -1;
+}
+
+int main() {
+    std::vector<int> data = {1, 3, 5, 7, 9, 11};
+    std::cout << "Target 7 at index: " << binarySearch(data, 7) << std::endl;
 }`
       },
       {
@@ -760,6 +765,11 @@ void bfs(int start, std::vector<std::vector<int>>& adj) {
             }
         }
     }
+}
+
+int main() {
+    std::vector<std::vector<int>> adj = {{1, 2}, {3}, {3}, {}};
+    bfs(0, adj);
 }`
       },
       {
@@ -781,7 +791,342 @@ void minHeapExample() {
         std::cout << minHeap.top() << " ";
         minHeap.pop();
     }
+}
+
+int main() {
+    minHeapExample();
 }`
+      }
+    ]
+  },
+  typescript: {
+    dsa: [
+      {
+        id: "binary-search-ts",
+        name: "Binary Search (Generic)",
+        category: "DSA",
+        code: `function binarySearch<T>(items: T[], target: T, compare: (a: T, b: T) => number): number {
+  let low = 0;
+  let high = items.length - 1;
+
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    const order = compare(items[mid], target);
+    if (order === 0) return mid;
+    if (order < 0) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}
+
+console.log(binarySearch([1, 3, 5, 7, 9], 7, (a, b) => a - b));
+console.log(binarySearch(["ant", "bee", "cat"], "bee", (a, b) => a.localeCompare(b)));`
+      },
+      {
+        id: "stack-ts",
+        name: "Typed Stack",
+        category: "DSA",
+        code: `class Stack<T> {
+  private items: T[] = [];
+
+  push(item: T): void {
+    this.items.push(item);
+  }
+
+  pop(): T | undefined {
+    return this.items.pop();
+  }
+
+  get size(): number {
+    return this.items.length;
+  }
+}
+
+const stack = new Stack<number>();
+stack.push(1);
+stack.push(2);
+console.log(stack.pop(), stack.size);`
+      }
+    ],
+    patterns: [
+      {
+        id: "union-ts",
+        name: "Discriminated Unions",
+        category: "Patterns",
+        code: `type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "rect"; width: number; height: number };
+
+function area(shape: Shape): number {
+  switch (shape.kind) {
+    case "circle":
+      return Math.PI * shape.radius ** 2;
+    case "rect":
+      return shape.width * shape.height;
+  }
+}
+
+const shapes: Shape[] = [
+  { kind: "circle", radius: 1 },
+  { kind: "rect", width: 2, height: 3 },
+];
+shapes.forEach((s) => console.log(s.kind, area(s).toFixed(2)));`
+      }
+    ]
+  },
+  sql: {
+    patterns: [
+      {
+        id: "join-sql",
+        name: "JOIN and GROUP BY",
+        category: "Patterns",
+        code: `CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total REAL);
+
+INSERT INTO customers VALUES (1, 'Ada'), (2, 'Grace'), (3, 'Linus');
+INSERT INTO orders VALUES (1, 1, 20.0), (2, 1, 35.5), (3, 2, 12.0);
+
+-- LEFT JOIN keeps customers who have no orders
+SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.total), 0) AS spent
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id
+ORDER BY spent DESC;`
+      },
+      {
+        id: "window-sql",
+        name: "Window Functions",
+        category: "Patterns",
+        code: `CREATE TABLE sales (region TEXT, month INTEGER, amount INTEGER);
+INSERT INTO sales VALUES
+  ('North', 1, 100), ('North', 2, 150), ('North', 3, 90),
+  ('South', 1, 80),  ('South', 2, 120), ('South', 3, 200);
+
+SELECT region, month, amount,
+       SUM(amount) OVER (PARTITION BY region ORDER BY month) AS running_total,
+       RANK() OVER (PARTITION BY region ORDER BY amount DESC) AS best_month_rank
+FROM sales
+ORDER BY region, month;`
+      },
+      {
+        id: "recursive-sql",
+        name: "Recursive CTE",
+        category: "Patterns",
+        code: `CREATE TABLE employees (id INTEGER, name TEXT, manager_id INTEGER);
+INSERT INTO employees VALUES
+  (1, 'Ada', NULL), (2, 'Grace', 1), (3, 'Linus', 1), (4, 'Margaret', 2);
+
+WITH RECURSIVE chart(id, name, depth) AS (
+  SELECT id, name, 0 FROM employees WHERE manager_id IS NULL
+  UNION ALL
+  SELECT e.id, e.name, chart.depth + 1
+  FROM employees e JOIN chart ON e.manager_id = chart.id
+)
+SELECT depth, name FROM chart ORDER BY depth, name;`
+      }
+    ]
+  },
+  c: {
+    dsa: [
+      {
+        id: "binary-search-c",
+        name: "Binary Search",
+        category: "DSA",
+        code: `#include <stdio.h>
+
+int binary_search(const int *arr, int n, int target) {
+    int low = 0, high = n - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == target) return mid;
+        if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    int data[] = {1, 3, 5, 7, 9, 11};
+    int n = sizeof data / sizeof data[0];
+    printf("Target 7 at index: %d\\n", binary_search(data, n, 7));
+    return 0;
+}`
+      },
+      {
+        id: "linked-list-c",
+        name: "Linked List",
+        category: "DSA",
+        code: `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int value;
+    struct Node *next;
+} Node;
+
+Node *push(Node *head, int value) {
+    Node *node = malloc(sizeof *node);
+    node->value = value;
+    node->next = head;
+    return node;
+}
+
+Node *reverse(Node *head) {
+    Node *prev = NULL;
+    while (head) {
+        Node *next = head->next;
+        head->next = prev;
+        prev = head;
+        head = next;
+    }
+    return prev;
+}
+
+int main(void) {
+    Node *list = NULL;
+    for (int i = 1; i <= 4; i++) list = push(list, i);
+    list = reverse(list);
+
+    while (list) {
+        Node *next = list->next;
+        printf("%d ", list->value);
+        free(list);
+        list = next;
+    }
+    printf("\\n");
+    return 0;
+}`
+      }
+    ]
+  },
+  ruby: {
+    dsa: [
+      {
+        id: "binary-search-rb",
+        name: "Binary Search",
+        category: "DSA",
+        code: `def binary_search(arr, target)
+  low = 0
+  high = arr.length - 1
+
+  while low <= high
+    mid = (low + high) / 2
+    return mid if arr[mid] == target
+    if arr[mid] < target
+      low = mid + 1
+    else
+      high = mid - 1
+    end
+  end
+  -1
+end
+
+puts "Target 7 at index: #{binary_search([1, 3, 5, 7, 9, 11], 7)}"`
+      },
+      {
+        id: "bfs-rb",
+        name: "BFS (Adjacency List)",
+        category: "DSA",
+        code: `require "set"
+
+def bfs(graph, start)
+  visited = Set[start]
+  queue = [start]
+  order = []
+
+  until queue.empty?
+    node = queue.shift
+    order << node
+    graph.fetch(node, []).each do |neighbor|
+      queue << neighbor if visited.add?(neighbor)
+    end
+  end
+  order
+end
+
+graph = { "A" => %w[B C], "B" => %w[D E], "C" => %w[F] }
+puts bfs(graph, "A").join(" -> ")`
+      }
+    ],
+    patterns: [
+      {
+        id: "enumerable-rb",
+        name: "Enumerable Pipelines",
+        category: "Patterns",
+        code: `words = %w[apple banana avocado cherry blueberry]
+
+grouped = words.group_by { |w| w[0] }
+grouped.each { |letter, list| puts "#{letter}: #{list.sort.join(', ')}" }
+
+longest = words.max_by(&:length)
+puts "Longest: #{longest}"
+puts "Total letters: #{words.sum(&:length)}"`
+      }
+    ]
+  },
+  lua: {
+    dsa: [
+      {
+        id: "binary-search-lua",
+        name: "Binary Search",
+        category: "DSA",
+        code: `local function binary_search(arr, target)
+  local low, high = 1, #arr
+  while low <= high do
+    local mid = (low + high) // 2
+    if arr[mid] == target then return mid end
+    if arr[mid] < target then low = mid + 1 else high = mid - 1 end
+  end
+  return nil
+end
+
+-- Lua arrays start at 1
+print("Target 7 at index:", binary_search({1, 3, 5, 7, 9, 11}, 7))`
+      }
+    ],
+    patterns: [
+      {
+        id: "class-lua",
+        name: "Classes with Metatables",
+        category: "Patterns",
+        code: `local Stack = {}
+Stack.__index = Stack
+
+function Stack.new()
+  return setmetatable({ items = {} }, Stack)
+end
+
+function Stack:push(value)
+  self.items[#self.items + 1] = value
+end
+
+function Stack:pop()
+  return table.remove(self.items)
+end
+
+local s = Stack.new()
+s:push("a")
+s:push("b")
+print(s:pop(), s:pop(), s:pop())`
+      },
+      {
+        id: "coroutine-lua",
+        name: "Coroutines",
+        category: "Patterns",
+        code: `local function fibonacci(n)
+  return coroutine.wrap(function()
+    local a, b = 0, 1
+    for _ = 1, n do
+      coroutine.yield(a)
+      a, b = b, a + b
+    end
+  end)
+end
+
+for value in fibonacci(10) do
+  io.write(value, " ")
+end
+print()`
       }
     ]
   }

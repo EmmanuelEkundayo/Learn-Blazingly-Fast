@@ -93,3 +93,93 @@ test('Compare matches on output, not on code', async ({ page }) => {
   await page.getByRole('button', { name: /run both/i }).click()
   await expect(page.getByText(/outputs? (differ|don't match|mismatch)/i)).toBeVisible()
 })
+
+// --- Languages that run in WebAssembly (their runtimes come from the CDN) ---
+
+async function openLanguage(page, language, mode = 'free') {
+  await page.addInitScript(([l, m]) => { localStorage.setItem('pg_lang', l); localStorage.setItem('pg_mode', m) }, [language, mode])
+  await page.goto('/playground')
+}
+
+const output = page => page.locator('.text-green-400.whitespace-pre-wrap')
+const errors = page => page.locator('.text-red-400.whitespace-pre-wrap')
+
+// `broken` must report an error matching `error` and leave the language usable
+const LANGUAGE_RUNS = {
+  typescript: {
+    code: 'const xs: number[] = [1, 2]\nconst n = await Promise.resolve(xs.length)\nconsole.log(`n=${n}`)', prints: 'n=2',
+    broken: 'const n: number = "x"\nconsole.log(n)', error: /main\.ts:1:7 - error TS2322/,
+  },
+  sql: {
+    code: "CREATE TABLE t (a INTEGER, b TEXT);\nINSERT INTO t VALUES (1, 'x'), (22, NULL);\nSELECT * FROM t;",
+    prints: 'a  | b\n---+-----\n1  | x\n22 | NULL',
+    broken: 'SELECT * FROM missing;', error: /no such table: missing/,
+  },
+  lua: {
+    code: 'io.write("a", 1)\nprint("b", nil)', prints: 'a1b\tnil',
+    broken: 'print("before")\nerror("boom")', error: /boom/,
+  },
+  ruby: {
+    code: 'require "set"\nprint "a"\nputs Set[1, 1, 2].size', prints: 'a2',
+    broken: 'raise ArgumentError, "boom"', error: /boom.*ArgumentError/,
+  },
+  c: {
+    code: '#include <stdio.h>\nint main(void) { printf("%d é\\n", 6 * 7); return 0; }', prints: '42 é',
+    broken: 'int main(void) { return x; }', error: /main\.c:1:25: error: use of undeclared identifier 'x'/,
+  },
+  cpp: {
+    code: '#include <bits/stdc++.h>\nusing namespace std;\nint main() { vector<int> v{3, 1}; sort(v.begin(), v.end()); cout << v[0] << endl; }', prints: '1',
+    broken: 'void f() {}', error: /needs a main\(\) function/,
+  },
+}
+
+for (const [language, { code, prints, broken, error }] of Object.entries(LANGUAGE_RUNS)) {
+  test(`${language} runs, reports errors and recovers`, async ({ page }) => {
+    test.setTimeout(240000) // the C and C++ compiler is a 21 MB download
+    await openLanguage(page, language)
+    await setCode(page, broken)
+    await run(page)
+    await expect(errors(page).first()).toHaveText(error, { timeout: 180000 })
+    await expect(page.getByRole('combobox', { name: 'Language' })).toBeEnabled({ timeout: 30000 })
+    await setCode(page, code)
+    await run(page)
+    await expect(output(page).last()).toHaveText(prints, { timeout: 30000, useInnerText: true })
+    await expect(errors(page)).toHaveCount(0)
+  })
+}
+
+test('an endless program is stopped, keeps its output, and the language can run again', async ({ page }) => {
+  test.setTimeout(60000)
+  await openLanguage(page, 'lua')
+  await setCode(page, 'print("before")\nwhile true do end')
+  await run(page)
+  await expect(errors(page)).toHaveText(/timed out/, { timeout: 40000 })
+  await expect(output(page).last()).toHaveText('before')
+  await setCode(page, 'while true do print("spam") end')
+  await run(page)
+  await expect(errors(page)).toHaveText(/Output stopped/, { timeout: 40000 })
+})
+
+const SOLUTIONS = {
+  typescript: ['function groupBy<T>(items: T[], key: (item: T) => string) {\n  const out: Record<string, T[]> = {};\n  for (const i of items) (out[key(i)] ??= []).push(i);\n  return out;\n}', 2],
+  sql: ['SELECT name, SUM(amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id ORDER BY total DESC;', 2],
+  lua: ['function reverse_words(s)\n  local w = {}\n  for x in s:gmatch("%a+") do table.insert(w, 1, x) end\n  return table.concat(w, " ")\nend', 2],
+  ruby: ['def group_anagrams(words) = words.group_by { |w| w.chars.sort }.values', 2],
+  c: ['int gcd(int a, int b) { return b ? gcd(b, a % b) : a; }', 3],
+  cpp: ['#include <algorithm>\n#include <vector>\nvoid bubbleSort(std::vector<int>& n) { std::sort(n.begin(), n.end()); }', 2],
+}
+
+for (const [language, [solution, total]] of Object.entries(SOLUTIONS)) {
+  test(`${language} challenge rejects the starter and accepts a solution`, async ({ page }) => {
+    test.setTimeout(240000) // the C and C++ compiler is a 21 MB download
+    await openLanguage(page, language, 'challenge')
+    const runTests = page.getByRole('button', { name: /run tests/i })
+    await expect(editor(page)).toBeVisible({ timeout: 20000 })
+    await runTests.click()
+    await expect(page.getByText(/\d \/ \d Tests Passed/)).toBeVisible({ timeout: 180000 })
+    await expect(page.getByText(`${total} / ${total} Tests Passed`)).toHaveCount(0)
+    await setCode(page, solution)
+    await runTests.click()
+    await expect(page.getByText(`${total} / ${total} Tests Passed`)).toBeVisible({ timeout: 60000 })
+  })
+}

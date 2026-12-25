@@ -41,7 +41,9 @@
    - All 5 types registered in `Concept.jsx` and exported from `src/components/exercises/index.js`.
 
 3. **Code Playground (`/playground`)**:
-   - Dual-language runner: Python (Pyodide WASM) + JavaScript (sandboxed in `<iframe sandbox="allow-scripts">`).
+   - Runs Python (Pyodide), JavaScript (sandboxed `<iframe sandbox="allow-scripts">`), TypeScript (Monaco's compiler, then the JS sandbox), SQL (SQLite), C/C++ (Clang), Ruby and Lua. Java is copy-only.
+   - Languages are listed in `src/data/playgroundLanguages.js`; `src/utils/runCode.js` picks the runner. SQL, C/C++, Ruby and Lua run in `src/workers/languages.worker.js`, with runtimes from jsDelivr at pinned versions.
+   - C++ has no exceptions (`throw`/`try` don't compile), and programs can't read keyboard input.
    - Challenge test harness and dual-editor comparison mode.
 
 4. **Roadmaps, Math Tricks & Cheatsheets**:
