@@ -25,9 +25,9 @@ import {
   WrapText,
   Type
 } from 'lucide-react';
-import { initPyodide, runPython, getPyodideStatus, subscribePyodideStatus } from '../utils/pyodide.js';
-import { runSandboxedJS } from '../utils/sandbox.js';
+import { runCode as runInBrowser, lastOutputLine } from '../utils/runCode.js';
 import { monacoBeforeMount, EDITOR_OPTIONS } from '../utils/monacoConfig.js';
+import { playgroundLanguages, getPlaygroundLanguage } from '../data/playgroundLanguages.js';
 import { playgroundTemplates } from '../data/playgroundTemplates';
 import { playgroundChallenges } from '../data/playgroundChallenges';
 import toast from 'react-hot-toast';
@@ -40,25 +40,11 @@ const MODES = [
   { id: 'compare', name: 'Compare', icon: Columns },
 ];
 
-const LANGUAGES = [
-  { id: 'python', name: 'Python' },
-  { id: 'javascript', name: 'JavaScript' },
-  { id: 'java', name: 'Java' },
-  { id: 'cpp', name: 'C++' },
-];
-
 const FONT_SIZES = [12, 14, 16, 18];
 
-const DEFAULT_TEMPLATES = {
-  python: 'print("Hello, Learn Blazingly Fast World!")',
-  javascript: 'console.log("Hello, Learn Blazingly Fast World!");',
-  java: 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello World");\n  }\n}',
-  cpp: '#include <iostream>\n\nint main() {\n    std::cout << "Hello World" << std::endl;\n    return 0;\n}'
-};
+const isLocalOnly = (language) => Boolean(getPlaygroundLanguage(language).copyOnly);
 
-const isLocalOnly = (language) => language === 'java' || language === 'cpp';
-
-const savedCode = (language) => localStorage.getItem(`pg_code_${language}`) || DEFAULT_TEMPLATES[language];
+const savedCode = (language) => localStorage.getItem(`pg_code_${language}`) || getPlaygroundLanguage(language).starter;
 
 const outputText = (lines) => lines.map(l => l.content).join('\n').trim();
 
@@ -134,7 +120,7 @@ const Terminal = ({ output, onClear, height, setHeight }) => {
 export default function Playground() {
   // --- Persistent State ---
   const [mode, setMode] = useState(() => localStorage.getItem('pg_mode') || 'free');
-  const [language, setLanguage] = useState(() => localStorage.getItem('pg_lang') || 'python');
+  const [language, setLanguage] = useState(() => getPlaygroundLanguage(localStorage.getItem('pg_lang'))?.id ?? 'python');
   const [fontSize, setFontSize] = useState(() => Number(localStorage.getItem('pg_fontSize')) || 14);
   const [wordWrap, setWordWrap] = useState(() => localStorage.getItem('pg_wrap') === 'on');
   
@@ -146,7 +132,6 @@ export default function Playground() {
   const [terminalOutput, setTerminalOutput] = useState([]);
   const [terminalHeight, setTerminalHeight] = useState(200);
   const [showTemplates, setShowTemplates] = useState(mode === 'templates');
-  const [pyStatus, setPyStatus] = useState(getPyodideStatus());
   const [isExecuting, setIsExecuting] = useState(false);
   const [execTime, setExecTime] = useState(null);
 
@@ -168,8 +153,6 @@ export default function Playground() {
       localStorage.setItem(`pg_code_${language}`, code);
     }
   }, [mode, language, fontSize, wordWrap, code]);
-
-  useEffect(() => subscribePyodideStatus(setPyStatus), []);
 
   // --- Handlers ---
   const openChallenge = (challenge) => {
@@ -195,7 +178,7 @@ export default function Playground() {
   };
 
   const handleReset = () => {
-    setCode(mode === 'challenge' ? currentChallenge?.starter_code ?? '' : DEFAULT_TEMPLATES[language]);
+    setCode(mode === 'challenge' ? currentChallenge?.starter_code ?? '' : getPlaygroundLanguage(language).starter);
     setTestResults(null);
     clearOutput();
   };
@@ -210,7 +193,7 @@ export default function Playground() {
   /** Runs the code, streams it to the terminal and resolves with the lines it printed and its run time. */
   const execute = async (targetCode, isCompareB = false) => {
     const lines = [];
-    let startTime = performance.now();
+    let ms = null;
     const show = (content, type = 'output') => {
       const entry = { content, type, timestamp: Date.now() };
       if (isCompareB) {
@@ -226,30 +209,19 @@ export default function Playground() {
     };
 
     try {
-      if (language === 'python') {
-        if (pyStatus === 'idle') {
-          show('Loading Python runtime...');
-        }
-        await initPyodide();
-        startTime = performance.now(); // the one-off runtime download isn't part of the program's time
-        const result = await runPython(targetCode);
-        if (result.error) log(result.error, 'error');
-        if (result.stderr) log(result.stderr, 'error');
-        if (result.stdout) log(result.stdout, 'output');
-      } else if (language === 'javascript') {
-        const printed = await runSandboxedJS(targetCode);
-        printed.forEach(c => log(c.text, c.kind));
-      }
+      const result = await runInBrowser(language, targetCode, show);
+      result.lines.forEach(l => log(l.text, l.kind));
+      ms = result.ms;
     } catch (err) {
       log(err.message, 'error');
     }
-    return { lines, ms: Math.round(performance.now() - startTime) };
+    return { lines, ms };
   };
 
   const runCode = async () => {
     if (isExecuting) return;
     if (isLocalOnly(language)) {
-      toast.error('Local execution only for Java/C++');
+      toast.error(`${getPlaygroundLanguage(language).name} can't run in the browser yet`);
       return;
     }
     clearOutput();
@@ -273,15 +245,9 @@ export default function Playground() {
       // The harness prints the result last, so anything the learner prints for debugging is ignored
       let output, error;
       try {
-        if (language === 'python') {
-          const res = await runPython(wrapped);
-          output = (res.stdout || '').trim().split('\n').pop();
-          error = res.error;
-        } else {
-          const lines = await runSandboxedJS(wrapped);
-          output = lines.filter(l => l.kind === 'output').pop()?.text;
-          error = lines.find(l => l.kind === 'error')?.text;
-        }
+        const { lines } = await runInBrowser(language, wrapped);
+        output = lastOutputLine(lines);
+        error = lines.find(l => l.kind === 'error')?.text;
         actual = JSON.parse(output);
         passed = JSON.stringify(actual) === JSON.stringify(test.expected);
       } catch (err) {
@@ -337,8 +303,8 @@ export default function Playground() {
       <SEO {...getPageMeta('/playground')} />
       <h1 className="sr-only">Code Playground</h1>
       {/* --- Toolbar --- */}
-      <div className="h-14 border-b border-surface-800 bg-surface-900/50 backdrop-blur flex items-center justify-between px-4 shrink-0">
-        <div className="flex items-center gap-6">
+      <div className="min-h-14 border-b border-surface-800 bg-surface-900/50 backdrop-blur flex flex-wrap items-center justify-between gap-y-2 px-4 py-2 sm:py-0 shrink-0">
+        <div className="flex items-center gap-3 md:gap-6">
           <div className="flex bg-black/40 p-1 rounded-lg border border-surface-800">
             {MODES.map(m => (
               <button
@@ -346,7 +312,7 @@ export default function Playground() {
                 onClick={() => handleModeChange(m.id)}
                 aria-label={m.name}
                 aria-pressed={mode === m.id}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
+                className={`flex items-center gap-2 px-2 sm:px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
                   mode === m.id ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-lg shadow-blue-500/10' : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -358,19 +324,17 @@ export default function Playground() {
 
           <div className="h-6 w-px bg-surface-700 hidden md:block" />
 
-          <div className="flex bg-black/40 p-1 rounded-lg border border-surface-800 overflow-x-auto max-w-[200px] sm:max-w-none no-scrollbar">
-            {LANGUAGES.map(l => (
-              <button
-                key={l.id}
-                onClick={() => handleLanguageChange(l.id)}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all whitespace-nowrap ${
-                  language === l.id ? 'bg-amber-600/20 text-amber-400 border border-amber-500/30' : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                {l.name}
-              </button>
+          <select
+            value={language}
+            aria-label="Language"
+            disabled={isExecuting}
+            onChange={(e) => handleLanguageChange(e.target.value)}
+            className="bg-surface-800 text-amber-400 text-sm font-medium border border-surface-700 rounded-lg py-2 pl-3 pr-8 outline-none focus-visible:border-amber-500 disabled:opacity-50"
+          >
+            {playgroundLanguages.map(l => (
+              <option key={l.id} value={l.id}>{l.name}{l.copyOnly ? ' (copy only)' : ''}</option>
             ))}
-          </div>
+          </select>
         </div>
 
         <div className="flex items-center gap-3">
@@ -529,7 +493,7 @@ export default function Playground() {
                 <div className="flex-1 flex flex-col">
                   <div className="bg-amber-900/20 border-b border-amber-500/30 p-2 text-center flex items-center justify-center gap-2">
                     <AlertCircle size={14} className="text-amber-500" />
-                    <span className="text-xs text-amber-200">Execution not available for {language === 'java' ? 'Java' : 'C++'} in browser. Run locally.</span>
+                    <span className="text-xs text-amber-200">{getPlaygroundLanguage(language).name} can't run in the browser yet. Copy the code and run it locally.</span>
                   </div>
                   <Editor
                     height="100%"

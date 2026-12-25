@@ -53,7 +53,7 @@ React Router v7 (library mode). All routes are lazy-loaded and wrapped in `Layou
 | `/browse` | `Browse` | Faceted search/filter over all concepts |
 | `/concept/:slug`, `/concepts/:slug` | `Concept` | Card → Visualization → Exercise loop |
 | `/projects`, `/project/:slug` | `Projects`, `Project` | Guided build projects |
-| `/playground` | `Playground` | Dual-language (Python/JS) free-form editor |
+| `/playground` | `Playground` | Free-form editor for Python, JS, TS, SQL, C, C++, Ruby and Lua (Java is copy-only) |
 | `/roadmaps`, `/roadmaps/:slug` | `Roadmaps`, `Roadmap` | Career paths with progress + certificates |
 | `/cheatsheets`, `/cheatsheets/:id` | `CheatSheets`, `CheatSheet` | Syntax refs, PDF export |
 | `/math`, `/math/:slug` | `MathTricks`, `MathTrick` | Animated math (Pyodide/matplotlib) |
@@ -126,7 +126,7 @@ Five registered types (exported from `exercises/index.js`, rendered by `pages/Co
 | — | `TraceOutput` | Predict return value/output with state trace |
 | — | `ComplexityQuiz` | Pick Big-O time/space |
 
-**Python runs in the browser** via Pyodide (WASM) — no server round-trip. **JavaScript runs sandboxed**: `utils/sandbox.js` posts code into an `<iframe sandbox="allow-scripts">` and tears the frame down after each run (no DOM/cookie/localStorage access).
+**Python runs in the browser** via Pyodide (WASM) — no server round-trip. **JavaScript runs sandboxed**: `utils/sandbox.js` posts code into an `<iframe sandbox="allow-scripts">` and tears the frame down after each run (no DOM/cookie/localStorage access). The Playground also runs **TypeScript** (compiled by Monaco, then sandboxed as JavaScript) and **SQL, C, C++, Ruby and Lua** in WebAssembly (`workers/languages.worker.js`); `utils/runCode.js` is the single entry point.
 
 **AI hints** (`POST /api/hint`): browser sends only exercise fields; the Anthropic prompt/model are built server-side in `api/_lib/hint.js` so the API key is never exposed and the endpoint can't be used as a general proxy. See [API.md](API.md).
 
