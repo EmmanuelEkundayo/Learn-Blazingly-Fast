@@ -124,6 +124,38 @@ const bash = {
         { label: 'Environment in cron', language: 'bash', code: `# Cron runs with minimal environment. Set vars at the top of crontab:\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin\nMAILTO=""          # disable email notifications\n\n# Use absolute paths for commands in cron jobs\n0 2 * * * /usr/bin/python3 /home/user/script.py`, note: 'The $PATH in cron is very limited. Always use full absolute paths.' },
       ]
     },
+    {
+      title: 'Scripting Basics',
+      items: [
+        { label: 'Script skeleton', language: 'bash', code: `#!/usr/bin/env bash\nset -euo pipefail              # stop on errors, unset variables and failed pipes\n\nreadonly dir=\${1:?usage: $0 <directory>}\ntmp=$(mktemp -d)\ntrap 'rm -rf "$tmp"' EXIT      # always clean up\n\necho "Working on $dir"` },
+        { label: 'Variables and expansion', language: 'bash', code: `name="Ada"                     # no spaces around =\necho "Hello \${name}"           # always quote: "$var"\necho "\${name:-default}"        # fallback when empty or unset\necho "\${#name}"                # length: 3\nfile=photo.tar.gz\necho "\${file%.gz}"             # photo.tar   (strip suffix)\necho "\${file#*.}"              # tar.gz      (strip prefix)\necho "\${file/photo/pic}"       # pic.tar.gz\ntoday=$(date +%F)              # command output\necho $(( 2 + 3 * 4 ))          # 14` },
+        { label: 'Special variables', language: 'bash', code: `$0        # script name\n$1 $2     # arguments\n"$@"      # all arguments, each kept intact\n$#        # number of arguments\n$?        # exit code of the last command (0 = success)\n$$        # process id of this shell\n$!        # process id of the last background job` },
+      ]
+    },
+    {
+      title: 'Conditions & Loops',
+      items: [
+        { label: 'if and test', language: 'bash', code: `if [[ -f "$path" ]]; then echo "file"\nelif [[ -d "$path" ]]; then echo "directory"\nelse echo "missing"\nfi\n\n[[ -z "$s" ]]            # empty string\n[[ -n "$s" ]]            # not empty\n[[ "$a" == "$b" ]]       # equal strings\n[[ "$s" =~ ^[0-9]+$ ]]   # regex match\n(( n > 5 ))              # numbers\ncommand -v git >/dev/null || echo "git is not installed"` },
+        { label: 'Loops', language: 'bash', code: `for f in *.txt; do echo "$f"; done\nfor i in {1..5}; do echo "$i"; done\nfor (( i = 0; i < 3; i++ )); do echo "$i"; done\n\nwhile IFS= read -r line; do      # read a file safely, line by line\n  echo "$line"\ndone < input.txt\n\nuntil curl -sf localhost:3000 >/dev/null; do sleep 1; done` },
+        { label: 'case and functions', language: 'bash', code: `greet() {\n  local who=\${1:-world}          # local keeps it inside the function\n  echo "Hello $who"\n}\nmsg=$(greet Ada)\n\ncase "$1" in\n  start|run) greet ;;\n  -h|--help) echo "usage: ..." ;;\n  *) echo "unknown: $1" >&2; exit 1 ;;\nesac` },
+        { label: 'Arrays', language: 'bash', code: `files=(a.txt "b c.txt")\nfiles+=(d.txt)\necho "\${files[0]}" "\${#files[@]}"\nfor f in "\${files[@]}"; do echo "$f"; done\n\ndeclare -A ages=([ada]=36 [bob]=41)   # bash 4+: macOS ships 3.2\necho "\${ages[ada]}"` },
+      ]
+    },
+    {
+      title: 'Pipes, find & xargs',
+      items: [
+        { label: 'Redirection', language: 'bash', code: `cmd > out.txt          # overwrite\ncmd >> out.txt         # append\ncmd 2> err.txt         # errors only\ncmd > all.txt 2>&1     # both\ncmd | tee out.txt      # show and save\ncmd <<< "one string"   # string as input\ndiff <(sort a) <(sort b)   # command output as files\na && b                 # b only if a worked\na || b                 # b only if a failed` },
+        { label: 'find and xargs', language: 'bash', code: `find . -name "*.log" -mtime +7            # older than 7 days\nfind . -type f -size +100M\nfind . -name node_modules -prune -o -name "*.js" -print\nfind . -name "*.tmp" -print0 | xargs -0 rm   # safe with spaces\nfind . -name "*.png" -exec cwebp {} -o {}.webp \\;\ncat urls.txt | xargs -n 1 -P 4 curl -sO      # 4 at a time` },
+        { label: 'jq', language: 'bash', code: `curl -s https://api.example.com/users | jq '.[0]'\njq -r '.users[].email' data.json           # raw text, no quotes\njq '.items | length' data.json\njq '.[] | select(.age > 30) | {name, age}' data.json` },
+      ]
+    },
+    {
+      title: 'Shell Productivity',
+      items: [
+        { label: 'Keyboard shortcuts', language: 'text', code: `Ctrl+R   search history         Ctrl+A / E   start / end of line\nCtrl+C   stop                   Ctrl+W       delete previous word\nCtrl+Z   pause (fg resumes)     Ctrl+U       clear the line\nCtrl+L   clear the screen       Ctrl+D       end of input / log out\n!!       last command           !$           its last argument` },
+        { label: 'SSH', language: 'bash', code: `ssh-keygen -t ed25519 -C "laptop"\nssh-copy-id user@host\nssh -L 5432:localhost:5432 user@host   # reach the remote database locally\n\n# ~/.ssh/config, then just: ssh prod\nHost prod\n  HostName 203.0.113.10\n  User deploy\n  IdentityFile ~/.ssh/id_ed25519` },
+      ]
+    },
   ]
 }
 

@@ -993,6 +993,21 @@ while tasks:
         },
       ]
     },
+    {
+      title: 'Advanced Structures',
+      items: [
+        { label: 'LRU cache', language: 'python', code: `from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity, self.data = capacity, OrderedDict()\n\n    def get(self, key):\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)          # most recently used\n        return self.data[key]\n\n    def put(self, key, value):\n        self.data[key] = value\n        self.data.move_to_end(key)\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)   # least recently used` },
+        { label: 'Fenwick tree', language: 'python', code: `class Fenwick:                       # prefix sums with updates, both O(log n)\n    def __init__(self, n):\n        self.tree = [0] * (n + 1)\n\n    def add(self, i, delta):         # i starts at 1\n        while i < len(self.tree):\n            self.tree[i] += delta\n            i += i & -i\n\n    def total(self, i):              # sum of items 1..i\n        s = 0\n        while i > 0:\n            s += self.tree[i]\n            i -= i & -i\n        return s` },
+        { label: 'Segment tree', language: 'python', code: `class SegmentTree:                   # range minimum with updates, both O(log n)\n    def __init__(self, items):\n        self.n = len(items)\n        self.t = [0] * self.n + list(items)\n        for i in range(self.n - 1, 0, -1):\n            self.t[i] = min(self.t[2 * i], self.t[2 * i + 1])\n\n    def set(self, i, value):\n        i += self.n\n        self.t[i] = value\n        while i > 1:\n            i //= 2\n            self.t[i] = min(self.t[2 * i], self.t[2 * i + 1])\n\n    def query(self, lo, hi):         # hi is not included\n        best = float("inf")\n        lo, hi = lo + self.n, hi + self.n\n        while lo < hi:\n            if lo & 1: best = min(best, self.t[lo]); lo += 1\n            if hi & 1: hi -= 1; best = min(best, self.t[hi])\n            lo //= 2; hi //= 2\n        return best` },
+        { label: 'Probabilistic structures', language: 'text', code: `Bloom filter      "definitely not" or "probably yes"; no false negatives\nCount-min sketch  approximate counts, never too low\nHyperLogLog       about how many distinct items, in ~12 KB\nSkip list         sorted, O(log n) expected; used by Redis sorted sets` },
+      ]
+    },
+    {
+      title: 'Built-in Structures by Language',
+      items: [
+        { label: 'What to reach for', language: 'text', code: `Python            JavaScript    Java            C++\nList         list              Array         ArrayList       vector\nHash map     dict              Map           HashMap         unordered_map\nHash set     set               Set           HashSet         unordered_set\nSorted map   (sortedcontainers) none         TreeMap         map\nDeque        deque             Array*        ArrayDeque      deque\nHeap         heapq (min)       none          PriorityQueue (min)  priority_queue (max)\n\n* Array.shift() is O(n)` },
+      ]
+    },
   ]
 }
 

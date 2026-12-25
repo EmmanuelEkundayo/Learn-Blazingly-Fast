@@ -1,0 +1,35 @@
+/* Zine pages are fixed-size paper: they look the same on every screen and in print. */
+.zine-page {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 371px;
+  height: 525px;
+  padding: 20px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  color: #1c1917;
+  background: #fffdf5;
+  font-family: 'Patrick Hand', 'Comic Sans MS', 'Segoe Print', cursive;
+  color-scheme: light;
+}
+
+.zine-page .zine-title {
+  font-family: 'Permanent Marker', 'Patrick Hand', 'Comic Sans MS', cursive;
+  line-height: 1.15;
+}
+
+.zine-page .zine-box {
+  border: 2.5px solid #1c1917;
+  border-radius: 14px 6px 16px 8px;
+  background: #ffffff;
+}
+
+.zine-page pre {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Playback bar and "Step 3 / 9" make no sense on paper */
+.zine-viz [data-step-hud] { display: none; }

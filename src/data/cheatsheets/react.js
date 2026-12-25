@@ -995,7 +995,31 @@ function Analytics() {
           note: 'useSearchParams works like useState but syncs with the URL query string'
         }
       ]
-    }
+    },
+    {
+      title: 'Context & Reducers',
+      items: [
+        { label: 'useReducer', language: 'javascript', code: `function reducer(state, action) {\n  switch (action.type) {\n    case 'added': return [...state, action.item]\n    case 'removed': return state.filter(i => i.id !== action.id)\n    default: throw new Error(\`Unknown action \${action.type}\`)\n  }\n}\nconst [items, dispatch] = useReducer(reducer, [])\ndispatch({ type: 'added', item })` },
+        { label: 'Context provider', language: 'javascript', code: `const ThemeContext = createContext('light')\n\nfunction App() {\n  const [theme, setTheme] = useState('dark')\n  const value = useMemo(() => ({ theme, setTheme }), [theme])\n  return <ThemeContext.Provider value={value}><Page /></ThemeContext.Provider>\n}\nconst { theme } = useContext(ThemeContext)` },
+      ]
+    },
+    {
+      title: 'React 19',
+      items: [
+        { label: 'Actions and useActionState', language: 'javascript', code: `function Signup() {\n  const [error, submit, pending] = useActionState(async (previous, formData) => {\n    const res = await signUp(formData.get('email'))\n    return res.ok ? null : res.message\n  }, null)\n\n  return (\n    <form action={submit}>\n      <input name="email" type="email" required />\n      <button disabled={pending}>Join</button>\n      {error && <p role="alert">{error}</p>}\n    </form>\n  )\n}` },
+        { label: 'use and optimistic updates', language: 'javascript', code: `function Comments({ promise }) {\n  const comments = use(promise)          // suspends until it resolves\n  const [shown, addOptimistic] = useOptimistic(comments, (list, text) => [...list, { text, sending: true }])\n\n  async function send(formData) {\n    addOptimistic(formData.get('text'))\n    await postComment(formData)\n  }\n  return <><List items={shown} /><form action={send}><input name="text" /></form></>\n}` },
+        { label: 'ref as a prop', language: 'javascript', code: `// React 19: no forwardRef needed\nfunction Input({ ref, ...props }) {\n  return <input ref={ref} {...props} />\n}` },
+      ]
+    },
+    {
+      title: 'Boundaries, Portals & Performance',
+      items: [
+        { label: 'Error boundary', language: 'javascript', code: `class ErrorBoundary extends Component {\n  state = { error: null }\n  static getDerivedStateFromError(error) { return { error } }\n  componentDidCatch(error, info) { report(error, info.componentStack) }\n  render() { return this.state.error ? this.props.fallback : this.props.children }\n}\n<ErrorBoundary fallback={<p>Something broke.</p>}><Page /></ErrorBoundary>` },
+        { label: 'Portal', language: 'javascript', code: `import { createPortal } from 'react-dom'\n\nconst Modal = ({ children }) => createPortal(<div role="dialog">{children}</div>, document.body)` },
+        { label: 'Why did it re-render?', language: 'text', code: `A component renders when\n  1. its own state changes\n  2. its parent renders (even with identical props)\n  3. a context it reads changes\n\nCheapest fixes first\n  1. Move state down, next to where it is used\n  2. Pass slow parts as children, so they keep their identity\n  3. memo() the slow child, with stable props\n  4. Virtualize lists of hundreds of rows` },
+        { label: 'Common mistakes', language: 'javascript', code: `items.push(x); setItems(items)            // same array: no render\nsetItems([...items, x])                   // correct\n\n{count && <Badge />}                      // shows 0 when count is 0\n{count > 0 && <Badge />}\n\n{list.map((x, i) => <Row key={i} />)}     // index keys break on reorder\n{list.map(x => <Row key={x.id} />)}` },
+      ]
+    },
   ]
 }
 

@@ -71,9 +71,33 @@ const webPerformance = {
         { label: 'Debounce', language: 'javascript', code: `const d = debounce(() => fn(), 300);`, note: 'Delay execution until the user stops an action (e.g., typing)' },
         { label: 'Throttle', language: 'javascript', code: `const t = throttle(() => fn(), 300);`, note: 'Enforce a maximum number of executions per second (e.g., scroll/resize)' },
         { label: 'Web Workers', language: 'javascript', code: `const w = new Worker('heavy.js');`, note: 'Move heavy computations to a background thread to keep UI fluid' },
-        { label: 'requestAnimationFrame', language: 'javascript', code: `const step = () => { ...; requestAnimationFrame(step); };`, note: 'Use for smooth 60fps animations' }
+        { label: 'requestAnimationFrame', language: 'javascript', code: `let last\nfunction step(now) {\n  const seconds = (now - (last ?? now)) / 1000\n  last = now\n  x += speed * seconds               // same speed on 60 Hz and 120 Hz screens\n  box.style.transform = \`translateX(\${x}px)\`\n  if (x < 300) requestAnimationFrame(step)\n}\nrequestAnimationFrame(step)`, note: 'Use for smooth 60fps animations' }
       ]
-    }
+    },
+    {
+      title: 'Measuring',
+      items: [
+        { label: 'In the browser', language: 'javascript', code: `import { onCLS, onINP, onLCP } from 'web-vitals'\nconst send = metric => navigator.sendBeacon('/vitals', JSON.stringify(metric))\nonLCP(send); onINP(send); onCLS(send)\n\nperformance.mark('start')\nrender()\nperformance.measure('render', 'start')\nperformance.getEntriesByName('render')[0].duration` },
+        { label: 'Targets', language: 'text', code: `Measured at the 75th percentile of real visits\nLCP    2.5 s or less      main content visible\nINP    200 ms or less     reaction to taps and keys (replaced FID in 2024)\nCLS    0.1 or less        things don't jump\nTTFB   0.8 s or less      server answered` },
+        { label: 'Tools', language: 'text', code: `Lighthouse              lab test, one page load, good for finding causes\nPageSpeed Insights      real Chrome visitors + Lighthouse\nDevTools Performance    what the main thread was doing\nWebPageTest             filmstrips, slow networks, other countries\nBundle analyzer         what is inside your JavaScript` },
+      ]
+    },
+    {
+      title: 'Fonts & Third Parties',
+      items: [
+        { label: 'Fonts', language: 'css', code: `@font-face {\n  font-family: Inter;\n  src: url("/inter.woff2") format("woff2");\n  font-display: swap;            /* show fallback text at once */\n  unicode-range: U+0000-00FF;    /* only download when needed */\n}\n@font-face {\n  font-family: "Inter fallback";\n  src: local("Arial");\n  size-adjust: 107%;             /* same width, so nothing jumps */\n}` },
+        { label: 'Resource hints', language: 'html', code: `<link rel="preconnect" href="https://cdn.example.com" crossorigin>\n<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>\n<img src="hero.avif" fetchpriority="high" width="1200" height="600" alt="">\n<script type="speculationrules">\n  { "prefetch": [{ "where": { "href_matches": "/products/*" }, "eagerness": "moderate" }] }\n</script>` },
+      ]
+    },
+    {
+      title: 'Smooth Interactions',
+      items: [
+        { label: 'Break up long tasks', language: 'javascript', code: `const pause = () => globalThis.scheduler?.yield?.() ?? new Promise(r => setTimeout(r))\n\nfor (const [i, item] of items.entries()) {\n  process(item)\n  if (i % 100 === 99) await pause()     // let clicks and paints through\n}` },
+        { label: 'Avoid layout thrashing', language: 'javascript', code: `// Bad: read, write, read, write: layout runs every time\nfor (const el of els) el.style.width = el.offsetWidth + 10 + 'px'\n\n// Good: all reads, then all writes\nconst widths = els.map(el => el.offsetWidth)\nels.forEach((el, i) => { el.style.width = widths[i] + 10 + 'px' })` },
+        { label: 'Cheap animation and long pages', language: 'css', code: `.panel { transition: transform .2s, opacity .2s; }   /* no layout, no paint */\n.section { content-visibility: auto; contain-intrinsic-size: auto 600px; }\n/* Animate transform, not top, left, width or height */` },
+        { label: 'Fix by symptom', language: 'text', code: `Slow LCP     server time, then hero image size, then render-blocking CSS and fonts\nBad INP      long tasks, big re-renders, third-party scripts\nBad CLS      images without sizes, late banners, font swaps\nSlow TTFB    no CDN or cache, slow queries, redirects` },
+      ]
+    },
   ]
 }
 

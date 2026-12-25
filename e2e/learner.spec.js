@@ -62,8 +62,24 @@ test('a math trick opens in the Playground with its slider values', async ({ pag
 test('cheat sheet PDF has several full-width pages', async ({ page }) => {
   await page.goto('/cheatsheets/python')
   const download = page.waitForEvent('download', { timeout: 25000 })
-  await page.getByRole('button', { name: 'Export PDF' }).click()
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  await page.getByRole('button', { name: /PDF for printing/ }).click()
   const pdf = fs.readFileSync(await (await download).path(), 'latin1')
   expect(pdf.startsWith('%PDF')).toBe(true)
   expect(pdf.match(/\/Type \/Page\b(?!s)/g).length).toBeGreaterThan(2)
+})
+
+test('a zine reads page by page and exports as one sheet to fold', async ({ page }) => {
+  await page.goto('/concept/dijkstra')
+  await page.getByRole('link', { name: 'Zine', exact: true }).click()
+  await expect(page.getByText('a tiny zine about')).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('heading', { name: 'The big idea' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Think of it like this' })).toBeVisible()
+  const download = page.waitForEvent('download', { timeout: 25000 })
+  await page.getByRole('button', { name: /Print & fold/ }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toBe('dijkstra-zine-print-and-fold.pdf')
+  const pdf = fs.readFileSync(await file.path(), 'latin1')
+  expect(pdf.match(/\/Type \/Page\b(?!s)/g)).toHaveLength(1)
 })

@@ -270,6 +270,30 @@ Intervals       burst balloons, palindrome partitioning` },
 7. State final time and space complexity` },
       ]
     },
+    {
+      title: 'Linked Lists & Trees',
+      items: [
+        { label: 'Reverse a linked list', language: 'python', code: `def reverse(head):\n    prev = None\n    while head:\n        head.next, prev, head = prev, head, head.next\n    return prev` },
+        { label: 'Fast and slow pointers', language: 'python', code: `def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n    return slow\n\ndef has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast:\n            return True\n    return False` },
+        { label: 'Tree recursion', language: 'python', code: `def max_depth(node):\n    return 0 if not node else 1 + max(max_depth(node.left), max_depth(node.right))\n\ndef is_bst(node, lo=float("-inf"), hi=float("inf")):\n    if not node:\n        return True\n    return lo < node.val < hi and is_bst(node.left, lo, node.val) and is_bst(node.right, node.val, hi)\n\ndef lca(node, p, q):                 # lowest common ancestor\n    if not node or node is p or node is q:\n        return node\n    left, right = lca(node.left, p, q), lca(node.right, p, q)\n    return node if left and right else left or right` },
+        { label: 'Level order', language: 'python', code: `from collections import deque\n\ndef levels(root):\n    out, queue = [], deque([root] if root else [])\n    while queue:\n        out.append([n.val for n in queue])\n        for _ in range(len(queue)):\n            n = queue.popleft()\n            queue.extend(c for c in (n.left, n.right) if c)\n    return out` },
+      ]
+    },
+    {
+      title: 'More Array & String Patterns',
+      items: [
+        { label: 'Three sum', language: 'python', code: `def three_sum(nums):\n    nums.sort()\n    out = []\n    for i, a in enumerate(nums):\n        if i and a == nums[i - 1]:\n            continue                          # skip duplicates\n        lo, hi = i + 1, len(nums) - 1\n        while lo < hi:\n            total = a + nums[lo] + nums[hi]\n            if total < 0: lo += 1\n            elif total > 0: hi -= 1\n            else:\n                out.append([a, nums[lo], nums[hi]])\n                lo += 1\n                while lo < hi and nums[lo] == nums[lo - 1]:\n                    lo += 1\n    return out` },
+        { label: 'Group anagrams', language: 'python', code: `from collections import defaultdict\n\ndef group_anagrams(words):\n    groups = defaultdict(list)\n    for w in words:\n        groups["".join(sorted(w))].append(w)\n    return list(groups.values())` },
+        { label: 'Minimum meeting rooms', language: 'python', code: `import heapq\n\ndef min_rooms(meetings):\n    ends = []                                 # when each busy room frees up\n    for start, end in sorted(meetings):\n        if ends and ends[0] <= start:\n            heapq.heapreplace(ends, end)      # reuse that room\n        else:\n            heapq.heappush(ends, end)\n    return len(ends)` },
+        { label: 'Matrix moves', language: 'python', code: `rows, cols = len(grid), len(grid[0])\nfor dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n    nr, nc = r + dr, c + dc\n    if 0 <= nr < rows and 0 <= nc < cols:\n        visit(nr, nc)\n\nrotated = [list(row) for row in zip(*grid[::-1])]   # 90 degrees clockwise\ntransposed = [list(row) for row in zip(*grid)]` },
+      ]
+    },
+    {
+      title: 'Before You Say "Done"',
+      items: [
+        { label: 'Checklist', language: 'text', code: `[ ] Empty input, one item, two items\n[ ] All the same, already sorted, reversed\n[ ] Negative numbers, zero, very large numbers\n[ ] Duplicates\n[ ] Walk one small example through your code, line by line\n[ ] State the time and space complexity without being asked\n[ ] Say what you would improve with more time` },
+      ]
+    },
   ]
 }
 

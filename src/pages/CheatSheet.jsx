@@ -7,6 +7,7 @@ import cheatsheets from '../data/cheatsheets/index.js'
 import { highlight } from '../utils/codeHighlight.js'
 import { SheetIcon, CheckIcon } from '../components/ui/Icons.jsx'
 import { generateCheatsheetPdf } from '../utils/generateCheatsheetPdf.js'
+import { cheatsheetToMarkdown, downloadMarkdown } from '../utils/cheatsheetMarkdown.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getCheatsheetMeta } from '../utils/seo'
 
@@ -73,6 +74,53 @@ function CodeBlock({ item, badge }) {
   )
 }
 
+// ─── ExportMenu ───────────────────────────────────────────────────────────────
+function ExportMenu({ exporting, filtered, disabled, onPdf, onMarkdown }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = e => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+
+  const options = [
+    ['PDF for printing', 'Dark text on white paper', () => onPdf(true)],
+    ['PDF, dark', 'Same colours as this page', () => onPdf(false)],
+    ['Markdown', 'For Notion, Obsidian or a repo', onMarkdown],
+  ]
+
+  return (
+    <div ref={ref} className="relative shrink-0">
+      <button
+        onClick={() => setOpen(!open)}
+        disabled={exporting || disabled}
+        aria-label="Export"
+        aria-expanded={open}
+        className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-800 hover:bg-surface-700 border border-surface-600 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <Download className="w-4 h-4" />
+        <span className="hidden sm:inline">{exporting ? 'Exporting…' : 'Export'}</span>
+      </button>
+      {open && (
+        <div className="absolute right-0 mt-2 w-60 z-40 rounded-xl border border-surface-600 bg-surface-800 shadow-2xl py-1">
+          {filtered && <p className="px-3.5 py-2 text-xs text-amber-300">Only items matching your search will be exported.</p>}
+          {options.map(([label, hint, run]) => (
+            <button key={label} onClick={() => { setOpen(false); run() }} className="w-full px-3.5 py-2 text-left hover:bg-surface-700 transition-colors">
+              <span className="block text-sm font-medium text-gray-100">{label}</span>
+              <span className="block text-xs text-gray-400">{hint}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function CheatSheet() {
   const { id } = useParams()
@@ -109,20 +157,17 @@ export default function CheatSheet() {
   // ── copy all ──────────────────────────────────────────────────────────────
   function copyAll() {
     if (!sheet) return
-    const text = sheet.sections
-      .map(sec => `## ${sec.title}\n\n` + sec.items.map(it => `### ${it.label}\n${it.code}`).join('\n\n'))
-      .join('\n\n---\n\n')
-    navigator.clipboard.writeText(text).then(() => {
+    navigator.clipboard.writeText(cheatsheetToMarkdown(sheet)).then(() => {
       setCopiedAll(true)
       setTimeout(() => setCopiedAll(false), 2000)
     })
   }
 
-  async function handleExportPdf() {
+  async function handleExportPdf(print) {
     if (!contentRef.current) return
     setExporting(true)
     try {
-      await generateCheatsheetPdf(contentRef.current, sheet.title)
+      await generateCheatsheetPdf(contentRef.current, sheet.title, { print })
     } catch (err) {
       console.error('PDF export failed:', err)
       toast.error("Couldn't create the PDF. Please try again.")
@@ -171,7 +216,7 @@ export default function CheatSheet() {
     <SEO {...getCheatsheetMeta(sheet)} />
     <div className="min-h-screen bg-gray-950">
       {/* ── Header ── */}
-      <div className="border-b border-gray-800 bg-gray-900/60 backdrop-blur px-4 py-4">
+      <div className="relative z-10 border-b border-gray-800 bg-gray-900/60 backdrop-blur px-4 py-4">
         <div className="max-w-6xl mx-auto space-y-3">
           {/* Row 1: back + actions */}
           <div className="flex items-center gap-3">
@@ -202,15 +247,13 @@ export default function CheatSheet() {
               >
                 {copiedAll ? 'Copied!' : 'Copy All'}
               </button>
-              <button
-                onClick={handleExportPdf}
-                disabled={exporting}
-                aria-label="Export PDF"
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-800 hover:bg-surface-700 border border-surface-600 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <Download className="w-4 h-4" />
-                <span className="hidden sm:inline">{exporting ? 'Exporting…' : 'Export PDF'}</span>
-              </button>
+              <ExportMenu
+                exporting={exporting}
+                filtered={!!query.trim()}
+                disabled={totalResults === 0}
+                onPdf={handleExportPdf}
+                onMarkdown={() => downloadMarkdown(sheet, filtered)}
+              />
             </div>
           </div>
 

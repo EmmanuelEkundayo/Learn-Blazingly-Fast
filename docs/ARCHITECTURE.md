@@ -55,7 +55,8 @@ React Router v7 (library mode). All routes are lazy-loaded and wrapped in `Layou
 | `/projects`, `/project/:slug` | `Projects`, `Project` | Guided build projects |
 | `/playground` | `Playground` | Free-form editor for Python, JS, TS, SQL, C, C++, Ruby and Lua (Java is copy-only) |
 | `/roadmaps`, `/roadmaps/:slug` | `Roadmaps`, `Roadmap` | Career paths with progress + certificates |
-| `/cheatsheets`, `/cheatsheets/:id` | `CheatSheets`, `CheatSheet` | Syntax refs, PDF export |
+| `/cheatsheets`, `/cheatsheets/:id` | `CheatSheets`, `CheatSheet` | Syntax refs, PDF and Markdown export |
+| `/zines`, `/zine/:slug` | `Zines`, `Zine` | 8-page zine for every concept, built from its lesson; PDF as a booklet or a one-sheet fold |
 | `/math`, `/math/:slug` | `MathTricks`, `MathTrick` | Animated math (Pyodide/matplotlib) |
 | `/leaderboard` | `Leaderboard` | Opt-in public rankings |
 | `/notes`, `/certificates`, `/testimonials`, `/review` | supporting pages | |
@@ -83,7 +84,7 @@ React Router v7 (library mode). All routes are lazy-loaded and wrapped in `Layou
 data/
 ├── concepts/          # 556 JSON files + index.js (eager glob → single chunk)
 ├── projects/          # 27 JSON files + index.js
-├── cheatsheets/       # 37 JS modules (const sheet = {...}) + index.js
+├── cheatsheets/       # 51 JS modules (const sheet = {...}) + index.js
 ├── roadmaps/index.js  # 4 roadmap objects with phases[]
 └── mathTricks/index.js
 ```

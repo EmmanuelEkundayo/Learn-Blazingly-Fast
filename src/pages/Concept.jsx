@@ -10,22 +10,7 @@ import { useProgressStore } from '../store/progressStore.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getConceptMeta } from '../utils/seo'
 import roadmaps           from '../data/roadmaps/index.js'
-import GraphCanvas       from '../components/visualizations/GraphCanvas.jsx'
-import ArrayBars         from '../components/visualizations/ArrayBars.jsx'
-import MatrixGrid        from '../components/visualizations/MatrixGrid.jsx'
-import ArrayPointers     from '../components/visualizations/ArrayPointers.jsx'
-import TreeCanvas        from '../components/visualizations/TreeCanvas.jsx'
-import LossLandscape     from '../components/visualizations/LossLandscape.jsx'
-import ClusterPlot       from '../components/visualizations/ClusterPlot.jsx'
-import HeatmapGrid       from '../components/visualizations/HeatmapGrid.jsx'
-import TimelineStep      from '../components/visualizations/TimelineStep.jsx'
-import DecisionBoundary  from '../components/visualizations/DecisionBoundary.jsx'
-import NeuralNetDiagram  from '../components/visualizations/NeuralNetDiagram.jsx'
-import VectorSpace       from '../components/visualizations/VectorSpace.jsx'
-import ArchDiagram       from '../components/visualizations/ArchDiagram.jsx'
-import StateDiagram      from '../components/visualizations/StateDiagram.jsx'
-import FrameViz          from '../components/visualizations/FrameViz.jsx'
-import { hasFrames }     from '../utils/frames/index.js'
+import { resolveViz }    from '../components/visualizations/registry.js'
 import {
   FillInBlank,
   SpotTheBug,
@@ -35,27 +20,8 @@ import {
 } from '../components/exercises/index.js'
 import { complexityColor } from '../utils/complexity.js'
 import { useNotesStore } from '../store/notesStore.js'
-import { ImageIcon, LinkIcon } from '../components/ui/Icons.jsx'
+import { BookIcon, ImageIcon, LinkIcon } from '../components/ui/Icons.jsx'
 
-
-// ─── viz registry ──────────────────────────────────────────────────────────────
-const VIZ_MAP = {
-  'graph-traversal':      GraphCanvas,
-  'array-bars':           ArrayBars,
-  'matrix-grid':          MatrixGrid,
-  'array-pointers':       ArrayPointers,
-  'tree-canvas':          TreeCanvas,
-  'loss-landscape':       LossLandscape,
-  'cluster-plot':         ClusterPlot,
-  'heatmap-grid':         HeatmapGrid,
-  'timeline-step':        TimelineStep,
-  'decision-boundary':    DecisionBoundary,
-  'neural-net-diagram':   NeuralNetDiagram,
-  'vector-space':         VectorSpace,
-  'code-flow':            TimelineStep,
-  'state-diagram':        StateDiagram,
-  'architecture-diagram': ArchDiagram,
-}
 
 // ─── exercise registry ─────────────────────────────────────────────────────────
 const EXERCISE_MAP = {
@@ -167,7 +133,7 @@ export default function Concept() {
 
   const { id, title, domain, category, difficulty, card, visualization, exercise, related, tags, prerequisites } = concept
   const accent       = domainAccent(domain)
-  const VizComp      = hasFrames(visualization?.config) ? FrameViz : VIZ_MAP[visualization?.type]
+  const VizComp      = resolveViz(visualization)
   const ExComp       = EXERCISE_MAP[exercise?.type]
 
   function handlePass() {
@@ -266,6 +232,13 @@ export default function Concept() {
           <span className={`text-xs px-2 py-0.5 rounded border font-medium ${DIFF_STYLE[difficulty]}`}>
             {difficulty}
           </span>
+          <Link
+            to={`/zine/${slug}`}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-700 hover:bg-surface-600 border border-surface-600 text-gray-200 transition-colors text-xs font-semibold"
+          >
+            <BookIcon className="w-3.5 h-3.5" />
+            Zine
+          </Link>
           <ShareMenu concept={concept} accent={accent} targetRef={onScreenCardRef} />
         </div>
       </header>

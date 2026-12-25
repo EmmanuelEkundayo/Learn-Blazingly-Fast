@@ -190,6 +190,29 @@ joblib.dump(pipe, 'model.joblib')   # save the whole pipeline, not just the mode
 pipe = joblib.load('model.joblib')` },
       ]
     },
+    {
+      title: 'Exploring & Preparing Data',
+      items: [
+        { label: 'First look', language: 'python', code: `df.info()\ndf.describe(include="all")\ndf["target"].value_counts(normalize=True)          # balanced?\ndf.isna().mean().sort_values(ascending=False)      # share missing per column\ndf.corr(numeric_only=True)["target"].sort_values()\ndf.duplicated().sum()` },
+        { label: 'Missing values', language: 'python', code: `from sklearn.impute import KNNImputer, SimpleImputer\n\nSimpleImputer(strategy="median", add_indicator=True)       # adds "was missing" columns\nSimpleImputer(strategy="most_frequent")                    # categories\nKNNImputer(n_neighbors=5)`, note: 'Fit imputers inside a pipeline, on training data only, or the test set leaks in.' },
+      ]
+    },
+    {
+      title: 'Algorithms at a Glance',
+      items: [
+        { label: 'Strengths and weaknesses', language: 'text', code: `Linear / logistic    fast, explainable         misses curves and interactions\nDecision tree        easy to read              overfits alone\nRandom forest        strong with no tuning     large, slower to predict\nGradient boosting    best on most tables       needs tuning\nSVM                  good on small data        slow past ~50k rows\nk-nearest neighbours no training               slow to predict, needs scaling\nNaive Bayes          tiny data, text           assumes independent features\nNeural network       images, text, audio       needs data and compute` },
+        { label: 'Hyperparameters that matter', language: 'text', code: `Random forest       n_estimators, max_depth, max_features, min_samples_leaf\nGradient boosting   learning_rate with n_estimators, max_depth / num_leaves, subsample\nLogistic, SVM       C (smaller = more regularization), kernel, gamma\nk-nearest           n_neighbors, weights` },
+        { label: 'Gradient boosting with early stopping', language: 'python', code: `from sklearn.ensemble import HistGradientBoostingClassifier\n\nmodel = HistGradientBoostingClassifier(\n    learning_rate=0.05, max_iter=1000,\n    early_stopping=True, validation_fraction=0.1, n_iter_no_change=20,\n)\nmodel.fit(X_train, y_train)          # handles missing values itself` },
+      ]
+    },
+    {
+      title: 'Explaining & Shipping',
+      items: [
+        { label: 'Which features matter', language: 'python', code: `from sklearn.inspection import PartialDependenceDisplay, permutation_importance\n\nresult = permutation_importance(model, X_test, y_test, n_repeats=10, random_state=0)\nfor i in result.importances_mean.argsort()[::-1][:10]:\n    print(X_test.columns[i], round(result.importances_mean[i], 4))\n\nPartialDependenceDisplay.from_estimator(model, X_test, ["age"])` },
+        { label: 'Save and load', language: 'python', code: `import joblib\n\njoblib.dump(pipeline, "model.joblib")     # the whole pipeline, preprocessing included\npipeline = joblib.load("model.joblib")    # only load files you trust: it can run code` },
+        { label: 'After launch', language: 'text', code: `Data drift      inputs change          compare feature distributions weekly\nConcept drift   the answer changes     track live accuracy when labels arrive\nSkew            training code differs from serving code   share one pipeline\nAlways keep     the model version, data version and metrics together\nAlways have     a simple baseline and a way to roll back` },
+      ]
+    },
   ]
 }
 

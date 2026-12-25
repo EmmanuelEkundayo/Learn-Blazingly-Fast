@@ -102,6 +102,39 @@ const css = {
         { label: 'Theme switching', language: 'css', code: `:root {\n  --bg: #ffffff;\n  --text: #111111;\n}\n\n[data-theme="dark"] {\n  --bg: #0f0f0f;\n  --text: #f0f0f0;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n}` },
       ]
     },
+    {
+      title: 'Modern Selectors & Nesting',
+      items: [
+        { label: 'Pseudo-classes', language: 'css', code: `li:first-child, li:last-child, li:nth-child(2n + 1) {}\np:not(.intro) {}\n:is(h1, h2, h3) a {}          /* keeps the strongest specificity inside */\n:where(h1, h2, h3) a {}       /* adds no specificity */\n.card:has(img) {}             /* a parent, chosen by what it contains */\ninput:user-invalid {}         /* only after the user has typed */\nbutton:focus-visible {}       /* keyboard focus */` },
+        { label: 'Pseudo-elements', language: 'css', code: `.quote::before { content: "\\201C"; }\n.badge::after { content: attr(data-count); }\np::first-line { font-weight: 700; }\n::selection { background: gold; }\ninput::placeholder { color: gray; }` },
+        { label: 'Native nesting', language: 'css', code: `.card {\n  padding: 1rem;\n  & h2 { margin: 0; }\n  &:hover { translate: 0 -2px; }\n  @media (width >= 48rem) { padding: 2rem; }\n}` },
+        { label: 'Specificity', language: 'css', code: `/* (ids, classes, elements): compared left to right */\nnav a {}              /* 0,0,2 */\n.nav a:hover {}       /* 0,2,1 */\n#menu .nav a {}       /* 1,1,1 */\n/* inline style beats all of these; !important beats inline style */` },
+      ]
+    },
+    {
+      title: 'Layers & Container Queries',
+      items: [
+        { label: 'Cascade layers', language: 'css', code: `@layer reset, base, components, utilities;   /* later layers win */\n\n@layer components { .btn { padding: 8px 16px; } }\n@layer utilities { .p-0 { padding: 0; } }    /* beats .btn at any specificity */\n/* styles outside every layer beat all layers */` },
+        { label: 'Container queries', language: 'css', code: `.sidebar { container: side / inline-size; }\n\n@container side (width > 400px) {\n  .card { display: grid; grid-template-columns: 120px 1fr; }\n}\n.card h2 { font-size: clamp(1rem, 5cqi, 2rem); }  /* 1cqi = 1% of the container */` },
+        { label: 'Feature and preference queries', language: 'css', code: `@supports (display: grid) { .page { display: grid; } }\n@media (prefers-color-scheme: dark) { :root { --bg: #111; } }\n@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }\n@media (hover: hover) { .btn:hover { opacity: .8; } }\n@media print { nav { display: none; } }` },
+      ]
+    },
+    {
+      title: 'Sizing & Logical Units',
+      items: [
+        { label: 'Responsive units', language: 'css', code: `h1 { font-size: clamp(1.75rem, 1rem + 3vw, 3rem); }\n.hero { min-height: 100dvh; }        /* follows mobile browser bars */\n.prose { max-width: 65ch; }          /* comfortable line length */\n.thumb { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }\n.box { width: min(100% - 2rem, 60rem); margin-inline: auto; }` },
+        { label: 'Logical properties', language: 'css', code: `.card {\n  margin-inline: auto;        /* left and right */\n  padding-block: 1rem;        /* top and bottom */\n  border-inline-start: 4px solid;  /* left, or right in Arabic and Hebrew */\n  inset: 0;                   /* top, right, bottom, left */\n}` },
+      ]
+    },
+    {
+      title: 'Recipes',
+      items: [
+        { label: 'Centre anything', language: 'css', code: `.parent { display: grid; place-items: center; }\n.parent { display: flex; align-items: center; justify-content: center; }\n.child { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; }` },
+        { label: 'Clip long text', language: 'css', code: `.one-line { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }\n.three-lines {\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}` },
+        { label: 'Cards without media queries', language: 'css', code: `.grid {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n}` },
+        { label: 'Sticky footer and small reset', language: 'css', code: `body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; margin: 0; }\n*, *::before, *::after { box-sizing: border-box; }\nimg, video { max-width: 100%; height: auto; display: block; }\nbutton, input, select, textarea { font: inherit; }` },
+      ]
+    },
   ]
 }
 

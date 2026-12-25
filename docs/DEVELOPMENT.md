@@ -133,7 +133,7 @@ Learn-Blazingly-Fast/
 │   ├── data/
 │   │   ├── concepts/       # 556 JSON + index.js (single lazy chunk)
 │   │   ├── projects/       # 27 JSON + index.js
-│   │   ├── cheatsheets/    # 37 JS modules + index.js
+│   │   ├── cheatsheets/    # 51 JS modules + index.js
 │   │   ├── roadmaps/       # index.js (4 roadmaps)
 │   │   └── mathTricks/     # index.js
 │   ├── store/              # Zustand: concept, project, progress, notes

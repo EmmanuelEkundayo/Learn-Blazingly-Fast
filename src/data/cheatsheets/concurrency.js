@@ -146,6 +146,30 @@ What is the lock order?
 What bounds the queue / pool size?` },
       ]
     },
+    {
+      title: 'Go & Rust',
+      items: [
+        { label: 'Go: goroutines and channels', language: 'go', code: `results := make(chan int)\nvar wg sync.WaitGroup\nfor _, n := range []int{1, 2, 3} {\n	wg.Add(1)\n	go func() {\n		defer wg.Done()\n		results <- n * n\n	}()\n}\ngo func() { wg.Wait(); close(results) }()\nfor r := range results {\n	fmt.Println(r)\n}` },
+        { label: 'Rust: threads that can\'t race', language: 'rust', code: `use std::sync::{Arc, Mutex};\nuse std::thread;\n\nlet total = Arc::new(Mutex::new(0));\nlet handles: Vec<_> = (0..4).map(|i| {\n    let total = Arc::clone(&total);\n    thread::spawn(move || *total.lock().unwrap() += i)\n}).collect();\nfor h in handles { h.join().unwrap(); }\nprintln!("{}", *total.lock().unwrap());   // 6` },
+      ]
+    },
+    {
+      title: 'Building Blocks in Code',
+      items: [
+        { label: 'Limit how many run at once', language: 'javascript', code: `async function mapLimit(items, limit, fn) {\n  const results = [], queue = [...items.entries()]\n  await Promise.all(Array.from({ length: limit }, async () => {\n    while (queue.length) {\n      const [i, item] = queue.shift()\n      results[i] = await fn(item)\n    }\n  }))\n  return results\n}\nawait mapLimit(urls, 5, url => fetch(url))` },
+        { label: 'Producer and consumer', language: 'python', code: `import queue, threading\n\njobs = queue.Queue(maxsize=100)     # full queue makes the producer wait\n\ndef worker():\n    while (job := jobs.get()) is not None:\n        process(job)\n\nthreads = [threading.Thread(target=worker) for _ in range(4)]\nfor t in threads: t.start()\nfor job in source: jobs.put(job)\nfor _ in threads: jobs.put(None)    # one stop signal per worker\nfor t in threads: t.join()` },
+        { label: 'asyncio semaphore', language: 'python', code: `import asyncio\n\nlimit = asyncio.Semaphore(10)\n\nasync def fetch(session, url):\n    async with limit:               # at most 10 at once\n        async with session.get(url) as r:\n            return await r.text()` },
+        { label: 'Retry with backoff', language: 'javascript', code: `async function retry(fn, tries = 5) {\n  for (let i = 0; ; i++) {\n    try { return await fn() }\n    catch (err) {\n      if (i === tries - 1) throw err\n      const wait = Math.random() * 100 * 2 ** i   // random, so clients don't retry together\n      await new Promise(r => setTimeout(r, wait))\n    }\n  }\n}` },
+      ]
+    },
+    {
+      title: 'Bugs & How to Find Them',
+      items: [
+        { label: 'Kinds of bug', language: 'text', code: `Race condition    the result depends on timing\nLost update       two read, both write, one change disappears\nDeadlock          each waits for the other, forever\nLivelock          both keep reacting, neither progresses\nStarvation        one never gets its turn\nCheck-then-act    if (!exists) create(): another thread can get in between` },
+        { label: 'Tools', language: 'bash', code: `go test -race ./...\ng++ -g -fsanitize=thread main.cpp && ./a.out\njstack <pid>                          # Java thread dump: shows deadlocks\nPYTHONASYNCIODEBUG=1 python app.py    # slow callbacks, forgotten awaits` },
+        { label: 'Memory visibility', language: 'text', code: `Without synchronization, one thread may never see another's write.\nA lock, atomic or volatile creates "happens-before": everything written\nbefore the release is visible after the acquire.\nvolatile (Java) makes reads and writes visible, but count++ is still not atomic.` },
+      ]
+    },
   ]
 }
 

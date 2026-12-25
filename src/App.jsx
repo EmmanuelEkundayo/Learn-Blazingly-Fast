@@ -26,6 +26,8 @@ const Roadmaps     = lazy(() => import('./pages/Roadmaps.jsx'))
 const Roadmap      = lazy(() => import('./pages/Roadmap.jsx'))
 const CheatSheets  = lazy(() => import('./pages/CheatSheets.jsx'))
 const CheatSheet   = lazy(() => import('./pages/CheatSheet.jsx'))
+const Zines        = lazy(() => import('./pages/Zines.jsx'))
+const Zine         = lazy(() => import('./pages/Zine.jsx'))
 const MathTricks   = lazy(() => import('./pages/MathTricks.jsx'))
 const MathTrick    = lazy(() => import('./pages/MathTrick.jsx'))
 const Stats        = lazy(() => import('./pages/Stats.jsx'))
@@ -76,6 +78,8 @@ export default function App() {
           <Route path="/roadmaps/:slug"  element={<Roadmap />} />
           <Route path="/cheatsheets"     element={<CheatSheets />} />
           <Route path="/cheatsheets/:id" element={<CheatSheet />} />
+          <Route path="/zines"           element={<Zines />} />
+          <Route path="/zine/:slug"      element={<Zine />} />
           <Route path="/math"            element={<MathTricks />} />
           <Route path="/math/:slug"      element={<MathTrick />} />
           <Route path="/stats"           element={<Stats />} />

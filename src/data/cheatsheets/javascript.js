@@ -8,7 +8,7 @@ const javascript = {
       items: [
         { label: 'Variable declarations', language: 'javascript', code: `const pi = 3.14;        // immutable binding\nlet count = 0;          // reassignable\nvar legacy = 'avoid';   // function-scoped, hoisted\n\n// const with objects/arrays — binding is immutable, not value\nconst arr = [1, 2, 3];\narr.push(4);            // OK\narr = [];               // TypeError` },
         { label: 'Data types', language: 'javascript', code: `typeof 42            // "number"\ntypeof "hello"       // "string"\ntypeof true          // "boolean"\ntypeof undefined     // "undefined"\ntypeof null          // "object" (historical bug!)\ntypeof {}            // "object"\ntypeof []            // "object"\ntypeof function(){}  // "function"\ntypeof Symbol()      // "symbol"\ntypeof 9007199254740991n // "bigint"` },
-        { label: 'Type checking', language: 'javascript', code: `Array.isArray([1,2])    // true\ninstanceof check:\nconsole.log([] instanceof Array)  // true\n\n// Safe null check\nconst len = str?.length ?? 0;\n\n// Explicit conversion\nNumber("42")    // 42\nString(42)      // "42"\nBoolean(0)      // false\nBoolean("")     // false\nBoolean([])     // true  ← gotcha!` },
+        { label: 'Type checking', language: 'javascript', code: `Array.isArray([1,2])    // true\n\n// instanceof check\nconsole.log([] instanceof Array)  // true\n\n// Safe null check\nconst len = str?.length ?? 0;\n\n// Explicit conversion\nNumber("42")    // 42\nString(42)      // "42"\nBoolean(0)      // false\nBoolean("")     // false\nBoolean([])     // true  ← gotcha!` },
         { label: 'Nullish and optional chaining', language: 'javascript', code: `const user = null;\n\n// Optional chaining\nuser?.profile?.avatar   // undefined (no error)\nuser?.getName?.()       // undefined (no error)\narr?.[0]                // undefined (no error)\n\n// Nullish coalescing (only null/undefined, not 0/"")\nconst name = user?.name ?? 'Anonymous';\n\n// Nullish assignment\nuser.settings ??= {};   // assigns only if null/undefined` },
         { label: 'Template literals', language: 'javascript', code: `const name = 'World';\nconst greeting = \`Hello \${name}!\`;\n\n// Multi-line\nconst html = \`\n  <div class="card">\n    <h2>\${title}</h2>\n  </div>\n\`;\n\n// Tagged template literal\ncss\`color: \${theme.primary};\`` },
       ]
@@ -94,6 +94,47 @@ const javascript = {
         { label: 'Error types', language: 'javascript', code: `new Error('generic error')\nnew TypeError('wrong type')\nnew RangeError('out of range: index -1')\nnew ReferenceError('variable not defined')\nnew SyntaxError('invalid syntax')\nnew URIError('malformed URI')\n\n// Properties\nerr.name;    // 'TypeError'\nerr.message; // 'wrong type'\nerr.stack;   // stack trace string` },
         { label: 'Custom error class', language: 'javascript', code: `class AppError extends Error {\n  constructor(message, code, statusCode = 500) {\n    super(message);\n    this.name = 'AppError';\n    this.code = code;\n    this.statusCode = statusCode;\n    Error.captureStackTrace(this, this.constructor);\n  }\n}\n\nthrow new AppError('User not found', 'NOT_FOUND', 404);` },
         { label: 'Global error handling', language: 'javascript', code: `// Browser\nwindow.addEventListener('error', e => {\n  reportError(e.error);\n});\n\nwindow.addEventListener('unhandledrejection', e => {\n  reportError(e.reason);\n  e.preventDefault();\n});\n\n// Node.js\nprocess.on('uncaughtException',  err => { /* ... */ });\nprocess.on('unhandledRejection', err => { /* ... */ });` },
+      ]
+    },
+    {
+      title: 'Map, Set & Iteration',
+      items: [
+        { label: 'Map and Set', language: 'javascript', code: `const m = new Map([['a', 1]])\nm.set('b', 2).get('a')          // 1\nm.has('b'); m.delete('b'); m.size\nfor (const [key, value] of m) console.log(key, value)\n\nconst unique = [...new Set([1, 1, 2])]   // [1, 2]\nconst a = new Set([1, 2]), b = new Set([2, 3])\na.union(b); a.intersection(b); a.difference(b)   // ES2025\n\nconst cache = new WeakMap()     // keys can be garbage collected` },
+        { label: 'Generators and iterators', language: 'javascript', code: `function* ids(start = 1) {\n  while (true) yield start++\n}\nconst it = ids()\nit.next().value                 // 1\n\nconst range = {\n  from: 1, to: 3,\n  *[Symbol.iterator]() { for (let i = this.from; i <= this.to; i++) yield i },\n}\n[...range]                      // [1, 2, 3]` },
+        { label: 'Grouping and non-mutating copies', language: 'javascript', code: `Object.groupBy(users, u => u.role)      // { admin: [...], user: [...] }\narr.toSorted((a, b) => a - b)           // copy, unlike sort()\narr.toReversed()\narr.with(0, 'first')                    // copy with one item replaced\narr.at(-1)                              // last item\narr.findLast(x => x > 2)\nstructuredClone(obj)                    // deep copy` },
+      ]
+    },
+    {
+      title: 'Strings, Numbers & Dates',
+      items: [
+        { label: 'String methods', language: 'javascript', code: `'  hi '.trim()\n'a,b,c'.split(',')                 // ['a', 'b', 'c']\n'hello'.includes('ell')            // true\n'hello'.slice(1, 3)                // 'el'\n'5'.padStart(3, '0')               // '005'\n'a-b-c'.replaceAll('-', '_')       // 'a_b_c'\n[...'héy👋'].length                // 4: counts characters, not UTF-16 units` },
+        { label: 'Numbers', language: 'javascript', code: `Number('42'), parseInt('42px', 10), parseFloat('3.14')\n(1234.5).toFixed(2)                // '1234.50' (a string)\nNumber.isNaN(NaN), Number.isInteger(5)\nNumber.MAX_SAFE_INTEGER            // 9007199254740991\n9007199254740993n + 1n             // BigInt\n1_000_000                          // readable literals\n\n0.1 + 0.2 === 0.3                  // false\nMath.abs(0.1 + 0.2 - 0.3) < Number.EPSILON` },
+        { label: 'Dates and Intl', language: 'javascript', code: `const d = new Date('2026-01-31T09:00:00Z')\nd.toISOString()\nd.getMonth()                       // 0: months start at 0!\nDate.now()                         // ms since 1970\n\nnew Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(d)   // '31 Jan 2026'\nnew Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(1234.5)  // '$1,234.50'\nnew Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-1, 'day')  // 'yesterday'` },
+      ]
+    },
+    {
+      title: 'Modules & Scope',
+      items: [
+        { label: 'ES modules', language: 'javascript', code: `// math.js\nexport const PI = 3.14\nexport function add(a, b) { return a + b }\nexport default class Calculator {}\n\n// app.js\nimport Calculator, { add, PI as pi } from './math.js'\nimport * as math from './math.js'\nconst { add: lazyAdd } = await import('./math.js')   // loaded on demand` },
+        { label: 'Closures', language: 'javascript', code: `function counter() {\n  let count = 0                 // private: only the returned function sees it\n  return () => ++count\n}\nconst next = counter()\nnext(); next()                  // 1, 2\n\nfor (var i = 0; i < 3; i++) setTimeout(() => console.log(i))  // 3 3 3\nfor (let j = 0; j < 3; j++) setTimeout(() => console.log(j))  // 0 1 2` },
+        { label: 'this', language: 'javascript', code: `const user = {\n  name: 'Ada',\n  hi() { return this.name },            // this = whatever is before the dot\n  later() { setTimeout(() => console.log(this.name)) },  // arrows keep the outer this\n}\nconst fn = user.hi\nfn.call(user)                           // 'Ada'\nconst bound = user.hi.bind(user)\nbound()                                 // 'Ada'` },
+      ]
+    },
+    {
+      title: 'DOM & Browser APIs',
+      items: [
+        { label: 'Select and change', language: 'javascript', code: `const el = document.querySelector('.card')\nconst all = document.querySelectorAll('li')      // NodeList: has forEach\n\nel.textContent = userInput                       // safe; innerHTML can run scripts\nel.classList.toggle('open', isOpen)\nel.setAttribute('aria-expanded', 'true')\nel.dataset.id                                    // data-id="..."\nel.append(document.createElement('span'))\nel.remove()` },
+        { label: 'Events', language: 'javascript', code: `button.addEventListener('click', e => {\n  e.preventDefault()\n}, { once: true })\n\n// Delegation: one listener for many children, including future ones\nlist.addEventListener('click', e => {\n  const item = e.target.closest('li')\n  if (item) select(item.dataset.id)\n})\n\nconst controller = new AbortController()\nwindow.addEventListener('resize', onResize, { signal: controller.signal })\ncontroller.abort()                               // removes the listener` },
+        { label: 'fetch', language: 'javascript', code: `const res = await fetch('/api/users', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Ada' }),\n  signal: AbortSignal.timeout(5000),\n})\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`)   // fetch does not reject on 404 or 500\nconst user = await res.json()` },
+        { label: 'Storage and URLs', language: 'javascript', code: `localStorage.setItem('prefs', JSON.stringify({ theme: 'dark' }))\nconst prefs = JSON.parse(localStorage.getItem('prefs') ?? '{}')\n\nconst url = new URL('/search', location.origin)\nurl.searchParams.set('q', 'big o')\nurl.toString()                                   // '…/search?q=big+o'\nnew URLSearchParams(location.search).get('q')` },
+      ]
+    },
+    {
+      title: 'Event Loop & Gotchas',
+      items: [
+        { label: 'Order of execution', language: 'javascript', code: `console.log(1)\nsetTimeout(() => console.log(4))             // task\nPromise.resolve().then(() => console.log(3)) // microtask: runs before the next task\nconsole.log(2)\n// 1 2 3 4` },
+        { label: 'Debounce and throttle', language: 'javascript', code: `const debounce = (fn, ms) => {\n  let timer\n  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms) }\n}\nconst throttle = (fn, ms) => {\n  let last = 0\n  return (...args) => { const now = Date.now(); if (now - last >= ms) { last = now; fn(...args) } }\n}\ninput.addEventListener('input', debounce(search, 300))` },
+        { label: 'Equality traps', language: 'javascript', code: `0 == ''            // true: use === instead\nnull == undefined  // true: the one useful ==\nNaN === NaN        // false: use Number.isNaN\n[] + []            // ''\ntypeof null        // 'object'\n[10, 9, 1].sort()  // [1, 10, 9]: sorts as text; pass (a, b) => a - b\n0 || 5             // 5\n0 ?? 5             // 0: only null and undefined fall through` },
       ]
     },
   ]

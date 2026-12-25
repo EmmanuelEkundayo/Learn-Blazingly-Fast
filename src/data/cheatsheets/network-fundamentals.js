@@ -92,7 +92,37 @@ const networkFundamentals = {
         { label: 'Public/Private Keys', language: 'text', code: `Asymmetric encryption establishes secure symmetric keys` },
         { label: 'Certificate Authority (CA)', language: 'text', code: `Trusted third-party (like Let's Encrypt) that signs certificates` }
       ]
-    }
+    },
+    {
+      title: 'What Happens When You Open a URL',
+      items: [
+        { label: 'Step by step', language: 'text', code: `1. Browser checks its cache, then asks DNS: name -> IP address\n2. TCP handshake (1 round trip), or QUIC for HTTP/3\n3. TLS handshake: certificate checked, keys agreed (1 round trip in TLS 1.3)\n4. GET request sent; a CDN may answer without reaching your server\n5. HTML arrives and is parsed; CSS, JavaScript and images are requested\n6. Layout, paint, scripts run` },
+        { label: 'DNS lookup path', language: 'text', code: `Browser cache -> operating system -> resolver (ISP, 1.1.1.1, 8.8.8.8)\n-> root server -> .com server -> the domain's own name server\nAnswers are cached for their TTL. Lower the TTL a day before moving servers.` },
+      ]
+    },
+    {
+      title: 'HTTP Versions & Real Time',
+      items: [
+        { label: 'HTTP/1.1, 2 and 3', language: 'text', code: `HTTP/1.1   text; one request at a time per connection; browsers open about 6\nHTTP/2     binary; many requests share one TCP connection; header compression\nHTTP/3     over QUIC (UDP); one lost packet no longer stalls every stream` },
+        { label: 'Live updates', language: 'text', code: `Polling              ask every few seconds            simplest\nServer-sent events   one-way, server to browser       reconnects by itself\nWebSocket            two-way, stays open              chat, games\nWebRTC               browser to browser               video calls` },
+      ]
+    },
+    {
+      title: 'Subnets & Routing',
+      items: [
+        { label: 'CIDR quick table', language: 'text', code: `CIDR   mask               addresses   usable\n/8     255.0.0.0          16,777,216  16,777,214\n/16    255.255.0.0        65,536      65,534\n/24    255.255.255.0      256         254\n/26    255.255.255.192    64          62\n/30    255.255.255.252    4           2\n/32    255.255.255.255    1           a single host` },
+        { label: 'Private and special ranges', language: 'text', code: `10.0.0.0/8        172.16.0.0/12      192.168.0.0/16     private\n127.0.0.0/8       this machine\n169.254.0.0/16    link-local; 169.254.169.254 is cloud metadata\n0.0.0.0           "every interface" when a server listens on it` },
+        { label: 'NAT, VPN, proxy, firewall', language: 'text', code: `NAT             many private addresses share one public address\nVPN             encrypted tunnel into another network\nForward proxy   stands in for the client\nReverse proxy   stands in for the server (Nginx, CDN)\nFirewall        allows or blocks by address, port and direction` },
+      ]
+    },
+    {
+      title: 'Troubleshooting Commands',
+      items: [
+        { label: 'Is it DNS, the network or the app?', language: 'bash', code: `dig +short example.com            # DNS answer\ndig @1.1.1.1 example.com          # ask a different resolver\nping -c 4 example.com             # reachable? (some hosts ignore ping)\ntraceroute example.com            # where does it stop?\nnc -vz example.com 443            # is the port open?\ncurl -v https://example.com       # TLS and headers\nopenssl s_client -connect example.com:443 -servername example.com` },
+        { label: 'Local ports', language: 'bash', code: `lsof -i :3000                     # what is using port 3000 (macOS, Linux)\nss -tlnp                          # listening ports (Linux)\nnetstat -ano | findstr :3000      # Windows\nsudo tcpdump -i any port 53       # watch the packets` },
+        { label: 'Reading errors', language: 'text', code: `Name not resolved      DNS: wrong name or record\nConnection refused     host is up, nothing listening on that port\nConnection timed out   firewall, wrong address, or host down\nConnection reset       the other side closed it abruptly\n502 / 504              the proxy is fine, the app behind it is not` },
+      ]
+    },
   ]
 }
 

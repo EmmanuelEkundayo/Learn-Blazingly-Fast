@@ -48,7 +48,8 @@
 
 4. **Roadmaps, Math Tricks & Cheatsheets**:
    - 4 career roadmaps with progress tracking and certificate generator.
-   - 28 cheatsheets with syntax highlighting, search/filter, and one-click copy.
+   - 51 cheatsheets with syntax highlighting, search/filter, one-click copy, and export to PDF (print or dark) or Markdown.
+   - A zine for every concept (`/zines`, `/zine/:slug`), built from the lesson JSON by `src/utils/zine.js`, so new concepts get one automatically.
    - Interactive Math Tricks catalog with animated matplotlib plots via Pyodide.
 
 5. **Leaderboard & Reviews**:
@@ -142,7 +143,7 @@
    - Validation script: `node scripts/validate_prerequisites.js` (18/18 passing).
 
 6. **Cheatsheet PDF Export**:
-   - "Export PDF" button on cheatsheet detail pages.
+   - "Export" menu on cheatsheet detail pages (print PDF, dark PDF, Markdown).
    - Uses `html2canvas` + `jsPDF` for paginated A4 landscape PDFs.
 
 7. **Open Graph / SEO**:

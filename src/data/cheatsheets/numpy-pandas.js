@@ -157,6 +157,30 @@ Slow      .apply(func, axis=1)
 Slowest   for i, row in df.iterrows()` },
       ]
     },
+    {
+      title: 'NumPy: Combine & Search',
+      items: [
+        { label: 'Join and split', language: 'python', code: `np.concatenate([a, b], axis=0)\nnp.stack([a, b])                    # adds a new axis\nnp.hstack([a, b]); np.vstack([a, b])\nnp.split(a, 3)` },
+        { label: 'Conditions and sorting', language: 'python', code: `np.where(a > 0, a, 0)               # choose per element\nnp.clip(a, 0, 1)\na.argmax(axis=1)\norder = np.argsort(a)[::-1]         # indexes, biggest first\nnp.unique(a, return_counts=True)\nnp.isclose(0.1 + 0.2, 0.3)          # True\nnp.isnan(a).any()` },
+        { label: 'Views vs copies', language: 'python', code: `b = a[1:3]            # view: changing b changes a\nc = a[[1, 2]]         # copy: a list of indexes\nd = a[a > 0]          # copy: a condition\ne = a[1:3].copy()     # be explicit\nnp.shares_memory(a, b)` },
+      ]
+    },
+    {
+      title: 'Pandas: Transform',
+      items: [
+        { label: 'New columns', language: 'python', code: `df = df.assign(\n    total=lambda d: d["price"] * d["qty"],\n    band=lambda d: pd.cut(d["age"], [0, 18, 65, 120], labels=["child", "adult", "senior"]),\n)\ndf["code"] = df["name"].map({"Ada": 1, "Bob": 2})\ndf["size"] = np.where(df["qty"] > 10, "big", "small")` },
+        { label: 'Time series', language: 'python', code: `s = df.assign(date=pd.to_datetime(df["date"])).set_index("date")["sales"]\ns.resample("W").sum()               # weekly totals\ns.rolling(7).mean()                 # 7-row moving average\ns.shift(1); s.diff(); s.pct_change()\ns.loc["2026-01"]                    # one month` },
+        { label: 'Window-style groupby', language: 'python', code: `g = df.groupby("team")["score"]\ndf["team_mean"] = g.transform("mean")        # same length as df\ndf["rank"] = g.rank(ascending=False)\ndf["running"] = g.cumsum()\ndf.sort_values("score", ascending=False).groupby("team").head(3)   # top 3 per team` },
+        { label: 'Method chaining', language: 'python', code: `result = (\n    df.query("age > 18 and city == 'Lagos'")\n      .groupby("team", as_index=False)\n      .agg(people=("id", "count"), average=("score", "mean"))\n      .sort_values("average", ascending=False)\n)` },
+      ]
+    },
+    {
+      title: 'Pandas: Save & Plot',
+      items: [
+        { label: 'Write files', language: 'python', code: `df.to_csv("out.csv", index=False)\ndf.to_parquet("out.parquet")        # smaller, faster, keeps types\ndf.to_excel("out.xlsx", index=False)\ndf.to_json("out.json", orient="records")` },
+        { label: 'Quick plots', language: 'python', code: `import matplotlib.pyplot as plt\n\ndf["score"].plot.hist(bins=30)\ndf.plot.scatter(x="age", y="score")\ndf.groupby("team")["score"].mean().plot.bar()\nplt.tight_layout()\nplt.savefig("chart.png", dpi=150)` },
+      ]
+    },
   ]
 }
 
