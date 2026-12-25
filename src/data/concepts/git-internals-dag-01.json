@@ -38,7 +38,8 @@
     "starter_code": "ds_name = \"___ (Directed Acyclic Graph)\"",
     "solution": "DAG",
     "hints": [
-      "Three letters, starts with D"
+      "Three letters, starts with D",
+      "The answer is the acronym itself: the first letters of Directed Acyclic Graph."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -35,6 +35,7 @@
     "starter_code": "def pool2d(X, pool_size=2, stride=2, mode='max'):\n    \"\"\"\n    X: 2D feature map (H x W)\n    mode: 'max' or 'avg'\n    \"\"\"\n    H, W = len(X), len(X[0])\n    oH   = (H - pool_size) // stride + 1\n    oW   = (W - pool_size) // stride + 1\n    out  = []\n    for i in range(oH):\n        row = []\n        for j in range(oW):\n            patch = [\n                X[i*stride + di][j*stride + dj]\n                for di in range(pool_size)\n                for dj in range(pool_size)\n            ]\n            if mode == 'max':\n                row.append(max(patch))\n            else:\n                row.append(___________)\n        out.append(row)\n    return out",
     "solution": "sum(patch) / len(patch)",
     "hints": [
+      "Max pooling keeps the largest value of the patch. This branch keeps the mean, and patch is a flat list.",
       "Average pooling: divide the sum of all patch values by the number of elements (pool_size²)."
     ],
     "test_code": "X = [[1,3,2,4],[5,6,7,8],[3,2,1,0],[9,8,7,6]]\n\n# Max pooling 2x2, stride 2\nm = pool2d(X, pool_size=2, stride=2, mode='max')\nassert m == [[6,8],[9,7]], f'Max pool wrong: {m}'\n\n# Avg pooling 2x2, stride 2\na = pool2d(X, pool_size=2, stride=2, mode='avg')\nassert a[0][0] == (1+3+5+6)/4 == 3.75\nassert a[0][1] == (2+4+7+8)/4 == 5.25\n\n# stride=1\nm2 = pool2d(X, pool_size=2, stride=1, mode='max')\nassert len(m2) == 3 and len(m2[0]) == 3\nprint('PASS')"

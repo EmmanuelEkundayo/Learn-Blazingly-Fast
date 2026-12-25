@@ -60,7 +60,8 @@
     "starter_code": "def optimize_path():\n    # Use a <script> attribute to load JS without blocking HTML parsing\n    attribute = \"________\"\n    return attribute",
     "solution": "defer",
     "hints": [
-      "It 'defers' the execution until the DOM is ready"
+      "It 'defers' the execution until the DOM is ready",
+      "It is one of two script attributes. \"async\" runs as soon as it has downloaded; this one waits for the HTML to be parsed."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

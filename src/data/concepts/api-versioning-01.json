@@ -84,7 +84,8 @@
     "solution": "v1\n2\nHeader",
     "hints": [
       "URL path usually uses 'v1', 'v2', etc.",
-      "Query params and Headers use the version number or string"
+      "Query params and Headers use the version number or string",
+      "The third option travels in the request's metadata, next to Content-Type and Authorization."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

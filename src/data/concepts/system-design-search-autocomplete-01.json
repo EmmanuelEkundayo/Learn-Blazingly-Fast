@@ -46,7 +46,8 @@
     "starter_code": "ds_name = \"____\"",
     "solution": "Trie",
     "hints": [
-      "Sounds like 'Try'"
+      "Sounds like 'Try'",
+      "It is also called a prefix tree. The name comes from the middle of \"retrieval\". Four letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -46,7 +46,8 @@
     "starter_code": "monthly_urls = 100_000_000\nyears = 5\nbytes_per_record = 500\n\ntotal_storage_gb = (monthly_urls * 12 * years * bytes_per_record) / (1024**3)\n# Result is approximately ______ GB",
     "solution": "2794",
     "hints": [
-      "100M * 60 months * 500 bytes / 10^9"
+      "100M * 60 months * 500 bytes / 10^9",
+      "The code divides by 1024**3, not by a billion, so the result is a little under 3,000. Work out 100,000,000 * 12 * 5 * 500 / 1024**3 and round down."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

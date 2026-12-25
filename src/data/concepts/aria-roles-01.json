@@ -38,7 +38,8 @@
     "starter_code": "<div aria-____=\"polite\">\n    The score is now 10-5!\n</div>",
     "solution": "live",
     "hints": [
-      "It's happening 'live' right now"
+      "It's happening 'live' right now",
+      "The full attribute has two values you will meet often: \"polite\" waits for a pause, \"assertive\" interrupts. Four letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

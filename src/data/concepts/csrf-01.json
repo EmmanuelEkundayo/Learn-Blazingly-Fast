@@ -85,7 +85,8 @@
     "starter_code": "def validate_request(request):\n    # Check for the secret token in the body\n    sent_token = request.form.get(\"______-token\")\n    if sent_token == request.session[\"token\"]:\n        return \"Success\"\n    return \"Forbidden (Insecure Request)\"",
     "solution": "csrf",
     "hints": [
-      "It matches the acronym of the attack"
+      "It matches the acronym of the attack",
+      "The token is named after the attack: Cross-Site Request Forgery, in lowercase initials."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

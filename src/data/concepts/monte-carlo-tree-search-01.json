@@ -36,6 +36,7 @@
     "starter_code": "import math\n\ndef ucb1(q_value, n_parent, n_node, C=1.414):\n    \"\"\"\n    UCB1 score for a node.\n    q_value  : average reward Q(s,a) in [0,1]\n    n_parent : visit count of parent node N(s)\n    n_node   : visit count of this node N(s,a)\n    C        : exploration constant (sqrt(2) typical)\n    Returns UCB1 score (higher = more worth exploring).\n    \"\"\"\n    if n_node == 0:\n        return float('inf')   # unvisited: always expand first\n    return ___________",
     "solution": "q_value + C * math.sqrt(math.log(n_parent) / n_node)",
     "hints": [
+      "Add two terms: the average value so far, and a bonus that is large when this node has been visited rarely compared with its parent.",
       "UCB1 = Q(s,a) + C · √(ln N(s) / N(s,a)). The first term is exploitation, the second encourages exploring less-visited nodes."
     ],
     "test_code": "import math\n\n# Unvisited node gets inf\nassert ucb1(0.5, 10, 0) == float('inf')\n\n# Heavily visited node with same Q has lower UCB than rarely visited\nscoreA = ucb1(0.5, 100, 50)   # visited 50 times\nscoreB = ucb1(0.5, 100, 5)    # visited 5 times\nassert scoreB > scoreA, 'Less visited node should have higher UCB'\n\n# Higher Q means higher UCB (all else equal)\nscoreC = ucb1(0.8, 100, 10)\nscoreD = ucb1(0.2, 100, 10)\nassert scoreC > scoreD\n\n# Sanity: known value for C=sqrt(2)\nexpected = 0.5 + math.sqrt(2) * math.sqrt(math.log(100)/10)\nassert abs(ucb1(0.5, 100, 10, C=math.sqrt(2)) - expected) < 1e-9\nprint('PASS')"

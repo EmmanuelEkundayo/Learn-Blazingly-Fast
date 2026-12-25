@@ -35,7 +35,8 @@
     "starter_code": "stages = [\n    \"1. Dependency ________: Finding all the files that are imported\",\n    \"2. Code __________: Merging and minifying them into a single file\"\n]",
     "solution": "Resolution\nGeneration",
     "hints": [
-      "First you 'Resolve' the map, then you 'Generate' the output"
+      "First you 'Resolve' the map, then you 'Generate' the output",
+      "The first word is the noun from \"resolve\", the second is the noun from \"generate\". Both end in \"-tion\"."
     ],
     "test_code": "assert \"Reso\" in stages[0] or \"Graph\" in stages[0]\nassert \"Gen\" in stages[1] or \"Bundle\" in stages[1]\nprint(\"PASS\")"
   },

@@ -59,7 +59,8 @@
     "solution": "Producer\nBroker\nConsumer",
     "hints": [
       "Think of Send -> Store -> Receive",
-      "The three roles are producer (sends), broker/queue (stores), and consumer (receives) — decoupled so each can scale independently."
+      "The three roles are producer (sends), broker/queue (stores), and consumer (receives) — decoupled so each can scale independently.",
+      "The middle one passes messages between the two sides, like a person who arranges deals between a buyer and a seller."
     ],
     "test_code": "assert \"Producer\" in components[0]\nassert \"Broker\" in components[1]\nassert \"Consumer\" in components[2]\nprint(\"PASS\")"
   },

@@ -61,7 +61,8 @@
     "solution": "Query\nCommand\nCommand\nQuery",
     "hints": [
       "If it changes information, it's a Command",
-      "If it just looks at information, it's a Query"
+      "If it just looks at information, it's a Query",
+      "Look at the first word of each action. Get and List only read; Transfer and Update change something."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

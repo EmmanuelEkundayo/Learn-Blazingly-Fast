@@ -37,7 +37,8 @@
     "starter_code": ".container {\n    display: flex;\n    flex-direction: row;\n    /* Align items vertically (cross axis) */\n    ______-items: center;\n}",
     "solution": "align",
     "hints": [
-      "It starts with 'a' and rhymes with 'assign'"
+      "It starts with 'a' and rhymes with 'assign'",
+      "justify-content works along the main axis. The cross-axis property is _____-items: five letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

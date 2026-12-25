@@ -84,7 +84,8 @@
     "starter_code": "ans = \"Canary is __________; Blue-Green is all-at-once.\"",
     "solution": "incremental",
     "hints": [
-      "Doing it in small steps"
+      "Doing it in small steps",
+      "Traffic moves over in stages, such as 1%, then 10%, then 100%. The word means \"in small steps\" and starts with \"in\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

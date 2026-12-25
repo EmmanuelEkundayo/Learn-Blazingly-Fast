@@ -60,7 +60,8 @@
     "starter_code": "def identify_tool():\n    # It stands for 'Mock Service Worker'\n    tool = \"___\"\n    return tool",
     "solution": "MSW",
     "hints": [
-      "Three letters: M_W"
+      "Three letters: M_W",
+      "It is the acronym of the words in the comment: Mock Service Worker."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

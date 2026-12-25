@@ -61,7 +61,8 @@
     "starter_code": "expect(renderedUi).______();",
     "solution": "toMatchSnapshot",
     "hints": [
-      "It 'matches' the 'snapshot'"
+      "It 'matches' the 'snapshot'",
+      "Jest matchers start with \"to\", as in toBe and toEqual. This one is to + Match + Snapshot."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

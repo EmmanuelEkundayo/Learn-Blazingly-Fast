@@ -73,7 +73,8 @@
     "starter_code": "# Before (Tight Coupling)\nclass UserService:\n    def __init__(self):\n        self.db = Database() # Locked in!\n\n# After (Dependency Injection)\nclass UserService:\n    def __init__(self, _______):\n        self.db = _______",
     "solution": "db\ndb",
     "hints": [
-      "Pass the 'db' instance into the constructor instead of creating it inside"
+      "Pass the 'db' instance into the constructor instead of creating it inside",
+      "The parameter and the value you store are the same name. Look at which attribute is being set on self."
     ],
     "test_code": "class MockDB: pass\nus = UserService(MockDB())\nassert isinstance(us.db, MockDB)\nprint(\"PASS\")"
   },

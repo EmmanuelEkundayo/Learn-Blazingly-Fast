@@ -59,7 +59,8 @@
     "solution": "yield\nyield\nyield",
     "hints": [
       "You 'give up' or 'produce' a value with this keyword",
-      "Each `yield` pauses the function and hands a value back to the caller; execution resumes on the next .next() call."
+      "Each `yield` pauses the function and hands a value back to the caller; execution resumes on the next .next() call.",
+      "Five letters. A field of wheat also does this to its crop, and it replaces return in a generator."
     ],
     "test_code": "def check(ans): return ans.lower() == \"yield\"\nassert check(\"yield\")\nprint(\"PASS\")"
   },

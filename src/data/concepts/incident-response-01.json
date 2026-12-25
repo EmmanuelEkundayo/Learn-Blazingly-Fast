@@ -60,7 +60,8 @@
     "starter_code": "doc_name = \"_______-______\"",
     "solution": "Post\nmortem",
     "hints": [
-      "After death (of the system)"
+      "After death (of the system)",
+      "Two words with a hyphen, from Latin: \"after\" + \"death\". Good ones look for causes and don't blame people."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

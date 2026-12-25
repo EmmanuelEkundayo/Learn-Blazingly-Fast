@@ -76,7 +76,8 @@
     "starter_code": "def identify_algorithm(behavior):\n    if behavior == \"Fairly distribute requests by rotating through the list\":\n        return \"_____ _____\"\n    return \"Unknown\"",
     "solution": "Round\nRobin",
     "hints": [
-      "It's a common name for a circular rotation"
+      "It's a common name for a circular rotation",
+      "Two words that both start with R. A tournament where everyone plays everyone has the same name."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

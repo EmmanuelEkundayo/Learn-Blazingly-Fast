@@ -86,7 +86,8 @@
     "starter_code": "rule = \"Dependencies can only point _______.\"",
     "solution": "inward",
     "hints": [
-      "Toward the center of the onion"
+      "Toward the center of the onion",
+      "Outer layers such as the UI and database know about the business rules, never the reverse. The word is the opposite of \"outward\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

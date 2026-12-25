@@ -60,7 +60,8 @@
     "starter_code": "filename = \"app.js.___\"",
     "solution": "map",
     "hints": [
-      "It's a 'map' of the source"
+      "It's a 'map' of the source",
+      "The file for app.js is app.js.___, and it is a word for something that helps you find your way."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

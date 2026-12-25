@@ -60,7 +60,8 @@
     "starter_code": "def identify_algo():\n    # It 'marks' the used ones and 'sweeps' the unused ones\n    algo = \"_____ and _____\"\n    return algo",
     "solution": "Mark\nSweep",
     "hints": [
-      "You 'mark' it with a pen, then 'sweep' it up with a broom"
+      "You 'mark' it with a pen, then 'sweep' it up with a broom",
+      "Both words are in the comment above the blanks. Use their basic form, without the \"s\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

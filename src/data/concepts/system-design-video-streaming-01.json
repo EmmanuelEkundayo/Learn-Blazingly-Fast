@@ -83,7 +83,8 @@
     "starter_code": "component = \"___\"",
     "solution": "CDN",
     "hints": [
-      "Content Delivery Network"
+      "Content Delivery Network",
+      "Cloudflare, Akamai and CloudFront are examples. Use the three-letter acronym."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

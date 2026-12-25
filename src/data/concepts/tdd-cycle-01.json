@@ -35,7 +35,8 @@
     "starter_code": "cycle = [\"___ (Write failing test)\", \"_____ (Make it pass)\", \"________ (Clean up code)\"]",
     "solution": "Red\nGreen\nRefactor",
     "hints": [
-      "Stop light colors, then spruce up"
+      "Stop light colors, then spruce up",
+      "The first two are the colours a test runner uses for failing and passing. The third is what you call improving code without changing what it does."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -35,6 +35,7 @@
     "starter_code": "def insertion_sort(arr):\n    for i in range(1, len(arr)):\n        key = arr[i]\n        j = i - 1\n        # Shift elements that are greater than key one position right\n        while j >= 0 and arr[j] > key:\n            arr[j + 1] = arr[j]\n            j -= 1\n        arr[j + 1] = ___________    # place key in correct position\n    return arr",
     "solution": "key",
     "hints": [
+      "The loop has shifted the larger values right and left a gap at j + 1. Which value did you set aside at the start?",
       "After the while loop, j+1 is the correct insertion position — place the saved key there"
     ],
     "test_code": "assert insertion_sort([12,11,13,5,6]) == [5,6,11,12,13]\nassert insertion_sort([1]) == [1]\nassert insertion_sort([]) == []\nassert insertion_sort([3,2,1]) == [1,2,3]\nassert insertion_sort([1,2,3]) == [1,2,3]\nprint('PASS')"

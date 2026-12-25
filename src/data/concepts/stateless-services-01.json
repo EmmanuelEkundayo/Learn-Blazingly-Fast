@@ -60,7 +60,8 @@
     "starter_code": "storage = \"An external __________ like Redis or PostgreSQL.\"",
     "solution": "database",
     "hints": [
-      "D-B"
+      "D-B",
+      "Redis and PostgreSQL are both examples of one. One word, eight letters, starting with D."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

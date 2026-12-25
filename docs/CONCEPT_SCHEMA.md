@@ -124,7 +124,7 @@ Catalogs auto-load: `src/data/concepts/index.js` globs every `*.json` — **no m
 | `prompt` | **required** — the instruction shown to the learner |
 | `starter_code` | **required** — editor content (Python for Pyodide validation) |
 | `solution` | **required** — reference answer |
-| `hints` | **required array** — progressive nudges (also feeds AI-hint context) |
+| `hints` | **required array** — at least 2 progressive nudges, gentlest first; they are the only help before the solution |
 | `test_code` | **required** — Python asserts; must end with `print("PASS")` |
 
 Exercise engines on the page also include `SpotTheBug`, `OrderSteps`, `TraceOutput`, and `ComplexityQuiz` (rendered when configured by `Concept.jsx`).

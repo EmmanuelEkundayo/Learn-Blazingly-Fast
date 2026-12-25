@@ -37,7 +37,8 @@
     "starter_code": "def check_file_version():\n    # The server sends an \"Entity Tag\" to the browser\n    header = \"________\"\n    return header",
     "solution": "ETag",
     "hints": [
-      "It stands for 'Entity Tag'"
+      "It stands for 'Entity Tag'",
+      "The browser sends the value back in If-None-Match, and the server answers 304 if it still matches. Four letters, with a capital E and T."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

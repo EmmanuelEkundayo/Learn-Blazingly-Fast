@@ -58,7 +58,8 @@
     "starter_code": "roles = [\n    \"The source of the news: The _________\",\n    \"The interested reader: The _________\",\n    \"The news category: The _____\"\n]",
     "solution": "Publisher\nSubscriber\nTopic",
     "hints": [
-      "You 'Pub' and they 'Sub' to a 'Topic'"
+      "You 'Pub' and they 'Sub' to a 'Topic'",
+      "The first two words end in \"-er\" and are the full forms of \"Pub\" and \"Sub\". The third is the subject that messages are grouped under."
     ],
     "test_code": "assert \"Publisher\" in roles[0]\nassert \"Subscriber\" in roles[1]\nassert \"Topic\" in roles[2]\nprint(\"PASS\")"
   },

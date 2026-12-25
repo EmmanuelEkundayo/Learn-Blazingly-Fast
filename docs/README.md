@@ -29,7 +29,7 @@ Pick a guide below depending on what you want to do:
 ### Work with the backend / integrations
 | Guide | What's inside |
 | :--- | :--- |
-| **[API Reference](API.md)** | Every REST endpoint: reviews, leaderboard, AI hints, OG images — request/response shapes, rate limits, and error codes. |
+| **[API Reference](API.md)** | Every REST endpoint: reviews, leaderboard, OG images — request/response shapes, rate limits, and error codes. |
 | **[Deployment](DEPLOYMENT.md)** | Vercel deployment, serverless functions, environment variables, security headers, and persistence (Upstash Redis). |
 
 ### Operate the platform

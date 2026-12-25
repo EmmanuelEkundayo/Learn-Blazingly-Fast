@@ -30,7 +30,7 @@ npm run dev
 
 Open **http://localhost:5173** — Vite hot-reloads as you edit.
 
-> The frontend proxies `/api/*` to the Express server, but **you don't need the API running** for most UI work. Start it when you touch reviews/leaderboard/hints (step 3).
+> The frontend proxies `/api/*` to the Express server, but **you don't need the API running** for most UI work. Start it when you touch reviews/leaderboard (step 3).
 
 ---
 
@@ -52,7 +52,6 @@ npm run server
 
 Vite (`vite.config.js`) proxies these to `http://localhost:3001`:
 
-- `/api/hint`
 - `/api/v1/reviews`
 - `/api/v1/leaderboard`
 
@@ -72,7 +71,6 @@ cp .env.example .env
 
 | Variable | Required for | Description |
 | :--- | :--- | :--- |
-| `ANTHROPIC_API_KEY` | AI exercise hints | Server-side only — used by `/api/hint`. Get a key at [console.anthropic.com](https://console.anthropic.com). Without it, hints return 503 (graceful). |
 | `REVIEWS_ADMIN_TOKEN` | Review admin panel | Set to a long random value (`openssl rand -hex 24`). Admin (`Ctrl+Option+O`) is **disabled** until set; the `change-me` placeholder is rejected. |
 | `ALLOWED_ORIGINS` | CORS (multi-origin) | Comma-separated. Defaults to `http://localhost:5173,http://localhost:3001`. |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Redis persistence | Only needed on Vercel (read-only FS). Locally, JSON files under `./data` are used instead. Upstash integration sets these automatically. |
@@ -85,7 +83,7 @@ cp .env.example .env
 > **Security notes**
 > - Never commit `.env` (it's gitignored).
 > - `VITE_*` values are baked into the client bundle — never put secrets there.
-> - `ANTHROPIC_API_KEY` and `REVIEWS_ADMIN_TOKEN` are server-only; set them in Vercel env vars for production too.
+> - `REVIEWS_ADMIN_TOKEN` is server-only; set it in Vercel env vars for production too.
 
 ---
 
@@ -145,8 +143,8 @@ Learn-Blazingly-Fast/
 ├── server/index.js         # local Express API (dev)
 ├── api/                    # Vercel serverless functions (prod)
 │   ├── v1/                 # reviews, leaderboard, support-status
-│   ├── hint.js  og.js      # AI hints, dynamic OG images
-│   └── _lib/               # shared: store, hint, admin
+│   ├── og.js               # OG images
+│   └── _lib/               # shared: store, admin
 │
 ├── scripts/
 │   ├── validate_concepts.js
@@ -215,7 +213,6 @@ npm run preview   # serves dist/ — check network tab, chunk sizes
 | Symptom | Fix |
 | :--- | :--- |
 | `npm run dev` works but reviews/leaderboard fail | Start `npm run server` in a second terminal (port 3001). |
-| Hints return 503 | `ANTHROPIC_API_KEY` not set — expected; set it in `.env` if you need hints. |
 | Admin review shortcut does nothing | Set `REVIEWS_ADMIN_TOKEN` in `.env` and restart the server. |
 | Concept page shows "Concept not found" | Slug mismatch — run `node scripts/validate_concepts.js`. Use slugs, not ids, in `related`/roadmaps/projects. |
 | `/browse` says "No concepts match" on direct load | Catalog still loading or `data/concepts/index.js` import failed — check console; ensure `App.jsx` `loadData()` succeeded. |

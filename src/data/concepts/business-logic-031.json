@@ -60,7 +60,8 @@
     "solution": "processor.charge('k1', 100)\nprocessor.charges != 1\nprocessor.charges == 2",
     "hints": [
       "A retry is the very same call: same key, same amount",
-      "After the retry, processor.charges must still be 1; after the new key it must be 2"
+      "After the retry, processor.charges must still be 1; after the new key it must be 2",
+      "The second blank should be true when something went wrong: the retry created another charge. The last blank should be true only when both keys were charged once each."
     ],
     "test_code": "class Good:\n    def __init__(self): self.seen, self.charges = {}, 0\n    def charge(self, key, amount):\n        if key not in self.seen:\n            self.charges += 1\n            self.seen[key] = ('ok', amount)\n        return self.seen[key]\nclass ChargesTwice(Good):\n    def charge(self, key, amount):\n        self.charges += 1\n        return ('ok', amount)\nclass RejectsRetry(Good):\n    def charge(self, key, amount):\n        if key in self.seen: return ('duplicate', amount)\n        return super().charge(key, amount)\nclass IgnoresLater(Good):\n    def charge(self, key, amount):\n        self.charges = 1\n        return ('ok', 100)\nclass StopsAtTwo(Good):\n    def charge(self, key, amount):\n        self.charges = min(2, self.charges + 1)   # double charge, then a lost order\n        return ('ok', 100)\nassert is_idempotent(Good()) is True, 'a correct processor must pass'\nassert is_idempotent(ChargesTwice()) is False, 'must catch a double charge'\nassert is_idempotent(RejectsRetry()) is False, 'must catch a different reply on retry'\nassert is_idempotent(IgnoresLater()) is False, 'must catch a processor that ignores new keys'\nassert is_idempotent(StopsAtTwo()) is False, 'count the charges right after the retry too'\nprint('PASS')"
   },

@@ -35,6 +35,7 @@
     "starter_code": "import random\n\ndef dropout(x, p, training=True):\n    \"\"\"\n    Inverted dropout: during training, zero each element with probability p\n    and scale survivors by 1/(1-p) so expected value is unchanged.\n    During inference, return x unchanged.\n    x: list of floats\n    p: drop probability (0 <= p < 1)\n    \"\"\"\n    if not training or p == 0.0:\n        return x\n    scale = ___________\n    return [xi * scale if random.random() > p else 0.0 for xi in x]",
     "solution": "1.0 / (1.0 - p)",
     "hints": [
+      "Only a fraction (1 - p) of the units survives. By how much must you scale them up to keep the expected sum the same?",
       "Inverted dropout scales surviving activations by 1/(1−p) so the expected value equals the original. This way, inference code needs no modification."
     ],
     "test_code": "import random\nrandom.seed(42)\n\n# Inference mode: no dropout\nx = [1.0, 2.0, 3.0, 4.0]\nassert dropout(x, p=0.5, training=False) == x\n\n# Training mode: expected value preserved on average\nrandom.seed(0)\ntotal = [0.0] * 4\nN = 5000\nfor _ in range(N):\n    out = dropout(x, p=0.5, training=True)\n    for i in range(4): total[i] += out[i]\navg = [t/N for t in total]\nfor i in range(4):\n    assert abs(avg[i] - x[i]) < 0.15, f'E[dropout] != original at index {i}: {avg[i]:.3f} vs {x[i]}'\n\n# p=0: no dropout\nassert dropout(x, p=0.0) == x\nprint('PASS')"

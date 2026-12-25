@@ -22,7 +22,6 @@
     "social:status": "node scripts/social/autopost.js status"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.6.0",
     "@monaco-editor/react": "^4.6.0",
     "canvas-confetti": "^1.9.4",
     "d3": "^7.9.0",

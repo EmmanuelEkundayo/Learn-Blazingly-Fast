@@ -60,7 +60,8 @@
     "starter_code": "framework = \"____\"",
     "solution": "Pact",
     "hints": [
-      "Rhymes with 'Fact'"
+      "Rhymes with 'Fact'",
+      "Four letters. It is another word for a formal agreement between two parties."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

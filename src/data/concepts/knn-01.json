@@ -35,6 +35,7 @@
     "starter_code": "def euclidean(a, b):\n    return sum((ai-bi)**2 for ai,bi in zip(a,b)) ** 0.5\n\nclass KNN:\n    def fit(self, X, y):\n        self.X_train = X\n        self.y_train = y\n        return self\n\n    def predict_one(self, x, k):\n        distances = sorted(\n            range(len(self.X_train)),\n            key=lambda i: euclidean(x, self.X_train[i])\n        )\n        k_labels = [self.y_train[i] for i in ___________]\n        counts   = {}\n        for label in k_labels:\n            counts[label] = counts.get(label, 0) + 1\n        return max(counts, key=counts.get)\n\n    def predict(self, X, k=3):\n        return [self.predict_one(x, k) for x in X]",
     "solution": "distances[:k]",
     "hints": [
+      "distances holds the training indices from nearest to farthest. You only want the first k of them.",
       "Take the k nearest indices: distances[:k] — these are the indices sorted by ascending distance"
     ],
     "test_code": "X_tr = [[1,2],[1.5,1.8],[2,1],[5,5],[6,5],[5,6]]\ny_tr = ['A','A','A','B','B','B']\nknn  = KNN().fit(X_tr, y_tr)\nassert knn.predict([[1,1]],     k=3) == ['A']\nassert knn.predict([[5.5,5.5]], k=3) == ['B']\nassert knn.predict(X_tr,        k=3) == y_tr\nprint('PASS')"

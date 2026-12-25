@@ -25,11 +25,6 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // Same handler as the Vercel function api/hint.js (shared in api/_lib/hint.js)
-      '/api/hint': {
-        target: 'http://localhost:3001',
-        changeOrigin: true,
-      },
       '/api/v1/reviews': {
         target: 'http://localhost:3001',
         changeOrigin: true,

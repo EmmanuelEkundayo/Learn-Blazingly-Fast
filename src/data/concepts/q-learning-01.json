@@ -36,6 +36,7 @@
     "starter_code": "import random\n\ndef epsilon_greedy(Q_s, epsilon, actions):\n    \"\"\"\n    Q_s    : dict action -> Q-value for current state s\n    epsilon: exploration probability\n    actions: list of valid actions\n    Returns selected action.\n    \"\"\"\n    if random.random() < epsilon:\n        return random.choice(actions)   # explore\n    return ___________                  # exploit",
     "solution": "max(actions, key=lambda a: Q_s[a])",
     "hints": [
+      "Exploiting means choosing the action you currently think is best. Q_s maps each action to its value.",
       "Exploitation: return the action with the highest Q-value using max with a key function."
     ],
     "test_code": "import random\nrandom.seed(42)\nQ_s = {'left': 1.0, 'right': 5.0, 'up': 2.0}\nactions = list(Q_s.keys())\n\n# eps=0: always greedy\nfor _ in range(50):\n    assert epsilon_greedy(Q_s, 0.0, actions) == 'right'\n\n# eps=1: always random\nchosen = [epsilon_greedy(Q_s, 1.0, actions) for _ in range(300)]\nassert 'left' in chosen and 'up' in chosen  # explored all\n\n# eps=0.1: mostly greedy\nrandom.seed(0)\ngreedy_count = sum(1 for _ in range(1000) if epsilon_greedy(Q_s, 0.1, actions) == 'right')\nassert greedy_count > 850, f'Expected >85% greedy, got {greedy_count/10:.1f}%'\nprint('PASS')"

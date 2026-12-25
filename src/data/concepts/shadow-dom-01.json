@@ -61,7 +61,8 @@
     "starter_code": "const host = document.querySelector('#my-element');\n// mode can be 'open' or 'closed'\nconst shadow = host.______( { mode: 'open' } );",
     "solution": "attachShadow",
     "hints": [
-      "You 'attach' a 'Shadow'"
+      "You 'attach' a 'Shadow'",
+      "The property you read later is host.shadowRoot. The method that creates it is camelCase: a verb meaning \"to fasten\", then Shadow."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

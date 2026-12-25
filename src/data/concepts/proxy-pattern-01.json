@@ -72,7 +72,8 @@
     "starter_code": "type = \"____ Proxy\"",
     "solution": "Lazy",
     "hints": [
-      "Opposite of 'eager'"
+      "Opposite of 'eager'",
+      "The same word goes before \"loading\" when images are fetched only as they scroll into view."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

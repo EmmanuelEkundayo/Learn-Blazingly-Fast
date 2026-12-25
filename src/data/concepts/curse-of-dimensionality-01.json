@@ -35,6 +35,7 @@
     "starter_code": "import random, math\n\ndef distance_concentration(d, n=200, seed=42):\n    \"\"\"\n    Sample n random points uniformly in [0,1]^d.\n    Returns (min_dist, max_dist, ratio = min/max).\n    A ratio near 1 indicates distance concentration.\n    \"\"\"\n    random.seed(seed)\n    points = [[random.random() for _ in range(d)] for _ in range(n)]\n\n    def euclidean(a, b):\n        return math.sqrt(sum((ai-bi)**2 for ai,bi in zip(a,b)))\n\n    min_d, max_d = float('inf'), 0.0\n    for i in range(n):\n        for j in range(i+1, n):\n            dist = euclidean(points[i], points[j])\n            if dist < min_d: min_d = dist\n            if dist > max_d: max_d = dist\n\n    ratio = ___________\n    return min_d, max_d, ratio",
     "solution": "min_d / max_d",
     "hints": [
+      "You want one number that approaches 1 when the nearest and farthest points are almost equally far away.",
       "The concentration ratio is min_dist / max_dist — as dimensionality increases, this ratio approaches 1."
     ],
     "test_code": "# Low dimensions: large spread\n_, _, r2  = distance_concentration(d=2)\n_, _, r10 = distance_concentration(d=10)\n_, _, r100 = distance_concentration(d=100)\n\n# Ratio should increase with dimension (concentrating toward 1)\nassert r2 < r10 < r100, f'Ratios: {r2:.3f}, {r10:.3f}, {r100:.3f}'\nassert r100 > 0.5, f'High-d distances should concentrate: ratio={r100:.3f}'\nassert r2 < 0.1, f'Low-d should have spread: ratio={r2:.3f}'\nprint('PASS')"

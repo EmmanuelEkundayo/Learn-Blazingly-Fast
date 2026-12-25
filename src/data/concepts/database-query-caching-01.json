@@ -35,7 +35,8 @@
     "starter_code": "def check_eviction_policy(name):\n    if name == \"Delete the item that hasn't been accessed for the longest time\":\n        return \"___\"\n    return \"Other\"",
     "solution": "LRU",
     "hints": [
-      "Least Recently Used"
+      "Least Recently Used",
+      "Three capital letters. Take the initials of the policy named in the question."
     ],
     "test_code": "assert check_eviction_policy(\"Delete the item that hasn't been accessed for the longest time\") == \"LRU\"\nprint(\"PASS\")"
   },

@@ -41,7 +41,8 @@
     "solution": "postMessage\nmessage\npostMessage",
     "hints": [
       "You 'postMessage' to communicate",
-      "You listen for the 'message' event"
+      "You listen for the 'message' event",
+      "The first and last blanks are the same camelCase method. The middle one is the name of the event, in lowercase."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

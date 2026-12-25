@@ -71,7 +71,8 @@
     "starter_code": "goal = \"To make ______________ interfaces work together.\"",
     "solution": "incompatible",
     "hints": [
-      "Things that don't 'fit'"
+      "Things that don't 'fit'",
+      "A travel plug adapter does the same job for sockets. The word means \"not able to work together\" and starts with \"in\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

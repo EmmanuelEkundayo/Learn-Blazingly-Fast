@@ -41,7 +41,7 @@ describe('every concept', () => {
 
     const { type, check, starter_code: starter, solution, answers, hints, test_code: test } = c.exercise
     expect(EXERCISES).toContain(type)
-    expect(hints.length).toBeGreaterThan(0)
+    expect(new Set(hints).size).toBeGreaterThanOrEqual(2) // written hints are the only help before the solution
     if (type !== 'fill-in-the-blank') return
     expect(countBlanks(starter)).toBeGreaterThan(0)
 

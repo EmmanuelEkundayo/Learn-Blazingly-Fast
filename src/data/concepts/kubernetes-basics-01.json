@@ -75,7 +75,8 @@
     "starter_code": "unit = \"___\"",
     "solution": "Pod",
     "hints": [
-      "Like a 'pod' of peas"
+      "Like a 'pod' of peas",
+      "kubectl get ____s lists them. Three letters, and whales travel in one too."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

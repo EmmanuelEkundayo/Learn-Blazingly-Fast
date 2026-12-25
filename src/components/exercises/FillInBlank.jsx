@@ -29,16 +29,12 @@ function termValidate(userCode, solution) {
 
 // ─── component ────────────────────────────────────────────────────────────────
 
-const MAX_AI_HINTS = 3
-
-export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass, onFail, onConfidence }) {
+export default function FillInBlank({ exercise, domain = 'DSA', onPass, onFail, onConfidence }) {
   const [code,            setCode]            = useState(exercise.starter_code)
   const [execResult,      setExecResult]      = useState(null)   // { stdout, stderr, error, passed }
   const [pyStatus,        setPyStatus]        = useState(getPyodideStatus)
   const [isRunning,       setIsRunning]       = useState(false)
   const [hintsShown,      setHintsShown]      = useState(0)
-  const [aiHints,         setAiHints]         = useState([])     // AI-generated hints
-  const [hintLoading,     setHintLoading]     = useState(false)
   const [solutionVisible, setSolutionVisible] = useState(false)
   const [confidence,      setConfidence]      = useState(null)
   const editorRef = useRef(null)
@@ -49,8 +45,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
   const runAccent  = domain === 'DSA' ? 'bg-dsa-600 hover:bg-dsa-500' : 'bg-ml-500 hover:bg-ml-400'
   const hintAccent = domain === 'DSA' ? 'border-dsa-500' : 'border-ml-500'
   const isBlanks       = exercise.check === 'blanks'
-  const staticHints    = exercise.hints ?? []
-  const totalHints     = staticHints.length
+  const hints          = exercise.hints ?? []
   const blanksInStarter = countBlanks(exercise.starter_code)
   const lineCount      = exercise.starter_code.split('\n').length
   const editorHeight   = Math.max(200, Math.min(540, lineCount * 22 + 28))
@@ -125,45 +120,6 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
     else        { if (onFail) onFail() }
   }, [code, exercise, isBlanks, pyStatus, onPass, onFail])
 
-  const handleHint = useCallback(async () => {
-    // Show next static hint if available
-    if (hintsShown < totalHints) {
-      setHintsShown((n) => n + 1)
-      return
-    }
-
-    // All static hints exhausted — call AI
-    if (aiHints.length >= MAX_AI_HINTS || hintLoading) return
-
-    setHintLoading(true)
-
-    try {
-      // The server builds the prompt (api/_lib/hint.js); only exercise fields are sent
-      const res = await fetch('/api/hint', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          conceptTitle: concept?.title ?? '',
-          prompt: exercise.prompt,
-          code,
-          previousHints: [...staticHints, ...aiHints],
-        }),
-      })
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-
-      const data = await res.json()
-      const text = data?.hint?.trim()
-      if (!text) throw new Error('Empty response')
-
-      setAiHints((prev) => [...prev, text])
-    } catch {
-      setAiHints((prev) => [...prev, "Couldn't load an AI hint right now. Try again in a moment."])
-    } finally {
-      setHintLoading(false)
-    }
-  }, [hintsShown, totalHints, aiHints, hintLoading, concept, exercise, code, staticHints])
-
   const handleCodeChange = useCallback((val) => {
     setCode(val ?? '')
     if (execResult) setExecResult(null)
@@ -230,18 +186,11 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
         </button>
 
         <button
-          onClick={handleHint}
-          disabled={hintLoading || aiHints.length >= MAX_AI_HINTS}
+          onClick={() => setHintsShown((n) => n + 1)}
+          disabled={hintsShown >= hints.length}
           className="flex items-center gap-1.5 px-4 py-1.5 rounded border border-surface-500 text-gray-300 hover:bg-surface-700 text-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          {hintLoading && <Spinner />}
-          {hintLoading
-            ? 'Thinking…'
-            : hintsShown < totalHints
-              ? `Hint${hintsShown > 0 ? ` (${hintsShown}/${totalHints})` : ''}`
-              : aiHints.length < MAX_AI_HINTS
-                ? `AI Hint${aiHints.length > 0 ? ` (${aiHints.length}/${MAX_AI_HINTS})` : ''}`
-                : 'No more hints'}
+          {hintsShown >= hints.length ? 'No more hints' : hintsShown > 0 ? `Next hint (${hintsShown}/${hints.length})` : 'Hint'}
         </button>
 
         <button
@@ -300,48 +249,22 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
 
       {/* ── Hints ── */}
       <AnimatePresence>
-        {(hintsShown > 0 || aiHints.length > 0 || hintLoading) && (
+        {hintsShown > 0 && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             className="space-y-2 overflow-hidden"
           >
-            {/* Static hints */}
-            {staticHints.slice(0, hintsShown).map((hint, i) => (
+            {hints.slice(0, hintsShown).map((hint, i) => (
               <div
-                key={`static-${i}`}
+                key={i}
                 className={`flex gap-2 px-3 py-2.5 rounded bg-surface-700 border-l-2 ${hintAccent} text-sm text-gray-300 leading-snug`}
               >
                 <span className="shrink-0 pt-0.5"><LightbulbIcon className="w-4 h-4 text-yellow-400" /></span>
                 {hint}
               </div>
             ))}
-
-            {/* AI hints */}
-            {aiHints.map((hint, i) => (
-              <motion.div
-                key={`ai-${i}`}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`flex gap-2 px-3 py-2.5 rounded bg-surface-800 border-l-2 ${hintAccent} text-sm text-gray-300 leading-snug`}
-              >
-                <span className="shrink-0 text-dsa-400 font-semibold select-none">✦</span>
-                {hint}
-              </motion.div>
-            ))}
-
-            {/* Loading indicator */}
-            {hintLoading && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className={`flex gap-2 px-3 py-2.5 rounded bg-surface-800 border-l-2 ${hintAccent} text-sm text-gray-500 leading-snug italic`}
-              >
-                <Spinner className="text-dsa-400 shrink-0 mt-0.5" />
-                Thinking…
-              </motion.div>
-            )}
           </motion.div>
         )}
       </AnimatePresence>

@@ -36,6 +36,7 @@
     "starter_code": "def radix_sort(arr):\n    if not arr:\n        return arr\n    max_val = max(arr)\n\n    def counting_sort_by_digit(arr, exp):\n        n   = len(arr)\n        out = [0] * n\n        count = [0] * 10\n        for val in arr:\n            digit = (val // exp) % 10\n            count[digit] += 1\n        # Cumulative count (gives ending positions)\n        for i in range(1, 10):\n            count[i] += count[i - 1]\n        # Build output right-to-left for stability\n        for i in range(n - 1, -1, -1):\n            digit = ___________        # extract digit at this position\n            count[digit] -= 1\n            out[count[digit]] = arr[i]\n        return out\n\n    exp = 1\n    while max_val // exp > 0:\n        arr = counting_sort_by_digit(arr, exp)\n        exp *= 10\n    return arr",
     "solution": "(arr[i] // exp) % 10",
     "hints": [
+      "exp is 1, 10, 100 and so on. First remove the digits to the right of the one you want, then the digits to its left.",
       "Extract the digit at position exp: (arr[i] // exp) % 10 — dividing by exp shifts the digit into the ones place, then % 10 extracts it"
     ],
     "test_code": "assert radix_sort([170,45,75,90,802,24,2,66]) == [2,24,45,66,75,90,170,802]\nassert radix_sort([1]) == [1]\nassert radix_sort([]) == []\nassert radix_sort([3,2,1,0]) == [0,1,2,3]\nassert radix_sort([100,10,1]) == [1,10,100]\nprint('PASS')"

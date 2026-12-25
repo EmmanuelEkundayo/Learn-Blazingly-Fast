@@ -38,7 +38,8 @@
     "starter_code": "def find_root():\n    # In JS: array.__proto__.__proto__ is its prototype\n    root = \"_______\"\n    return root",
     "solution": "Object",
     "hints": [
-      "Everything in JS is basically an ______"
+      "Everything in JS is basically an ______",
+      "Its .prototype is where toString() and hasOwnProperty() come from. Its own prototype is null."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

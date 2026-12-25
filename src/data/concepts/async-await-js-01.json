@@ -61,7 +61,8 @@
     "starter_code": "async function fetchData() {\n    try {\n        const response = ______ fetch('/api/data');\n        const data = ______ response.json();\n        return data;\n    } catch (error) {\n        console.error('Failed:', error);\n    }\n}",
     "solution": "await\nawait",
     "hints": [
-      "You must 'wait' for the response"
+      "You must 'wait' for the response",
+      "Both fetch() and response.json() return Promises, so both blanks need the same keyword."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

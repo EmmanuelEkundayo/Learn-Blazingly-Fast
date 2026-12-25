@@ -34,7 +34,8 @@
     "starter_code": "lifecycle = [\n    \"1. Registration\",\n    \"2. _________ (Downloading assets)\",\n    \"3. _________ (Taking control of the page)\"\n]",
     "solution": "Install\nActivate",
     "hints": [
-      "First you 'Install', then you 'Activate'"
+      "First you 'Install', then you 'Activate'",
+      "These are also the names of the events you listen for: self.addEventListener('_______', ...) and then '________'. Both are verbs."
     ],
     "test_code": "assert \"Install\" in lifecycle[1]\nassert \"Activate\" in lifecycle[2]\nprint(\"PASS\")"
   },

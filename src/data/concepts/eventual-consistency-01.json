@@ -61,7 +61,8 @@
     "starter_code": "In a distributed system, requiring all nodes to see the same data at all times is called ______ ___________.",
     "solution": "Strong\nConsistency",
     "hints": [
-      "It is the 'Strong' version of consistency"
+      "It is the 'Strong' version of consistency",
+      "Two words. The first is the opposite of \"weak\"; the second is the last word of the concept's title."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

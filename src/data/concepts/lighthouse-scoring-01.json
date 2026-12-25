@@ -61,7 +61,8 @@
     "starter_code": "categories = [\n    \"1. ___________ (Speed and optimization)\",\n    \"2. _____________ (Usability for impaired users)\",\n    \"3. Best _________ (Modern standards)\",\n    \"4. ___ (Search Visibility)\"\n]",
     "solution": "Performance\nAccessibility\nPractices\nSEO",
     "hints": [
-      "P__________, A____________, P________, S__"
+      "P__________, A____________, P________, S__",
+      "The first is about speed. The second is often shortened to \"a11y\". The third completes \"Best ________\". The last is Search Engine Optimization."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

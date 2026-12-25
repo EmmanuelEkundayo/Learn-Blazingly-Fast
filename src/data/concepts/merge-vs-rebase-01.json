@@ -60,7 +60,8 @@
     "starter_code": "command = \"git ______\"",
     "solution": "rebase",
     "hints": [
-      "Relocating the 'base'"
+      "Relocating the 'base'",
+      "The other command, git merge, keeps both histories and adds a merge commit. This one is \"re\" plus \"base\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

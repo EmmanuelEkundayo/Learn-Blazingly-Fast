@@ -35,7 +35,8 @@
     "starter_code": "benefit = \"It decouples code __________ from feature _______.\"",
     "solution": "deployment\nrelease",
     "hints": [
-      "D-e-p-l-o-y vs R-e-l-e-a-s-e"
+      "D-e-p-l-o-y vs R-e-l-e-a-s-e",
+      "The first is putting code on the servers. The second is making it available to users."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

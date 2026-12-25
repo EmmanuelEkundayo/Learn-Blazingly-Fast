@@ -83,7 +83,8 @@
     "starter_code": "def get_rabbitmq_component():\n    # The 'post office sorter'\n    name = \"________\"\n    return name",
     "solution": "Exchange",
     "hints": [
-      "It 'exchanges' messages from producers to queues"
+      "It 'exchanges' messages from producers to queues",
+      "There are several types: direct, fanout, topic and headers. A stock ________ shares the name."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

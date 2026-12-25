@@ -35,6 +35,7 @@
     "starter_code": "import random\n\ndef mini_batch_gd(X, y, lr=0.01, batch_size=4, epochs=200, seed=0):\n    random.seed(seed)\n    n, d = len(X), len(X[0])\n    w = [0.0] * d\n\n    for _ in range(epochs):\n        indices = list(range(n))\n        random.shuffle(indices)\n        for start in range(0, n, batch_size):\n            batch = indices[start:start+batch_size]\n            grad  = [0.0] * d\n            for i in batch:\n                pred  = sum(w[j] * X[i][j] for j in range(d))\n                error = pred - y[i]\n                for j in range(d):\n                    grad[j] += error * X[i][j]\n            # Average gradient over batch and update\n            for j in range(d):\n                w[j] -= ___________\n    return w",
     "solution": "lr * grad[j] / len(batch)",
     "hints": [
+      "grad[j] is a sum over the whole batch. Turn it into an average before you apply the learning rate.",
       "Divide the accumulated gradient by len(batch) to get the average, then scale by lr: lr * grad[j] / len(batch)"
     ],
     "test_code": "X = [[1,0],[0,1],[1,1],[2,1],[1,2],[2,2],[3,1],[1,3]]\ny = [2,3,5,7,8,10,9,11]\nw = mini_batch_gd(X, y, lr=0.05, batch_size=4, epochs=500)\nassert abs(w[0] - 2.0) < 0.5, f'w[0]={w[0]:.3f}'\nassert abs(w[1] - 3.0) < 0.5, f'w[1]={w[1]:.3f}'\nprint('PASS')"

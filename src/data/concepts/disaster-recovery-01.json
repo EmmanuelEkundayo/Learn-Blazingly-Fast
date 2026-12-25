@@ -85,7 +85,8 @@
     "starter_code": "metric = \"___ (Recovery Time Objective)\"",
     "solution": "RTO",
     "hints": [
-      "Three letters, starts with R"
+      "Three letters, starts with R",
+      "Don't mix it up with RPO, which measures how much data you can lose. Take the initials of the words in the brackets."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -37,7 +37,8 @@
     "starter_code": "def identify_tool():\n    name = \"Webpack Bundle ________\"\n    return name",
     "solution": "Analyzer",
     "hints": [
-      "It 'analyzes' the bundle"
+      "It 'analyzes' the bundle",
+      "The npm package is called webpack-bundle-________. It is the noun for something that analyzes, in American spelling."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

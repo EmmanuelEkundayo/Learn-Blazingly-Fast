@@ -36,6 +36,7 @@
     "starter_code": "def linear_svm_sgd(X, y, C=1.0, lr=0.01, epochs=500, seed=0):\n    \"\"\"\n    X: feature matrix; y: labels in {-1, +1}\n    Returns weight vector w (no bias for simplicity).\n    \"\"\"\n    import random; random.seed(seed)\n    n, d = len(X), len(X[0])\n    w    = [0.0] * d\n\n    for epoch in range(1, epochs+1):\n        eta = lr / epoch  # decreasing learning rate\n        for i in range(n):\n            score = sum(w[j]*X[i][j] for j in range(d))\n            if y[i] * score < 1:  # inside or wrong side of margin\n                for j in range(d):\n                    w[j] = w[j] * (1 - eta) + ___________  # regularise + hinge gradient\n            else:\n                for j in range(d):\n                    w[j] *= (1 - eta)  # only regularise\n    return w\n\ndef predict_svm(X, w):\n    return [1 if sum(w[j]*x[j] for j in range(len(w))) >= 0 else -1 for x in X]",
     "solution": "eta * C * y[i] * X[i][j]",
     "hints": [
+      "The first half shrinks the weight. Now push it towards classifying this sample correctly, in proportion to eta, C, the label and the feature.",
       "When inside the margin (y*score < 1), the sub-gradient is -C*y*x. Update: w = w*(1-eta) + eta*C*y[i]*X[i][j]"
     ],
     "test_code": "# Linearly separable: y=+1 if x0>x1, y=-1 otherwise\nX = [[2,0],[3,1],[4,0],[0,2],[1,3],[0,4]]\ny = [1, 1, 1, -1, -1, -1]\nw = linear_svm_sgd(X, y, C=1.0, lr=0.1, epochs=200)\npreds = predict_svm(X, w)\nassert preds == y, f'Got {preds}'\nprint('PASS')"

@@ -83,7 +83,8 @@
     "starter_code": "pattern = \"________\"",
     "solution": "Sharding",
     "hints": [
-      "Breaking into 'shards' of glass"
+      "Breaking into 'shards' of glass",
+      "Replication copies the same data to many servers. This one gives each server a different piece, and the word starts with \"Sh\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

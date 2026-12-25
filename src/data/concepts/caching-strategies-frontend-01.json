@@ -60,7 +60,8 @@
     "starter_code": "strategy = \"_____ while __________\"",
     "solution": "Stale\nRevalidate",
     "hints": [
-      "It uses 'Stale' data and will 'Revalidate' later"
+      "It uses 'Stale' data and will 'Revalidate' later",
+      "It is also a Cache-Control directive written with hyphens: stale-while-__________. The second word means \"check again that it is still valid\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

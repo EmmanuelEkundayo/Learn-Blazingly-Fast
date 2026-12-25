@@ -36,6 +36,7 @@
     "starter_code": "def max_coins(nums):\n    # Pad with sentinel 1s at both ends\n    nums = [1] + nums + [1]\n    n = len(nums)\n    dp = [[0] * n for _ in range(n)]\n\n    # dp[i][j] = max coins bursting all balloons strictly between i and j\n    for length in range(2, n):\n        for i in range(0, n - length):\n            j = i + length\n            for k in range(i + 1, j):  # k is the LAST balloon burst in (i, j)\n                coins = nums[i] * nums[k] * nums[j]\n                dp[i][j] = max(dp[i][j],\n                               ___________ + coins + ___________)\n    return dp[0][n-1]",
     "solution": "dp[i][k]\ndp[k][j]",
     "hints": [
+      "k is burst last, so everything on its left and on its right is already gone. Those are two smaller intervals you have solved before.",
       "dp[i][k] = coins from bursting balloons between i and k (excluding i and k themselves); add dp[k][j] for the right half; then add the coins for bursting k last (with i and j as its neighbours)"
     ],
     "test_code": "assert max_coins([3,1,5,8]) == 167\nassert max_coins([1,5]) == 10\nassert max_coins([5]) == 5\nassert max_coins([1]) == 1\nassert max_coins([2,4,3,5]) == 115\nprint('PASS')"

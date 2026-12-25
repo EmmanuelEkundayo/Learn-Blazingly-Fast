@@ -36,6 +36,7 @@
     "starter_code": "def floyd_warshall(n, edges):\n    \"\"\"\n    n     : number of vertices (0..n-1)\n    edges : list of (u, v, w)\n    Returns dist[i][j] = shortest path from i to j (inf if unreachable).\n    \"\"\"\n    INF = float('inf')\n    dist = [[INF] * n for _ in range(n)]\n    for i in range(n):\n        dist[i][i] = 0\n    for u, v, w in edges:\n        dist[u][v] = min(dist[u][v], w)\n\n    for k in range(n):          # intermediate vertex\n        for i in range(n):\n            for j in range(n):\n                if dist[i][k] + dist[k][j] < dist[i][j]:\n                    dist[i][j] = ___________\n    return dist",
     "solution": "dist[i][k] + dist[k][j]",
     "hints": [
+      "The if has just compared a detour through k with the best route so far. The detour is shorter, so store its length.",
       "The relaxation step: if going i→k→j is shorter than the current dist[i][j], update it to dist[i][k] + dist[k][j]"
     ],
     "test_code": "edges = [(0,1,3),(0,3,7),(1,0,8),(1,2,2),(2,0,5),(2,3,1),(3,0,2)]\ndist = floyd_warshall(4, edges)\nassert dist[0][0] == 0\nassert dist[0][2] == 5   # 0->1->2\nassert dist[0][3] == 6   # 0->1->2->3\nassert dist[3][0] == 2   # 3->0 direct\nassert dist[3][2] == 7   # 3->0->1->2\n# Unreachable\nedges2 = [(0,1,1)]\nd2 = floyd_warshall(3, edges2)\nassert d2[2][0] == float('inf')\nprint('PASS')"

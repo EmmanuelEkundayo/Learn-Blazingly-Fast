@@ -75,7 +75,8 @@
     "starter_code": "benefit = \"It easily supports ____ and ____ functionality by keeping a history of objects.\"",
     "solution": "Undo\nRedo",
     "hints": [
-      "Going backward and forward"
+      "Going backward and forward",
+      "Think of Ctrl+Z and Ctrl+Y in a text editor. Both words end in \"do\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

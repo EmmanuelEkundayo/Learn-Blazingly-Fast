@@ -129,7 +129,7 @@ Five registered types (exported from `exercises/index.js`, rendered by `pages/Co
 
 **Python runs in the browser** via Pyodide (WASM) — no server round-trip. **JavaScript runs sandboxed**: `utils/sandbox.js` posts code into an `<iframe sandbox="allow-scripts">` and tears the frame down after each run (no DOM/cookie/localStorage access). The Playground also runs **TypeScript** (compiled by Monaco, then sandboxed as JavaScript) and **SQL, C, C++, Ruby and Lua** in WebAssembly (`workers/languages.worker.js`); `utils/runCode.js` is the single entry point.
 
-**AI hints** (`POST /api/hint`): browser sends only exercise fields; the Anthropic prompt/model are built server-side in `api/_lib/hint.js` so the API key is never exposed and the endpoint can't be used as a general proxy. See [API.md](API.md).
+**Hints** are written by hand in each concept's `exercise.hints` (at least two, gentlest first) and shown one at a time. No server call.
 
 ### 2.6 Cross-cutting UI (`src/components/ui/`)
 
@@ -148,14 +148,14 @@ Two interchangeable implementations of the **same API surface** (see [API.md](AP
 
 | | Local dev | Production |
 | :--- | :--- | :--- |
-| Entry | `server/index.js` (Express, port **3001**) | `api/v1/*.js` + `api/hint.js` + `api/og.js` (Vercel serverless) |
-| Proxy | Vite dev proxy (`vite.config.js`) forwards `/api/v1/reviews`, `/api/v1/leaderboard`, `/api/hint` → `:3001` | `vercel.json` rewrites |
+| Entry | `server/index.js` (Express, port **3001**) | `api/v1/*.js` + `api/og.js` (Vercel serverless) |
+| Proxy | Vite dev proxy (`vite.config.js`) forwards `/api/v1/reviews`, `/api/v1/leaderboard` → `:3001` | `vercel.json` rewrites |
 | Storage | JSON files under `./data` & `./server/data` | Upstash Redis (`KV_REST_API_URL`/`TOKEN`); **503 if unconfigured** |
-| Shared logic | — | `api/_lib/` (`store.js`, `hint.js`, `admin.js`) |
+| Shared logic | — | `api/_lib/` (`store.js`, `admin.js`) |
 
 **Security posture (both sides):**
-- `helmet` security headers; rate limits (general API limiter + stricter write limiter + hint limiter)
-- Body size caps (`10kb` general, `32kb` hint)
+- `helmet` security headers; rate limits (general API limiter + stricter write limiter)
+- Body size caps (`10kb`)
 - Input sanitization (`sanitizeString`/`sanitizeInt`/email regex); no PII stored in reviews beyond what's needed
 - CORS allowlist via `ALLOWED_ORIGINS`
 - Admin routes (`/reviews/admin`, `PATCH`, `DELETE`) require `REVIEWS_ADMIN_TOKEN` (constant-time compare; disabled until set)
@@ -173,7 +173,7 @@ Two interchangeable implementations of the **same API surface** (see [API.md](AP
 5. User hits Play → StepControls / useVisualization steps through config
 6. User attempts exercise → FillInBlank runs test_code in Pyodide
    ├── pass → progressStore.recordAttempt(slug, true), confetti, streak++
-   └── fail → try again; optional POST /api/hint for an AI nudge
+   └── fail → try again; optional hints from exercise.hints
 7. progressStore persists to localStorage (no network)
 ```
 

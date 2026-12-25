@@ -40,7 +40,8 @@
     "solution": "Process\nThread\nProcess\nThread",
     "hints": [
       "Processes 'own' their memory",
-      "Threads share it"
+      "Threads share it",
+      "Creating or switching a process means dealing with a whole separate memory space. Threads of one process already share theirs, so switching is lighter."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -61,7 +61,8 @@
     "starter_code": ":root {\n    --main-bg: #ffffff;\n}\n\nbody {\n    background-color: ___(__________);\n}",
     "solution": "var\n--main-bg",
     "hints": [
-      "Use the 'var' function and the variable name starting with '--'"
+      "Use the 'var' function and the variable name starting with '--'",
+      "The first blank is a three-letter function. The second is the exact name declared in :root, including the two leading dashes."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

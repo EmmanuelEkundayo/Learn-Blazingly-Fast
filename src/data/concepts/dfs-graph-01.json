@@ -35,6 +35,7 @@
     "starter_code": "def dfs(graph, start):\n    \"\"\"\n    graph: adjacency list dict {node: [neighbours]}\n    Returns list of nodes in DFS visit order.\n    \"\"\"\n    visited = set()\n    order   = []\n    stack   = [start]\n    while stack:\n        node = stack.pop()\n        if node in visited:\n            continue\n        visited.add(node)\n        order.append(node)\n        # Push neighbours so the first neighbour is explored first\n        for nbr in reversed(___________):   # reverse to preserve left-to-right order\n            if nbr not in visited:\n                stack.append(nbr)\n    return order",
     "solution": "graph[node]",
     "hints": [
+      "You need the neighbours of the node you just popped. How are they stored in the graph dictionary?",
       "Iterate over graph[node] to get the neighbours of the current node; reverse them before pushing so the first neighbour ends up on top of the stack"
     ],
     "test_code": "g = {0:[1,2], 1:[0,3,4], 2:[0,5], 3:[1], 4:[1], 5:[2]}\norder = dfs(g, 0)\nassert order[0] == 0, 'Start at 0'\nassert set(order) == {0,1,2,3,4,5}, 'All nodes visited'\nassert len(order) == 6\n# DFS from disconnected node still works via start param\ng2 = {0:[1], 1:[0], 2:[3], 3:[2]}\nassert set(dfs(g2, 0)) == {0,1}\nassert set(dfs(g2, 2)) == {2,3}\nprint('PASS')"

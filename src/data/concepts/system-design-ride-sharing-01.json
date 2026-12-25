@@ -47,7 +47,8 @@
     "starter_code": "index_type = \"________\"",
     "solution": "Quadtree",
     "hints": [
-      "A tree with 4 children"
+      "A tree with 4 children",
+      "\"Quad\" means four. Add the general name of the data structure, all as one word."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

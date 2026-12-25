@@ -74,7 +74,8 @@
     "starter_code": "benefit = \"It hides the ________ IP address from the public internet.\"",
     "solution": "backend",
     "hints": [
-      "Hides the servers in the 'back'"
+      "Hides the servers in the 'back'",
+      "The proxy stands in front, so visitors only see its address. The hidden servers are the opposite of the \"frontend\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

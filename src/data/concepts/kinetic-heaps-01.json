@@ -36,6 +36,7 @@
     "starter_code": "def kinetic_max_sequence(lines, T):\n    \"\"\"\n    lines: list of (a, b) representing f_i(t) = a*t + b\n    T    : compute max for t = 0, 1, ..., T\n    Returns list of max values at each t.\n    \"\"\"\n    results = []\n    for t in range(T + 1):\n        max_val = max(___________  for a, b in lines)\n        results.append(max_val)\n    return results",
     "solution": "a * t + b",
     "hints": [
+      "Each line is a pair (a, b). What is its height at time t?",
       "Evaluate each linear function at time t: a * t + b, then take the max over all lines"
     ],
     "test_code": "# Lines: f0=2t+0, f1=t+3, f2=0t+10\nlines = [(2,0),(1,3),(0,10)]\nresults = kinetic_max_sequence(lines, 8)\n# t=0: max(0,3,10)=10, t=3: max(6,6,10)=10, t=4: max(8,7,10)=10, t=7: max(14,10,10)=14\nassert results[0] == 10\nassert results[3] == 10\nassert results[7] == 14\nassert results[8] == 16  # 2*8+0=16\n\n# Single line\nassert kinetic_max_sequence([(3,1)], 4) == [1,4,7,10,13]\nprint('PASS')"

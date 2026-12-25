@@ -61,7 +61,8 @@
     "solution": "PATCH\n42\nPATCH",
     "hints": [
       "The URL should be just the resource: /users/42",
-      "A partial update uses the PATCH verb"
+      "A partial update uses the PATCH verb",
+      "The first and last blanks are the same verb. PUT would replace the whole user, but only the email changes here. The middle blank is the user's id."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

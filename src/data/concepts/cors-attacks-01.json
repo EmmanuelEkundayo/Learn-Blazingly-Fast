@@ -84,7 +84,8 @@
     "starter_code": "def identify_preflight_verb():\n    # Browser asks the server 'Is it okay if I POST to you?'\n    verb = \"_______\"\n    return verb",
     "solution": "OPTIONS",
     "hints": [
-      "Select an 'Option'"
+      "Select an 'Option'",
+      "It is not GET or POST. The verb asks the server which methods and headers it allows, and it is written in capitals."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

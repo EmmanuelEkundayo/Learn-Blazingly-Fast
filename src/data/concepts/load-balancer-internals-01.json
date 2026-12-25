@@ -47,7 +47,8 @@
     "starter_code": "algorithm = \"_____ _____\"",
     "solution": "Round\nRobin",
     "hints": [
-      "Taking turns in a circle"
+      "Taking turns in a circle",
+      "Two words that both start with R. The second is also the name of a red-breasted bird."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

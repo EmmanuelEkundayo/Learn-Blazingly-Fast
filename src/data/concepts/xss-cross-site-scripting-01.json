@@ -58,7 +58,8 @@
     "starter_code": "def get_security_headers():\n    return {\n        # Content-Security-Policy\n        \"______-Security-______\": \"default-src 'self'\"\n    }",
     "solution": "Content\nPolicy",
     "hints": [
-      "It manages the 'Content' and the 'Policy' of the site"
+      "It manages the 'Content' and the 'Policy' of the site",
+      "The comment above the blanks spells out the full header name, usually shortened to CSP."
     ],
     "test_code": "assert \"Content\" in list(get_security_headers().keys())[0]\nassert \"Policy\" in list(get_security_headers().keys())[0]\nprint(\"PASS\")"
   },

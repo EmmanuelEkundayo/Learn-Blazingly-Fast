@@ -36,6 +36,7 @@
     "starter_code": "def count_tilings_2xn(n):\n    \"\"\"\n    Count ways to tile a 2×n board with 1×2 dominoes.\n    Uses simple DP: dp[i] = ways to tile a 2×i board.\n    \"\"\"\n    if n == 0: return 1\n    if n == 1: return 1\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    dp[1] = 1\n    for i in range(2, n + 1):\n        # Place a vertical domino in column i: dp[i-1] ways\n        # Place two horizontal dominoes in columns i-1,i: dp[i-2] ways\n        dp[i] = ___________\n    return dp[n]",
     "solution": "dp[i-1] + dp[i-2]",
     "hints": [
+      "Look at how the last column is filled. The two comments above the blank describe the only two cases, so add their counts.",
       "dp[i] = dp[i-1] (add a vertical domino) + dp[i-2] (add two horizontal dominoes) — this is the Fibonacci recurrence"
     ],
     "test_code": "assert count_tilings_2xn(1)  == 1\nassert count_tilings_2xn(2)  == 2\nassert count_tilings_2xn(3)  == 3\nassert count_tilings_2xn(4)  == 5\nassert count_tilings_2xn(10) == 89   # Fibonacci(12)\nassert count_tilings_2xn(0)  == 1\nprint('PASS')"

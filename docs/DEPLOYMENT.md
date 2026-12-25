@@ -21,7 +21,6 @@ How **Learn Blazingly Fast** ships to production on **Vercel**, and what you nee
 Browser ──► Vercel CDN (index.html + assets)
    │
    ├─ /api/v1/*   ──► api/v1/{reviews,leaderboard,support-status}.js
-   ├─ /api/hint   ──► api/hint.js  (+ Anthropic)
    └─ /api/og     ──► api/og.js    (SVG OG images)
 ```
 
@@ -42,7 +41,6 @@ Set in **Project → Settings → Environment Variables** (Production at minimum
 
 | Variable | Required? | Purpose |
 | :--- | :--- | :--- |
-| `ANTHROPIC_API_KEY` | Recommended | AI exercise hints (`POST /api/hint`). Without → 503, graceful. |
 | `REVIEWS_ADMIN_TOKEN` | Recommended | Enables review admin (`x-admin-token`). Use `openssl rand -hex 24`. Placeholder `change-me` is rejected. |
 | `KV_REST_API_URL` | **Yes for reviews/leaderboard** | Upstash Redis REST URL |
 | `KV_REST_API_TOKEN` | **Yes for reviews/leaderboard** | Upstash Redis REST token |
@@ -71,7 +69,6 @@ UPSTASH_REDIS_REST_TOKEN
 | `GET /api/v1/leaderboard` | `200` top-50 array |
 | `POST /api/v1/reviews` (valid body) | `201` — **without Redis this is `503`** |
 | `GET /api/og?title=Test` | SVG image |
-| `POST /api/hint` (with key) | `200 { hint }` — without key `503` |
 | Concept page | Visualization + exercise render |
 
 ---
@@ -130,17 +127,15 @@ Also: `git.deploymentEnabled["autopost-state"] = false` — the social-token led
 | `POST /api/v1/leaderboard/submit` | `api/v1/leaderboard.js` | Opt-in upsert |
 | `POST /api/v1/leaderboard/opt-out` | `api/v1/leaderboard.js` | Remove by email |
 | `GET /api/v1/support-status` | `api/v1/support-status.js` | Modal suppression |
-| `POST /api/hint` | `api/hint.js` | Anthropic hints (throttled) |
 | `GET /api/og` | `api/og.js` | SVG OG image |
 
-Shared helpers: `api/_lib/{store,hint,admin}.js`.
+Shared helpers: `api/_lib/{store,admin}.js`.
 
 ---
 
 ## 6. Security checklist (production)
 
 - [ ] `REVIEWS_ADMIN_TOKEN` set to a long random value (not `change-me`, not `12345`)
-- [ ] `ANTHROPIC_API_KEY` set **only** as a server env var (never `VITE_`)
 - [ ] Upstash integration added (so writes persist and return 200, not 503)
 - [ ] Confirm security headers: `curl -I https://learnblazinglyfast.tech/` → HSTS + `X-Frame-Options: DENY`
 - [ ] Confirm `/assets/*` → `Cache-Control: immutable`
@@ -188,7 +183,6 @@ node scripts/social/cloud.js setup   # writes required GitHub Secrets from .soci
 | Problem | Likely cause | Fix |
 | :--- | :--- | :--- |
 | Reviews POST → 503 | Redis not configured on Vercel | Add Upstash integration / set `KV_*` vars |
-| Hints → 503 | `ANTHROPIC_API_KEY` missing in Vercel | Add env var, redeploy |
 | Admin modal → 401 | Token unset or mismatched | Set identical `REVIEWS_ADMIN_TOKEN` locally & Vercel |
 | 404 on refresh of `/concept/x` | SPA rewrite broken | Ensure catch-all `/(.*)` → `/index.html` is **last** |
 | API returns `index.html` | Missing rewrite for new route | Add rewrite like reviews/leaderboard |

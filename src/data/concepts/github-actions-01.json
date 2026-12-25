@@ -60,7 +60,8 @@
     "starter_code": "format = \"____\"",
     "solution": "YAML",
     "hints": [
-      "Yet Another Markup Language"
+      "Yet Another Markup Language",
+      "The files live in .github/workflows/ and end in .yml. Four capital letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

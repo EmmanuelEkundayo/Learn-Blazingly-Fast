@@ -36,7 +36,8 @@
     "solution": "Manifest\nService\nWorker",
     "hints": [
       "The First is a 'Manifest'",
-      "The Second is a 'Worker' of the 'Service'"
+      "The Second is a 'Worker' of the 'Service'",
+      "The JSON file is often called ________.json or .webmanifest. The script is registered with navigator.serviceWorker.register()."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

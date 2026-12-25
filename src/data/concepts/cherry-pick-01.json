@@ -60,7 +60,8 @@
     "starter_code": "cmd = \"git _______-____ abc1234\"",
     "solution": "cherry\npick",
     "hints": [
-      "Fruit picking"
+      "Fruit picking",
+      "The subcommand is two words joined by a hyphen: a small red fruit, then what you do to gather it."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

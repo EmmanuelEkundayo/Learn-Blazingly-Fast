@@ -61,7 +61,8 @@
     "starter_code": "tool = \"______\"",
     "solution": "ESLint",
     "hints": [
-      "E-S-____"
+      "E-S-____",
+      "The name joins the short form of ECMAScript with the general word for this kind of tool. Its config file is eslint.config.js."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -35,7 +35,8 @@
     "starter_code": "def red(state, action):\n    if action == 'INC': return state + 1\n    return state\n\n# This function is called a ________",
     "solution": "reducer",
     "hints": [
-      "It 'reduces' an action and state into a new state"
+      "It 'reduces' an action and state into a new state",
+      "JavaScript arrays have a method with almost the same name, which also folds many values into one. The word ends in \"-er\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

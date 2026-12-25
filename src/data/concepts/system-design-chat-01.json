@@ -46,7 +46,8 @@
     "starter_code": "protocol = \"__________\"",
     "solution": "WebSocket",
     "hints": [
-      "It's not HTTP, it's Web______"
+      "It's not HTTP, it's Web______",
+      "Its URLs start with ws:// or wss://. One word with a capital W and a capital S."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

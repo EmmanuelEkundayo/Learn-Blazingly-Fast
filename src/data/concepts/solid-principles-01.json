@@ -91,7 +91,8 @@
     "starter_code": "principle = \"______ Responsibility Principle\"",
     "solution": "Single",
     "hints": [
-      "Just one"
+      "Just one",
+      "The principle is shortened to SRP. The word is the opposite of \"multiple\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

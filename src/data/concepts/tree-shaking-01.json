@@ -60,7 +60,8 @@
     "starter_code": "def check_shaking_support(module_system):\n    # Tree shaking requires static analysis provided by _____ modules.\n    if module_system == \"______\": \n        return \"Supported\"\n    return \"Unsupported\"",
     "solution": "ESM\nESM",
     "hints": [
-      "It stands for 'ECMAScript Modules'"
+      "It stands for 'ECMAScript Modules'",
+      "Both blanks are the same three-letter acronym. These modules use import and export, which can be analysed without running the code."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -61,7 +61,8 @@
     "starter_code": "@font-face {\n    font-family: 'MyFont';\n    src: url('font.woff2');\n    /* Use 'swap' to show fallback text immediately */\n    font-_______: swap;\n}",
     "solution": "display",
     "hints": [
-      "It determines how the font is 'displayed'"
+      "It determines how the font is 'displayed'",
+      "The property is font-_______, and the second half is the same word you use for display: flex."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

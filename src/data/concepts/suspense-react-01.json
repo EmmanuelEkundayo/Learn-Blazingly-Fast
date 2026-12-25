@@ -61,7 +61,8 @@
     "starter_code": "<Suspense ______={<Spinner />}>\n    <HeavyComponent />\n</Suspense>",
     "solution": "fallback",
     "hints": [
-      "What do you 'fall back' to?"
+      "What do you 'fall back' to?",
+      "It is what React shows while the real content loads. One word: \"fall\" + \"back\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

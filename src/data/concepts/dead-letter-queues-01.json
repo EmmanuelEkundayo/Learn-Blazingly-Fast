@@ -60,7 +60,8 @@
     "starter_code": "def process_msg(msg):\n    try:\n        do_work(msg)\n    except Exception as e:\n        if msg.retries < MAX_RETRIES:\n            msg.retries += 1\n            queue.push(msg) # Retry\n        else:\n            # Move to the special graveyard queue\n            ____.push(msg)",
     "solution": "dlq",
     "hints": [
-      "The acronym for the graveyard queue is DLQ"
+      "The acronym for the graveyard queue is DLQ",
+      "It is the variable name for the Dead Letter Queue: three lowercase letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

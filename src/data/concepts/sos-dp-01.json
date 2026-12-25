@@ -36,6 +36,7 @@
     "starter_code": "def sos_dp(f, n):\n    \"\"\"\n    f : list of length 2^n (indexed by bitmask)\n    n : number of bits\n    Returns dp where dp[mask] = sum of f[sub] for all sub that are submasks of mask.\n    \"\"\"\n    dp = f[:]\n    for i in range(n):              # process bit i\n        for mask in range(1 << n):\n            if mask >> i & 1:       # bit i is set in mask\n                dp[mask] += ___________  # add contribution of sub-mask with bit i cleared\n    return dp",
     "solution": "dp[mask ^ (1 << i)]",
     "hints": [
+      "For each bit, a mask can also use everything its smaller partner collected. The partner is the same mask with bit i switched off.",
       "mask ^ (1 << i) clears bit i from mask — this gives the submask that doesn't include element i. Add its dp value to propagate subset sums upward."
     ],
     "test_code": "# n=3, f = [i for i in range(8)]\nf = list(range(8))  # f[0]=0, f[1]=1, ..., f[7]=7\ndp = sos_dp(f, 3)\n# dp[0b111=7] should be sum of all submasks of 7 = 0+1+2+3+4+5+6+7=28\nassert dp[7] == 28, f'dp[7]={dp[7]}'\n# dp[0b011=3] = f[0]+f[1]+f[2]+f[3] = 0+1+2+3=6\nassert dp[3] == 6, f'dp[3]={dp[3]}'\n# dp[0b100=4] = f[0]+f[4] = 0+4=4\nassert dp[4] == 4, f'dp[4]={dp[4]}'\n# dp[0] = f[0] = 0\nassert dp[0] == 0\nprint('PASS')"

@@ -37,7 +37,8 @@
     "starter_code": "def build_dom():\n    # Browser uses a stack to build the tree\n    # Each open tag goes one level deeper before its siblings\n    method = \"__________ Search\"\n    return method",
     "solution": "Depth-First",
     "hints": [
-      "The browser goes deep into a tag's children before moving to the next sibling"
+      "The browser goes deep into a tag's children before moving to the next sibling",
+      "The alternative is Breadth-First, which would visit all siblings before any children. Use the hyphenated opposite."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

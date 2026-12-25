@@ -89,7 +89,8 @@
     "starter_code": "concern = \"Rate ________\"",
     "solution": "Limiting",
     "hints": [
-      "Keeping things within a 'limit'"
+      "Keeping things within a 'limit'",
+      "The gateway counts requests and answers 429 when there are too many. The word is the \"-ing\" form of \"limit\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

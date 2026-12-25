@@ -61,7 +61,8 @@
     "starter_code": "strategy = \"_____-based development\"",
     "solution": "Trunk",
     "hints": [
-      "The main part of a tree"
+      "The main part of a tree",
+      "It is another name for the central part of a tree that all branches grow from. Five letters, starting with T."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

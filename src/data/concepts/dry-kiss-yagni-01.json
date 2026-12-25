@@ -37,7 +37,8 @@
     "starter_code": "ans = \"_____\"",
     "solution": "YAGNI",
     "hints": [
-      "You Ain't Gonna Need It"
+      "You Ain't Gonna Need It",
+      "DRY is about repetition and KISS is about simplicity, so it is the third one. Five capital letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

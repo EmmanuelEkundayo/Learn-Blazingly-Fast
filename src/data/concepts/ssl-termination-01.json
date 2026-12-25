@@ -82,7 +82,8 @@
     "starter_code": "protocol = \"____\"",
     "solution": "HTTP",
     "hints": [
-      "It's the unencrypted version"
+      "It's the unencrypted version",
+      "The proxy has already decrypted the traffic. Remove the \"S\" from the protocol the visitor used."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

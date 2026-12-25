@@ -58,7 +58,8 @@
     "starter_code": "layers = [\n    \"1. ____ Tests: Fast and many (e.g. testing a single function)\",\n    \"2. ___________ Tests: Medium speed (e.g. testing a component and its children)\",\n    \"3. ___ Tests: Slow and few (e.g. testing the full user flow in a browser)\"\n]",
     "solution": "Unit\nIntegration\nE2E",
     "hints": [
-      "U___, I__________, E__"
+      "U___, I__________, E__",
+      "The smallest tests cover one \"unit\". The middle ones check that parts work together (\"integrate\"). The top is short for end-to-end."
     ],
     "test_code": "assert \"Unit\" in layers[0]\nassert \"Integration\" in layers[1]\nassert \"E2E\" in layers[2]\nprint(\"PASS\")"
   },

@@ -46,7 +46,8 @@
     "starter_code": "logic = \"Token Bucket allows for short ________ of traffic, whereas Fixed Window is strictly rigid.\"",
     "solution": "bursts",
     "hints": [
-      "A sudden, fast increase in size or speed"
+      "A sudden, fast increase in size or speed",
+      "Unused tokens pile up, so a quiet client can briefly send many requests at once. The word is plural and is what balloons do."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

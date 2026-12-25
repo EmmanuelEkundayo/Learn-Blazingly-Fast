@@ -65,7 +65,8 @@
     "starter_code": "scenario = {\n    \"Initial State\": \"_____ \",\n    \"Action\": \"____ \",\n    \"Expected Result\": \"____ \"\n}",
     "solution": "Given\nWhen\nThen",
     "hints": [
-      "G____, W___, T___"
+      "G____, W___, T___",
+      "Read it as a sentence: ___ I am logged in, ___ I click Log out, ___ I see the home page."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

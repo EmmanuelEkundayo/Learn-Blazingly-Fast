@@ -73,7 +73,8 @@
     "starter_code": "def generate_asset_url(filename):\n    # Technique: add a unique hash to the filename based on content\n    # e.g., main.js -> main.ae27b1.js\n    file_hash = get_content_hash(filename)\n    return f\"{filename}.{file_hash}.js\"\n\n# This process is called Cache ____ing.",
     "solution": "Bust",
     "hints": [
-      "You are 'busting' the cache by changing the filename"
+      "You are 'busting' the cache by changing the filename",
+      "The blank comes right before \"ing\" and completes the phrase \"cache-____ing\". Four letters, starting with B."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },
