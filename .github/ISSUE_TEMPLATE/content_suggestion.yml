@@ -1,0 +1,28 @@
+﻿name: Content suggestion
+description: Suggest a new topic, lesson, or improvement.
+title: "[Content]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Suggested topic
+      description: What topic or lesson should be added?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why would this be useful?
+      description: Explain how this would help learners.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Share examples, resources, or an outline.
+    validations:
+      required: false
