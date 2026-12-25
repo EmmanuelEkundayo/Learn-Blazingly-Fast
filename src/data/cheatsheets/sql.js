@@ -947,7 +947,32 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY monthly_revenue;`,
           note: 'Materialized views are ideal for expensive aggregations - refresh them on a schedule or after data changes'
         }
       ]
-    }
+    },
+    {
+      title: 'CASE, NULL & Set Operations',
+      items: [
+        { label: 'CASE', language: 'sql', code: `SELECT name,\n  CASE\n    WHEN score >= 90 THEN 'A'\n    WHEN score >= 75 THEN 'B'\n    ELSE 'C'\n  END AS grade\nFROM students;\n\n-- Count per condition in one pass\nSELECT SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid,\n       SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open\nFROM invoices;` },
+        { label: 'NULL behaviour', language: 'sql', code: `SELECT * FROM users WHERE phone IS NULL;      -- "= NULL" never matches\nSELECT COALESCE(nickname, name, 'Guest') FROM users;\nSELECT total / NULLIF(count, 0) FROM stats;   -- NULL instead of a divide error\n\n-- COUNT(*) counts rows, COUNT(col) skips NULLs\n-- NOT IN returns nothing if the list contains NULL: use NOT EXISTS\nSELECT * FROM users u\nWHERE NOT EXISTS (SELECT 1 FROM bans b WHERE b.user_id = u.id);` },
+        { label: 'UNION, INTERSECT, EXCEPT', language: 'sql', code: `SELECT email FROM customers\nUNION                       -- removes duplicates; UNION ALL keeps them and is faster\nSELECT email FROM leads;\n\nSELECT id FROM a INTERSECT SELECT id FROM b;   -- in both\nSELECT id FROM a EXCEPT SELECT id FROM b;      -- in a only` },
+      ]
+    },
+    {
+      title: 'Dates, Strings & JSON',
+      items: [
+        { label: 'Dates (PostgreSQL)', language: 'sql', code: `SELECT now(), current_date;\nSELECT * FROM orders WHERE created_at >= now() - interval '7 days';\nSELECT date_trunc('month', created_at) AS month, SUM(total)\nFROM orders GROUP BY 1 ORDER BY 1;\nSELECT EXTRACT(year FROM created_at) FROM orders;\nSELECT to_char(created_at, 'YYYY-MM-DD') FROM orders;` },
+        { label: 'Strings', language: 'sql', code: `SELECT UPPER(name), LENGTH(name), TRIM(name) FROM users;\nSELECT first || ' ' || last FROM users;             -- CONCAT(first, ' ', last) in MySQL\nSELECT SUBSTRING(code FROM 1 FOR 3) FROM items;\nSELECT REPLACE(phone, '-', '') FROM users;\nSELECT STRING_AGG(name, ', ' ORDER BY name) FROM tags;   -- GROUP_CONCAT in MySQL` },
+        { label: 'JSON (PostgreSQL)', language: 'sql', code: `SELECT data->>'name' AS name            -- ->> text, -> json\nFROM events\nWHERE data @> '{"type": "click"}';\nCREATE INDEX idx_events ON events USING gin (data);` },
+      ]
+    },
+    {
+      title: 'Views, Upserts & Query Plans',
+      items: [
+        { label: 'Upsert', language: 'sql', code: `-- PostgreSQL and SQLite\nINSERT INTO stock (sku, qty) VALUES ('A1', 5)\nON CONFLICT (sku) DO UPDATE SET qty = stock.qty + EXCLUDED.qty;\n\n-- MySQL\nINSERT INTO stock (sku, qty) VALUES ('A1', 5)\nON DUPLICATE KEY UPDATE qty = qty + VALUES(qty);` },
+        { label: 'Views', language: 'sql', code: `CREATE VIEW active_users AS\nSELECT id, name FROM users WHERE deleted_at IS NULL;\n\n-- PostgreSQL: stored result, refreshed by you\nCREATE MATERIALIZED VIEW daily_sales AS\nSELECT created_at::date AS day, SUM(total) AS total FROM orders GROUP BY 1;\nREFRESH MATERIALIZED VIEW daily_sales;` },
+        { label: 'Reading EXPLAIN', language: 'sql', code: `EXPLAIN ANALYZE SELECT * FROM orders WHERE customer_id = 42;\n\n-- Seq Scan on a big table   -> missing index?\n-- Index Scan / Index Only   -> good\n-- rows=1 but actual 100000  -> stale statistics: run ANALYZE orders\n-- Sort ... external merge   -> did not fit in memory` },
+        { label: 'Recipes', language: 'sql', code: `-- Latest row per user\nSELECT * FROM (\n  SELECT o.*, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC) AS rn\n  FROM orders o\n) t WHERE rn = 1;\n\n-- Find duplicates\nSELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;\n\n-- Page by key instead of OFFSET (stays fast on page 10,000)\nSELECT * FROM posts WHERE id < 5000 ORDER BY id DESC LIMIT 20;` },
+      ]
+    },
   ]
 }
 

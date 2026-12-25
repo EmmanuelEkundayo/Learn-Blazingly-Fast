@@ -19,7 +19,7 @@ const cpp = {
       items: [
         { label: 'If / Else', language: 'cpp', code: `if (x > 0) {\n  // do A\n} else if (x < 0) {\n  // do B\n} else {\n  // do C\n}`, note: 'C++17 allows init-statements in if: if (int x = get(); x > 0)' },
         { label: 'Switch Case', language: 'cpp', code: `switch (value) {\n  case 1:\n    // do 1\n    break;\n  case 2:\n    // do 2\n    [[fallthrough]];\n  default:\n    // default\n}`, note: 'fallthrough attribute explicitly tells the compiler and other devs that missing break is intentional' },
-        { label: 'Loops', language: 'cpp', code: `for (int i = 0; i < 10; ++i) { ... }\nwhile (condition) { ... }\ndo { ... } while (condition);\n\n// Range-based for (C++11)\nfor (const auto& x : vec) { ... }`, note: 'Range-based for is preferred for iterating over STL containers' },
+        { label: 'Loops', language: 'cpp', code: `for (int i = 0; i < 10; ++i) cout << i << ' ';\n\nint n = 3;\nwhile (n > 0) --n;\ndo { ++n; } while (n < 3);     // always runs at least once\n\n// Range-based for (C++11)\nvector<int> vec = {1, 2, 3};\nfor (const auto& x : vec) cout << x;   // look only\nfor (auto& x : vec) x *= 2;            // change in place`, note: 'Range-based for is preferred for iterating over STL containers' },
         { label: 'Ternary Operator', language: 'cpp', code: `int max = (a > b) ? a : b;` }
       ]
     },
@@ -37,7 +37,7 @@ const cpp = {
       items: [
         { label: 'Pointers', language: 'cpp', code: `int x = 10;\nint* ptr = &x;     // address of x\n*ptr = 20;         // dereference (change x to 20)\nptr = nullptr;     // null pointer (C++11)`, note: 'nullptr is safer than NULL or 0 in modern C++' },
         { label: 'References', language: 'cpp', code: `int x = 10;\nint& ref = x;      // ref is an alias for x\nref = 30;          // x is now 30`, note: 'References cannot be null and must be initialized when declared' },
-        { label: 'Pass by Reference', language: 'cpp', code: `void update(int& val) { val += 10; }\nvoid print(const string& s) { ... }`, note: 'Pass by const reference to avoid unnecessary copying of large objects' },
+        { label: 'Pass by Reference', language: 'cpp', code: `void update(int& val) { val += 10; }              // changes the caller's variable\nvoid print(const string& s) { cout << s << '\\n'; }   // no copy, no changes\n\nint score = 5;\nupdate(score);   // score is 15`, note: 'Pass by const reference to avoid unnecessary copying of large objects' },
         { label: 'Smart Pointers (C++11)', language: 'cpp', code: `#include <memory>\n\nstd::unique_ptr<int> u = std::make_unique<int>(10);\nstd::shared_ptr<int> s = std::make_shared<int>(20);\nstd::weak_ptr<int> w = s;`, note: 'Modern C++: prefer smart pointers over raw pointers to avoid memory leaks' }
       ]
     },
@@ -54,16 +54,16 @@ const cpp = {
       title: 'Inheritance & Poly',
       items: [
         { label: 'Inheritance', language: 'cpp', code: `class Square : public Rectangle {\npublic:\n  Square(int s) : Rectangle(s, s) {}\n};`, note: 'public inheritance is the standard for "is-a" relationships' },
-        { label: 'Virtual Functions', language: 'cpp', code: `class Shape {\npublic:\n  virtual void draw() { ... }\n  virtual ~Shape() {}        // virtual destructor\n};`, note: 'Always make destructors virtual in base classes if you use polymorphism' },
+        { label: 'Virtual Functions', language: 'cpp', code: `class Shape {\npublic:\n  virtual void draw() const { cout << "shape\\n"; }\n  virtual double area() const = 0;   // pure virtual: subclasses must write it\n  virtual ~Shape() = default;        // needed when deleting through a base pointer\n};`, note: 'Always make destructors virtual in base classes if you use polymorphism' },
         { label: 'Pure Virtual / Interface', language: 'cpp', code: `virtual void draw() = 0;`, note: 'A class with at least one pure virtual function is "abstract"' },
-        { label: 'override / final (C++11)', language: 'cpp', code: `void draw() override { ... }\nvoid draw() final { ... }`, note: 'override ensures you are actually overriding a base function; final prevents further overrides' }
+        { label: 'override / final (C++11)', language: 'cpp', code: `class Circle : public Shape {\npublic:\n  void draw() const override { cout << "circle\\n"; }   // error if it matches nothing\n  double area() const final { return 3.14 * r * r; }   // subclasses can't change it\nprivate:\n  double r = 1;\n};`, note: 'override ensures you are actually overriding a base function; final prevents further overrides' }
       ]
     },
     {
       title: 'Standard Template Library (STL)',
       items: [
         { label: 'std::vector - dynamic array', language: 'cpp', code: `#include <vector>\n\nvector<int> v = {1, 2, 3};\nv.push_back(4);\nv.pop_back();\nsize_t s = v.size();` },
-        { label: 'std::map - associative array', language: 'cpp', code: `#include <map>\n\nmap<string, int> ages;\nages["Alice"] = 25;\nif (ages.count("Bob")) { ... }` },
+        { label: 'std::map - associative array', language: 'cpp', code: `#include <map>\n\nmap<string, int> ages;\nages["Alice"] = 25;\nif (ages.count("Bob")) cout << ages["Bob"];\nauto it = ages.find("Alice");\nif (it != ages.end()) cout << it->second;   // 25\n// Careful: ages["Eve"] adds Eve with 0` },
         { label: 'std::unordered_map - hash table', language: 'cpp', code: `#include <unordered_map>\n\nunordered_map<int, string> map;`, note: 'O(1) average time complexity for access, compared to O(log n) for std::map' },
         { label: 'std::set - unique elements', language: 'cpp', code: `#include <set>\n\nset<int> s; s.insert(10);` },
         { label: 'std::stack / std::queue', language: 'cpp', code: `stack<int> st; st.push(1); st.pop();\nqueue<int> q; q.push(1); q.pop();` }
@@ -82,11 +82,37 @@ const cpp = {
       title: 'Modern C++ Features',
       items: [
         { label: 'auto keyword', language: 'cpp', code: `auto x = 10;           // int\nauto& y = x;          // int&`, note: 'auto deduces the type from the initializer' },
-        { label: 'Structured Bindings (C++17)', language: 'cpp', code: `auto [x, y] = myPair;\nfor (const auto& [key, val] : myMap) { ... }` },
+        { label: 'Structured Bindings (C++17)', language: 'cpp', code: `pair<int, string> myPair = {1, "one"};\nauto [number, word] = myPair;\n\nmap<string, int> ages = {{"Ada", 36}, {"Bob", 41}};\nfor (const auto& [name, age] : ages) cout << name << ": " << age << '\\n';` },
         { label: 'Optional (C++17)', language: 'cpp', code: `#include <optional>\n\nstd::optional<int> getVal(bool s) {\n  if (s) return 42;\n  return std::nullopt;\n}` },
         { label: 'String View (C++17)', language: 'cpp', code: `#include <string_view>\n\nvoid print(std::string_view sv);`, note: 'Non-owning reference to a string; efficient as it avoids allocation' }
       ]
-    }
+    },
+    {
+      title: 'Algorithms & Ranges',
+      items: [
+        { label: 'The algorithm header', language: 'cpp', code: `#include <algorithm>\n#include <numeric>\n\nstd::sort(v.begin(), v.end());\nstd::sort(v.begin(), v.end(), std::greater<>());\nauto it = std::find(v.begin(), v.end(), 3);          // v.end() when missing\nbool any = std::any_of(v.begin(), v.end(), [](int x) { return x > 9; });\nint sum = std::accumulate(v.begin(), v.end(), 0);    // the 0 sets the type\nauto lo = std::lower_bound(v.begin(), v.end(), 5);   // needs sorted data\nauto [mn, mx] = std::minmax_element(v.begin(), v.end());` },
+        { label: 'Erase safely', language: 'cpp', code: `std::erase(v, 3);                                    // C++20\nstd::erase_if(v, [](int x) { return x % 2 == 0; });\nv.erase(std::remove(v.begin(), v.end(), 3), v.end());  // before C++20\n\nfor (auto it = m.begin(); it != m.end(); )\n    it = it->second == 0 ? m.erase(it) : std::next(it);` },
+        { label: 'Ranges (C++20)', language: 'cpp', code: `#include <ranges>\n\nstd::ranges::sort(people, {}, &Person::age);         // sort by a member\nfor (int x : v | std::views::filter([](int n) { return n > 0; })\n               | std::views::transform([](int n) { return n * n; })\n               | std::views::take(5))\n    std::cout << x << ' ';` },
+        { label: 'Priority queue', language: 'cpp', code: `std::priority_queue<int> maxHeap;\nstd::priority_queue<int, std::vector<int>, std::greater<>> minHeap;\nminHeap.push(3);\nint smallest = minHeap.top();\nminHeap.pop();                                       // returns nothing` },
+      ]
+    },
+    {
+      title: 'Templates & Errors',
+      items: [
+        { label: 'Templates and concepts', language: 'cpp', code: `template <typename T>\nT biggest(T a, T b) { return a > b ? a : b; }\n\ntemplate <std::integral T>            // C++20: clear errors for wrong types\nT half(T n) { return n / 2; }\n\ntemplate <typename... Args>\nvoid print(const Args&... args) { ((std::cout << args << ' '), ...); }` },
+        { label: 'Exceptions', language: 'cpp', code: `try {\n    throw std::runtime_error("failed");\n} catch (const std::exception& e) {   // always catch by reference\n    std::cerr << e.what() << '\\n';\n}\nvoid swap(Widget& other) noexcept;    // promise: never throws` },
+        { label: 'Move semantics', language: 'cpp', code: `std::vector<int> a{1, 2, 3};\nstd::vector<int> b = std::move(a);    // steals the buffer; don't read a after\n\nclass Buffer {\n    std::unique_ptr<char[]> data;     // members clean up after themselves,\n    size_t size = 0;                  // so no destructor or copy code is needed\n};` },
+        { label: 'Expected (C++23)', language: 'cpp', code: `std::expected<int, std::string> parse(std::string_view s) {\n    if (s.empty()) return std::unexpected("empty input");\n    return 42;\n}\nif (auto r = parse("x")) use(*r); else std::cerr << r.error();` },
+      ]
+    },
+    {
+      title: 'Threads & Tooling',
+      items: [
+        { label: 'Threads and locks', language: 'cpp', code: `#include <atomic>\n#include <mutex>\n#include <thread>\n\nstd::mutex m;\nint total = 0;\nstd::atomic<int> hits{0};\n{\n    std::jthread worker([&] {         // C++20: joins by itself\n        std::scoped_lock lock(m);     // unlocks at the end of the block\n        ++total;\n        ++hits;\n    });\n}` },
+        { label: 'Compile and check', language: 'bash', code: `g++ -std=c++20 -Wall -Wextra -O2 main.cpp -o app\ng++ -g -fsanitize=address,undefined main.cpp -o app   # finds memory bugs\ncmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j\ngdb ./app` },
+        { label: 'Undefined behaviour to avoid', language: 'text', code: `Reading past the end of an array or vector      -> v.at(i) checks\nUsing an iterator after push_back moved the data\nReturning a reference or string_view to a local variable\nSigned integer overflow\nReading a variable before it has a value\ndelete on memory from new[] (needs delete[])` },
+      ]
+    },
   ]
 }
 

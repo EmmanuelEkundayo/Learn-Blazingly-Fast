@@ -1063,7 +1063,24 @@ kubectl debug node/my-node -it --image=ubuntu`,
 kubectl get events --sort-by='.lastTimestamp' -A`
         }
       ]
-    }
+    },
+    {
+      title: 'Image Size & Build Speed',
+      items: [
+        { label: 'Order layers for caching', language: 'dockerfile', code: `FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./          # changes rarely: cached\nRUN npm ci --omit=dev\nCOPY . .                       # changes often: last\nCMD ["node", "server.js"]` },
+        { label: '.dockerignore', language: 'text', code: `node_modules\n.git\n.env\ndist\n*.log` },
+        { label: 'Cache mounts and secrets', language: 'dockerfile', code: `# syntax=docker/dockerfile:1\nRUN --mount=type=cache,target=/root/.npm npm ci\nRUN --mount=type=secret,id=npm_token NPM_TOKEN=$(cat /run/secrets/npm_token) npm ci\n# docker build --secret id=npm_token,src=token.txt .`, note: 'Never pass secrets with ARG or ENV: they stay readable in the image history.' },
+        { label: 'Several platforms and image analysis', language: 'bash', code: `docker buildx build --platform linux/amd64,linux/arm64 -t me/app:1.0 --push .\ndocker history me/app:1.0        # which layer is big?\ndocker scout cves me/app:1.0     # known vulnerabilities` },
+      ]
+    },
+    {
+      title: 'Production Checklist',
+      items: [
+        { label: 'Run it safely', language: 'bash', code: `docker run -d --name api \\\n  --restart unless-stopped \\\n  --memory 512m --cpus 1 \\\n  --read-only --tmpfs /tmp \\\n  --cap-drop ALL --security-opt no-new-privileges \\\n  --log-opt max-size=10m --log-opt max-file=3 \\\n  -p 127.0.0.1:3000:3000 me/api:1.4.2` },
+        { label: 'Checklist', language: 'text', code: `[ ] Pin versions: node:22.11-alpine, never :latest\n[ ] Multi-stage build: no compilers in the final image\n[ ] USER is not root\n[ ] HEALTHCHECK or an orchestrator probe\n[ ] App handles SIGTERM; CMD uses the ["exec", "form"]\n[ ] Logs go to stdout and stderr\n[ ] Data lives in volumes, configuration in environment variables` },
+        { label: 'Clean up disk space', language: 'bash', code: `docker system df                  # what is using space\ndocker container prune\ndocker image prune -a             # every image no container uses\ndocker builder prune\ndocker volume prune               # careful: deletes data in unused volumes` },
+      ]
+    },
   ]
 }
 

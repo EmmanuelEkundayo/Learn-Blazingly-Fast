@@ -72,7 +72,7 @@ runner     the machine: ubuntu-latest, windows-latest, macos-latest` },
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: \${{ matrix.node }} }
+        with: { node-version: "\${{ matrix.node }}" }
       - run: npm ci && npm test` },
         { label: 'Pass build output between jobs', language: 'yaml', code: `  build:
     runs-on: ubuntu-latest
@@ -163,6 +163,31 @@ Tag releases in git: git tag v1.4.2 && git push --tags` },
 Latency p95 / p99
 Saturation (CPU, memory, queue depth)
 Business metric (signups, checkouts) for silent failures` },
+      ]
+    },
+    {
+      title: 'Faster Pipelines',
+      items: [
+        { label: 'Cache dependencies', language: 'yaml', code: `steps:\n  - uses: actions/checkout@v4\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n      cache: npm                      # built-in cache\n  - run: npm ci\n  - uses: actions/cache@v4            # anything else\n    with:\n      path: ~/.cache/ms-playwright\n      key: playwright-\${{ hashFiles('package-lock.json') }}` },
+        { label: 'Run only what changed', language: 'yaml', code: `on:\n  push:\n    branches: [main]\n    paths: ["api/**", ".github/workflows/api.yml"]` },
+        { label: 'Make it quick', language: 'text', code: `Run lint, types and unit tests in parallel, slow tests after\nSplit long suites: npx playwright test --shard=1/4\nFail fast on pull requests, run everything on main\nAim for under 10 minutes, or people stop waiting for it` },
+      ]
+    },
+    {
+      title: 'Reuse & Control',
+      items: [
+        { label: 'Reusable workflow', language: 'yaml', code: `# .github/workflows/deploy.yml\non:\n  workflow_call:\n    inputs:\n      env: { type: string, required: true }\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: \${{ inputs.env }}    # approvals and secrets per environment\n    steps:\n      - run: echo "Deploying to \${{ inputs.env }}"\n\n# caller\n# jobs:\n#   staging:\n#     uses: ./.github/workflows/deploy.yml\n#     with: { env: staging }` },
+        { label: 'Conditions and outputs', language: 'yaml', code: `jobs:\n  build:\n    runs-on: ubuntu-latest\n    outputs:\n      tag: \${{ steps.meta.outputs.tag }}\n    steps:\n      - id: meta\n        run: echo "tag=\${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"\n  deploy:\n    needs: build\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo "Deploy \${{ needs.build.outputs.tag }}"\n      - if: failure()\n        run: echo "Tell someone"` },
+        { label: 'Log in to a cloud without stored keys', language: 'yaml', code: `permissions:\n  id-token: write\n  contents: read\nsteps:\n  - uses: aws-actions/configure-aws-credentials@v4\n    with:\n      role-to-assume: arn:aws:iam::123456789012:role/deploy\n      aws-region: eu-west-1` },
+      ]
+    },
+    {
+      title: 'GitLab & Debugging',
+      items: [
+        { label: 'GitLab CI', language: 'yaml', code: `stages: [test, deploy]\n\ntest:\n  stage: test\n  image: node:22\n  cache: { key: { files: [package-lock.json] }, paths: [.npm] }\n  script:\n    - npm ci --cache .npm\n    - npm test\n\ndeploy:\n  stage: deploy\n  script: ./deploy.sh\n  environment: production\n  rules:\n    - if: $CI_COMMIT_BRANCH == "main"\n      when: manual` },
+        { label: 'Debug a failing run', language: 'bash', code: `gh run list --limit 5\ngh run view --log-failed\ngh run rerun --failed\ngh workflow run deploy.yml -f env=staging\nact pull_request                 # run GitHub workflows locally in Docker` },
+        { label: '"Works on my machine"', language: 'text', code: `Different version    pin runtime versions in the repo (.nvmrc, .python-version)\nnpm install          use npm ci\nFile name case       macOS ignores case, Linux does not\nMissing variable     secrets are not given to pull requests from forks\nTime zone            CI runs in UTC` },
+        { label: 'DORA metrics', language: 'text', code: `Deployment frequency       how often you ship\nLead time for changes      commit to production\nChange failure rate        how many deploys cause a problem\nFailed deployment recovery how quickly you are back` },
       ]
     },
   ]

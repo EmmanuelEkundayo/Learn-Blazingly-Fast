@@ -866,7 +866,7 @@ class Form {
       items: [
         {
           label: 'Strictness options',
-          language: 'typescript',
+          language: 'json',
           code: `// tsconfig.json
 {
   "compilerOptions": {
@@ -882,7 +882,7 @@ class Form {
         },
         {
           label: 'Target and module',
-          language: 'typescript',
+          language: 'json',
           code: `{
   "compilerOptions": {
     "target": "ES2020",     // output JS version: ES5, ES6, ES2020, ESNext
@@ -895,7 +895,7 @@ class Form {
         },
         {
           label: 'Path aliases',
-          language: 'typescript',
+          language: 'json',
           code: `{
   "compilerOptions": {
     "baseUrl": ".",
@@ -913,7 +913,7 @@ class Form {
         },
         {
           label: 'Output and source maps',
-          language: 'typescript',
+          language: 'json',
           code: `{
   "compilerOptions": {
     "outDir": "./dist",       // compiled output directory
@@ -926,7 +926,7 @@ class Form {
         },
         {
           label: 'include, exclude, and references',
-          language: 'typescript',
+          language: 'json',
           code: `{
   "compilerOptions": {
     "composite": true   // required for project references
@@ -941,7 +941,7 @@ class Form {
         },
         {
           label: 'Useful additional flags',
-          language: 'typescript',
+          language: 'json',
           code: `{
   "compilerOptions": {
     "esModuleInterop": true,       // allows default import of CommonJS modules
@@ -957,7 +957,33 @@ class Form {
           note: 'noUnusedLocals and noUnusedParameters help keep code clean but can be noisy during active development'
         }
       ]
-    }
+    },
+    {
+      title: 'Mapped & Conditional Types',
+      items: [
+        { label: 'Mapped types', language: 'typescript', code: `type Optional<T> = { [K in keyof T]?: T[K] }\ntype Mutable<T> = { -readonly [K in keyof T]: T[K] }\ntype Getters<T> = {\n  [K in keyof T as \`get\${Capitalize<string & K>}\`]: () => T[K]\n}\ntype G = Getters<{ name: string }>   // { getName: () => string }` },
+        { label: 'Conditional types and infer', language: 'typescript', code: `type IsString<T> = T extends string ? true : false\ntype ElementOf<T> = T extends (infer U)[] ? U : never\ntype Unwrap<T> = T extends Promise<infer U> ? Unwrap<U> : T\n\ntype A = ElementOf<number[]>              // number\ntype B = Unwrap<Promise<Promise<string>>> // string` },
+        { label: 'Template literal types', language: 'typescript', code: `type Method = 'GET' | 'POST'\ntype Route = \`/\${string}\`\ntype Endpoint = \`\${Method} \${Route}\`\nconst ok: Endpoint = 'GET /users'` },
+      ]
+    },
+    {
+      title: 'Everyday Patterns',
+      items: [
+        { label: 'satisfies and as const', language: 'typescript', code: `const routes = {\n  home: '/',\n  user: '/users/:id',\n} as const satisfies Record<string, \`/\${string}\`>\n\ntype RouteName = keyof typeof routes            // 'home' | 'user'\ntype Path = (typeof routes)[RouteName]          // '/' | '/users/:id'` },
+        { label: 'Discriminated unions', language: 'typescript', code: `type State =\n  | { status: 'loading' }\n  | { status: 'error'; error: Error }\n  | { status: 'done'; data: string[] }\n\nfunction view(s: State): string {\n  switch (s.status) {\n    case 'loading': return '...'\n    case 'error': return s.error.message\n    case 'done': return s.data.join()\n    default: { const never: never = s; return never }  // compile error if a case is missing\n  }\n}` },
+        { label: 'Function types and overloads', language: 'typescript', code: `type Handler<E> = (event: E) => void\n\nfunction parse(v: string): number\nfunction parse(v: string[]): number[]\nfunction parse(v: string | string[]) {\n  return Array.isArray(v) ? v.map(Number) : Number(v)\n}\n\nfunction first<const T extends readonly unknown[]>(items: T): T[0] {\n  return items[0]\n}` },
+        { label: 'Typing unknown data', language: 'typescript', code: `async function getUser(): Promise<User> {\n  const data: unknown = await (await fetch('/api/me')).json()\n  if (!isUser(data)) throw new Error('Unexpected response')\n  return data\n}\nfunction isUser(v: unknown): v is User {\n  return typeof v === 'object' && v !== null && 'id' in v && typeof v.id === 'number'\n}\ninterface User { id: number }` },
+      ]
+    },
+    {
+      title: 'Modules & Declarations',
+      items: [
+        { label: 'Type-only imports', language: 'typescript', code: `import type { User } from './types'\nimport { api, type Options } from './api'\nexport type { User }` },
+        { label: 'Declaring untyped code', language: 'typescript', code: `// globals.d.ts\ndeclare module 'legacy-lib' {\n  export function run(input: string): void\n}\ndeclare global {\n  interface Window { analytics?: { track(name: string): void } }\n}\nexport {}` },
+        { label: 'any, unknown and never', language: 'typescript', code: `let a: any = 1      // turns checking off; avoid\nlet u: unknown = 1  // anything, but must be narrowed before use\nfunction fail(msg: string): never { throw new Error(msg) }\n\nconst el = document.querySelector('input')!  // "not null, trust me": prefer a check\nconst n = u as number                        // an assertion, not a conversion` },
+        { label: 'Commands', language: 'bash', code: `npx tsc --init                 # create tsconfig.json\nnpx tsc --noEmit               # type-check only\nnpx tsc --noEmit --watch\nnpx tsx script.ts              # run a file directly\nnpm install -D @types/node` },
+      ]
+    },
   ]
 }
 

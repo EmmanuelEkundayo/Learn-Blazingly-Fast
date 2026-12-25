@@ -867,6 +867,31 @@ String result = sb.toString();`,
         },
       ]
     },
+    {
+      title: 'Modern Java',
+      items: [
+        { label: 'Records and sealed types', language: 'java', code: `sealed interface Shape permits Circle, Square {}\nrecord Circle(double radius) implements Shape {}\nrecord Square(double side) implements Shape {}\n\ndouble area(Shape s) {\n    return switch (s) {                       // Java 21: must cover every case\n        case Circle(double r) -> Math.PI * r * r;\n        case Square(double a) -> a * a;\n    };\n}` },
+        { label: 'Pattern matching and text blocks', language: 'java', code: `if (obj instanceof String s && !s.isBlank()) {\n    System.out.println(s.length());\n}\n\nString json = """\n    {\n      "name": "Ada"\n    }\n    """;` },
+        { label: 'Enums with behaviour', language: 'java', code: `enum Op {\n    ADD("+") { int apply(int a, int b) { return a + b; } },\n    MUL("*") { int apply(int a, int b) { return a * b; } };\n\n    final String symbol;\n    Op(String symbol) { this.symbol = symbol; }\n    abstract int apply(int a, int b);\n}\nOp.valueOf("ADD").apply(2, 3);   // 5\nOp.values();` },
+        { label: 'Collections factory methods', language: 'java', code: `List<Integer> list = List.of(1, 2, 3);         // cannot be changed\nMap<String, Integer> ages = Map.of("ada", 36);\nages.getOrDefault("bob", 0);\n\nMap<String, Integer> counts = new HashMap<>();\ncounts.merge("a", 1, Integer::sum);            // count words\nMap<String, List<String>> groups = new HashMap<>();\ngroups.computeIfAbsent("x", k -> new ArrayList<>()).add("y");` },
+      ]
+    },
+    {
+      title: 'Files, HTTP & Dates',
+      items: [
+        { label: 'Files', language: 'java', code: `Path path = Path.of("data.txt");\nString text = Files.readString(path);\nFiles.writeString(path, "hello");\ntry (Stream<String> lines = Files.lines(path)) {\n    lines.filter(l -> !l.isBlank()).forEach(System.out::println);\n}` },
+        { label: 'HTTP client (Java 11+)', language: 'java', code: `HttpClient client = HttpClient.newHttpClient();\nHttpRequest request = HttpRequest.newBuilder(URI.create("https://api.example.com/users"))\n    .timeout(Duration.ofSeconds(5))\n    .header("Accept", "application/json")\n    .build();\nHttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());\nresponse.statusCode();` },
+        { label: 'Dates', language: 'java', code: `Instant now = Instant.now();                              // a moment in UTC\nZonedDateTime lagos = now.atZone(ZoneId.of("Africa/Lagos"));\nLocalDate due = LocalDate.now().plusWeeks(2);\nlong days = ChronoUnit.DAYS.between(LocalDate.now(), due);   // 14\ndue.format(DateTimeFormatter.ofPattern("dd MMM yyyy"));` },
+      ]
+    },
+    {
+      title: 'Testing, Tooling & Gotchas',
+      items: [
+        { label: 'JUnit 5', language: 'java', code: `class CartTest {\n    @BeforeEach void setUp() { }\n\n    @Test void addsItems() {\n        assertEquals(3, new Cart().add(1).add(2).total());\n    }\n\n    @Test void rejectsNegative() {\n        assertThrows(IllegalArgumentException.class, () -> new Cart().add(-1));\n    }\n\n    @ParameterizedTest @ValueSource(strings = {"", "  "})\n    void blank(String s) { assertTrue(s.isBlank()); }\n}` },
+        { label: 'Build and run', language: 'bash', code: `java Main.java                 # run one file without compiling first\njavac -d out src/*.java && java -cp out Main\nmvn clean package\nmvn test -Dtest=CartTest\n./gradlew build\njshell                         # interactive prompt` },
+        { label: 'Gotchas', language: 'java', code: `"a" == new String("a");        // false: use equals()\nInteger a = 1000, b = 1000;\na == b;                        // false: compares objects; use equals()\n1 / 2;                         // 0: use 1.0 / 2\nint max = Integer.MAX_VALUE + 1;   // wraps to negative; Math.addExact throws\nnew BigDecimal("0.10");        // money: from text, never from a double\n// Override hashCode() whenever you override equals()` },
+      ]
+    },
   ]
 }
 

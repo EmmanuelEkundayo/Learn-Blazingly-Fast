@@ -136,6 +136,29 @@ Sample inefficiency  needs millions of steps; simulators and off-policy reuse he
 Sim-to-real gap      policy trained in simulation fails on the real robot`, note: 'Write the reward for the outcome you want, then watch episodes to see what the agent actually does' },
       ]
     },
+    {
+      title: 'Planning & Value Estimates',
+      items: [
+        { label: 'Value iteration', language: 'python', code: `def value_iteration(states, actions, transitions, gamma=0.9, tol=1e-6):\n    # transitions[s][a] = [(probability, next_state, reward), ...]\n    V = {s: 0.0 for s in states}\n    while True:\n        change = 0.0\n        for s in states:\n            best = max(sum(p * (r + gamma * V[n]) for p, n, r in transitions[s][a]) for a in actions)\n            change = max(change, abs(best - V[s]))\n            V[s] = best\n        if change < tol:\n            return V` },
+        { label: 'Monte Carlo, TD and n-step', language: 'text', code: `Monte Carlo   wait for the end of the episode   no bias, high variance\nTD(0)         update after one step             some bias, low variance\nn-step        n real rewards, then an estimate  in between\nTD(λ)         blends every n                    λ=0 is TD(0), λ=1 is Monte Carlo\n\nTD error      δ = r + γV(s') - V(s)` },
+        { label: 'Advantage and GAE', language: 'text', code: `Advantage     A(s,a) = Q(s,a) - V(s)     better or worse than usual here?\nGAE           Aₜ = δₜ + (γλ)δₜ₊₁ + (γλ)²δₜ₊₂ + …\nCommon        γ = 0.99, λ = 0.95` },
+      ]
+    },
+    {
+      title: 'Practical Training',
+      items: [
+        { label: 'Environment loop', language: 'python', code: `import gymnasium as gym\n\nenv = gym.make("CartPole-v1")\nobs, info = env.reset(seed=0)\ntotal = 0\nwhile True:\n    action = env.action_space.sample()         # replace with your policy\n    obs, reward, terminated, truncated, info = env.step(action)\n    total += reward\n    if terminated or truncated:                # finished, or ran out of time\n        break` },
+        { label: 'Train with a library', language: 'python', code: `from stable_baselines3 import PPO\nfrom stable_baselines3.common.evaluation import evaluate_policy\n\nmodel = PPO("MlpPolicy", "CartPole-v1", verbose=1, seed=0)\nmodel.learn(total_timesteps=50_000)\nmean, std = evaluate_policy(model, model.get_env(), n_eval_episodes=20)` },
+        { label: 'PPO starting values', language: 'text', code: `learning rate    3e-4        clip range       0.2\ndiscount γ       0.99        GAE λ            0.95\nrollout          2048        minibatch        64\nepochs           10          entropy bonus    0.0 to 0.01` },
+        { label: 'Debugging checklist', language: 'text', code: `[ ] A random policy and a hand-written one as baselines\n[ ] Solves CartPole before your real problem\n[ ] Observations scaled to about [-1, 1], rewards not huge\n[ ] Terminated and truncated handled differently when bootstrapping\n[ ] At least 5 random seeds before claiming an improvement\n[ ] Watch the agent: high reward can mean it found a loophole` },
+      ]
+    },
+    {
+      title: 'Vocabulary Pairs',
+      items: [
+        { label: 'Know the difference', language: 'text', code: `On-policy / off-policy       learns from its own actions / from any data\nModel-based / model-free     learns how the world works / only what to do\nValue-based / policy-based   scores actions / outputs actions directly\nOffline RL                   fixed dataset, no new interaction\nImitation learning           copies an expert, no rewards needed` },
+      ]
+    },
   ]
 }
 

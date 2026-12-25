@@ -32,6 +32,7 @@ async function main() {
   const metas = [
     ...seo.PAGE_PATHS.filter(p => p !== '/').map(p => ({ ...seo.getPageMeta(p), url: seo.BASE_URL + p })),
     ...concepts.map(seo.getConceptMeta),
+    ...concepts.map(seo.getZineMeta),
     ...projects.map(seo.getProjectMeta),
     ...roadmaps.map(seo.getRoadmapMeta),
     ...cheatsheets.map(seo.getCheatsheetMeta),

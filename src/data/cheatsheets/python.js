@@ -54,7 +54,7 @@ const python = {
         { label: '*args and **kwargs', language: 'python', code: `def log(*args, **kwargs):\n    print("args:", args)\n    print("kwargs:", kwargs)\n\nlog(1, 2, 3, sep=",", end="")\n# args: (1, 2, 3)\n# kwargs: {'sep': ',', 'end': ''}\n\n# Unpacking into function call\ndef add(a, b, c): return a+b+c\nnums = [1, 2, 3]\nadd(*nums)\nopts = {'b': 2, 'c': 3}\nadd(1, **opts)` },
         { label: 'Lambda', language: 'python', code: `# Lambda: single-expression anonymous function\ndouble = lambda x: x * 2\nadd    = lambda x, y: x + y\n\n# Common uses\nsorted(items, key=lambda x: x[1])\nfilter(lambda x: x > 0, nums)\nmap(lambda x: x.strip(), strings)\n\n# Prefer def for anything non-trivial`, note: 'Lambdas have no statements, no assignments, no annotations' },
         { label: 'Decorators', language: 'python', code: `import functools\n\ndef timer(func):\n    @functools.wraps(func)  # preserve __name__, __doc__\n    def wrapper(*args, **kwargs):\n        import time\n        start = time.time()\n        result = func(*args, **kwargs)\n        print(f"{func.__name__}: {time.time()-start:.3f}s")\n        return result\n    return wrapper\n\n@timer\ndef slow_function():\n    pass` },
-        { label: 'Type hints', language: 'python', code: `from typing import Optional, Union, list, dict\n\ndef greet(name: str) -> str:\n    return f"Hello {name}"\n\ndef process(\n    items: list[int],\n    config: dict[str, str] | None = None\n) -> list[str]:\n    ...\n\n# Python 3.10+ union syntax\ndef func(x: int | float | None) -> str: ...` },
+        { label: 'Type hints', language: 'python', code: `# list, dict and | work without imports in Python 3.10+\ndef greet(name: str) -> str:\n    return f"Hello {name}"\n\ndef process(\n    items: list[int],\n    config: dict[str, str] | None = None\n) -> list[str]:\n    ...\n\n# Python 3.10+ union syntax\ndef func(x: int | float | None) -> str: ...` },
       ]
     },
     {
@@ -78,7 +78,7 @@ const python = {
     {
       title: 'File I/O',
       items: [
-        { label: 'Reading files', language: 'python', code: `# Read entire file\nwith open('file.txt', 'r', encoding='utf-8') as f:\n    content = f.read()\n\n# Read lines\nwith open('file.txt') as f:\n    lines = f.readlines()   # list of strings with \\n\n    lines = [l.rstrip() for l in f]  # strip newlines\n\n# Read one line at a time\nwith open('large.txt') as f:\n    for line in f:\n        process(line.strip())` },
+        { label: 'Reading files', language: 'python', code: `# Read entire file\nwith open('file.txt', 'r', encoding='utf-8') as f:\n    content = f.read()\n\n# Read lines\nwith open('file.txt') as f:\n    lines = f.readlines()            # each line keeps its \\n\n\n# Read lines without the newlines\nwith open('file.txt') as f:\n    lines = [line.rstrip() for line in f]\n\n# Read one line at a time\nwith open('large.txt') as f:\n    for line in f:\n        process(line.strip())` },
         { label: 'Writing files', language: 'python', code: `# Write (overwrites)\nwith open('out.txt', 'w', encoding='utf-8') as f:\n    f.write("Hello World\\n")\n    f.writelines(["line1\\n", "line2\\n"])\n\n# Append\nwith open('log.txt', 'a') as f:\n    f.write(f"{timestamp}: {message}\\n")\n\n# Write binary\nwith open('img.png', 'wb') as f:\n    f.write(bytes_data)` },
         { label: 'JSON', language: 'python', code: `import json\n\n# Read JSON file\nwith open('data.json') as f:\n    data = json.load(f)\n\n# Write JSON file\nwith open('out.json', 'w') as f:\n    json.dump(data, f, indent=2)\n\n# String conversion\ntext = json.dumps({'key': 'value'}, indent=2)\ndata = json.loads(text)\n\n# Handle dates (custom encoder)\njson.dumps(obj, default=str)` },
         { label: 'CSV', language: 'python', code: `import csv\n\n# Read CSV\nwith open('data.csv', newline='') as f:\n    reader = csv.DictReader(f)  # uses header row as keys\n    rows = list(reader)\n\n# Write CSV\nfields = ['name', 'age', 'city']\nwith open('out.csv', 'w', newline='') as f:\n    writer = csv.DictWriter(f, fieldnames=fields)\n    writer.writeheader()\n    writer.writerows(data)` },
@@ -91,6 +91,52 @@ const python = {
         { label: 'Functional tools', language: 'python', code: `# map\nlist(map(str, [1,2,3]))         # ['1','2','3']\nlist(map(int, '123'.split()))   # [1,2,3]\n\n# filter\nlist(filter(None, [0,'',1,2]))  # [1,2]\nlist(filter(lambda x: x>0, nums))\n\n# sorted with key\nsorted(data, key=lambda x: x['age'], reverse=True)\n\nfrom functools import reduce\nreduce(lambda a,b: a*b, [1,2,3,4])  # 24` },
         { label: 'Math and comparison', language: 'python', code: `abs(-5)          # 5\nround(3.14159, 2) # 3.14\nmin(3, 1, 4)     # 1\nmax(3, 1, 4)     # 4\nsum([1,2,3])     # 6\npow(2, 10)       # 1024\ndivmod(10, 3)    # (3, 1) — quotient, remainder\n\nimport math\nmath.sqrt(16)    # 4.0\nmath.ceil(3.2)   # 4\nmath.floor(3.9)  # 3\nmath.log2(1024)  # 10.0` },
         { label: 'Introspection', language: 'python', code: `len([1,2,3])      # 3\ntype(42)          # <class 'int'>\nid(obj)           # memory address\nrepr(obj)         # developer string\ndir(obj)          # list attributes/methods\nhasattr(obj, 'name')\ngetattr(obj, 'name', default)\nsetattr(obj, 'name', value)\ncallable(obj)     # True if obj is callable\nhelp(str.join)    # docs in REPL` },
+      ]
+    },
+    {
+      title: 'Errors & Exceptions',
+      items: [
+        { label: 'try / except / else / finally', language: 'python', code: `try:\n    value = int(raw)\nexcept ValueError as e:\n    print(f"not a number: {e}")\nexcept (KeyError, IndexError):\n    print("missing")\nelse:\n    print("only runs if nothing was raised")\nfinally:\n    print("always runs")` },
+        { label: 'Raise and chain', language: 'python', code: `class PaymentError(Exception):\n    """Base class for this module's errors."""\n\ntry:\n    charge(card)\nexcept TimeoutError as e:\n    raise PaymentError("gateway timed out") from e  # keeps the cause\n\nraise ValueError("amount must be positive")` },
+        { label: 'Context managers', language: 'python', code: `from contextlib import contextmanager, suppress\nimport os, time\n\n@contextmanager\ndef timed(label):\n    start = time.perf_counter()\n    try:\n        yield\n    finally:\n        print(label, time.perf_counter() - start)\n\nwith timed("load"):\n    load()\n\nwith suppress(FileNotFoundError):  # ignore one specific error\n    os.remove("tmp.txt")` },
+      ]
+    },
+    {
+      title: 'Iterators & Generators',
+      items: [
+        { label: 'Generators', language: 'python', code: `def read_chunks(f, size=8192):\n    while chunk := f.read(size):\n        yield chunk          # pauses here until the next value is asked for\n\ndef flatten(items):\n    for item in items:\n        if isinstance(item, list):\n            yield from flatten(item)\n        else:\n            yield item` },
+        { label: 'itertools', language: 'python', code: `from itertools import accumulate, batched, chain, combinations, groupby, islice, pairwise, permutations, product\n\nlist(chain([1, 2], [3]))             # [1, 2, 3]\nlist(islice(range(100), 3))          # [0, 1, 2]\nlist(accumulate([1, 2, 3]))          # [1, 3, 6]\nlist(pairwise([1, 2, 3]))            # [(1, 2), (2, 3)]\nlist(batched("ABCDE", 2))            # 3.12+: [('A','B'), ('C','D'), ('E',)]\nlist(combinations([1, 2, 3], 2))     # [(1, 2), (1, 3), (2, 3)]\nlist(product([0, 1], repeat=2))      # [(0,0), (0,1), (1,0), (1,1)]\n\n# groupby only groups neighbours: sort by the same key first\nfor city, people in groupby(sorted(users, key=lambda u: u.city), key=lambda u: u.city):\n    print(city, list(people))` },
+        { label: 'functools', language: 'python', code: `from functools import cache, lru_cache, partial, reduce\n\n@cache                       # unbounded memoization\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\n@lru_cache(maxsize=256)      # bounded; arguments must be hashable\ndef lookup(key): ...\n\nsquare = partial(pow, exp=2)\nsquare(5)                    # 25\nreduce(lambda a, b: a * b, [1, 2, 3, 4])  # 24` },
+      ]
+    },
+    {
+      title: 'Pattern Matching & Dataclasses',
+      items: [
+        { label: 'match statement (3.10+)', language: 'python', code: `match command.split():\n    case ["quit"]:\n        stop()\n    case ["go", ("north" | "south") as direction]:\n        move(direction)\n    case ["take", *items] if items:\n        take(items)\n    case _:\n        print("unknown command")\n\nmatch event:\n    case {"type": "click", "x": x, "y": y}:  # extra keys are allowed\n        click(x, y)` },
+        { label: 'Dataclasses', language: 'python', code: `from dataclasses import dataclass, field, replace\n\n@dataclass(frozen=True, slots=True)\nclass Order:\n    id: int\n    total: float = 0.0\n    tags: list[str] = field(default_factory=list)  # never use [] as a default\n\na = Order(1, 9.99)\nb = replace(a, total=12.50)   # copy with a change` },
+        { label: 'Enums', language: 'python', code: `from enum import Enum, StrEnum, auto\n\nclass Status(Enum):\n    ACTIVE = auto()\n    BANNED = auto()\n\nclass Color(StrEnum):         # 3.11+: members are also strings\n    RED = "red"\n\nStatus["ACTIVE"]              # by name\nColor("red") is Color.RED     # by value: True\nlist(Status)                  # iterate members` },
+      ]
+    },
+    {
+      title: 'Modules & Environments',
+      items: [
+        { label: 'Virtual environments', language: 'bash', code: `python3 -m venv .venv\nsource .venv/bin/activate          # Windows: .venv\\Scripts\\activate\npython -m pip install requests\npython -m pip freeze > requirements.txt\npython -m pip install -r requirements.txt\ndeactivate\n\n# uv: a much faster drop-in\nuv init && uv add requests && uv run main.py` },
+        { label: 'Imports and __main__', language: 'python', code: `import json\nfrom pathlib import Path\nfrom .models import User        # relative: only inside a package\n\ndef main() -> None:\n    print("running as a script")\n\nif __name__ == "__main__":      # not executed when imported\n    main()` },
+        { label: 'pathlib', language: 'python', code: `from pathlib import Path\n\np = Path("data") / "users.json"\np.exists(), p.suffix, p.stem, p.parent   # (…, '.json', 'users', Path('data'))\np.parent.mkdir(parents=True, exist_ok=True)\ntext = p.read_text(encoding="utf-8")\np.write_text("[]", encoding="utf-8")\nfor f in Path(".").rglob("*.py"):\n    print(f)` },
+      ]
+    },
+    {
+      title: 'Async & Concurrency',
+      items: [
+        { label: 'asyncio', language: 'python', code: `import asyncio\n\nasync def fetch(n):\n    await asyncio.sleep(0.1)\n    return n * 2\n\nasync def main():\n    results = await asyncio.gather(fetch(1), fetch(2))   # run together\n\n    async with asyncio.TaskGroup() as tg:                # 3.11+: cancels the rest on error\n        task = tg.create_task(fetch(3))\n    print(results, task.result())\n\n    async with asyncio.timeout(5):                       # 3.11+\n        await fetch(4)\n\nasyncio.run(main())` },
+        { label: 'Threads vs processes', language: 'python', code: `from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor\n\n# Waiting on network or disk -> threads\nwith ThreadPoolExecutor(max_workers=8) as pool:\n    pages = list(pool.map(download, urls))\n\n# Heavy computation -> processes (each has its own interpreter lock)\nif __name__ == "__main__":\n    with ProcessPoolExecutor() as pool:\n        results = list(pool.map(crunch, chunks))` },
+      ]
+    },
+    {
+      title: 'Dates, Regex & Gotchas',
+      items: [
+        { label: 'datetime', language: 'python', code: `from datetime import datetime, timedelta, timezone\nfrom zoneinfo import ZoneInfo\n\nnow = datetime.now(timezone.utc)                 # always store aware UTC times\nnow.isoformat()\ndatetime.fromisoformat("2026-01-31T09:00:00+00:00")\nnow + timedelta(days=7, hours=3)\nnow.astimezone(ZoneInfo("Africa/Lagos")).strftime("%d %b %Y %H:%M")` },
+        { label: 'Classic gotchas', language: 'python', code: `def add(item, bucket=[]):       # one list shared by every call!\n    bucket.append(item)\n    return bucket\n\ndef add_ok(item, bucket=None):\n    bucket = [] if bucket is None else bucket\n    bucket.append(item)\n    return bucket\n\ngrid = [[0] * 3] * 2            # both rows are the same list\ngrid = [[0] * 3 for _ in range(2)]  # correct\n\n0.1 + 0.2 == 0.3                # False: use math.isclose\na is b                          # identity; use == for equality` },
       ]
     },
   ]

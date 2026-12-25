@@ -99,5 +99,5 @@ flowchart LR
 
 `/` · `/concept/:slug` · `/browse` · `/projects` · `/project/:slug` · `/review` ·
 `/playground` · `/testimonials` · `/certificates` · `/notes` · `/leaderboard` ·
-`/roadmaps` · `/roadmaps/:slug` · `/cheatsheets` · `/cheatsheets/:id` ·
+`/roadmaps` · `/roadmaps/:slug` · `/cheatsheets` · `/cheatsheets/:id` · `/zines` · `/zine/:slug` ·
 `/math` · `/math/:slug` — all nested inside `<Layout />`.

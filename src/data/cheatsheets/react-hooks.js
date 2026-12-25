@@ -46,7 +46,7 @@ const reactHooks = {
       items: [
         { label: 'DOM Access', language: 'jsx', code: `const inputRef = useRef(null);\n// ...\n<input ref={inputRef} />\ninputRef.current.focus();`, note: 'Directly interact with a DOM node' },
         { label: 'Mutable Instance Var', language: 'jsx', code: `const count = useRef(0);\ncount.current++;`, note: 'Changing .current does NOT trigger a re-render' },
-        { label: 'Store Timer ID', language: 'jsx', code: `const timer = useRef();\nuseEffect(() => {\n  timer.current = setInterval(...);\n  return () => clearInterval(timer.current);\n}, []);` }
+        { label: 'Store Timer ID', language: 'jsx', code: `const timer = useRef(null);\nuseEffect(() => {\n  timer.current = setInterval(() => setSeconds((s) => s + 1), 1000);\n  return () => clearInterval(timer.current);\n}, []);\n\nconst pause = () => clearInterval(timer.current);` }
       ]
     },
     {
@@ -62,7 +62,7 @@ const reactHooks = {
       title: 'Advanced Hooks',
       items: [
         { label: 'useLayoutEffect', language: 'jsx', code: `useLayoutEffect(() => {\n  // measure DOM before painting\n}, []);`, note: 'Runs synchronously after DOM mutations but before browser paint' },
-        { label: 'useImperativeHandle', language: 'jsx', code: `useImperativeHandle(ref, () => ({\n  focus: () => { ... }\n}));`, note: 'Customizes the instance value exposed to parents' },
+        { label: 'useImperativeHandle', language: 'jsx', code: `function FancyInput({ ref }) {              // React 19; before that, wrap in forwardRef\n  const input = useRef(null)\n  useImperativeHandle(ref, () => ({\n    focus: () => input.current.focus(),\n    clear: () => { input.current.value = '' },\n  }), [])\n  return <input ref={input} />\n}\n// The parent can call ref.current.focus() and clear(), and nothing else`, note: 'Customizes the instance value exposed to parents' },
         { label: 'useId', language: 'jsx', code: `const id = useId();`, note: 'Stable ID for accessibility, works with server rendering' },
         { label: 'useSyncExternalStore', language: 'jsx', code: `const state = useSyncExternalStore(subscribe, getSnapshot);`, note: 'Recommended for libraries to subscribe to external stores' }
       ]
@@ -72,7 +72,7 @@ const reactHooks = {
       items: [
         { label: 'Definition', language: 'jsx', code: `function useMyHook() {\n  const [val, setVal] = useState();\n  return val;\n}`, note: 'Must always start with "use"' },
         { label: 'Rules of Hooks', language: 'text', code: `1. Only call hooks at the Top Level\n2. Only call hooks from React Functions\n3. Don't call hooks inside loops or conditions` },
-        { label: 'Extracting Logic', language: 'jsx', code: `// Shared logic in one place\nfunction useWindowWidth() { ... }` }
+        { label: 'Extracting Logic', language: 'jsx', code: `// Shared logic in one place, used by any component\nfunction useWindowWidth() {\n  const [width, setWidth] = useState(window.innerWidth)\n  useEffect(() => {\n    const update = () => setWidth(window.innerWidth)\n    window.addEventListener('resize', update)\n    return () => window.removeEventListener('resize', update)\n  }, [])\n  return width\n}\n\nconst isPhone = useWindowWidth() < 640` }
       ]
     },
     {
@@ -81,7 +81,24 @@ const reactHooks = {
         { label: 'renderHook', language: 'jsx', code: `const { result } = renderHook(() => useMyHook());` },
         { label: 'act', language: 'jsx', code: `act(() => { result.current.update(); });`, note: 'Ensures all updates are processed before assertions' }
       ]
-    }
+    },
+    {
+      title: 'Rules & Dependencies',
+      items: [
+        { label: 'The rules', language: 'text', code: `1. Call hooks at the top level: never inside if, loops, or after an early return\n2. Call them only from components or other hooks\n3. List every value from the component that the effect uses\n4. Never silence exhaustive-deps to "run once": move the value out instead\n\nuse() is the exception: it may be called inside conditions and loops` },
+        { label: 'You might not need an effect', language: 'javascript', code: `// Bad: derived state kept in sync by an effect\nuseEffect(() => setFull(first + ' ' + last), [first, last])\nconst full = first + ' ' + last            // just calculate it\n\n// Bad: resetting state when a prop changes\nuseEffect(() => setText(''), [userId])\n<Profile key={userId} />                   // a new key gives fresh state` },
+        { label: 'Fetching without races', language: 'javascript', code: `useEffect(() => {\n  const controller = new AbortController()\n  fetch(\`/api/users/\${id}\`, { signal: controller.signal })\n    .then(r => r.json())\n    .then(setUser)\n    .catch(e => { if (e.name !== 'AbortError') setError(e) })\n  return () => controller.abort()          // the old request can't overwrite the new one\n}, [id])` },
+        { label: 'Stale closures', language: 'javascript', code: `useEffect(() => {\n  const id = setInterval(() => setCount(count + 1), 1000)  // always sees the first count\n  return () => clearInterval(id)\n}, [])\n// Fix: pass a function, so React supplies the latest value\nsetCount(c => c + 1)` },
+      ]
+    },
+    {
+      title: 'React 19 Hooks',
+      items: [
+        { label: 'useActionState and useFormStatus', language: 'javascript', code: `const [state, formAction, pending] = useActionState(saveUser, { error: null })\n\nimport { useFormStatus } from 'react-dom'\nfunction Submit() {                        // must be rendered inside the <form>\n  const { pending } = useFormStatus()\n  return <button disabled={pending}>{pending ? 'Saving…' : 'Save'}</button>\n}` },
+        { label: 'useOptimistic', language: 'javascript', code: `const [likes, addLike] = useOptimistic(serverLikes, n => n + 1)\nasync function like() {\n  addLike()                  // shown at once, rolled back if the action fails\n  await saveLike()\n}\n<form action={like}><button>{likes}</button></form>` },
+        { label: 'useSyncExternalStore', language: 'javascript', code: `const online = useSyncExternalStore(\n  notify => {\n    window.addEventListener('online', notify)\n    window.addEventListener('offline', notify)\n    return () => { window.removeEventListener('online', notify); window.removeEventListener('offline', notify) }\n  },\n  () => navigator.onLine,\n  () => true,                // value used while server rendering\n)` },
+      ]
+    },
   ]
 }
 

@@ -44,7 +44,7 @@ export default function StepControls({
       </div>
 
       {/* Progress bar */}
-      <div className="h-1 rounded-full bg-surface-600 overflow-hidden">
+      <div data-step-hud className="h-1 rounded-full bg-surface-600 overflow-hidden">
         {isReadOnly ? (
           <div
             className="h-full rounded-full transition-all duration-75"
@@ -62,7 +62,7 @@ export default function StepControls({
 
       {/* Controls row or Non-interactive video HUD */}
       {isReadOnly ? (
-        <div className="flex items-center justify-between px-1 text-xs font-mono text-gray-400 select-none">
+        <div data-step-hud className="flex items-center justify-between px-1 text-xs font-mono text-gray-400 select-none">
           <span className="font-semibold flex items-center gap-1.5" style={{ color: activeColor }}>
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: activeColor }} />
             Step {step + 1} / {totalSteps}

@@ -82,7 +82,24 @@ const regex = {
         { label: 'Group local flags', language: 'regex', code: `(?-i)case-sensitive -- turns off -i for this group only\n(?i:group)          -- set flag i for this group only` },
         { label: 'Verbose mode (x)', language: 'regex', code: `(?x)\n^ \\d{3}    # Area code\n  - \\d{3}  # Prefix\n  - \\d{4}  # Extension\n$`, note: 'Verbose mode allows multiline regex with comments' }
       ]
-    }
+    },
+    {
+      title: 'Greedy, Lazy & Backreferences',
+      items: [
+        { label: 'Greedy vs lazy', language: 'text', code: `Input:  <b>one</b><b>two</b>\n\n<b>.*</b>    greedy: matches the whole line\n<b>.*?</b>   lazy:   matches <b>one</b>\n<b>[^<]*</b> a negated class: usually the fastest and clearest` },
+        { label: 'Backreferences', language: 'text', code: `(\\w+)\\s+\\1              a doubled word: "the the"\n(?<q>['"]).*?\\k<q>      text in matching quotes\nReplace $2-$1           swap groups (JavaScript)\nReplace \\2-\\1           swap groups (Python, sed)` },
+        { label: 'Catastrophic backtracking', language: 'text', code: `(a+)+$        exponential on "aaaaaaaaaaaaaaaaaaaaaaaa!"\n(\\w+\\s?)*$    same problem: nested repeats that can overlap\n\nFix: a+$   or   (?:\\w+\\s)*\\w*$\nNever run a user's regex, or an unbounded one on user input, without a time limit` },
+      ]
+    },
+    {
+      title: 'Command Line & Unicode',
+      items: [
+        { label: 'grep and sed', language: 'bash', code: `grep -E "^(GET|POST) " access.log      # extended syntax\ngrep -oE "[0-9]+ms" app.log            # only the matching part\ngrep -rn "TODO" src/                   # recursive, with line numbers\nrg "fetch\\(" -g "*.ts"                 # ripgrep\nsed -E 's/([0-9]+)-([0-9]+)/\\2-\\1/' file` },
+        { label: 'Unicode', language: 'javascript', code: `/\\p{L}+/u.test('héllo')                // letters in any language\n/\\p{Emoji_Presentation}/u.test('👋')\n'Straße'.match(/\\w+/g)                 // ['Stra', 'e']: \\w is ASCII only` },
+        { label: 'Escape user input', language: 'javascript', code: `const escape = s => s.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&')\nnew RegExp(escape('a.b (c)'), 'i')\n// Python: re.escape(text)` },
+        { label: 'Know when not to use it', language: 'text', code: `Use a parser for        HTML, JSON, CSV, URLs, source code\nUse a library for       dates, phone numbers\nFor email               check for one @ and send a confirmation link` },
+      ]
+    },
   ]
 }
 

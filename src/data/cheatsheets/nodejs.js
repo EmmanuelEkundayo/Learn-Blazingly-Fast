@@ -910,7 +910,7 @@ console.log('Current commit:', output)
 
 // spawnSync - synchronous spawn with full result object
 const result = spawnSync('node', ['--version'])
-console.log(result.stdout.toString())  // 'v20.11.0\n'
+console.log(result.stdout.toString())  // 'v20.11.0\\n'
 console.log(result.status)             // exit code`,
           note: 'Sync versions block the event loop - only use in scripts, not servers'
         },
@@ -1211,7 +1211,29 @@ const fastest = await Promise.any([
           note: 'Promise.race rejects on first failure; Promise.any only rejects when ALL fail'
         }
       ]
-    }
+    },
+    {
+      title: 'Paths, URLs & Crypto',
+      items: [
+        { label: 'path and import.meta', language: 'javascript', code: `import path from 'node:path'\n\npath.join('/app', 'data', 'a.json')     // '/app/data/a.json'\npath.resolve('data')                    // absolute, from the current directory\npath.extname('a.test.js')               // '.js'\npath.basename('/x/a.js', '.js')         // 'a'\nimport.meta.dirname                     // __dirname for ES modules (Node 20.11+)` },
+        { label: 'crypto', language: 'javascript', code: `import { createHash, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto'\n\nrandomUUID()\nrandomBytes(32).toString('hex')                       // session token\ncreateHash('sha256').update('data').digest('hex')     // fingerprint, not for passwords\n\nconst salt = randomBytes(16)\nconst stored = scryptSync('password', salt, 64)       // for passwords\ntimingSafeEqual(stored, scryptSync('password', salt, 64))   // true` },
+      ]
+    },
+    {
+      title: 'Testing & Debugging',
+      items: [
+        { label: 'Built-in test runner', language: 'javascript', code: `import test from 'node:test'\nimport assert from 'node:assert/strict'\n\ntest('adds', () => assert.equal(1 + 1, 2))\n\ntest('rejects', async () => {\n  await assert.rejects(() => load('missing'), /not found/)\n})\n// node --test            run everything\n// node --test --watch` },
+        { label: 'Useful flags', language: 'bash', code: `node --watch server.js               # restart on change\nnode --env-file=.env server.js       # load a .env file without a package\nnode --inspect server.js             # debug from chrome://inspect\nnode --max-old-space-size=4096 app.js  # 4 GB heap\nnode -e "console.log(process.versions.v8)"` },
+      ]
+    },
+    {
+      title: 'Production',
+      items: [
+        { label: 'Graceful shutdown', language: 'javascript', code: `const server = app.listen(process.env.PORT ?? 3000)\n\nfor (const signal of ['SIGTERM', 'SIGINT']) {\n  process.on(signal, () => {\n    server.close(async () => {     // stop accepting, finish current requests\n      await db.end()\n      process.exit(0)\n    })\n    setTimeout(() => process.exit(1), 10_000).unref()   // give up after 10 s\n  })\n}` },
+        { label: 'Worker threads', language: 'javascript', code: `import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'\n\nif (isMainThread) {\n  const worker = new Worker(new URL(import.meta.url), { workerData: 40 })\n  worker.on('message', result => console.log(result))\n  worker.on('error', console.error)\n} else {\n  const fib = n => (n < 2 ? n : fib(n - 1) + fib(n - 2))\n  parentPort.postMessage(fib(workerData))   // heavy work, off the event loop\n}` },
+        { label: 'Express error handling', language: 'javascript', code: `app.get('/users/:id', async (req, res) => {        // Express 5 forwards rejections itself\n  const user = await db.find(req.params.id)\n  if (!user) return res.status(404).json({ error: 'Not found' })\n  res.json(user)\n})\n\n// Last, and it must have four parameters\napp.use((err, req, res, next) => {\n  console.error(err)\n  res.status(err.status ?? 500).json({ error: 'Something went wrong' })\n})` },
+      ]
+    },
   ]
 }
 
