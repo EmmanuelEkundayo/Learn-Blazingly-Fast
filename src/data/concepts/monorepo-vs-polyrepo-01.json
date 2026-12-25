@@ -70,13 +70,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Monorepo", "Mono-repo"]],
+    "check": "blanks",
     "prompt": "Identify the strategy where multiple related projects (e.g. mobile app, web app, and api) are kept in one repository.",
     "starter_code": "strategy = \"_________\"",
     "solution": "Monorepo",
     "hints": [
       "Starts with 'Mono'"
     ],
-    "test_code": "def check(ans): return \"mono\" in ans.lower()\nassert check(\"Monorepo\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "git-internals-dag",

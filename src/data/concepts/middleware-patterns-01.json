@@ -22,7 +22,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -96,6 +96,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["next"], ["next"]],
+    "check": "blanks",
     "prompt": "Complete the Node.js/Express-style middleware function that logs the time and then allows the request to continue.",
     "starter_code": "def logger_middleware(req, res, ____):\n    print(f\"Request at: {Date.now()}\")\n    # Crucial: move to the next function in the chain\n    ____()",
     "solution": "next\nnext",
@@ -103,7 +105,7 @@
       "The third argument in Express middleware is usually called 'next'",
       "You MUST call this function to let the request proceed"
     ],
-    "test_code": "def check(n): return n == \"next\"\nassert check(\"next\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "rest-principles",

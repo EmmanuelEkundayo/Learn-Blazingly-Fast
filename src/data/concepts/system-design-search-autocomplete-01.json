@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Trie", "Prefix tree"]],
+    "check": "blanks",
     "prompt": "Identify the tree-based data structure most commonly used to store and search for prefixes in an autocomplete system.",
     "starter_code": "ds_name = \"____\"",
     "solution": "Trie",
     "hints": [
       "Sounds like 'Try'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"trie\"\nassert check(\"Trie\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["trie", "system-design-distributed-cache", "consistent-hashing-system"],
   "tags": ["system-design", "autocomplete", "trie", "latency", "search", "software-engineering"]

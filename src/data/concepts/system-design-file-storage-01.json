@@ -24,30 +24,91 @@
     "type": "architecture-diagram",
     "config": {
       "layers": [
-        { "label": "Clients", "items": ["upload", "get by key"] },
-        { "label": "API", "items": ["presigned URL", "metadata"] },
-        { "label": "Metadata", "items": ["key registry", "shard map"] },
-        { "label": "Data Nodes", "items": ["shard A", "shard B", "replica"] }
+        {
+          "label": "Clients",
+          "items": [
+            "upload",
+            "get by key"
+          ]
+        },
+        {
+          "label": "API",
+          "items": [
+            "presigned URL",
+            "metadata"
+          ]
+        },
+        {
+          "label": "Metadata",
+          "items": [
+            "key registry",
+            "shard map"
+          ]
+        },
+        {
+          "label": "Data Nodes",
+          "items": [
+            "shard A",
+            "shard B",
+            "replica"
+          ]
+        }
       ],
       "steps": [
-        { "active_layer": 0, "annotation": "Clients put or get objects addressed by an opaque key (bucket + key)." },
-        { "active_layer": 1, "annotation": "The API issues pre-signed URLs so large uploads bypass the app server and go straight to storage." },
-        { "active_layer": 2, "annotation": "A metadata service records key ownership and maps each object to its shards." },
-        { "active_layer": 3, "annotation": "Objects are split into chunks distributed across nodes with replicas for durability." },
-        { "active_layer": 1, "annotation": "Reads reassemble the object from shards by key in O(1) metadata lookup." }
+        {
+          "active_layer": 0,
+          "annotation": "Clients put or get objects addressed by an opaque key (bucket + key)."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The API issues pre-signed URLs so large uploads bypass the app server and go straight to storage."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "A metadata service records key ownership and maps each object to its shards."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Objects are split into chunks distributed across nodes with replicas for durability."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "Reads reassemble the object from shards by key in O(1) metadata lookup."
+        }
       ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the technique where a file is split into smaller chunks (e.g., 64MB) and distributed across multiple servers for parallel access and redundancy.",
+    "prompt": "Identify the technique where a file is split into fixed-size pieces (e.g., 64MB) that are distributed across servers for parallel access and redundancy.",
     "starter_code": "technique = \"_________\"",
-    "solution": "Sharding",
+    "solution": "Chunking",
     "hints": [
-      "Like breaking a glass into 'shards'"
+      "Each piece is called a chunk (or block)",
+      "HDFS and GFS both do this"
     ],
-    "test_code": "def check(ans): return \"shard\" in ans.lower()\nassert check(\"Sharding\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers",
+    "check": "blanks",
+    "answers": [
+      [
+        "Chunking",
+        "Sharding",
+        "Chunk",
+        "Striping"
+      ]
+    ]
   },
-  "related": ["database-sharding", "cdn-basics", "acid-properties"],
-  "tags": ["system-design", "storage", "cloud", "scalability", "distributed-caching", "software-engineering"]
+  "related": [
+    "database-sharding",
+    "cdn-basics",
+    "acid-properties"
+  ],
+  "tags": [
+    "system-design",
+    "storage",
+    "cloud",
+    "scalability",
+    "distributed-caching",
+    "software-engineering"
+  ]
 }

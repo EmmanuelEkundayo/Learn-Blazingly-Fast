@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { useConceptStore } from '../store/conceptStore.js'
 import { useProgressStore } from '../store/progressStore.js'
+import { getPageMeta } from '../utils/seo'
 import SEO from '../components/ui/SEO.jsx'
 import { ExternalLink, BarChart3, ShieldCheck, Activity, Users, BookOpen, Sparkles, CheckCircle2 } from 'lucide-react'
 
@@ -21,7 +22,7 @@ export default function Stats() {
       }
     })
 
-    const completedCount = Object.values(progress).filter(p => p.passed).length
+    const completedCount = Object.values(progress).filter(p => p.exercise_passed).length
 
     return {
       totalConcepts,
@@ -35,11 +36,7 @@ export default function Stats() {
 
   return (
     <>
-      <SEO
-        title="Open Analytics & Platform Stats — Learn Blazingly Fast"
-        description="Public platform statistics, open analytics, and transparent metrics for Learn Blazingly Fast."
-        url="https://learnblazinglyfast.tech/stats"
-      />
+      <SEO {...getPageMeta('/stats')} />
 
       <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-10">
         {/* Header */}
@@ -64,7 +61,7 @@ export default function Stats() {
               <span>Concepts</span>
             </div>
             <p className="text-3xl font-extrabold text-white">{stats.totalConcepts || '550+'}</p>
-            <p className="text-xs text-gray-400 mt-1">Across 6 tech domains</p>
+            <p className="text-xs text-gray-400 mt-1">Across {Object.keys(stats.domainCounts).length || 7} domains</p>
           </div>
 
           <div className="p-5 rounded-2xl bg-surface-800/80 border border-surface-700/60 backdrop-blur-sm">
@@ -108,7 +105,7 @@ export default function Stats() {
                 <h2 className="text-xl font-bold text-white">Live Public Traffic Dashboard</h2>
               </div>
               <p className="text-sm text-gray-300 max-w-xl leading-relaxed">
-                We use **GoatCounter**, an open-source, privacy-first web statistics tool. All traffic statistics (pageviews, visitor countries, referrers, and browsers) are publicly accessible without collecting personal data.
+                We use <strong className="text-white">GoatCounter</strong>, an open-source, privacy-first web statistics tool. All traffic statistics (pageviews, visitor countries, referrers, and browsers) are publicly accessible without collecting personal data.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-gray-400 font-mono">
                 <span className="flex items-center gap-1 text-emerald-400">✓ No Cookies</span>
@@ -139,7 +136,7 @@ export default function Stats() {
               <h3>Product Analytics with PostHog</h3>
             </div>
             <p className="text-sm text-gray-300 leading-relaxed">
-              We use **PostHog** to understand which concepts help developers learn fastest, diagnose where exercises are too confusing, and fix visual rendering bugs before users report them.
+              We use <strong className="text-white">PostHog</strong> to understand which concepts help developers learn fastest, diagnose where exercises are too confusing, and fix visual rendering bugs before users report them.
             </p>
             <ul className="space-y-2 text-xs text-gray-400">
               <li className="flex items-center gap-2">

@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "skip-list",
-      "show_levels": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Start top level",
+          "sub": "at node 1, L2",
+          "annotation": "Searching for 17. Begin at the head on the highest level L2."
+        },
+        {
+          "label": "Skip ahead",
+          "sub": "L2: 1→13, 25>17",
+          "annotation": "L2 hops 1→13 (13≤17). The next L2 node is 25 (>17), so drop down a level at 13."
+        },
+        {
+          "label": "Drop to L1",
+          "sub": "13→17 found?",
+          "annotation": "On L1 at 13, the next node is 17 (= target). Move to 17."
+        },
+        {
+          "label": "Confirm",
+          "sub": "L0 at 17 ✓",
+          "annotation": "Drop to L0 at 17 and confirm the key equals 17 — found."
+        },
+        {
+          "label": "Why fast",
+          "sub": "O(log n) expected",
+          "annotation": "Upper levels skip large blocks, so search touches ~log n nodes instead of scanning all n."
+        }
+      ]
     }
   },
   "exercise": {
@@ -40,6 +64,16 @@
     ],
     "test_code": "random.seed(42)\nsl = SkipList()\n\ndef insert(sl, key, val):\n    update = [None] * (MAX_LEVEL + 1)\n    cur = sl.head\n    for i in range(sl.level, -1, -1):\n        while cur.next[i] and cur.next[i].key < key: cur = cur.next[i]\n        update[i] = cur\n    lvl = sl._random_level()\n    if lvl > sl.level:\n        for i in range(sl.level+1, lvl+1): update[i] = sl.head\n        sl.level = lvl\n    node = SkipNode(key, val, lvl)\n    for i in range(lvl+1): node.next[i]=update[i].next[i]; update[i].next[i]=node\n\ninsert(sl,1,'a'); insert(sl,3,'c'); insert(sl,5,'e'); insert(sl,7,'g')\nassert sl.search(1) == 'a', 'search(1)'\nassert sl.search(3) == 'c', 'search(3)'\nassert sl.search(5) == 'e', 'search(5)'\nassert sl.search(2) == -1, 'search(2) missing'\nassert sl.search(9) == -1, 'search(9) missing'\nprint('PASS')"
   },
-  "related": ["doubly-linked-list", "bst-operations", "avl-tree"],
-  "tags": ["skip-list", "probabilistic", "ordered-map", "O(log-n)", "linked-list"]
+  "related": [
+    "doubly-linked-list",
+    "bst-operations",
+    "avl-tree"
+  ],
+  "tags": [
+    "skip-list",
+    "probabilistic",
+    "ordered-map",
+    "O(log-n)",
+    "linked-list"
+  ]
 }

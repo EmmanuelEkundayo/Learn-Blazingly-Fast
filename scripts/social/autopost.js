@@ -8,6 +8,7 @@
  *   node scripts/social/autopost.js status                   recent posts from the ledger
  *   node scripts/social/autopost.js auth <tiktok|youtube|pinterest>
  *   node scripts/social/autopost.js boards                   list Pinterest boards (for PINTEREST_BOARD_ID)
+ *   node scripts/social/autopost.js buffer-channels          list Buffer channels (for BUFFER_TIKTOK_CHANNEL_ID)
  *   node scripts/social/autopost.js render <slug> <video|carousel|short|card>
  *   node scripts/social/autopost.js launchd                  write a macOS LaunchAgent that ticks every 15 min
  *
@@ -20,12 +21,14 @@ import crypto from 'node:crypto'
 import readline from 'node:readline/promises'
 import { execSync } from 'node:child_process'
 import { ROOT, STATE_DIR, MEDIA_DIR, LOCK_FILE, PLATFORMS, SETTINGS, ensureStateDir } from './config.js'
-import { loadConceptQueue, readLedger, recordPost, isDue, lastPostAt, upcoming, activeFormats } from './queue.js'
+import { loadConceptQueue, readLedger, recordPost, updatePost, isDue, lastPostAt, upcoming, activeFormats } from './queue.js'
 import { startApp, renderConcept } from './render.js'
 import { saveTokens, hasTokens } from './tokens.js'
 import * as tiktok from './platforms/tiktok.js'
 import * as youtube from './platforms/youtube.js'
 import * as pinterest from './platforms/pinterest.js'
+import * as buffer from './platforms/buffer.js'
+import { hostMedia } from './media-host.js'
 import {
   getTikTokCaption,
   getPinterestPinTitle,
@@ -52,11 +55,41 @@ function selectedPlatforms() {
   return enabled.length || !opt('dry-run') ? enabled : Object.keys(PLATFORMS)
 }
 
+const viaBuffer = (platform) => platform === 'tiktok' && PLATFORMS.tiktok.via === 'buffer'
+
+function hasCredentials(platform) {
+  if (viaBuffer(platform)) return Boolean(SETTINGS.buffer.apiKey && SETTINGS.buffer.tiktokChannelId)
+  return hasTokens(platform)
+}
+
+function credentialsHint(platform) {
+  return viaBuffer(platform)
+    ? 'set BUFFER_API_KEY and BUFFER_TIKTOK_CHANNEL_ID (node scripts/social/autopost.js buffer-channels lists the ids)'
+    : `Run: node scripts/social/autopost.js auth ${platform}`
+}
+
+/** A Buffer post still sending when its run ended is settled here, so a late failure isn't counted as posted. */
+async function settlePendingBufferPost() {
+  const pending = readLedger().posts.findLast(p => p.platform === 'tiktok' && p.via === 'buffer' && p.status === 'posted' && p.pending)
+  if (!pending) return
+  try {
+    const result = await buffer.checkPost(pending.id)
+    if (!result.pending) updatePost(pending.id, { pending: false, url: result.url })
+  } catch (err) {
+    updatePost(pending.id, { status: 'failed', pending: false, error: err.message })
+    log(`tiktok: earlier post ${pending.slug} FAILED at Buffer: ${err.message}`)
+  }
+}
+
 // --- publishing -------------------------------------------------------------
 
 async function publish(platform, format, concept, files) {
   const link = `${SETTINGS.siteUrl}/concept/${concept.slug}`
 
+  if (viaBuffer(platform) && format === 'video') {
+    const [url] = await hostMedia(files, concept.slug)
+    return buffer.publishVideo(url, getTikTokCaption(concept))
+  }
   if (platform === 'tiktok' && format === 'video') {
     return tiktok.publishVideo(files[0], getTikTokCaption(concept))
   }
@@ -129,10 +162,11 @@ async function runOnce() {
         log(`${platform}: not due until ${next.toLocaleString()}`)
         continue
       }
-      if (!dryRun && !hasTokens(platform)) {
-        log(`${platform}: no credentials yet. Run: node scripts/social/autopost.js auth ${platform}`)
+      if (!dryRun && !hasCredentials(platform)) {
+        log(`${platform}: no credentials yet; ${credentialsHint(platform)}`)
         continue
       }
+      if (!dryRun && viaBuffer(platform)) await settlePendingBufferPost()
 
       const [next] = upcoming(queue, ledger, platform)
       if (!next) {
@@ -151,7 +185,7 @@ async function runOnce() {
         }
         const result = await publish(platform, format, concept, files)
         recordPost({ platform, format, slug: concept.slug, title: concept.title, status: 'posted', ...result })
-        log(`${platform}: posted ${concept.slug}`, result.url || result.id, result.pending ? '(still processing on TikTok)' : '')
+        log(`${platform}: posted ${concept.slug}`, result.url || result.id, result.pending ? '(still processing)' : '')
         fs.rmSync(path.join(MEDIA_DIR, concept.slug, format), { recursive: true, force: true })
       } catch (err) {
         recordPost({ platform, format, slug: concept.slug, title: concept.title, status: 'failed', error: err.message })
@@ -188,7 +222,9 @@ function plan() {
   }
   for (const p of Object.keys(PLATFORMS)) {
     if (p === 'tiktok' && !activeFormats(p).includes('carousel') && PLATFORMS.tiktok.formats.includes('carousel')) {
-      console.log('\nNote: TikTok carousels are skipped until TIKTOK_PHOTO_URL_PREFIX is set, so TikTok posts videos only.')
+      console.log(PLATFORMS.tiktok.via === 'buffer'
+        ? '\nNote: TikTok goes through Buffer, which posts videos only (no carousels).'
+        : '\nNote: TikTok carousels are skipped until TIKTOK_PHOTO_URL_PREFIX is set, so TikTok posts videos only.')
     }
   }
 }
@@ -199,7 +235,7 @@ function status() {
     const posts = ledger.posts.filter(p => p.platform === platform)
     const ok = posts.filter(p => p.status === 'posted').length
     const cfg = PLATFORMS[platform]
-    console.log(`${platform.padEnd(10)} ${cfg.enabled ? 'enabled ' : 'disabled'} every ${cfg.intervalMs / 3_600_000}h  credentials: ${hasTokens(platform) ? 'yes' : 'no '}  posted: ${ok}  failed: ${posts.length - ok}`)
+    console.log(`${platform.padEnd(10)} ${cfg.enabled ? 'enabled ' : 'disabled'} every ${cfg.intervalMs / 3_600_000}h  credentials: ${hasCredentials(platform) ? 'yes' : 'no '}${viaBuffer(platform) ? ' (via Buffer)' : ''}  posted: ${ok}  failed: ${posts.length - ok}`)
   }
   const recent = ledger.posts.slice(-10).reverse()
   if (recent.length) console.log('\nMost recent:')
@@ -209,6 +245,9 @@ function status() {
 }
 
 async function auth(platform) {
+  if (viaBuffer(platform)) {
+    throw new Error('TikTok posts through Buffer (TIKTOK_VIA=buffer), which needs no OAuth here: ' + credentialsHint('tiktok'))
+  }
   const provider = PROVIDERS[platform]
   if (!provider) throw new Error('Usage: autopost.js auth <tiktok|youtube|pinterest>')
   const { redirectUri } = PLATFORMS[platform]
@@ -290,6 +329,7 @@ try {
   else if (command === 'status') status()
   else if (command === 'auth') await auth(args[1])
   else if (command === 'boards') console.table(await pinterest.listBoards())
+  else if (command === 'buffer-channels') console.table(await buffer.listChannels())
   else if (command === 'render') {
     const app = await startApp()
     try {

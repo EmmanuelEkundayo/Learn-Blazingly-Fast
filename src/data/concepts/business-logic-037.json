@@ -1,51 +1,79 @@
 {
   "id": "bl-3e07be28",
   "slug": "business-logic-037",
-  "title": "Event Sourcing",
+  "title": "Event Sourcing: Folding Cart Events into State",
   "domain": "Business Logic",
   "category": "SOLID Principles",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Instead of storing the cart, store the add and remove events. Current state is a pure fold over the event list, so the projection has one job and no hidden side effects.",
+    "analogy": "A bank statement lists every deposit and withdrawal. Your balance is just those lines added up, not a number scribbled over.",
+    "time_complexity": "O(e) to fold e events",
+    "space_complexity": "O(k) items",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You want state derived from a replayable history",
+      "A clear audit of how the cart changed is useful",
+      "Projections should be pure and independently testable"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A fold must be pure: same events always give the same state",
+      "Quantities dropping to zero should remove the item",
+      "Long histories need snapshots to replay quickly"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 2,
-      "use_case": "login"
+      "steps": [
+        {
+          "label": "Add apple x3",
+          "sub": "append event",
+          "annotation": "Fold ('add','apple',3): the cart becomes {apple: 3}."
+        },
+        {
+          "label": "Add bread x1",
+          "sub": "append event",
+          "annotation": "Fold ('add','bread',1): the cart becomes {apple: 3, bread: 1}."
+        },
+        {
+          "label": "Add apple x2",
+          "sub": "accumulate",
+          "annotation": "Fold ('add','apple',2): apple accumulates to 5."
+        },
+        {
+          "label": "Remove apple",
+          "sub": "subtract 4",
+          "annotation": "Fold ('remove','apple',4): apple goes 5 - 4 = 1."
+        },
+        {
+          "label": "Final cart",
+          "sub": "replay result",
+          "annotation": "Folding all events yields {apple: 1, bread: 1}."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement a pure fold that rebuilds a cart from add/remove events. Quantities accumulate; an item at zero or below is dropped.",
+    "starter_code": "def fold_cart(events):\n    # rebuild cart state from an append-only event list\n    cart = {}\n    for kind, item, qty in events:\n        if kind == 'add':\n            cart[item] = ___________\n        elif kind == 'remove':\n            cart[item] = ___________\n            if cart[item] <= 0:\n                del cart[item]\n    return cart",
+    "solution": "cart.get(item, 0) + qty\ncart.get(item, 0) - qty",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Adding increases the current quantity (default 0) by qty",
+      "Removing decreases the current quantity (default 0) by qty"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "events = [\n    ('add', 'apple', 3),\n    ('add', 'bread', 1),\n    ('add', 'apple', 2),\n    ('remove', 'apple', 4),\n]\nassert fold_cart(events) == {'apple': 1, 'bread': 1}, fold_cart(events)\nassert fold_cart([]) == {}, 'empty log -> empty cart'\nassert fold_cart(events + [('remove', 'apple', 10)]) == {'bread': 1}, 'item removed entirely'\nassert fold_cart(events) == fold_cart(events), 'folding is pure and deterministic'\nprint('PASS')"
   },
   "related": [
-    "business-logic-018"
+    "event-sourcing",
+    "solid-principles",
+    "cqrs"
   ],
   "tags": [
-    "event",
-    "beginner",
-    "business"
+    "event-sourcing",
+    "fold",
+    "projection",
+    "pure-function",
+    "business-logic"
   ]
 }

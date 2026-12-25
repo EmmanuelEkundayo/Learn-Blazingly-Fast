@@ -1,51 +1,79 @@
 {
   "id": "bl-9c6e1571",
   "slug": "business-logic-015",
-  "title": "SOLID Open/Closed Principle",
+  "title": "Open/Closed Principle for Discount Rules",
   "domain": "Business Logic",
   "category": "Testing Strategies",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Checkout is open for extension but closed for modification: new discount rules are added to a list of callables, so the checkout logic never changes when business rules do.",
+    "analogy": "A power strip: you plug in new devices without rewiring the wall — the strip is closed, the sockets are open.",
+    "time_complexity": "O(r) for r rules",
+    "space_complexity": "O(r) registered rules",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Business rules change often and you want them pluggable",
+      "You keep adding variants of a calculation",
+      "You want each rule unit-testable in isolation"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A rule that throws can break the whole total — isolate failures",
+      "Order can matter if rules depend on the running subtotal",
+      "Forgetting to clamp can produce a negative total"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 6,
-      "timeframe": "historical"
+      "steps": [
+        {
+          "label": "subtotal",
+          "sub": "$250",
+          "annotation": "Cart is 2x$100 plus 1x$50, so the base price is $250."
+        },
+        {
+          "label": "rule: flat",
+          "sub": "-$25",
+          "annotation": "A flat-$25-off rule is applied. Price drops to $225."
+        },
+        {
+          "label": "rule: per item",
+          "sub": "-$15",
+          "annotation": "A $5-per-item rule (3 items) subtracts $15. Price is now $210."
+        },
+        {
+          "label": "add new rule",
+          "sub": "no edit",
+          "annotation": "A new rule just appends to the list; Checkout's own code never changes."
+        },
+        {
+          "label": "clamp",
+          "sub": ">= 0",
+          "annotation": "If discounts exceed the subtotal, the total is clamped to 0, never negative."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the checkout. total() sums the cart, subtracts the discount each registered rule returns, and never drops below zero. New rules are added, not edited in.",
+    "starter_code": "class Checkout:\n    def __init__(self):\n        self._rules = []\n\n    def add_rule(self, rule):\n        self._rules.append(rule)\n\n    def total(self, cart):\n        price = sum(item['price'] * item['qty'] for item in cart)\n        for rule in self._rules:\n            price -= ___________\n        return max(price, ___________)",
+    "solution": "rule(cart)\n0",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Each rule is a callable that returns a discount for the cart",
+      "The final total is clamped so it is never negative"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "co = Checkout()\ncart = [{'price': 100, 'qty': 2}, {'price': 50, 'qty': 1}]\nco.add_rule(lambda c: 25)\nco.add_rule(lambda c: sum(i['qty'] for i in c) * 5)\nassert co.total(cart) == 210, co.total(cart)\nhuge = Checkout(); huge.add_rule(lambda c: 9999)\nassert huge.total(cart) == 0\nprint('PASS')"
   },
   "related": [
-    "business-logic-048"
+    "solid-principles",
+    "dependency-inversion",
+    "strategy-pattern"
   ],
   "tags": [
+    "open-closed",
     "solid",
-    "advanced",
-    "business"
+    "discounts",
+    "extensibility",
+    "testing"
   ]
 }

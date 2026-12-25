@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["cleanup", "clean-up", "clean up"]],
+    "check": "blanks",
     "prompt": "Identify the return value of useEffect used for cleaning up resources.",
-    "starter_code": "useEffect(() => {\n    const timer = setInterval(() => console.log('tick'), 1000);\n    \n    # Return a __________ function to clear the interval\n    return () => clearInterval(timer);\n}, []);",
+    "starter_code": "useEffect(() => {\n    const timer = setInterval(() => console.log('tick'), 1000);\n    \n    // Return a __________ function to clear the interval\n    return () => clearInterval(timer);\n}, []);",
     "solution": "cleanup",
     "hints": [
       "It 'cleans up' the mess when the component leaves"
     ],
-    "test_code": "def check(ans): return \"clean\" in ans.lower()\nassert check(\"cleanup\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "usestate-internals",

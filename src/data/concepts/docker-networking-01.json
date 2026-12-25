@@ -77,13 +77,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Overlay"]],
+    "check": "blanks",
     "prompt": "Identify the Docker network driver used to connect containers running on DIFFERENT physical hosts in a swarm cluster.",
     "starter_code": "driver = \"_______\"",
     "solution": "Overlay",
     "hints": [
       "It lays 'over' the physical network"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"overlay\"\nassert check(\"Overlay\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "docker-internals",

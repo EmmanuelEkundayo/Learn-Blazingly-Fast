@@ -25,7 +25,7 @@ import {
   WrapText,
   Type
 } from 'lucide-react';
-import { runPython, getPyodideStatus, subscribePyodideStatus } from '../utils/pyodide.js';
+import { initPyodide, runPython, getPyodideStatus, subscribePyodideStatus } from '../utils/pyodide.js';
 import { runSandboxedJS } from '../utils/sandbox.js';
 import { monacoBeforeMount, EDITOR_OPTIONS } from '../utils/monacoConfig.js';
 import { playgroundTemplates } from '../data/playgroundTemplates';
@@ -56,12 +56,30 @@ const DEFAULT_TEMPLATES = {
   cpp: '#include <iostream>\n\nint main() {\n    std::cout << "Hello World" << std::endl;\n    return 0;\n}'
 };
 
+const isLocalOnly = (language) => language === 'java' || language === 'cpp';
+
+const savedCode = (language) => localStorage.getItem(`pg_code_${language}`) || DEFAULT_TEMPLATES[language];
+
+const outputText = (lines) => lines.map(l => l.content).join('\n').trim();
+
 // --- Sub-Components ---
+
+// Python plots arrive as "IMG:<base64 png>" lines (the Math Tricks convention); show them as images
+const OutputLine = ({ line }) => {
+  const color = line.type === 'error' ? 'text-red-400' : 'text-green-400';
+  return String(line.content).replace(/\n$/, '').split(/^(IMG:\S+)$/m).map((part, i) => {
+    if (part.startsWith('IMG:')) {
+      return <img key={i} src={`data:image/png;base64,${part.slice(4)}`} alt="Plot output" className="my-2 max-w-full rounded" />;
+    }
+    const text = part.replace(/^\n|\n$/g, '');
+    return text || i === 0 ? <div key={i} className={`whitespace-pre-wrap break-words ${color}`}>{text}</div> : null;
+  });
+};
 
 const Terminal = ({ output, onClear, height, setHeight }) => {
   const isResizing = useRef(false);
 
-  const startResizing = useCallback((e) => {
+  const startResizing = useCallback(() => {
     isResizing.current = true;
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseup', stopResizing);
@@ -105,9 +123,7 @@ const Terminal = ({ output, onClear, height, setHeight }) => {
           <span className="text-gray-400">Output will appear here...</span>
         ) : (
           output.map((line, i) => (
-            <div key={i} className={line.type === 'error' ? 'text-red-400' : 'text-green-400'}>
-              {line.content}
-            </div>
+            <OutputLine key={i} line={line} />
           ))
         )}
       </div>
@@ -123,28 +139,24 @@ export default function Playground() {
   const [wordWrap, setWordWrap] = useState(() => localStorage.getItem('pg_wrap') === 'on');
   
   // --- UI State ---
-  const [code, setCode] = useState(() => {
-    const saved = localStorage.getItem(`pg_code_${language}`);
-    return saved || DEFAULT_TEMPLATES[language];
-  });
+  // Reopening the page in challenge mode starts on the first challenge
+  const [currentChallenge, setCurrentChallenge] = useState(() =>
+    mode === 'challenge' ? playgroundChallenges[language]?.[0] ?? null : null);
+  const [code, setCode] = useState(() => currentChallenge?.starter_code ?? savedCode(language));
   const [terminalOutput, setTerminalOutput] = useState([]);
   const [terminalHeight, setTerminalHeight] = useState(200);
-  const [showTemplates, setShowTemplates] = useState(false);
+  const [showTemplates, setShowTemplates] = useState(mode === 'templates');
   const [pyStatus, setPyStatus] = useState(getPyodideStatus());
   const [isExecuting, setIsExecuting] = useState(false);
   const [execTime, setExecTime] = useState(null);
 
   // Challenge State
-  const [currentChallenge, setCurrentChallenge] = useState(null);
   const [testResults, setTestResults] = useState(null);
 
   // Compare State
   const [codeB, setCodeB] = useState('');
   const [terminalOutputB, setTerminalOutputB] = useState([]);
   const [comparison, setComparison] = useState(null);
-
-  const editorRef = useRef(null);
-  const editorRefB = useRef(null);
 
   // --- Effects ---
   useEffect(() => {
@@ -160,17 +172,32 @@ export default function Playground() {
   useEffect(() => subscribePyodideStatus(setPyStatus), []);
 
   // --- Handlers ---
+  const openChallenge = (challenge) => {
+    setCurrentChallenge(challenge ?? null);
+    setCode(challenge?.starter_code ?? '');
+    setTestResults(null);
+  };
+
+  const handleModeChange = (id) => {
+    if (id === mode) return;
+    if (id === 'challenge') openChallenge(playgroundChallenges[language]?.[0]);
+    else if (mode === 'challenge') setCode(savedCode(language)); // challenge code never replaces the learner's own
+    setShowTemplates(id === 'templates');
+    setMode(id);
+    clearOutput();
+  };
+
   const handleLanguageChange = (id) => {
     setLanguage(id);
-    const saved = localStorage.getItem(`pg_code_${id}`);
-    const newCode = saved || DEFAULT_TEMPLATES[id];
-    setCode(newCode);
-    setTerminalOutput([]);
-    setExecTime(null);
-    if (mode === 'challenge') {
-      setCurrentChallenge(playgroundChallenges[id]?.[0] || null);
-      setTestResults(null);
-    }
+    if (mode === 'challenge') openChallenge(playgroundChallenges[id]?.[0]);
+    else setCode(savedCode(id));
+    clearOutput();
+  };
+
+  const handleReset = () => {
+    setCode(mode === 'challenge' ? currentChallenge?.starter_code ?? '' : DEFAULT_TEMPLATES[language]);
+    setTestResults(null);
+    clearOutput();
   };
 
   const clearOutput = () => {
@@ -180,8 +207,11 @@ export default function Playground() {
     setComparison(null);
   };
 
-  const runCode = async (targetCode = code, isCompareB = false) => {
-    const log = (content, type = 'output') => {
+  /** Runs the code, streams it to the terminal and resolves with the lines it printed and its run time. */
+  const execute = async (targetCode, isCompareB = false) => {
+    const lines = [];
+    let startTime = performance.now();
+    const show = (content, type = 'output') => {
       const entry = { content, type, timestamp: Date.now() };
       if (isCompareB) {
         setTerminalOutputB(prev => [...prev, entry]);
@@ -190,39 +220,47 @@ export default function Playground() {
       }
     };
 
-    if (language === 'java' || language === 'cpp') {
-      toast.error('Local execution only for Java/C++');
-      return;
-    }
-
-    setIsExecuting(true);
-    const startTime = performance.now();
+    const log = (content, type = 'output') => {
+      lines.push({ content, type });
+      show(content, type);
+    };
 
     try {
       if (language === 'python') {
         if (pyStatus === 'idle') {
-          log('Loading Python runtime...', 'output');
+          show('Loading Python runtime...');
         }
+        await initPyodide();
+        startTime = performance.now(); // the one-off runtime download isn't part of the program's time
         const result = await runPython(targetCode);
         if (result.error) log(result.error, 'error');
         if (result.stderr) log(result.stderr, 'error');
         if (result.stdout) log(result.stdout, 'output');
       } else if (language === 'javascript') {
-        const lines = await runSandboxedJS(targetCode);
-        lines.forEach(c => log(c.text, c.kind));
+        const printed = await runSandboxedJS(targetCode);
+        printed.forEach(c => log(c.text, c.kind));
       }
     } catch (err) {
       log(err.message, 'error');
-    } finally {
-      const endTime = performance.now();
-      setExecTime(Math.round(endTime - startTime));
-      setIsExecuting(false);
     }
+    return { lines, ms: Math.round(performance.now() - startTime) };
+  };
+
+  const runCode = async () => {
+    if (isExecuting) return;
+    if (isLocalOnly(language)) {
+      toast.error('Local execution only for Java/C++');
+      return;
+    }
+    clearOutput();
+    setIsExecuting(true);
+    const { ms } = await execute(code);
+    setExecTime(ms);
+    setIsExecuting(false);
   };
 
   const runChallenge = async () => {
-    if (!currentChallenge) return;
-    if (language === 'java' || language === 'cpp') return;
+    if (!currentChallenge || isExecuting || isLocalOnly(language)) return;
 
     setIsExecuting(true);
     const results = [];
@@ -230,27 +268,24 @@ export default function Playground() {
     for (const test of currentChallenge.test_cases) {
       const wrapped = currentChallenge.test_runner_code(code, test);
       let passed = false;
-      let actual = '';
+      let actual;
 
-      if (language === 'python') {
-        const res = await runPython(wrapped);
-        try {
-          actual = JSON.parse(res.stdout.trim());
-          passed = JSON.stringify(actual) === JSON.stringify(test.expected);
-        } catch {
-          actual = res.stdout || res.error;
-          passed = false;
+      // The harness prints the result last, so anything the learner prints for debugging is ignored
+      let output, error;
+      try {
+        if (language === 'python') {
+          const res = await runPython(wrapped);
+          output = (res.stdout || '').trim().split('\n').pop();
+          error = res.error;
+        } else {
+          const lines = await runSandboxedJS(wrapped);
+          output = lines.filter(l => l.kind === 'output').pop()?.text;
+          error = lines.find(l => l.kind === 'error')?.text;
         }
-      } else if (language === 'javascript') {
-        const lines = await runSandboxedJS(wrapped);
-        const last = [...lines].reverse().find(l => l.kind === 'output');
-        try {
-          actual = JSON.parse(last ? last.text : '');
-          passed = JSON.stringify(actual) === JSON.stringify(test.expected);
-        } catch {
-          actual = last ? last.text : 'no output';
-          passed = false;
-        }
+        actual = JSON.parse(output);
+        passed = JSON.stringify(actual) === JSON.stringify(test.expected);
+      } catch (err) {
+        actual = error || output || (err instanceof SyntaxError ? 'no output' : err.message);
       }
       results.push({ ...test, actual, passed });
     }
@@ -260,34 +295,41 @@ export default function Playground() {
   };
 
   const handleRunBoth = async () => {
+    if (isExecuting || isLocalOnly(language)) return;
     clearOutput();
-    await Promise.all([runCode(code), runCode(codeB, true)]);
-    
-    // Simplistic comparison
+    setIsExecuting(true);
+    const [a, b] = await Promise.all([execute(code), execute(codeB, true)]);
     setComparison({
-      match: terminalOutput.map(l => l.content).join('') === terminalOutputB.map(l => l.content).join(''),
+      match: outputText(a.lines) === outputText(b.lines),
       linesA: code.split('\n').length,
       linesB: codeB.split('\n').length
     });
+    setIsExecuting(false);
   };
 
   // --- Shortcuts ---
+  // The listener is attached once; the ref keeps it pointing at the current render's handlers
+  const shortcuts = useRef({});
+  shortcuts.current = {
+    run: mode === 'challenge' ? runChallenge : mode === 'compare' ? handleRunBoth : runCode,
+    clear: clearOutput,
+  };
+
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.ctrlKey && e.key === 'Enter') {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
-        if (mode === 'challenge') runChallenge();
-        else if (mode === 'compare') handleRunBoth();
-        else runCode();
+        e.stopPropagation(); // Monaco would insert a line
+        shortcuts.current.run();
       }
       if (e.ctrlKey && e.key === 'l') {
         e.preventDefault();
-        clearOutput();
+        shortcuts.current.clear();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mode, code, codeB, language]);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, []);
 
   return (
     // 3.5rem = the h-14 site header in Layout.jsx
@@ -301,7 +343,9 @@ export default function Playground() {
             {MODES.map(m => (
               <button
                 key={m.id}
-                onClick={() => { setMode(m.id); setExecTime(null); setTerminalOutput([]); }}
+                onClick={() => handleModeChange(m.id)}
+                aria-label={m.name}
+                aria-pressed={mode === m.id}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
                   mode === m.id ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-lg shadow-blue-500/10' : 'text-gray-400 hover:text-white'
                 }`}
@@ -335,6 +379,7 @@ export default function Playground() {
               <Type size={14} />
               <select 
                 value={fontSize} 
+                aria-label="Editor font size"
                 onChange={(e) => setFontSize(Number(e.target.value))}
                 className="bg-surface-800 text-xs border-none rounded py-1 pl-2 pr-6 outline-none"
               >
@@ -351,7 +396,7 @@ export default function Playground() {
           </div>
 
           <button 
-            onClick={() => { setCode(DEFAULT_TEMPLATES[language]); clearOutput(); }}
+            onClick={handleReset}
             className="p-1.5 text-gray-400 hover:text-white transition-colors"
             title="Reset"
           >
@@ -361,23 +406,23 @@ export default function Playground() {
           {mode === 'compare' ? (
             <button 
               onClick={handleRunBoth}
-              disabled={isExecuting || language === 'java' || language === 'cpp'}
+              disabled={isExecuting || isLocalOnly(language)}
               className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2 rounded-lg font-semibold text-sm transition-all shadow-lg shadow-blue-500/20 disabled:opacity-50"
             >
               RUN BOTH
             </button>
           ) : mode !== 'challenge' && (
             <button 
-              onClick={() => runCode()}
-              disabled={isExecuting || language === 'java' || language === 'cpp'}
+              onClick={runCode}
+              disabled={isExecuting || isLocalOnly(language)}
               className={`flex items-center gap-2 px-6 py-2 rounded-lg font-semibold text-sm transition-all shadow-lg disabled:opacity-50 ${
-                language === 'java' || language === 'cpp' 
+                isLocalOnly(language) 
                 ? 'bg-surface-700 text-gray-400 cursor-not-allowed'
                 : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-500/20'
               }`}
             >
               {isExecuting ? <RotateCcw size={16} className="animate-spin" /> : <Play size={16} fill="currentColor" />}
-              {language === 'java' || language === 'cpp' ? 'COPY ONLY' : 'RUN'}
+              {isLocalOnly(language) ? 'COPY ONLY' : 'RUN'}
             </button>
           )}
         </div>
@@ -441,13 +486,10 @@ export default function Playground() {
               <div className="w-[40%] border-r border-surface-800 flex flex-col bg-surface-900/30 overflow-hidden">
                 <div className="p-4 border-b border-surface-800 bg-surface-900 flex items-center gap-3">
                   <select 
-                    className="flex-1 bg-black/40 border-surface-700 text-sm p-1.5 rounded outline-none"
-                    onChange={(e) => {
-                      const c = playgroundChallenges[language].find(x => x.id === e.target.value);
-                      setCurrentChallenge(c);
-                      setCode(c?.starter_code || '');
-                      setTestResults(null);
-                    }}
+                    className="flex-1 bg-black/40 border border-surface-700 text-sm p-1.5 rounded outline-none"
+                    aria-label="Challenge"
+                    value={currentChallenge?.id ?? ''}
+                    onChange={(e) => openChallenge(playgroundChallenges[language].find(x => x.id === e.target.value))}
                   >
                     {playgroundChallenges[language]?.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
                   </select>
@@ -472,18 +514,18 @@ export default function Playground() {
                     ))}
                   </div>
 
-                  <div>
+                  {currentChallenge?.constraints.length > 0 && <div>
                     <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-3">Constraints</h3>
                     <ul className="list-disc list-inside space-y-1 text-sm text-gray-400">
-                      {currentChallenge?.constraints.map((c, i) => <li key={i}>{c}</li>)}
+                      {currentChallenge.constraints.map((c, i) => <li key={i}>{c}</li>)}
                     </ul>
-                  </div>
+                  </div>}
                 </div>
               </div>
             )}
 
             <div className="flex-1 flex flex-col relative">
-              {language === 'java' || language === 'cpp' ? (
+              {isLocalOnly(language) ? (
                 <div className="flex-1 flex flex-col">
                   <div className="bg-amber-900/20 border-b border-amber-500/30 p-2 text-center flex items-center justify-center gap-2">
                     <AlertCircle size={14} className="text-amber-500" />
@@ -495,7 +537,7 @@ export default function Playground() {
                     theme="lbf-dark"
                     value={code}
                     onChange={setCode}
-                    onBeforeMount={monacoBeforeMount}
+                    beforeMount={monacoBeforeMount}
                     options={{ ...EDITOR_OPTIONS, fontSize, wordWrap: wordWrap ? 'on' : 'off' }}
                   />
                   <div className="absolute bottom-6 right-6 flex flex-col gap-3">
@@ -518,7 +560,7 @@ export default function Playground() {
                       theme="lbf-dark"
                       value={code}
                       onChange={setCode}
-                      onBeforeMount={monacoBeforeMount}
+                      beforeMount={monacoBeforeMount}
                       options={{ ...EDITOR_OPTIONS, fontSize, wordWrap: wordWrap ? 'on' : 'off' }}
                     />
                   </div>
@@ -530,7 +572,7 @@ export default function Playground() {
                       theme="lbf-dark"
                       value={codeB}
                       onChange={setCodeB}
-                      onBeforeMount={monacoBeforeMount}
+                      beforeMount={monacoBeforeMount}
                       options={{ ...EDITOR_OPTIONS, fontSize, wordWrap: wordWrap ? 'on' : 'off' }}
                     />
                   </div>
@@ -542,7 +584,7 @@ export default function Playground() {
                   theme="lbf-dark"
                   value={code}
                   onChange={setCode}
-                  onBeforeMount={monacoBeforeMount}
+                  beforeMount={monacoBeforeMount}
                   options={{ ...EDITOR_OPTIONS, fontSize, wordWrap: wordWrap ? 'on' : 'off' }}
                 />
               )}
@@ -559,7 +601,7 @@ export default function Playground() {
                 </div>
                 <button 
                   onClick={runChallenge}
-                  disabled={isExecuting}
+                  disabled={isExecuting || isLocalOnly(language)}
                   className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-1 rounded text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-2"
                 >
                   {isExecuting ? <RotateCcw size={12} className="animate-spin" /> : <Play size={12} fill="currentColor" />}
@@ -600,7 +642,7 @@ export default function Playground() {
                 ) : (
                   <div className="h-full flex flex-col items-center justify-center text-gray-400 gap-2">
                     <Trophy size={32} className="opacity-20" />
-                    <p>Click "Run Tests" to check your solution</p>
+                    <p>{isLocalOnly(language) ? "Tests can't run in the browser for this language. Copy your code and run it locally." : 'Click "Run Tests" to check your solution'}</p>
                   </div>
                 )}
               </div>
@@ -626,10 +668,10 @@ export default function Playground() {
               </div>
               <div className="flex-1 flex divide-x divide-surface-800">
                 <div className="flex-1 overflow-auto p-4 font-mono text-sm custom-scrollbar">
-                  {terminalOutput.map((l, i) => <div key={i} className={l.type === 'error' ? 'text-red-400' : 'text-green-400'}>{l.content}</div>)}
+                  {terminalOutput.map((l, i) => <OutputLine key={i} line={l} />)}
                 </div>
                 <div className="flex-1 overflow-auto p-4 font-mono text-sm custom-scrollbar">
-                  {terminalOutputB.map((l, i) => <div key={i} className={l.type === 'error' ? 'text-red-400' : 'text-green-400'}>{l.content}</div>)}
+                  {terminalOutputB.map((l, i) => <OutputLine key={i} line={l} />)}
                 </div>
               </div>
             </div>
@@ -644,7 +686,7 @@ export default function Playground() {
 
           {/* Quick Stats Overlay (Free mode) */}
           {mode === 'free' && execTime !== null && (
-            <div className="absolute right-6 bottom- terminalHeight ? + 16 : z-10">
+            <div className="absolute right-6 z-10" style={{ bottom: terminalHeight + 16 }}>
               <div className="bg-black/60 backdrop-blur border border-surface-700 rounded-full px-3 py-1 flex items-center gap-2 shadow-xl">
                 <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                 <span className="text-[10px] font-mono text-gray-300">Execution time: <span className="text-white font-bold">{execTime}ms</span></span>

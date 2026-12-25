@@ -57,7 +57,7 @@ print(json.dumps(result))
         { input: "head = [1,2,3,4,5]", output: "[5,4,3,2,1]", explanation: "" }
       ],
       constraints: ["The number of nodes in the list is in the range [0, 5000].", "-5000 <= Node.val <= 5000"],
-      starter_code: "def reverse_list(arr):\n    # For this challenge, we use an array to simulate the list\n    return arr[::-1] # Example starter\n",
+      starter_code: "def reverse_list(arr):\n    # For this challenge, we use an array to simulate the list\n    # Your code here\n    pass",
       test_cases: [
         { input: { head: [1,2,3,4,5] }, expected: [5,4,3,2,1] },
         { input: { head: [1,2] }, expected: [2,1] },
@@ -156,11 +156,13 @@ console.log(JSON.stringify(res));
       test_runner_code: (userCode, testCase) => `
 ${userCode}
 let count = 0;
-const debounced = debounce(() => count++, 50);
-debounced(); debounced(); debounced();
+let lastArgs = [];
+const debounced = debounce((...args) => { count++; lastArgs = args; }, ${testCase.input.delay});
+debounced(1); debounced(2); debounced(3, 'x');
+const calledEarly = count > 0;
 setTimeout(() => {
-  console.log(count === 1 ? "true" : "false");
-}, 100);
+  console.log(!calledEarly && count === 1 && lastArgs[0] === 3 && lastArgs[1] === 'x' ? "true" : "false");
+}, ${testCase.input.delay * 3});
 `
     },
     {
@@ -176,7 +178,9 @@ setTimeout(() => {
       starter_code: "function deepEqual(obj1, obj2) {\n  // Your code here\n}",
       test_cases: [
         { input: { a: { x: 1 }, b: { x: 1 } }, expected: true },
-        { input: { a: { x: 1 }, b: { x: 2 } }, expected: false }
+        { input: { a: { x: 1 }, b: { x: 2 } }, expected: false },
+        { input: { a: { x: 1, y: { z: [1, 2] } }, b: { y: { z: [1, 2] }, x: 1 } }, expected: true },
+        { input: { a: { x: 1 }, b: { x: 1, y: 2 } }, expected: false }
       ],
       test_runner_code: (userCode, testCase) => `
 ${userCode}
@@ -218,13 +222,13 @@ console.log(JSON.stringify(res));
       test_cases: [
         { input: {}, expected: true }
       ],
-      test_runner_code: (userCode, testCase) => `
+      test_runner_code: (userCode) => `
 ${userCode}
 let calls = 0;
 const f = (x) => { calls++; return x * 2; };
 const m = memoize(f);
-m(5); m(5); m(5);
-console.log(calls === 1 ? "true" : "false");
+const results = [m(5), m(5), m(6), m(5)];
+console.log(calls === 2 && results.join() === "10,10,12,10" ? "true" : "false");
 `
     }
   ],

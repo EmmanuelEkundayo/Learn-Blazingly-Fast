@@ -54,6 +54,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["String"], ["Post"], ["Post"]],
+    "check": "blanks",
     "prompt": "Define a GraphQL schema for a User and its posts.",
     "starter_code": "typedefs = \"\"\"\n  type User {\n    id: ID!\n    name: ______!\n    posts: [____]!\n  }\n\n  type ____ {\n    id: ID!\n    title: String!\n    author: User!\n  }\n\"\"\"",
     "solution": "String\nPost\nPost",
@@ -62,7 +64,7 @@
       "The User has an array of Posts",
       "The second type name is Post"
     ],
-    "test_code": "assert \"type User\" in typedefs\nassert \"posts: [Post]\" in typedefs\nassert \"type Post\" in typedefs\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "rest-principles",

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "bitmask-dp",
       "mode": "bitmask-dp",
       "show_mask_states": true,
       "step_annotations": true

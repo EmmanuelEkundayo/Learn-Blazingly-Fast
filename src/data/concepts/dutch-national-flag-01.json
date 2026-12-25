@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "dutch-national-flag",
       "mode": "three-pointers",
       "show_lo_hi_mid": true,
       "step_annotations": true

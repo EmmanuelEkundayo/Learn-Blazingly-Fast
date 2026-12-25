@@ -79,13 +79,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Rolling"]],
+    "check": "blanks",
     "prompt": "Identify the Deployment strategy that replaces old pods with new ones one-by-one to ensure zero downtime.",
     "starter_code": "strategy = \"_______ Update\"",
     "solution": "Rolling",
     "hints": [
       "It roll-s forward"
     ],
-    "test_code": "def check(ans): return \"roll\" in ans.lower()\nassert check(\"Rolling\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "kubernetes-basics",

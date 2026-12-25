@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["dlq", "dead_letter_queue"]],
+    "check": "blanks",
     "prompt": "Complete the logic for a message that has failed its max retries.",
     "starter_code": "def process_msg(msg):\n    try:\n        do_work(msg)\n    except Exception as e:\n        if msg.retries < MAX_RETRIES:\n            msg.retries += 1\n            queue.push(msg) # Retry\n        else:\n            # Move to the special graveyard queue\n            ____.push(msg)",
     "solution": "dlq",
     "hints": [
       "The acronym for the graveyard queue is DLQ"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"dlq\"\nassert check(\"dlq\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "retry-and-backoff",

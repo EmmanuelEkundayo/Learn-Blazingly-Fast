@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Pact"]],
+    "check": "blanks",
     "prompt": "Identify the popular framework used for Consumer-Driven Contract Testing.",
     "starter_code": "framework = \"____\"",
     "solution": "Pact",
     "hints": [
       "Rhymes with 'Fact'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"pact\"\nassert check(\"Pact\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "bdd-basics",

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "bridges-articulation-points",
       "mode": "bridges",
       "show_disc_low": true,
       "highlight_bridges": true,

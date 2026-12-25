@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Read"]],
+    "check": "blanks",
     "prompt": "Which strategy is more efficient for users with MILLIONS of followers: Fan-out on Write (Push) or Fan-out on Read (Pull)?",
     "starter_code": "choice = \"Fan-out on ____\"",
     "solution": "Read",
     "hints": [
       "You don't want to 'Push' to 50M people at once"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"read\"\nassert check(\"Read\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-chat", "system-design-distributed-cache", "cap-theorem"],
   "tags": ["system-design", "news-feed", "fan-out", "caching", "scaling", "software-engineering"]

@@ -1,51 +1,80 @@
 {
   "id": "bl-fc393614",
   "slug": "business-logic-041",
-  "title": "Event Sourcing",
+  "title": "Event Sourcing for Service State",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Instead of storing current state, store every change as an immutable event. Rebuild state at any time by replaying the events in order.",
+    "analogy": "A bank statement: you never store just the balance, you store every deposit and withdrawal, and the balance is the sum of them.",
+    "time_complexity": "O(n) to rebuild from n events",
+    "space_complexity": "O(n) events kept forever",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You need a full audit trail of how state changed",
+      "Multiple services must react to the same changes",
+      "You want to rebuild or debug state as it was at any past point"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The event log only grows; use snapshots so replay stays fast",
+      "Old event shapes must still replay after the code changes (versioning)",
+      "Reordering or dropping an event silently corrupts the rebuilt state"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 8,
-      "timeframe": "sprint"
+      "steps": [
+        {
+          "label": "Append deposit",
+          "sub": "+100",
+          "annotation": "Event (deposit, 100) appended to the log. Rebuilt balance so far: 0 + 100 = 100."
+        },
+        {
+          "label": "Append withdraw",
+          "sub": "-30",
+          "annotation": "Event (withdraw, 30) appended. Nothing is overwritten; balance becomes 100 - 30 = 70."
+        },
+        {
+          "label": "Append deposit",
+          "sub": "+50",
+          "annotation": "Event (deposit, 50) appended. The log now holds three events; balance is 70 + 50 = 120."
+        },
+        {
+          "label": "Replay log",
+          "sub": "fold events",
+          "annotation": "Fold all events from zero: 0 +100 -30 +50 = 120. The log is the source of truth."
+        },
+        {
+          "label": "Snapshot",
+          "sub": "cache at 120",
+          "annotation": "Store balance=120 as a snapshot so future replays start here instead of from event 1."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Event sourcing rebuilds state by folding events. Complete the replay loop so the balance is rebuilt from the event log.",
+    "starter_code": "def apply_event(balance, event):\n    kind, amount = event\n    if kind == 'deposit':\n        return balance + amount\n    if kind == 'withdraw':\n        return balance - amount\n    return balance\n\ndef current_balance(events):\n    balance = 0\n    for event in events:\n        balance = ___________\n    return balance",
+    "solution": "apply_event(balance, event)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "State is never stored directly; each event transforms the running balance.",
+      "Pass the running balance and the current event into apply_event.",
+      "Folding from 0 over the whole log reproduces the current state."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "log = [('deposit', 100), ('withdraw', 30), ('deposit', 50)]\nassert current_balance(log) == 120, current_balance(log)\nassert current_balance([]) == 0, 'empty log rebuilds to zero'\nassert current_balance(log[:2]) == 70, 'replaying a prefix gives past state'\nprint('PASS')"
   },
   "related": [
-    "business-logic-013"
+    "event-sourcing",
+    "cqrs",
+    "event-driven-architecture"
   ],
   "tags": [
-    "event",
-    "advanced",
-    "business"
+    "event-sourcing",
+    "audit-log",
+    "replay",
+    "microservices",
+    "state"
   ]
 }

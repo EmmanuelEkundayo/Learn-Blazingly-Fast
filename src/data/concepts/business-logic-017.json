@@ -1,51 +1,79 @@
 {
   "id": "bl-484d9496",
   "slug": "business-logic-017",
-  "title": "Exponential Backoff",
+  "title": "Exponential Backoff with Jitter",
   "domain": "Business Logic",
   "category": "SOLID Principles",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Each retry waits exponentially longer (base, 2x, 4x...) up to a cap, plus random jitter so many clients don't retry in lockstep. After the last attempt the original error is re-raised.",
+    "analogy": "Knocking on a busy door: you wait longer between each knock, and add a random pause so you and others don't all knock at once.",
+    "time_complexity": "O(a) for a attempts",
+    "space_complexity": "O(1) retry state",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Retrying transient failures against a shared dependency",
+      "Many clients could otherwise retry in a synchronized burst",
+      "You need a bounded number of attempts with growing waits"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "No cap lets delays explode to absurd lengths",
+      "No jitter causes thundering-herd retries all at once",
+      "Retrying non-transient errors just wastes attempts"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "attempt 0",
+          "sub": "fail, wait 1s",
+          "annotation": "First call fails. Delay = base*2^0 = 1s, then retry."
+        },
+        {
+          "label": "attempt 1",
+          "sub": "fail, wait 2s",
+          "annotation": "Second call fails. Delay = base*2^1 = 2s (plus jitter)."
+        },
+        {
+          "label": "attempt 2",
+          "sub": "fail, wait 3s",
+          "annotation": "Delay would be 4s but the cap is 3s, so it waits only 3s."
+        },
+        {
+          "label": "attempt 3",
+          "sub": "capped 3s",
+          "annotation": "2^3 = 8s is also clamped to the 3s cap. Retries stay bounded."
+        },
+        {
+          "label": "last attempt",
+          "sub": "re-raise",
+          "annotation": "The final attempt fails with no further wait, so the last error is re-raised."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete run_with_backoff. It retries fn with exponentially growing, capped delays plus jitter, and re-raises the last error if all attempts fail. sleep and jitter are injected.",
+    "starter_code": "def run_with_backoff(fn, attempts, base, cap, jitter, sleep):\n    last = None\n    for attempt in range(attempts):\n        try:\n            return fn()\n        except Exception as e:\n            last = e\n            if attempt == attempts - 1:\n                break\n            delay = min(base * (2 ** attempt), ___________)\n            sleep(delay + jitter(attempt))\n    raise ___________",
+    "solution": "cap\nlast",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The delay grows exponentially but is clamped by the cap",
+      "If every attempt fails, re-raise the last captured error"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "jitter = lambda a: 0\ndef flaky_factory():\n    n = [0]\n    def f():\n        n[0] += 1\n        if n[0] < 3: raise ValueError('temp')\n        return 'ok'\n    return f\ns1 = []\nassert run_with_backoff(flaky_factory(), 5, 1, 4, jitter, s1.append) == 'ok'\nassert s1 == [1, 2], s1\ns2 = []\ndef always(): raise KeyError('down')\ntry:\n    run_with_backoff(always, 5, 1, 3, jitter, s2.append)\n    assert False\nexcept KeyError:\n    pass\nassert s2 == [1, 2, 3, 3], s2\nprint('PASS')"
   },
   "related": [
-    "business-logic-058"
+    "retry-and-backoff",
+    "circuit-breaker",
+    "rate-limiting"
   ],
   "tags": [
-    "exponential",
-    "advanced",
-    "business"
+    "backoff",
+    "jitter",
+    "retries",
+    "resilience",
+    "throttling"
   ]
 }

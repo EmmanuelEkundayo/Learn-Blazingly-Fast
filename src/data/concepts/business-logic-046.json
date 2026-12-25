@@ -1,51 +1,80 @@
 {
   "id": "bl-7cde7be8",
   "slug": "business-logic-046",
-  "title": "CQRS",
+  "title": "CQRS Read Model for Fast Aggregates",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Keep a precomputed read model updated on every write. Queries then return instantly instead of scanning and summing the whole write store each time.",
+    "analogy": "A shop keeping a running till total. At closing they read one number instead of re-adding every receipt.",
+    "time_complexity": "O(1) query, O(1) per write",
+    "space_complexity": "O(1) for the aggregate",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Reads are far more frequent than writes",
+      "A query would otherwise scan a large write store",
+      "You can afford a little extra work on each write"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The read model can drift from the writes if an update is missed",
+      "Every new query shape may need its own maintained read model",
+      "Rebuilding a stale read model from scratch can be expensive"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 4,
-      "services": "cache"
+      "steps": [
+        {
+          "label": "Add 10",
+          "sub": "total=10",
+          "annotation": "Order of 10 appended to the write store. Read model total updated: 0 + 10 = 10."
+        },
+        {
+          "label": "Add 20",
+          "sub": "total=30",
+          "annotation": "Order of 20 appended. Instead of re-summing, total += 20 -> 30 in O(1)."
+        },
+        {
+          "label": "Add 30",
+          "sub": "total=60",
+          "annotation": "Order of 30 appended. total += 30 -> 60. The write store now holds [10,20,30]."
+        },
+        {
+          "label": "Query",
+          "sub": "read 60",
+          "annotation": "revenue() returns the stored total 60 directly, with no scan of the three orders."
+        },
+        {
+          "label": "Check",
+          "sub": "== sum",
+          "annotation": "The read model 60 equals sum([10,20,30]), confirming it stayed in sync."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Keep the precomputed read model in sync on each write so the query stays O(1). Complete the update in add_order.",
+    "starter_code": "class OrderStore:\n    def __init__(self):\n        self.orders = []   # write model (source of truth)\n        self.total = 0     # read model (precomputed for fast queries)\n\n    def add_order(self, amount):\n        self.orders.append(amount)\n        self.total = ___________\n\n    def revenue(self):\n        return self.total   # O(1), no scan of self.orders",
+    "solution": "self.total + amount",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The read model must change on every write to stay correct.",
+      "Add the new amount to the running total instead of re-summing.",
+      "revenue() should never need to loop over self.orders."
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "s = OrderStore()\nfor a in (10, 20, 30):\n    s.add_order(a)\nassert s.revenue() == 60, s.revenue()\nassert s.revenue() == sum(s.orders), 'read model must match the write store'\ns2 = OrderStore()\nassert s2.revenue() == 0, 'empty store reads zero'\nprint('PASS')"
   },
   "related": [
-    "business-logic-032"
+    "cqrs",
+    "database-query-caching",
+    "database-indexing"
   ],
   "tags": [
     "cqrs",
-    "intermediate",
-    "business"
+    "performance",
+    "read-model",
+    "aggregate",
+    "caching"
   ]
 }

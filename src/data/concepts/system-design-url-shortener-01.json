@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["2794", "2793", "2793.97", "2,794", "2800"]],
+    "check": "blanks",
     "prompt": "Estimate the storage required for 100 million URLs per month over 5 years. Assume 500 bytes per record.",
     "starter_code": "monthly_urls = 100_000_000\nyears = 5\nbytes_per_record = 500\n\ntotal_storage_gb = (monthly_urls * 12 * years * bytes_per_record) / (1024**3)\n# Result is approximately ______ GB",
     "solution": "2794",
     "hints": [
       "100M * 60 months * 500 bytes / 10^9"
     ],
-    "test_code": "def check(ans): return 2700 < int(ans) < 2900\nassert check(\"2794\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["consistent-hashing-system", "system-design-distributed-cache", "load-balancer-internals"],
   "tags": ["system-design", "url-shortener", "scaling", "id-generation", "caching", "software-engineering"]

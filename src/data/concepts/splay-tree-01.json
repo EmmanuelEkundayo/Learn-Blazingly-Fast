@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "splay-tree",
       "mode": "splay",
       "show_rotations": true,
       "step_annotations": true
@@ -32,12 +33,12 @@
   "exercise": {
     "type": "fill-in-the-blank",
     "prompt": "Implement right-rotation and left-rotation, the building blocks of the splay operation.",
-    "starter_code": "class Node:\n    def __init__(self, key):\n        self.key   = key\n        self.left  = None\n        self.right = None\n        self.parent = None\n\ndef set_child(parent, is_right, child):\n    if parent:\n        if is_right: parent.right = child\n        else:        parent.left  = child\n    if child: child.parent = parent\n\ndef rotate_right(x):\n    \"\"\"\n    Rotate x up over its left child y:\n        x           y\n       / \\    ->   / \\\n      y   C       A   x\n     / \\             / \\\n    A   B           B   C\n    \"\"\"\n    y = x.left\n    p = x.parent\n    is_right = p and p.right is x\n    set_child(x, False, y.right)   # x.left  = B\n    set_child(y, True,  x)         # y.right  = x\n    set_child(p, is_right, ___________)  # attach y to x's old parent\n    return y  # new subtree root\n\ndef rotate_left(x):\n    y = x.right\n    p = x.parent\n    is_right = p and p.right is x\n    set_child(x, True,  y.left)    # x.right = B\n    set_child(y, False, x)         # y.left   = x\n    set_child(p, is_right, ___________)  # attach y to x's old parent\n    return y",
-    "solution": "set_child(p, is_right, y)\nset_child(p, is_right, y)",
+    "starter_code": "class Node:\n    def __init__(self, key):\n        self.key   = key\n        self.left  = None\n        self.right = None\n        self.parent = None\n\ndef set_child(parent, is_right, child):\n    if parent:\n        if is_right: parent.right = child\n        else:        parent.left  = child\n    if child: child.parent = parent\n\ndef rotate_right(x):\n    r\"\"\"\n    Rotate x up over its left child y:\n        x           y\n       / \\    ->   / \\\n      y   C       A   x\n     / \\             / \\\n    A   B           B   C\n    \"\"\"\n    y = x.left\n    p = x.parent\n    is_right = p and p.right is x\n    set_child(x, False, y.right)   # x.left  = B\n    set_child(y, True,  x)         # y.right  = x\n    set_child(p, is_right, ___________)  # attach y to x's old parent\n    return y  # new subtree root\n\ndef rotate_left(x):\n    y = x.right\n    p = x.parent\n    is_right = p and p.right is x\n    set_child(x, True,  y.left)    # x.right = B\n    set_child(y, False, x)         # y.left   = x\n    set_child(p, is_right, ___________)  # attach y to x's old parent\n    return y",
+    "solution": "y\ny",
     "hints": [
       "After rotating, y takes x's old position — call set_child with the same parent and same is_right flag, but pass y instead of x"
     ],
-    "test_code": "# Build:  2\n#        / \\\n#       1   3\nroot = Node(2)\nroot.left  = Node(1); root.left.parent  = root\nroot.right = Node(3); root.right.parent = root\n\n# rotate_right(root) should give 1 as new root with 2 as right child\nnew_root = rotate_right(root)\nassert new_root.key == 1\nassert new_root.right.key == 2\nassert new_root.right.right.key == 3\nassert new_root.parent is None\nassert new_root.right.parent is new_root\n\n# rotate_left restores\nnew_root2 = rotate_left(new_root)\nassert new_root2.key == 2\nassert new_root2.left.key == 1\nassert new_root2.right.key == 3\nprint('PASS')"
+    "test_code": "# Build:  2\n#        / \\\n#       1   3\nroot = Node(2)\nroot.left  = Node(1); root.left.parent  = root\nroot.right = Node(3); root.right.parent = root\n\n# rotate_right(root) should give 1 as new root with 2 as right child\nnew_root = rotate_right(root)\nassert new_root.key == 1\nassert new_root.right.key == 2\nassert new_root.right.right.key == 3\nassert new_root.parent is None\nassert new_root.right.parent is new_root\n\n# rotate_left restores\nnew_root2 = rotate_left(new_root)\nassert new_root2.key == 2\nassert new_root2.left.key == 1\nassert new_root2.right.key == 3\n# Rotating below a parent must re-attach the subtree to it\ntop, a, b = Node(10), Node(5), Node(7)\ntop.left = a; a.parent = top\na.right = b; b.parent = a\nassert rotate_left(a) is b\nassert top.left is b and b.parent is top, 'rotate_left must attach y to the old parent'\nassert rotate_right(b) is a\nassert top.left is a and a.parent is top, 'rotate_right must attach y to the old parent'\nprint('PASS')"
   },
   "related": ["avl-tree", "treap", "red-black-tree", "bst-operations"],
   "tags": ["splay-tree", "amortised", "self-adjusting-BST", "rotation", "working-set"]

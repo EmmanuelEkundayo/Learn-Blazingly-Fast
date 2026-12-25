@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "hash-ring",
-      "show_ring": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Hash the nodes",
+          "sub": "A,B,C → ring",
+          "annotation": "Nodes A, B, C hash to ring positions 10, 120, 240 (mod the hash space laid out as a circle)."
+        },
+        {
+          "label": "Hash the key",
+          "sub": "key42 → pos 95",
+          "annotation": "The key 'key42' hashes to position 95 on the same ring."
+        },
+        {
+          "label": "Walk clockwise",
+          "sub": "95 → node B@120",
+          "annotation": "From 95 move clockwise to the first node: B sits at 120, so key42 is served by node B."
+        },
+        {
+          "label": "Add node D@80",
+          "sub": "steals from B",
+          "annotation": "Insert D at position 80. Only keys in (10,80] move to D; A and C assignments are untouched."
+        },
+        {
+          "label": "Virtual nodes",
+          "sub": "A#0, A#1, ...",
+          "annotation": "Each physical node gets k ring positions (A#0, A#1...), so load spreads evenly instead of clumping."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,22 @@
     "starter_code": "import bisect\n\nclass ConsistentHash:\n    def __init__(self, vnodes=100):\n        self.vnodes  = vnodes\n        self.ring    = {}     # position -> node_name\n        self.sorted_keys = []\n\n    def _pos(self, key): return hash(key) % (2**32)\n\n    def add_node(self, node):\n        for i in range(self.vnodes):\n            pos = self._pos(f'{node}#{i}')\n            self.ring[pos] = node\n            bisect.insort(self.sorted_keys, pos)\n\n    def remove_node(self, node):\n        for i in range(self.vnodes):\n            pos = self._pos(f'{node}#{i}')\n            del self.ring[pos]\n            idx = bisect.bisect_left(self.sorted_keys, pos)\n            self.sorted_keys.pop(idx)\n\n    def get_node(self, key):\n        if not self.ring:\n            return None\n        pos = self._pos(key)\n        idx = bisect.bisect_right(self.sorted_keys, pos)\n        idx = ___________   # wrap around the ring\n        return self.ring[self.sorted_keys[idx]]",
     "solution": "idx % len(self.sorted_keys)",
     "hints": [
-      "If bisect_right returns an index equal to the list length, wrap to 0 using modulo: idx % len(self.sorted_keys)"
+      "If bisect_right returns an index equal to the list length, wrap to 0 using modulo: idx % len(self.sorted_keys)",
+      "Use bisect to find the insertion point among the sorted ring positions, then wrap with modulo so the last key maps back to the first node."
     ],
     "test_code": "ch = ConsistentHash(vnodes=50)\nch.add_node('A')\nch.add_node('B')\nch.add_node('C')\n\n# Each key maps to some node\nnodes = set(ch.get_node(f'key{i}') for i in range(100))\nassert nodes <= {'A','B','C'}\nassert len(nodes) >= 2, 'Keys should distribute to multiple nodes'\n\n# Remove a node — remaining keys still map to valid nodes\nch.remove_node('B')\nfor i in range(100):\n    assert ch.get_node(f'key{i}') in {'A','C'}\nprint('PASS')"
   },
-  "related": ["hash-table-internals", "open-addressing", "bloom-filter", "rolling-hash-advanced"],
-  "tags": ["consistent-hashing", "hash-ring", "virtual-nodes", "distributed-systems", "partitioning"]
+  "related": [
+    "hash-table-internals",
+    "open-addressing",
+    "bloom-filter",
+    "rolling-hash-advanced"
+  ],
+  "tags": [
+    "consistent-hashing",
+    "hash-ring",
+    "virtual-nodes",
+    "distributed-systems",
+    "partitioning"
+  ]
 }

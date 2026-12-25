@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["downtime"]],
+    "check": "blanks",
     "prompt": "Identify the primary benefit of Blue-Green deployment compared to standard replacement.",
     "starter_code": "benefit = \"Zero-________ updates and instant rollback.\"",
     "solution": "downtime",
     "hints": [
       "When the site is 'down'"
     ],
-    "test_code": "def check(ans): return \"down\" in ans.lower()\nassert check(\"downtime\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["canary-releases", "load-balancer-internals", "environment-management"],
   "tags": ["devops", "deployment", "blue-green", "availability", "high-availability", "software-engineering"]

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "red-black-tree",
       "mode": "red-black",
       "show_colors": true,
       "show_rotations": true,

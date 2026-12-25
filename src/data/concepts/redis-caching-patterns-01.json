@@ -23,14 +23,47 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "cache-aside-vs-write-through",
-      "show_db_interaction": true,
-      "show_cache_hit_miss": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "App needs data",
+          "sub": "GET user:42",
+          "annotation": "Application needs user 42. It first asks Redis for key 'user:42' (cache-aside / lazy loading)."
+        },
+        {
+          "label": "Cache miss",
+          "sub": "not in Redis",
+          "annotation": "Redis returns nil — a cache miss."
+        },
+        {
+          "label": "Read from DB",
+          "sub": "SELECT ... id=42",
+          "annotation": "The app queries the primary database for user 42."
+        },
+        {
+          "label": "Populate cache",
+          "sub": "SETEX user:42 300",
+          "annotation": "Store the row in Redis with a 300s TTL so the next read is a hit."
+        },
+        {
+          "label": "Cache hit",
+          "sub": "next read O(1)",
+          "annotation": "Later reads hit Redis directly; on writes, update the DB then invalidate the key to avoid stale data."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "Hit"
+      ],
+      [
+        "set",
+        "setex"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Complete the pseudocode for the 'Cache-Aside' (Lazy Loading) pattern.",
     "starter_code": "def get_data(key):\n    # 1. Check cache\n    data = cache.get(key)\n    if data:\n        return data   # Cache ____\n    \n    # 2. Miss: Get from DB\n    data = db.query(key)\n    \n    # 3. Update cache for next time\n    cache.____(key, data, ttl=3600)\n    return data",
     "solution": "Hit\nset",
@@ -38,8 +71,19 @@
       "When data is found in the cache, it's called a 'Hit'",
       "If it's not found, you 'set' the data in the cache after fetching it from the DB"
     ],
-    "test_code": "def check(h, s): return h.lower() == \"hit\" and s.lower() == \"set\"\nassert check(\"Hit\", \"set\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["redis-data-structures", "database-indexing", "cdn-basics"],
-  "tags": ["redis", "caching", "patterns", "performance", "scalability", "backend"]
+  "related": [
+    "redis-data-structures",
+    "database-indexing",
+    "cdn-basics"
+  ],
+  "tags": [
+    "redis",
+    "caching",
+    "patterns",
+    "performance",
+    "scalability",
+    "backend"
+  ]
 }

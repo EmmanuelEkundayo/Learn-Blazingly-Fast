@@ -38,7 +38,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Complete the assignment step of k-means: assign each point to the nearest centroid.",
     "starter_code": "import numpy as np\n\ndef assign_clusters(X, centroids):\n    \"\"\"\n    X: (n, d) array of points\n    centroids: (k, d) array of centroid positions\n    Returns: (n,) array of cluster indices\n    \"\"\"\n    distances = np.linalg.norm(\n        X[:, np.newaxis, :] - ___________,\n        axis=2\n    )  # shape (n, k)\n    return ___________",
-    "solution": "centroids[np.newaxis, :, :]  # broadcast centroids across all points\nnp.argmin(distances, axis=1)  # index of nearest centroid for each point",
+    "solution": "centroids[np.newaxis, :, :]\nnp.argmin(distances, axis=1)",
     "hints": [
       "You need the distance from every point to every centroid — broadcasting X (n,1,d) against centroids (1,k,d) gives a (n,k,d) tensor",
       "After computing the (n,k) distance matrix, argmin along axis=1 gives the nearest centroid index for each point"

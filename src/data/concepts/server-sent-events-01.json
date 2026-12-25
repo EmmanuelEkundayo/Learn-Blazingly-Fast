@@ -54,6 +54,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["event"], ["data"]],
+    "check": "blanks",
     "prompt": "Fill in the required HTTP header and data format for SSE.",
     "starter_code": "# Server response headers\nheaders = {\n    \"Content-Type\": \"text/________-stream\",\n    \"Cache-Control\": \"no-cache\",\n    \"Connection\": \"keep-alive\"\n}\n\n# Message format\nmessage = \"____: My notification alert\\n\\n\"",
     "solution": "event\ndata",
@@ -61,7 +63,7 @@
       "The content type for SSE is 'text/event-stream'",
       "Each message must start with 'data:' followed by the content"
     ],
-    "test_code": "def check_sse(ctype, msg):\n    return \"event-stream\" in ctype and msg.startswith(\"data:\")\n\nassert check_sse(\"text/event-stream\", \"data: hello\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "websockets",

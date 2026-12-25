@@ -9,7 +9,7 @@
     "intuition": "Databases optimized for storing and querying sequences of data points indexed by time (e.g., metrics, events, or sensor data).",
     "analogy": "A hospital patient's heart rate monitor: it doesn't just store the current heart rate; it records the exact value at every second, creating a continuous graph of history.",
     "time_complexity": "N/A (Optimized for O(1) appends and range queries)",
-    "space_complexity": "N/A (Heavily compressed to handle billions of points)",
+    "space_complexity": "O(N) for N points, but heavily compressed (delta / XOR encoding) so the bytes-per-point cost is tiny.",
     "when_to_use": [
       "Server monitoring (CPU/RAM usage over time)",
       "IoT sensor data (temperature, humidity)",
@@ -24,22 +24,65 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "tsdb-buckets",
-      "show_downsampling": true,
-      "show_compression": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Ingest points",
+          "sub": "ts,value pairs",
+          "annotation": "Metrics stream in as (timestamp, value): (10:00, 42), (10:01, 44) — always appended in time order."
+        },
+        {
+          "label": "Partition by time",
+          "sub": "daily chunks",
+          "annotation": "Points are bucketed into time-based chunks (e.g. per day) so recent data stays hot."
+        },
+        {
+          "label": "Compress",
+          "sub": "delta-of-delta",
+          "annotation": "Timestamps are stored as delta-of-delta and values as XOR against the previous one, shrinking billions of points."
+        },
+        {
+          "label": "Range query",
+          "sub": "WHERE t in [a,b]",
+          "annotation": "A query for 10:00–10:05 seeks the chunk and scans a contiguous range — no full-table scan."
+        },
+        {
+          "label": "Downsample",
+          "sub": "1s → 1m avg",
+          "annotation": "Old high-resolution data is rolled up to 1-minute averages and expired by a retention policy."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "downsampling",
+        "rollup",
+        "down-sampling"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the technique of reducing the resolution of old data to save space (e.g., converting 'per-second' data to 'per-minute' after 7 days).",
     "starter_code": "def optimize_old_data():\n    # Change resolution from 1s to 1m\n    technique = \"____________\"\n    return technique",
     "solution": "downsampling",
     "hints": [
-      "It involves 'sampling' the data 'down' to a lower frequency"
+      "It involves 'sampling' the data 'down' to a lower frequency",
+      "Downsampling rolls up fine-grained points (per-second) into coarser buckets (per-minute averages) to shrink old data."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"downsampling\"\nassert check(\"Downsampling\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["database-indexing", "cap-theorem", "redis-data-structures"],
-  "tags": ["timeseries", "database", "influxdb", "prometheus", "monitoring", "backend"]
+  "related": [
+    "database-indexing",
+    "cap-theorem",
+    "redis-data-structures"
+  ],
+  "tags": [
+    "timeseries",
+    "database",
+    "influxdb",
+    "prometheus",
+    "monitoring",
+    "backend"
+  ]
 }

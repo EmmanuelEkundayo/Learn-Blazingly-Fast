@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -77,13 +77,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Exchange"]],
+    "check": "blanks",
     "prompt": "Identify the RabbitMQ component that receives messages from producers and pushes them to queues.",
     "starter_code": "def get_rabbitmq_component():\n    # The 'post office sorter'\n    name = \"________\"\n    return name",
     "solution": "Exchange",
     "hints": [
       "It 'exchanges' messages from producers to queues"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"exchange\"\nassert check(\"Exchange\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "message-queue-concepts",

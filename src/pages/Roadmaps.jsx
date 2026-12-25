@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, forwardRef } from 'react'
 import { Link } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import roadmaps from '../data/roadmaps/index.js'
@@ -58,7 +58,8 @@ export default function Roadmaps() {
   )
 }
 
-function RoadmapCard({ roadmap, progress }) {
+// AnimatePresence's popLayout mode measures its children through this ref
+const RoadmapCard = forwardRef(function RoadmapCard({ roadmap, progress }, ref) {
   const COLORS = {
     blue:    'border-blue-500/30 hover:border-blue-500 bg-blue-500/5',
     violet:  'border-violet-500/30 hover:border-violet-500 bg-violet-500/5',
@@ -83,6 +84,7 @@ function RoadmapCard({ roadmap, progress }) {
 
   return (
     <motion.div
+      ref={ref}
       layout
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -146,4 +148,4 @@ function RoadmapCard({ roadmap, progress }) {
       </Link>
     </motion.div>
   )
-}
+})

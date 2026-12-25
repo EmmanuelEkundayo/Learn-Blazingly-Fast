@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "persistent-segment-tree",
       "mode": "persistent-tree",
       "show_versions": true,
       "step_annotations": true

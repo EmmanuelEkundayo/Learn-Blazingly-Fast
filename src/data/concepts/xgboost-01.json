@@ -38,7 +38,7 @@
       "Leaf value: w* = -G / (H + lambda)",
       "Split gain = 0.5 * (GL²/(HL+λ) + GR²/(HR+λ) - (GL+GR)²/(HL+HR+λ)) - γ"
     ],
-    "test_code": "import math\n# Leaf value\nassert math.isclose(xgb_leaf_value(-3.0, 6.0, lam=0.0), 0.5)\nassert math.isclose(xgb_leaf_value(-3.0, 6.0, lam=1.0), 3/7)\n\n# Split gain\n# Perfect split: all gradients go left\ngain = xgb_split_gain(G_L=-4, H_L=4, G_R=0, H_R=0.01, lam=1.0, gamma=0)\nassert gain > 0, 'Good split should have positive gain'\n\n# No gain: equal split\ngain2 = xgb_split_gain(G_L=-1, H_L=1, G_R=-1, H_R=1, lam=1.0, gamma=0)\nassert math.isclose(gain2, 0.0, abs_tol=1e-9), f'Equal split gain={gain2}'\nprint('PASS')"
+    "test_code": "import math\n# Leaf value\nassert math.isclose(xgb_leaf_value(-3.0, 6.0, lam=0.0), 0.5)\nassert math.isclose(xgb_leaf_value(-3.0, 6.0, lam=1.0), 3/7)\n\n# Split gain\n# Perfect split: all gradients go left\ngain = xgb_split_gain(G_L=-4, H_L=4, G_R=0, H_R=0.01, lam=1.0, gamma=0)\nassert gain > 0, 'Good split should have positive gain'\n\n# Splitting identical halves gains nothing, and lambda then makes it a net loss\ngain2 = xgb_split_gain(G_L=-1, H_L=1, G_R=-1, H_R=1, lam=0.0, gamma=0)\nassert math.isclose(gain2, 0.0, abs_tol=1e-9), f'Equal split gain={gain2}'\nassert xgb_split_gain(-1, 1, -1, 1, lam=1.0) < 0\nprint('PASS')"
   },
   "related": ["gradient-boosting", "lightgbm", "random-forest", "decision-tree"],
   "tags": ["XGBoost", "gradient-boosting", "second-order", "Hessian", "regularisation", "split-gain"]

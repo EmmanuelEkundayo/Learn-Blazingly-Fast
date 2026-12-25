@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "bellman-equation",
       "mode": "bellman-backup",
       "show_q_values": true,
       "step_annotations": true

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "topological-sort-kahns",
       "mode": "topological-bfs",
       "show_indegree": true,
       "show_queue": true,

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "quantization",
       "mode": "quantization",
       "show_quantization_error": true,
       "step_annotations": true

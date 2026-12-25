@@ -28,6 +28,9 @@ const flag = (v) => v === '1' || v === 'true'
 export const PLATFORMS = {
   tiktok: {
     enabled: flag(env.TIKTOK_ENABLED),
+    // 'buffer' posts through Buffer (public posts, no TikTok developer app); 'api' is TikTok's own
+    // Content Posting API, which keeps posts private until TikTok audits the app
+    via: ['buffer', 'api'].includes(env.TIKTOK_VIA) ? env.TIKTOK_VIA : (env.BUFFER_API_KEY ? 'buffer' : 'api'),
     intervalMs: hours(env.TIKTOK_INTERVAL_HOURS, 2),
     // 'carousel' needs TIKTOK_PHOTO_URL_PREFIX (TikTok only pulls photos from a verified URL)
     formats: list(env.TIKTOK_FORMATS, ['video', 'carousel']),
@@ -66,6 +69,16 @@ export const SETTINGS = {
   // Optional shell command run after carousel PNGs are rendered, to put them behind TIKTOK_PHOTO_URL_PREFIX.
   // "{dir}" and "{slug}" are substituted, e.g. `rclone copy {dir} r2:lbf-social/{slug}`
   uploadCmd: env.SOCIAL_UPLOAD_CMD || '',
+  buffer: {
+    apiKey: env.BUFFER_API_KEY || '',
+    tiktokChannelId: env.BUFFER_TIKTOK_CHANNEL_ID || '',
+  },
+  // Where renders are served from when a service fetches media by URL (see media-host.js).
+  // No prefix = the autopost-media branch of this repository via jsDelivr.
+  media: {
+    urlPrefix: env.SOCIAL_MEDIA_URL_PREFIX || '',
+    uploadCmd: env.SOCIAL_UPLOAD_CMD || '',
+  },
   // Ticks closer than this to a platform's interval still count as due (launchd fires every 15 min;
   // the GitHub Actions workflow ticks every 30 min with cron delays, so it sets 25).
   graceMs: (Number(env.SOCIAL_GRACE_MINUTES) >= 0 && env.SOCIAL_GRACE_MINUTES ? Number(env.SOCIAL_GRACE_MINUTES) : 10) * 60 * 1000,

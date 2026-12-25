@@ -9,7 +9,7 @@
     "intuition": "A messaging pattern where senders (publishers) send messages to channels without knowing who the receivers (subscribers) are.",
     "analogy": "A radio station: the DJ broadcasts music to a specific frequency (channel), and anyone with a radio tuned to that frequency can hear it, but the DJ doesn't know who is listening.",
     "time_complexity": "O(1) to publish; O(N) to subscribe where N is number of channels",
-    "space_complexity": "N/A (Redis does not store pub/sub messages)",
+    "space_complexity": "O(1) per message (fire-and-forget; messages are not stored), plus O(C) for C active subscriber connections.",
     "when_to_use": [
       "Real-time notifications or chat messages",
       "Triggering background tasks across multiple microservices",
@@ -23,10 +23,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "pub-sub-flow",
-      "show_multiple_subscribers": true,
-      "show_message_propagation": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Subscribers listen",
+          "sub": "SUBSCRIBE news",
+          "annotation": "Clients A and B run SUBSCRIBE news and block, waiting for messages on channel 'news'."
+        },
+        {
+          "label": "Publisher sends",
+          "sub": "PUBLISH news 'hi'",
+          "annotation": "A publisher runs PUBLISH news 'hi'. It doesn't know or care who is listening."
+        },
+        {
+          "label": "Fan-out",
+          "sub": "→ all subscribers",
+          "annotation": "Redis pushes 'hi' to every current subscriber of 'news' (A and B) immediately."
+        },
+        {
+          "label": "No persistence",
+          "sub": "offline → missed",
+          "annotation": "A client not subscribed when 'hi' was published never receives it — fire and forget."
+        },
+        {
+          "label": "Pattern subscribe",
+          "sub": "PSUBSCRIBE news.*",
+          "annotation": "PSUBSCRIBE news.* matches news.sport and news.tech — one subscription, many channels."
+        }
+      ]
     }
   },
   "exercise": {
@@ -40,6 +63,16 @@
     ],
     "test_code": "sub, pub = redis_messaging()\nassert sub.upper().startswith(\"SUBSCRIBE\")\nassert pub.upper().startswith(\"PUBLISH\")\nprint(\"PASS\")"
   },
-  "related": ["websockets", "redis-data-structures", "event-sourcing"],
-  "tags": ["redis", "pubsub", "messaging", "real-time", "backend"]
+  "related": [
+    "websockets",
+    "redis-data-structures",
+    "event-sourcing"
+  ],
+  "tags": [
+    "redis",
+    "pubsub",
+    "messaging",
+    "real-time",
+    "backend"
+  ]
 }

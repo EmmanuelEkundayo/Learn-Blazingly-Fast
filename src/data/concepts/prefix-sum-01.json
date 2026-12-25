@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "prefix-sum",
       "mode": "prefix-sum",
       "show_running_total": true,
       "step_annotations": true

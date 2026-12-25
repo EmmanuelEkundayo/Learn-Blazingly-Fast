@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "prims",
       "mode": "prims",
       "show_mst_edges": true,
       "show_heap": true,

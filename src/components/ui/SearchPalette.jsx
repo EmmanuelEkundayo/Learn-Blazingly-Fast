@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
-import { searchAllFiltered, highlightMatches } from '../../utils/search.js'
+import { searchAllFiltered, highlightMatches, loadCheatsheets } from '../../utils/search.js'
 import { trackSearch } from '../../services/analytics.js'
 
 function HighlightedText({ text, query }) {
@@ -28,6 +28,7 @@ export default function SearchPalette({ isOpen, onClose }) {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [activeType, setActiveType] = useState('all')
+  const [, setSheetsReady] = useState(false) // re-renders results once cheat sheets arrive
   const navigate = useNavigate()
   const inputRef = useRef(null)
 
@@ -45,6 +46,9 @@ export default function SearchPalette({ isOpen, onClose }) {
       setActiveType('all')
       setSelectedIndex(0)
       setTimeout(() => inputRef.current?.focus(), 50)
+      loadCheatsheets()
+        .then(() => setSheetsReady(true))
+        .catch(err => console.error('Failed to load cheat sheets for search:', err))
     }
   }, [isOpen])
 

@@ -1,51 +1,79 @@
 {
   "id": "bl-99179d56",
   "slug": "business-logic-011",
-  "title": "Event Sourcing",
+  "title": "Event Sourcing with Snapshots",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Replaying a long event log is slow, so you store periodic snapshots of state. Rebuilding then starts from the latest snapshot and replays only the tail of events.",
+    "analogy": "A video game save point: you don't replay the whole game, you reload the last save and play forward from there.",
+    "time_complexity": "O(n mod k) replay with snapshots",
+    "space_complexity": "O(n/k) stored snapshots",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Event logs grow long and full replay gets slow",
+      "You rebuild aggregate state frequently",
+      "You can afford extra storage for snapshots"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A snapshot taken from buggy logic is wrong until rebuilt",
+      "Pick an interval: too frequent wastes space, too rare slows replay",
+      "You must replay events strictly after the snapshot's version"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 6,
-      "timeframe": "release"
+      "steps": [
+        {
+          "label": "events 1-3",
+          "sub": "+10 +20 +30",
+          "annotation": "Three deltas are appended. At version 3 (a multiple of 3) a snapshot is taken: 60."
+        },
+        {
+          "label": "snapshot@3",
+          "sub": "value=60",
+          "annotation": "The snapshot stores {version 3: 60}, so the first three events need not be replayed again."
+        },
+        {
+          "label": "events 4-5",
+          "sub": "+40 +50",
+          "annotation": "Two more deltas are appended. No new snapshot yet — version 5 is not a multiple of 3."
+        },
+        {
+          "label": "current()",
+          "sub": "start@3",
+          "annotation": "Rebuild starts from snapshot 60 at version 3, skipping events 1-3."
+        },
+        {
+          "label": "replay tail",
+          "sub": "2 events",
+          "annotation": "Only events 4 and 5 are replayed: 60+40+50 = 150. replayed=2, not 5."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the snapshot store. current() rebuilds from the latest snapshot and replays only the events after it, recording how many events it actually replayed.",
+    "starter_code": "class SnapshotStore:\n    def __init__(self, interval):\n        self.interval = interval\n        self.events = []\n        self.snapshots = {}\n\n    def append(self, delta):\n        self.events.append(delta)\n        version = len(self.events)\n        if version % self.interval == 0:\n            self.snapshots[version] = self._fold(0, 0, version)\n\n    def _fold(self, start_version, start_value, end_version):\n        value = start_value\n        for i in range(start_version, end_version):\n            value += self.events[i]\n        return value\n\n    def current(self):\n        base = max([v for v in self.snapshots if v <= len(self.events)], default=0)\n        start_value = self.snapshots.get(base, 0)\n        self._replayed = len(self.events) - ___________\n        return self._fold(base, start_value, ___________)",
+    "solution": "base\nlen(self.events)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The number replayed is the total events minus the snapshot's version",
+      "Fold from the snapshot version up to the current number of events"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "s = SnapshotStore(interval=3)\nfor d in [10, 20, 30, 40, 50]:\n    s.append(d)\nassert s.snapshots == {3: 60}, s.snapshots\nassert s.current() == 150, s.current()\nassert s._replayed == 2, f'should replay only tail, got {s._replayed}'\nprint('PASS')"
   },
   "related": [
-    "business-logic-028"
+    "event-sourcing",
+    "cqrs",
+    "lru-cache"
   ],
   "tags": [
-    "event",
-    "intermediate",
-    "business"
+    "event-sourcing",
+    "snapshot",
+    "replay",
+    "performance",
+    "optimization"
   ]
 }

@@ -23,10 +23,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "producer-broker-consumer",
-      "show_message_persistence": true,
-      "show_multiple_consumers": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Producer sends",
+          "sub": "enqueue job",
+          "annotation": "Producer puts 'resize-image#42' onto the queue and returns immediately — no waiting."
+        },
+        {
+          "label": "Queue stores",
+          "sub": "FIFO buffer",
+          "annotation": "The broker holds the message durably until a consumer is ready; producer and consumer are decoupled."
+        },
+        {
+          "label": "Consumer pulls",
+          "sub": "dequeue job",
+          "annotation": "A worker pulls 'resize-image#42' and begins processing it."
+        },
+        {
+          "label": "Process + ack",
+          "sub": "ack on success",
+          "annotation": "On success the consumer acks, so the broker removes the message and it is not re-delivered."
+        },
+        {
+          "label": "Retry on failure",
+          "sub": "nack → requeue",
+          "annotation": "If the worker crashes before ack, the message is redelivered or routed to a dead-letter queue."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +58,21 @@
     "starter_code": "components = [\n    \"1. ________: The service that sends the message\",\n    \"2. ________: The system that stores the queue (e.g., RabbitMQ)\",\n    \"3. ________: The service that picks up and processes the message\"\n]",
     "solution": "Producer\nBroker\nConsumer",
     "hints": [
-      "Think of Send -> Store -> Receive"
+      "Think of Send -> Store -> Receive",
+      "The three roles are producer (sends), broker/queue (stores), and consumer (receives) — decoupled so each can scale independently."
     ],
     "test_code": "assert \"Producer\" in components[0]\nassert \"Broker\" in components[1]\nassert \"Consumer\" in components[2]\nprint(\"PASS\")"
   },
-  "related": ["job-queues", "rabbitmq", "kafka-architecture"],
-  "tags": ["messaging", "async", "decoupling", "broker", "backend"]
+  "related": [
+    "job-queues",
+    "rabbitmq",
+    "kafka-architecture"
+  ],
+  "tags": [
+    "messaging",
+    "async",
+    "decoupling",
+    "broker",
+    "backend"
+  ]
 }

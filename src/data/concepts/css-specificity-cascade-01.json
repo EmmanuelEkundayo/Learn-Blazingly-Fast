@@ -23,6 +23,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "css-specificity-cascade",
       "mode": "specificity-counts",
       "bar_colors": [
         "#ef4444",
@@ -33,13 +34,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["green"]],
+    "check": "blanks",
     "prompt": "Calculate the specificity score (ID, Class, Tag). Which rule wins for `<div id='main' class='blue'>`?",
     "starter_code": "rule1 = \"div { color: red; }\" # (0, 0, 1)\nrule2 = \".blue { color: blue; }\" # (0, 1, 0)\nrule3 = \"#main { color: green; }\" # (1, 0, 0)\n\nwinner_color = \"______\"",
     "solution": "green",
     "hints": [
       "IDs beat classes, and classes beat tags"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"green\"\nassert check(\"green\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "stacking-context",

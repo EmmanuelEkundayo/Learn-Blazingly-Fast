@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Mock", "Spy"]],
+    "check": "blanks",
     "prompt": "Identify the type of test double that specifically records 'how many times' and 'with what arguments' it was called for verification.",
     "starter_code": "type = \"____\"",
     "solution": "Mock",
     "hints": [
       "Rhymes with 'Lock'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"mock\"\nassert check(\"Mock\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "tdd-cycle",

@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "rnn-unrolled",
-      "show_hidden_state": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Init hidden",
+          "sub": "h₀ = 0",
+          "annotation": "Hidden state starts at h₀=0. The input sequence is x=[x₁,x₂,x₃]."
+        },
+        {
+          "label": "Step 1",
+          "sub": "h₁=tanh(Wx₁+Uh₀)",
+          "annotation": "h₁=tanh(W·x₁ + U·0 + b)=0.4. First input processed; memory begins."
+        },
+        {
+          "label": "Step 2",
+          "sub": "h₂=tanh(Wx₂+Uh₁)",
+          "annotation": "h₂=tanh(W·x₂ + U·0.4 + b)=0.7. h₁ feeds back in — the recurrent connection carries memory."
+        },
+        {
+          "label": "Step 3",
+          "sub": "h₃=tanh(Wx₃+Uh₂)",
+          "annotation": "h₃=tanh(W·x₃ + U·0.7 + b)=0.55. The same weights W,U are reused at every step."
+        },
+        {
+          "label": "BPTT",
+          "sub": "unroll, sum grads",
+          "annotation": "Backprop unrolls all 3 steps; long chains shrink gradients — the vanishing-gradient problem."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,23 @@
     "starter_code": "import math\n\ndef tanh_vec(v): return [math.tanh(x) for x in v]\n\ndef matvec(W, x):\n    return [sum(W[i][j]*x[j] for j in range(len(x))) for i in range(len(W))]\n\ndef add_vecs(*vecs):\n    return [sum(v[i] for v in vecs) for i in range(len(vecs[0]))]\n\ndef rnn_forward(X, Wh, Uh, bh, h0=None):\n    \"\"\"\n    X  : list of T input vectors each of size d_in\n    Wh : d_h x d_in   input-to-hidden weights\n    Uh : d_h x d_h    hidden-to-hidden weights\n    bh : d_h bias\n    Returns list of T hidden states.\n    \"\"\"\n    d_h = len(bh)\n    h = h0 if h0 is not None else [0.0] * d_h\n    states = []\n    for x in X:\n        h = tanh_vec(add_vecs(matvec(Wh, x), ___________, bh))\n        states.append(h)\n    return states",
     "solution": "matvec(Uh, h)",
     "hints": [
-      "The recurrent connection: add the transformed previous hidden state Uh·h to the input term Wh·x and bias."
+      "The recurrent connection: add the transformed previous hidden state Uh·h to the input term Wh·x and bias.",
+      "The recurrent term U·h feeds the previous hidden state back in — add it to W·x plus the bias before applying tanh."
     ],
     "test_code": "import math\n# 2-input, 3-hidden\nWh = [[0.1,0.2],[0.3,0.4],[0.5,0.6]]\nUh = [[0.1,0.0,0.0],[0.0,0.1,0.0],[0.0,0.0,0.1]]\nbh = [0.0,0.0,0.0]\n\nX = [[1.0,0.0],[0.0,1.0],[1.0,1.0]]\nstates = rnn_forward(X, Wh, Uh, bh)\nassert len(states) == 3\nassert len(states[0]) == 3\n# All hidden values should be in (-1,1) due to tanh\nassert all(-1 < v < 1 for h in states for v in h)\n# h0 defaults to zeros\nstates2 = rnn_forward(X, Wh, Uh, bh, h0=[0.0,0.0,0.0])\nassert states == states2\nprint('PASS')"
   },
-  "related": ["lstm", "gru", "vanishing-exploding-gradients", "seq2seq"],
-  "tags": ["RNN", "recurrent-neural-network", "hidden-state", "BPTT", "sequence-modeling", "vanishing-gradient"]
+  "related": [
+    "lstm",
+    "gru",
+    "vanishing-exploding-gradients",
+    "seq2seq"
+  ],
+  "tags": [
+    "RNN",
+    "recurrent-neural-network",
+    "hidden-state",
+    "BPTT",
+    "sequence-modeling",
+    "vanishing-gradient"
+  ]
 }

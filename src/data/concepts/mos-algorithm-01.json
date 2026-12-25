@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "mos-algorithm",
       "mode": "mos-algorithm",
       "show_window": true,
       "step_annotations": true

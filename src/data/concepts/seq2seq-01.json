@@ -24,21 +24,58 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "seq2seq",
-      "show_encoder_decoder": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Encode source",
+          "sub": "read x₁..xₙ",
+          "annotation": "Encoder LSTM reads the source 'how are you' one token at a time."
+        },
+        {
+          "label": "Context vector",
+          "sub": "final hidden c",
+          "annotation": "The encoder's final hidden state c summarises the whole sentence into one vector."
+        },
+        {
+          "label": "Init decoder",
+          "sub": "h₀ = c",
+          "annotation": "The decoder starts from c and the <sos> token."
+        },
+        {
+          "label": "Generate token",
+          "sub": "argmax → 'comment'",
+          "annotation": "Decoder outputs logits; greedy decoding picks 'comment' (highest logit)."
+        },
+        {
+          "label": "Feed back",
+          "sub": "prev → next step",
+          "annotation": "Teacher forcing feeds the true previous token in training; at inference it feeds its own output until <eos>."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
     "prompt": "Implement a minimal seq2seq forward pass (encode + greedy decode).",
-    "starter_code": "def rnn_step(x, h, W_xh, W_hh, b):\n    \"\"\"Vanilla RNN step. Returns new hidden state.\"\"\"\n    import math\n    d_h = len(b)\n    pre = [sum(W_xh[i][j]*x[j] for j in range(len(x))) +\n           sum(W_hh[i][j]*h[j] for j in range(len(h))) + b[i]\n           for i in range(d_h)]\n    return [math.tanh(v) for v in pre]\n\ndef seq2seq(src_ids, tgt_vocab_size, embed, enc_W, dec_W, out_W, SOS, EOS, max_steps=10):\n    \"\"\"\n    src_ids : list of source token ids\n    embed   : id -> vector (list of lists)\n    enc_W, dec_W : (W_xh, W_hh, b) tuples for encoder/decoder RNNs\n    out_W   : (W, b) output projection to vocab\n    Returns list of generated token ids (greedy).\n    \"\"\"\n    d_h = len(enc_W[2])\n    # --- Encode ---\n    h = [0.0] * d_h\n    for sid in src_ids:\n        h = rnn_step(embed[sid], h, *enc_W)\n    context = h  # final encoder hidden state\n\n    # --- Decode (greedy) ---\n    h = context\n    token = SOS\n    output = []\n    for _ in range(max_steps):\n        h = rnn_step(embed[token], h, *dec_W)\n        # Project hidden to vocab logits\n        logits = [sum(out_W[0][v][j]*h[j] for j in range(d_h)) + out_W[1][v]\n                  for v in range(tgt_vocab_size)]\n        next_token = ___________\n        if next_token == EOS:\n            break\n        output.append(next_token)\n    return output",
+    "starter_code": "def rnn_step(x, h, W_xh, W_hh, b):\n    \"\"\"Vanilla RNN step. Returns new hidden state.\"\"\"\n    import math\n    d_h = len(b)\n    pre = [sum(W_xh[i][j]*x[j] for j in range(len(x))) +\n           sum(W_hh[i][j]*h[j] for j in range(len(h))) + b[i]\n           for i in range(d_h)]\n    return [math.tanh(v) for v in pre]\n\ndef seq2seq(src_ids, tgt_vocab_size, embed, enc_W, dec_W, out_W, SOS, EOS, max_steps=10):\n    \"\"\"\n    src_ids : list of source token ids\n    embed   : id -> vector (list of lists)\n    enc_W, dec_W : (W_xh, W_hh, b) tuples for encoder/decoder RNNs\n    out_W   : (W, b) output projection to vocab\n    Returns list of generated token ids (greedy).\n    \"\"\"\n    d_h = len(enc_W[2])\n    # --- Encode ---\n    h = [0.0] * d_h\n    for sid in src_ids:\n        h = rnn_step(embed[sid], h, *enc_W)\n    context = h  # final encoder hidden state\n\n    # --- Decode (greedy) ---\n    h = context\n    token = SOS\n    output = []\n    for _ in range(max_steps):\n        h = rnn_step(embed[token], h, *dec_W)\n        # Project hidden to vocab logits\n        logits = [sum(out_W[0][v][j]*h[j] for j in range(d_h)) + out_W[1][v]\n                  for v in range(tgt_vocab_size)]\n        next_token = ___________\n        if next_token == EOS:\n            break\n        output.append(next_token)\n        token = next_token  # feed the prediction back in\n    return output",
     "solution": "max(range(tgt_vocab_size), key=lambda v: logits[v])",
     "hints": [
-      "Greedy decoding: pick the token with the highest logit at each step — argmax over the vocabulary."
+      "Greedy decoding: pick the token with the highest logit at each step — argmax over the vocabulary.",
+      "Greedy decoding picks the argmax over the vocabulary logits at each step and feeds that token in as the next decoder input."
     ],
-    "test_code": "import math, random\nrandom.seed(7)\nV, d_h, d_in = 5, 4, 4\nembed = [[random.gauss(0,0.1) for _ in range(d_in)] for _ in range(V)]\ndef rand_W(r,c): return [[random.gauss(0,0.1) for _ in range(c)] for _ in range(r)]\nenc_W = (rand_W(d_h,d_in), rand_W(d_h,d_h), [0.0]*d_h)\ndec_W = (rand_W(d_h,d_in), rand_W(d_h,d_h), [0.0]*d_h)\nout_W = (rand_W(V, d_h), [0.0]*V)\n\nSOS, EOS = 0, 1\nout = seq2seq([2,3,4], V, embed, enc_W, dec_W, out_W, SOS, EOS, max_steps=8)\nassert isinstance(out, list)\nassert EOS not in out\nassert len(out) <= 8\nprint('PASS')"
+    "test_code": "import math, random\nrandom.seed(7)\nV, d_h, d_in = 5, 4, 4\nembed = [[random.gauss(0,0.1) for _ in range(d_in)] for _ in range(V)]\ndef rand_W(r,c): return [[random.gauss(0,0.1) for _ in range(c)] for _ in range(r)]\nenc_W = (rand_W(d_h,d_in), rand_W(d_h,d_h), [0.0]*d_h)\ndec_W = (rand_W(d_h,d_in), rand_W(d_h,d_h), [0.0]*d_h)\nout_W = (rand_W(V, d_h), [0.0]*V)\n\nSOS, EOS = 0, 1\nout = seq2seq([2,3,4], V, embed, enc_W, dec_W, out_W, SOS, EOS, max_steps=8)\nassert isinstance(out, list)\nassert EOS not in out\nassert len(out) <= 8\n# One-hot tokens and a decoder that maps 0 -> 2 -> 3 -> 4 -> EOS\neye = [[float(i == j) for j in range(5)] for i in range(5)]\nzero = [[0.0]*5 for _ in range(5)]\nfollow = {0: 2, 2: 3, 3: 4, 4: 1, 1: 1}\nnxt = [[float(follow[j] == v) for j in range(5)] for v in range(5)]\nW = (eye, zero, [0.0]*5)\nassert seq2seq([2], 5, eye, W, W, (nxt, [0.0]*5), SOS, EOS) == [2, 3, 4], 'Pick the highest-scoring token each step'\nprint('PASS')"
   },
-  "related": ["rnn", "lstm", "attention-mechanism", "gru"],
-  "tags": ["seq2seq", "encoder-decoder", "context-vector", "teacher-forcing", "machine-translation", "beam-search"]
+  "related": [
+    "rnn",
+    "lstm",
+    "attention-mechanism",
+    "gru"
+  ],
+  "tags": [
+    "seq2seq",
+    "encoder-decoder",
+    "context-vector",
+    "teacher-forcing",
+    "machine-translation",
+    "beam-search"
+  ]
 }

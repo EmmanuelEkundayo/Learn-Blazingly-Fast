@@ -23,6 +23,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "sql-joins",
       "mode": "sql-join-results",
       "tables": ["customers", "orders"],
       "join_type": "inner",
@@ -31,6 +32,9 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "sql",
+    "answers": [["LEFT", "LEFT OUTER"], ["customers"]],
+    "check": "blanks",
     "prompt": "Complete the SQL query to get all orders including the customer's name, even if the order was placed anonymously (unlikely, but for the sake of the join type).",
     "starter_code": "SELECT orders.id, customers.name\nFROM orders\n____ JOIN customers\nON orders.customer_id = ________.id;",
     "solution": "LEFT\ncustomers",
@@ -38,7 +42,7 @@
       "Use a LEFT join to ensure all rows from the 'orders' table are included",
       "The join condition is on the common ID column"
     ],
-    "test_code": "def check_sql(sql):\n    return \"LEFT\" in sql.upper() and \"orders.customer_id = customers.id\" in sql.lower()\n\nassert check_sql(\"SELECT ... FROM orders LEFT JOIN customers ON orders.customer_id = customers.id\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["database-indexing", "database-normalization", "query-optimization"],
   "tags": ["sql", "database", "joins", "query", "backend"]

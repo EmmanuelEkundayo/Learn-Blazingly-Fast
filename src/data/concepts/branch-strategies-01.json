@@ -23,6 +23,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "branch-strategies",
       "steps": [
         {
           "label": "Main",
@@ -54,13 +55,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Trunk"]],
+    "check": "blanks",
     "prompt": "Identify the strategy that favors merging small, frequent changes into a single, always-shippable 'main' branch.",
     "starter_code": "strategy = \"_____-based development\"",
     "solution": "Trunk",
     "hints": [
       "The main part of a tree"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"trunk\"\nassert check(\"Trunk\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "git-internals-dag",

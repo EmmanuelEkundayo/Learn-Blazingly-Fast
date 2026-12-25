@@ -55,13 +55,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Performance"], ["Accessibility", "a11y"], ["Practices"], ["SEO", "Search Engine Optimization"]],
+    "check": "blanks",
     "prompt": "Identify the four main categories of a Lighthouse report.",
     "starter_code": "categories = [\n    \"1. ___________ (Speed and optimization)\",\n    \"2. _____________ (Usability for impaired users)\",\n    \"3. Best _________ (Modern standards)\",\n    \"4. ___ (Search Visibility)\"\n]",
     "solution": "Performance\nAccessibility\nPractices\nSEO",
     "hints": [
       "P__________, A____________, P________, S__"
     ],
-    "test_code": "assert \"Performance\" in categories[0]\nassert \"Accessibility\" in categories[1]\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "core-web-vitals",

@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["400", "200-400", "200 to 400"]],
+    "check": "blanks",
     "prompt": "What is the recommended maximum number of lines of code (LOC) for a single pull request to ensure high-quality review?",
     "starter_code": "max_loc = ____",
     "solution": "400",
     "hints": [
       "Between 300 and 500"
     ],
-    "test_code": "def check(ans): return int(ans) <= 500\nassert check(\"400\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "git-internals-dag",

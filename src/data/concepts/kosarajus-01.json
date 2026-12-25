@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "kosarajus",
       "mode": "kosarajus",
       "show_finish_order": true,
       "show_transpose": true,

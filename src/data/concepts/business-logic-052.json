@@ -1,51 +1,101 @@
 {
   "id": "bl-8809bbda",
   "slug": "business-logic-052",
-  "title": "CQRS",
+  "title": "CQRS with Separate Read and Write Databases",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The write database is the normalized source of truth. A projector derives a denormalized read database from it, so each store is shaped for its own job.",
+    "analogy": "A warehouse (write) stores raw stock by pallet; the shop floor display (read) shows a tidy per-product count built from it.",
+    "time_complexity": "O(n) to rebuild from n rows",
+    "space_complexity": "O(u) for u users in the read store",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Write and read schemas pull in opposite directions",
+      "You want to rebuild the read store from the write store on demand",
+      "Query load should not touch the transactional database"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The read store lags the write store between rebuilds",
+      "A rebuild must process the whole write log, which can be slow",
+      "Writing to the read store directly breaks its derivable guarantee"
     ]
   },
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "layers": 3,
-      "services": "web"
+      "layers": [
+        {
+          "label": "Write DB",
+          "items": [
+            "orders table",
+            "source of truth"
+          ]
+        },
+        {
+          "label": "Change Feed",
+          "items": [
+            "new rows",
+            "CDC stream"
+          ]
+        },
+        {
+          "label": "Projector",
+          "items": [
+            "group by user",
+            "sum amounts"
+          ]
+        },
+        {
+          "label": "Read DB",
+          "items": [
+            "per-user totals",
+            "fast queries"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Write DB holds raw rows: amy:40, bob:10, amy:60. Normalized and transactional."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "Each committed row flows out on the change feed to be projected."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "The projector groups by user and sums: amy 40+60=100, bob 10."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Read DB now serves {amy:100, bob:10} with no join or scan at query time."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "The read database is derived from the write database. Complete the projection that sums each user total as the write rows are replayed.",
+    "starter_code": "def rebuild_read_db(write_db):\n    # read DB is a denormalized projection of the write DB\n    read_db = {}\n    for row in write_db:\n        user, amount = row['user'], row['amount']\n        read_db[user] = ___________\n    return read_db",
+    "solution": "read_db.get(user, 0) + amount",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The read store is rebuilt purely from the write rows.",
+      "Accumulate each amount onto the running total for that user.",
+      "A user not seen yet starts from 0."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "write_db = [\n    {'user': 'amy', 'amount': 40},\n    {'user': 'bob', 'amount': 10},\n    {'user': 'amy', 'amount': 60},\n]\nassert rebuild_read_db(write_db) == {'amy': 100, 'bob': 10}, rebuild_read_db(write_db)\nassert rebuild_read_db([]) == {}, 'no rows means an empty read store'\nprint('PASS')"
   },
   "related": [
-    "business-logic-002"
+    "cqrs",
+    "database-replication",
+    "database-sharding"
   ],
   "tags": [
     "cqrs",
-    "advanced",
-    "business"
+    "database",
+    "projection",
+    "denormalization",
+    "read-model"
   ]
 }

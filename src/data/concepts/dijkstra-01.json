@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "dijkstra",
       "mode": "dijkstra",
       "show_distances": true,
       "show_heap": true,

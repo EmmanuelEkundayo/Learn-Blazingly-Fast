@@ -23,22 +23,64 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "state-update-batching",
-      "show_queue_processing": true,
-      "show_re_render_trigger": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Fiber hook list",
+          "sub": "ordered by call",
+          "annotation": "React stores hooks as an ordered list on the component's fiber; the order must be stable across renders."
+        },
+        {
+          "label": "First render",
+          "sub": "useState(0)→[0,set]",
+          "annotation": "useState(0) creates hook slot 0 with memoizedState=0 and returns [0, setState]."
+        },
+        {
+          "label": "Call setState(1)",
+          "sub": "queue update",
+          "annotation": "setState(1) pushes an update onto that hook's queue and schedules a re-render."
+        },
+        {
+          "label": "Re-render",
+          "sub": "read slot in order",
+          "annotation": "React re-runs the component, reads hook slots in the same order, applies the queue → state is 1."
+        },
+        {
+          "label": "Why rules",
+          "sub": "no conditional hooks",
+          "annotation": "Because slots are matched by call order, hooks must not sit inside conditionals or loops."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
     "prompt": "Identify the correct way to update state based on its previous value.",
-    "starter_code": "# BAD: This might use a stale value during batching\n# set_count(count + 1)\n\n# GOOD: Use the 'functional' update pattern\nset_count(____ count: count + 1)",
-    "solution": "lambda",
+    "starter_code": "// BAD: 'count' may be stale when updates are batched\n// setCount(count + 1);\n\n// GOOD: functional update, React passes in the latest state\nsetCount((prev) => ____ + 1);",
+    "solution": "prev",
     "hints": [
-      "In JS it's an arrow function: (prev) => prev + 1. In Python pseudocode, it's a ______"
+      "React calls the updater with the most recent state",
+      "Use the updater's parameter, not the outer variable"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"lambda\"\nassert check(\"lambda\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers",
+    "check": "blanks",
+    "answers": [
+      [
+        "prev"
+      ]
+    ],
+    "language": "javascript"
   },
-  "related": ["useeffect-internals", "component-lifecycle", "react-fiber"],
-  "tags": ["react", "useState", "hooks", "state", "batching", "frontend"]
+  "related": [
+    "useeffect-internals",
+    "component-lifecycle",
+    "react-fiber"
+  ],
+  "tags": [
+    "react",
+    "useState",
+    "hooks",
+    "state",
+    "batching",
+    "frontend"
+  ]
 }

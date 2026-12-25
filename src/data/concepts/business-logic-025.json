@@ -1,51 +1,100 @@
 {
   "id": "bl-ee81aadf",
   "slug": "business-logic-025",
-  "title": "SOLID Open/Closed Principle",
+  "title": "Open/Closed: Pluggable Log Handlers",
   "domain": "Business Logic",
   "category": "Logging & Monitoring",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The logger dispatches a record to every registered handler that meets a severity threshold. Adding a new sink means registering a handler, not editing the dispatch loop.",
+    "analogy": "A mailroom drops each letter into whichever pigeonholes match its tags. Adding a new department just adds a pigeonhole; the sorter's routine never changes.",
+    "time_complexity": "O(h) over h handlers",
+    "space_complexity": "O(h)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "New output targets (file, pager, metrics) are added over time",
+      "You want to add behavior without reopening tested code",
+      "Severity-based fan-out to multiple destinations"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Hard-coding handlers in the dispatcher violates open/closed",
+      "A throwing handler can break the whole log call if unguarded",
+      "Ordering matters when handlers have side effects"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "architecture-diagram",
     "config": {
-      "choices": 5,
-      "use_case": "checkout"
+      "layers": [
+        {
+          "label": "Log Call",
+          "items": [
+            "log(level,msg)"
+          ]
+        },
+        {
+          "label": "Dispatcher",
+          "items": [
+            "handlers[]"
+          ]
+        },
+        {
+          "label": "Handlers",
+          "items": [
+            "Console",
+            "File",
+            "Pager"
+          ]
+        },
+        {
+          "label": "Sinks",
+          "items": [
+            "stdout",
+            "app.log",
+            "on-call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "log(3, 'disk full') is emitted with severity level 3."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The dispatcher loops over every registered handler, closed to edits."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "Each handler whose threshold is <= 3 accepts the record."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Console and pager fire; a new sink is added, never edited in."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Implement an extensible logger. add_handler registers a (min_level, sink) pair; log dispatches to every handler whose threshold is met.",
+    "starter_code": "class Logger:\n    def __init__(self):\n        self.handlers = []   # open for extension\n    def add_handler(self, min_level, sink):\n        ___________\n    def log(self, level, msg):\n        # dispatch to every handler whose threshold is met\n        sent = 0\n        for min_level, sink in self.handlers:\n            if ___________:\n                sink(level, msg)\n                sent += 1\n        return sent",
+    "solution": "self.handlers.append((min_level, sink))\nlevel >= min_level",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Register handlers by appending the (min_level, sink) tuple",
+      "A handler fires when the record's level is at least its min_level"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "seen = []\nlg = Logger()\nlg.add_handler(2, lambda lv, m: seen.append(('warn', m)))\nlg.add_handler(0, lambda lv, m: seen.append(('all', m)))\nassert lg.log(3, 'disk full') == 2, 'both handlers fire at severity 3'\nassert lg.log(0, 'tick') == 1, 'only the all-handler fires at 0'\nassert ('warn', 'disk full') in seen\nassert ('all', 'tick') in seen\nlg.add_handler(5, lambda lv, m: seen.append(('crit', m)))\nassert lg.log(5, 'meltdown') == 3, 'new sink needs no change to log()'\nprint('PASS')"
   },
   "related": [
-    "business-logic-048"
+    "solid-principles",
+    "observability-logs-metrics-traces",
+    "strategy-pattern"
   ],
   "tags": [
+    "open-closed",
     "solid",
-    "advanced",
-    "business"
+    "logging",
+    "extensibility",
+    "business-logic"
   ]
 }

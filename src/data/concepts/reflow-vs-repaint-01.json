@@ -54,6 +54,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Repaint"], ["Reflow", "Layout"], ["Reflow", "Layout"], ["Repaint"]],
+    "check": "blanks",
     "prompt": "Identify which action causes a Reflow and which causes a Repaint.",
     "starter_code": "actions = {\n    \"Changing background-color\": \"______\",\n    \"Changing font-size\": \"______\",\n    \"Changing width\": \"______\",\n    \"Changing visibility: hidden\": \"______\"\n}",
     "solution": "Repaint\nReflow\nReflow\nRepaint",
@@ -61,7 +63,7 @@
       "If it changes 'how much space' it takes or 'where' it is, it's Reflow",
       "If it's just a visual layer update, it's Repaint"
     ],
-    "test_code": "assert actions[\"Changing background-color\"].lower() == \"repaint\"\nassert actions[\"Changing width\"].lower() == \"reflow\"\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "render-pipeline",

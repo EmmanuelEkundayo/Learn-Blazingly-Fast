@@ -1,51 +1,80 @@
 {
   "id": "bl-23754d11",
   "slug": "business-logic-042",
-  "title": "Rate Limiting",
+  "title": "Fixed-Window Rate Limiting with Metrics",
   "domain": "Business Logic",
   "category": "Logging & Monitoring",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Count requests inside a fixed time window and reject anything over the limit. A rejected counter feeds monitoring so you can see when clients hit the cap.",
+    "analogy": "A nightclub that lets in 100 people per hour. Once full, the bouncer turns people away and tallies how many were refused.",
+    "time_complexity": "O(1) per request",
+    "space_complexity": "O(1) per client window",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Protecting an API from a single noisy client",
+      "Enforcing a per-minute quota on a paid tier",
+      "Shedding load so a downstream service stays healthy"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Fixed windows allow bursts at the boundary (2x limit across the edge)",
+      "Forgetting to reset the counter when the window rolls over blocks everyone",
+      "Without emitting the rejected count you are blind to clients being throttled"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 8,
-      "timeframe": "sprint"
+      "steps": [
+        {
+          "label": "Request 1",
+          "sub": "count 1/2",
+          "annotation": "Window starts at t=0, limit=2. count 0->1, under the limit, so the request is allowed."
+        },
+        {
+          "label": "Request 2",
+          "sub": "count 2/2",
+          "annotation": "Still inside the window at t=3. count 1->2, exactly the limit, allowed."
+        },
+        {
+          "label": "Request 3",
+          "sub": "rejected",
+          "annotation": "At t=5, count is already 2. Over the limit, so reject and bump rejected to 1."
+        },
+        {
+          "label": "Window rolls",
+          "sub": "t=10 reset",
+          "annotation": "At t=10 the 10s window has elapsed. Reset start=10 and count=0."
+        },
+        {
+          "label": "Request 4",
+          "sub": "count 1/2",
+          "annotation": "Fresh window: count 0->1, allowed again. rejected metric stays at 1."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Complete the fixed-window limiter. The clock is injected so no real time passes. Fill the window-reset check and the under-limit check.",
+    "starter_code": "def make_limiter(limit, window, clock):\n    state = {'start': clock(), 'count': 0, 'rejected': 0}\n    def allow():\n        now = clock()\n        if ___________:\n            state['start'] = now\n            state['count'] = 0\n        if ___________:\n            state['count'] += 1\n            return True\n        state['rejected'] += 1\n        return False\n    return allow, state",
+    "solution": "now - state['start'] >= window\nstate['count'] < limit",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The window has rolled over once the elapsed time reaches the window length.",
+      "A request is allowed while the current count is still below the limit.",
+      "Rejected requests increment the rejected metric instead of the count."
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "t = [0]\nclock = lambda: t[0]\nallow, state = make_limiter(2, 10, clock)\nassert allow() is True\nassert allow() is True\nassert allow() is False, 'third request in the window must be rejected'\nassert state['rejected'] == 1, state\nt[0] = 10\nassert allow() is True, 'new window should allow again'\nassert state['count'] == 1, state\nprint('PASS')"
   },
   "related": [
-    "business-logic-029"
+    "rate-limiting",
+    "system-design-rate-limiter",
+    "load-balancing"
   ],
   "tags": [
-    "rate",
-    "intermediate",
-    "business"
+    "rate-limiting",
+    "throttling",
+    "metrics",
+    "monitoring",
+    "quota"
   ]
 }

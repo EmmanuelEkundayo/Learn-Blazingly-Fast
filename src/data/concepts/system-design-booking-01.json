@@ -41,6 +41,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["96"]],
+    "check": "blanks",
     "prompt": "A clinic has 8 doctors, each with 12 slots a day. How many bookings can be made in a single day at most?",
     "starter_code": "doctors = 8\nslots_per_doctor = 12\n\nmax_daily = doctors * slots_per_doctor\n# Result is ___ bookings/day",
     "solution": "96",
@@ -48,7 +50,7 @@
       "Multiply providers by slots per provider",
       "8 * 12 = 96"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 96\n    except: return False\nassert check(\"96\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-chat", "system-design-rate-limiter", "system-design-ecommerce", "system-design-message-queue"],
   "tags": ["system-design", "booking", "scheduling", "concurrency", "locking", "availability", "software-engineering"]

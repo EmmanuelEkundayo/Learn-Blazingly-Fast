@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Queue", "Broker"]],
+    "check": "blanks",
     "prompt": "Identify the primary architectural component used to decouple the notification request from the actual delivery process to ensure reliability.",
     "starter_code": "component = \"Message _____\"",
     "solution": "Queue",
     "hints": [
       "A line of people waiting"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"queue\"\nassert check(\"Queue\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["message-queue-concepts", "retry-and-backoff", "system-design-chat"],
   "tags": ["system-design", "notifications", "queues", "reliability", "distributed-systems", "software-engineering"]

@@ -23,22 +23,63 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "subject-observer-notification",
-      "show_subscription_lifecycle": true,
-      "show_broadcast_mechanics": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Subject holds list",
+          "sub": "observers=[]",
+          "annotation": "A Subject (e.g. a WeatherStation) keeps a list of observers, initially empty."
+        },
+        {
+          "label": "Subscribe",
+          "sub": "attach(display)",
+          "annotation": "Observers register: display1 and display2 call subject.attach(self)."
+        },
+        {
+          "label": "State changes",
+          "sub": "temp = 25°C",
+          "annotation": "The subject's state changes: temperature is set to 25°C."
+        },
+        {
+          "label": "Notify all",
+          "sub": "for o: o.update()",
+          "annotation": "Subject loops its list and calls update(25) on every observer — a one-to-many broadcast."
+        },
+        {
+          "label": "Unsubscribe",
+          "sub": "detach(display1)",
+          "annotation": "display1 detaches; future notifications skip it, so there are no stale updates."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "many"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the primary advantage of the Observer pattern.",
     "starter_code": "ans = \"It allows for one-to-____ communication where objects stay in sync without knowing each other's internals.\"",
     "solution": "many",
     "hints": [
-      "One subject, many ____"
+      "One subject, many ____",
+      "The subject keeps a list and loops over it on change, so one state change fans out to many observers (one-to-many)."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"many\"\nassert check(\"many\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["strategy-pattern", "pubsub-pattern", "solid-principles"],
-  "tags": ["design-patterns", "behavioral", "observer", "events", "pub-sub", "software-engineering"]
+  "related": [
+    "strategy-pattern",
+    "pubsub-pattern",
+    "solid-principles"
+  ],
+  "tags": [
+    "design-patterns",
+    "behavioral",
+    "observer",
+    "events",
+    "pub-sub",
+    "software-engineering"
+  ]
 }

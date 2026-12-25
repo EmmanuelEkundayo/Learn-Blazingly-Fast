@@ -5,6 +5,7 @@
  */
 import { getSteps, getDefaultSortArray } from './algorithms/registry.js'
 import { computeLayout, resolveStateConfig, BOX_W, BOX_H } from '../components/visualizations/StateDiagram.jsx'
+import { getFrames, hasFrames, frameIndex } from './frames/index.js'
 import { getInitialThemeForConcept } from './themePalettes.js'
 import { TIMELINE_PRESETS, DEFAULT_TIMELINE_STEPS } from '../components/visualizations/TimelineStep.jsx'
 
@@ -23,6 +24,7 @@ function hexToRgba(hex = '#38bdf8', alpha = 0.2) {
  * Determines the visualization category for a concept.
  */
 export function getConceptVizCategory(concept = {}) {
+  if (hasFrames(concept.visualization?.config)) return 'frames'
   const type = (concept.visualization?.type || '').toLowerCase()
   const slug = (concept.slug || '').toLowerCase()
   const cat = (concept.category || '').toLowerCase()
@@ -86,6 +88,9 @@ export function drawCanvasVizFrame(ctx, concept, box, rawProgress = 0, theme) {
   ctx.clip()
 
   switch (category) {
+    case 'frames':
+      drawFrames(ctx, concept, box, progress, primaryColor)
+      break
     case 'state-diagram':
     case 'lifecycle':
       drawStateDiagram(ctx, concept, box, progress, primaryColor)
@@ -587,6 +592,132 @@ function drawTreeTraversal(ctx, concept, box, progress, primaryColor = '#3b82f6'
     ctx.textAlign = 'center'
     ctx.fillText(n.id, n.x, n.y + 4)
   })
+}
+
+const FRAME_COLORS = {
+  a: ['#451a03', '#f59e0b', '#fcd34d'],
+  s: ['#172554', '#3b82f6', '#bfdbfe'],
+  d: ['#14532d', '#22c55e', '#bbf7d0'],
+  x: ['#450a0a', '#ef4444', '#fecaca'],
+  m: ['#111114', '#26262d', '#6b7280'],
+}
+const FRAME_BASE = ['#161d2d', '#374151', '#d1d5db']
+
+/** Draws the concept's own frames (utils/frames): graph, bars, table and rows share the height. */
+function drawFrames(ctx, concept, box, progress, primaryColor = '#3b82f6') {
+  const frames = getFrames(concept.visualization.config)
+  const frame = frames[frameIndex(frames, progress)]
+  const left = box.x + 24
+  const width = box.width - 48
+
+  const fit = (text, max) => {
+    let t = String(text ?? '')
+    if (ctx.measureText(t)?.width > max) {
+      while (t.length > 1 && ctx.measureText(`${t}…`).width > max) t = t.slice(0, -1)
+      t += '…'
+    }
+    return t
+  }
+  const cell = (v, cls, x, y, w, h) => {
+    const [bg, border, text] = FRAME_COLORS[cls] ?? FRAME_BASE
+    ctx.fillStyle = bg
+    ctx.strokeStyle = border
+    ctx.lineWidth = 1
+    fillRoundRect(ctx, x + 1, y + 1, w - 2, h - 2, 4)
+    ctx.stroke()
+    ctx.fillStyle = text
+    ctx.textAlign = 'center'
+    ctx.font = `bold ${Math.max(8, Math.min(14, h * 0.5))}px JetBrains Mono, monospace`
+    ctx.fillText(fit(v, w - 6), x + w / 2, y + h / 2 + 4)
+  }
+
+  ctx.fillStyle = primaryColor
+  ctx.font = 'bold 13px Inter, sans-serif'
+  ctx.textAlign = 'left'
+  ctx.fillText(fit(concept.title, width), left, box.y + 28)
+  ctx.fillStyle = '#cbd5e1'
+  ctx.font = '12px Inter, sans-serif'
+  ctx.fillText(fit(frame.note, width), left, box.y + box.height - 18)
+
+  const parts = ['graph', 'bars', 'table', 'rows'].filter((k) => frame[k])
+  const weight = { graph: 3, bars: 2, table: 2, rows: 1 }
+  const total = parts.reduce((s, k) => s + weight[k], 0)
+  const space = box.height - 84
+  let top = box.y + 42
+
+  for (const part of parts) {
+    const h = (space * weight[part]) / total - 6
+    if (part === 'graph') {
+      const k = Math.min(width / 100, h / 60)
+      const ox = left + (width - 100 * k) / 2
+      const pos = Object.fromEntries(frame.graph.nodes.map((n) => [n.id, [ox + n.x * k, top + n.y * k]]))
+      frame.graph.edges.forEach((e) => {
+        if (!pos[e.u] || !pos[e.v]) return
+        const [x1, y1] = pos[e.u]
+        const [x2, y2] = pos[e.v]
+        ctx.strokeStyle = (FRAME_COLORS[e.cls] ?? FRAME_BASE)[1]
+        ctx.lineWidth = e.cls && e.cls !== 'm' ? 3 : 1.5
+        ctx.beginPath()
+        ctx.moveTo(x1, y1)
+        ctx.lineTo(x2, y2)
+        ctx.stroke()
+        if (frame.graph.directed) {
+          const back = 6 * k
+          const angle = Math.atan2(y2 - y1, x2 - x1)
+          drawArrowHead(ctx, x2 - Math.cos(angle) * back, y2 - Math.sin(angle) * back, angle, 6, ctx.strokeStyle)
+        }
+        if (e.w !== undefined && e.w !== '') {
+          ctx.fillStyle = '#e2e8f0'
+          ctx.textAlign = 'center'
+          ctx.font = 'bold 11px JetBrains Mono, monospace'
+          ctx.fillText(String(e.w), (x1 + x2) / 2, (y1 + y2) / 2 - 3)
+        }
+      })
+      frame.graph.nodes.forEach((n) => {
+        const w = Math.max(8, String(n.label).length * 1.75 + 3.5) * k
+        cell(n.label, n.cls, pos[n.id][0] - w / 2, pos[n.id][1] - 3.5 * k, w, 7 * k)
+      })
+    } else if (part === 'bars') {
+      const { vals, labels, hl } = frame.bars
+      const max = Math.max(...vals.map(Math.abs), 1)
+      const w = Math.min(70, width / vals.length)
+      const x0 = left + (width - w * vals.length) / 2
+      vals.forEach((v, i) => {
+        const bh = Math.max(2, (Math.abs(v) / max) * (h - 34))
+        const [, border] = FRAME_COLORS[hl?.[i] ?? 's']
+        ctx.fillStyle = border
+        fillRoundRect(ctx, x0 + i * w + 4, top + h - 16 - bh, w - 8, bh, 3)
+        ctx.fillStyle = '#e2e8f0'
+        ctx.textAlign = 'center'
+        ctx.font = '11px JetBrains Mono, monospace'
+        ctx.fillText(String(v), x0 + (i + 0.5) * w, top + h - 20 - bh)
+        ctx.fillText(fit(labels?.[i] ?? i, w - 2), x0 + (i + 0.5) * w, top + h - 3)
+      })
+    } else {
+      const lines = part === 'table'
+        ? [[frame.table.corner ?? '', ...frame.table.cols], ...frame.table.data.map((r, i) => [frame.table.rows[i], ...r])]
+        : frame.rows.map((r) => [r.label ?? '', ...r.cells])
+      const cols = Math.max(...lines.map((l) => l.length))
+      const labelW = Math.min(90, width / cols + 20)
+      const w = Math.min(part === 'table' ? 110 : 64, (width - labelW) / Math.max(1, cols - 1))
+      const rh = Math.min(30, h / lines.length)
+      const x0 = left + Math.max(0, (width - labelW - w * (cols - 1)) / 2)
+      lines.forEach((line, r) => line.forEach((v, c) => {
+        const x = c === 0 ? x0 : x0 + labelW + (c - 1) * w
+        if (c === 0 || (part === 'table' && r === 0)) {
+          ctx.fillStyle = '#94a3b8'
+          ctx.font = '11px JetBrains Mono, monospace'
+          ctx.textAlign = 'center'
+          const cw = c === 0 ? labelW : w
+          ctx.fillText(fit(v, cw - 4), x + cw / 2, top + r * rh + rh / 2 + 4)
+          return
+        }
+        const cls = part === 'table' ? frame.table.hl?.[`${r - 1},${c - 1}`] : frame.rows[r].hl?.[c - 1]
+        cell(v, cls, x, top + r * rh, w, rh)
+      }))
+    }
+    top += h + 6
+  }
 }
 
 function drawMatrixGrid(ctx, concept, box, progress, primaryColor = '#3b82f6') {

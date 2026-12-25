@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -66,13 +66,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Lazy", "Virtual"]],
+    "check": "blanks",
     "prompt": "Identify the type of proxy used to delay the creation of a 'heavy' object until it is first used.",
     "starter_code": "type = \"____ Proxy\"",
     "solution": "Lazy",
     "hints": [
       "Opposite of 'eager'"
     ],
-    "test_code": "def check(ans): return \"lazy\" in ans.lower()\nassert check(\"Lazy\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "decorator-pattern",

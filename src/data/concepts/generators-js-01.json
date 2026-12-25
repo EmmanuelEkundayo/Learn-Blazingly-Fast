@@ -23,10 +23,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "yield-resume-cycle",
-      "show_iterator_state": true,
-      "show_value_passing": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Define generator",
+          "sub": "function* gen()",
+          "annotation": "A generator is declared with function*; calling gen() returns an iterator and runs no body yet."
+        },
+        {
+          "label": "First next()",
+          "sub": "runs to yield 1",
+          "annotation": "it.next() runs until the first `yield 1`, returns {value:1, done:false}, and pauses there."
+        },
+        {
+          "label": "Resume next()",
+          "sub": "yield 2",
+          "annotation": "The next it.next() resumes right after yield 1, runs to `yield 2`, returns {value:2, done:false}."
+        },
+        {
+          "label": "Resume next()",
+          "sub": "yield 3",
+          "annotation": "Third call yields 3; local variables are preserved across pauses automatically."
+        },
+        {
+          "label": "Finish",
+          "sub": "done: true",
+          "annotation": "When the function returns, it.next() gives {value:undefined, done:true} and iteration ends."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +58,22 @@
     "starter_code": "def count_to_three():\n    ______ 1\n    ______ 2\n    ______ 3\n\ngen = count_to_three()\nprint(next(gen)) # 1",
     "solution": "yield\nyield\nyield",
     "hints": [
-      "You 'give up' or 'produce' a value with this keyword"
+      "You 'give up' or 'produce' a value with this keyword",
+      "Each `yield` pauses the function and hands a value back to the caller; execution resumes on the next .next() call."
     ],
     "test_code": "def check(ans): return ans.lower() == \"yield\"\nassert check(\"yield\")\nprint(\"PASS\")"
   },
-  "related": ["async-await-js", "esm-vs-cjs", "promises-internals"],
-  "tags": ["generators", "javascript", "iterator", "asynchronous", "state-machine", "frontend"]
+  "related": [
+    "async-await-js",
+    "esm-vs-cjs",
+    "promises-internals"
+  ],
+  "tags": [
+    "generators",
+    "javascript",
+    "iterator",
+    "asynchronous",
+    "state-machine",
+    "frontend"
+  ]
 }

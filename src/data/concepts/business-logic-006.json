@@ -1,51 +1,79 @@
 {
   "id": "bl-f92a00a1",
   "slug": "business-logic-006",
-  "title": "Circuit Breaker",
+  "title": "Circuit Breaker for Database Connection Failures",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "After a run of failed DB calls the breaker opens and fails fast, giving the struggling database room to recover. After a cooldown it lets one probe through to test the waters.",
+    "analogy": "An electrical breaker: when current spikes it trips and cuts the circuit, so you stop drawing power until things are safe again.",
+    "time_complexity": "O(1) per call",
+    "space_complexity": "O(1) breaker state",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A dependency can get overloaded by continued retries",
+      "You want to fail fast instead of piling up on a dead service",
+      "You need automatic recovery after the dependency heals"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A cooldown too short reopens the breaker before the DB recovers",
+      "A success in half-open must reset the failure count, not just close",
+      "Counting unrelated errors as failures can trip the breaker wrongly"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 5,
-      "services": "db"
+      "steps": [
+        {
+          "label": "call #1",
+          "sub": "timeout",
+          "annotation": "Query to the orders DB times out. Breaker is closed; failure count rises to 1 of 2."
+        },
+        {
+          "label": "call #2",
+          "sub": "timeout",
+          "annotation": "Second timeout hits threshold 2. Breaker trips to open at t=0s."
+        },
+        {
+          "label": "fail fast",
+          "sub": "open",
+          "annotation": "Next call returns 'circuit open' instantly. The DB gets no new load for 5s."
+        },
+        {
+          "label": "half-open",
+          "sub": "probe",
+          "annotation": "At t=10s the cooldown has passed. One probe query is allowed through."
+        },
+        {
+          "label": "recovered",
+          "sub": "closed",
+          "annotation": "Probe succeeds, failure count resets to 0, breaker closes, traffic resumes."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Complete the circuit breaker. It trips to open after `threshold` failures, fails fast while open, and resets on a successful call. A clock() is injected so no real time passes.",
+    "starter_code": "class CircuitBreaker:\n    def __init__(self, threshold, cooldown, clock):\n        self.threshold = threshold\n        self.cooldown = cooldown\n        self.clock = clock\n        self.failures = 0\n        self.state = 'closed'\n        self.opened_at = 0\n\n    def call(self, fn):\n        if self.state == 'open':\n            if self.clock() - self.opened_at >= self.cooldown:\n                self.state = 'half-open'\n            else:\n                raise RuntimeError('circuit open')\n        try:\n            result = fn()\n        except Exception:\n            self.failures += 1\n            if self.failures >= ___________:\n                self.state = 'open'\n                self.opened_at = self.clock()\n            raise\n        self.failures = ___________\n        self.state = 'closed'\n        return result",
+    "solution": "self.threshold\n0",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The breaker trips once failures reach the configured threshold",
+      "A successful call resets the failure count back to zero"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "t = [0]\nclock = lambda: t[0]\ncb = CircuitBreaker(threshold=2, cooldown=5, clock=clock)\ndef ok(): return 'data'\ndef boom(): raise ValueError('db down')\nfor _ in range(2):\n    try: cb.call(boom)\n    except ValueError: pass\nassert cb.state == 'open', cb.state\ntry:\n    cb.call(ok); assert False\nexcept RuntimeError: pass\nt[0] = 10\nassert cb.call(ok) == 'data'\nassert cb.state == 'closed' and cb.failures == 0, (cb.state, cb.failures)\nprint('PASS')"
   },
   "related": [
-    "business-logic-060"
+    "circuit-breaker",
+    "connection-pooling",
+    "retry-and-backoff"
   ],
   "tags": [
-    "circuit",
-    "intermediate",
-    "business"
+    "circuit-breaker",
+    "database",
+    "resilience",
+    "failover",
+    "state-machine"
   ]
 }

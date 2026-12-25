@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "rop-dp",
       "mode": "rerooting",
       "show_dp_values": true,
       "step_annotations": true

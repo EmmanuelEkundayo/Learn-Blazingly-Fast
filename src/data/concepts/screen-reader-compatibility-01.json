@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "heatmap-grid",
+    "type": "timeline-step",
     "config": {
       "mode": "screen-reader-compatibility",
       "steps": [
@@ -55,13 +55,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "html",
+    "answers": [["alt"]],
+    "check": "blanks",
     "prompt": "Identify the HTML element used to specify the text description for an image.",
     "starter_code": "<img src=\"cat.jpg\" ___=\"A cute orange cat sleeping\">",
     "solution": "alt",
     "hints": [
       "It's the 'alternative' text"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"alt\"\nassert check(\"alt\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "aria-roles",

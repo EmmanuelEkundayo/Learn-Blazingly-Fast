@@ -26,7 +26,7 @@ on:
         default: ''
 
 permissions:
-  contents: write # push the ledger to the autopost-state branch
+  contents: write # push the ledger to autopost-state and renders to autopost-media
 
 concurrency:
   group: social-autopost
@@ -43,6 +43,9 @@ jobs:
       TIKTOK_INTERVAL_HOURS: ${{ vars.TIKTOK_INTERVAL_HOURS }}
       TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
       TIKTOK_FORMATS: ${{ vars.TIKTOK_FORMATS }}
+      TIKTOK_VIA: ${{ vars.TIKTOK_VIA }}
+      BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID }}
+      SOCIAL_MEDIA_URL_PREFIX: ${{ vars.SOCIAL_MEDIA_URL_PREFIX }}
       YOUTUBE_ENABLED: ${{ vars.YOUTUBE_ENABLED }}
       YOUTUBE_INTERVAL_HOURS: ${{ vars.YOUTUBE_INTERVAL_HOURS }}
       YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS }}
@@ -110,7 +113,7 @@ jobs:
             printf '%s' "$SOCIAL_TOKENS" > .social/tokens.json
             cp .social/tokens.json .social/tokens.before.json
             node scripts/social/cloud.js mask
-          elif [ "$INPUT_DRY_RUN" != "true" ]; then
+          elif [ "$INPUT_DRY_RUN" != "true" ] && [ "$TIKTOK_VIA" != "buffer" ]; then
             echo "::warning::SOCIAL_TOKENS secret is empty; run 'node scripts/social/cloud.js setup' locally"
           fi
 
@@ -119,6 +122,7 @@ jobs:
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}

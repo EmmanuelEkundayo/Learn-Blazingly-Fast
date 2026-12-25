@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "euler-path",
       "mode": "euler-path",
       "show_edge_counts": true,
       "step_annotations": true

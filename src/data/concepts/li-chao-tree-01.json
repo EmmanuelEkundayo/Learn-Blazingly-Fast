@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "li-chao-tree",
       "mode": "li-chao",
       "show_dominant_lines": true,
       "step_annotations": true

@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["requestAnimationFrame", "window.requestAnimationFrame"], ["requestAnimationFrame", "window.requestAnimationFrame"]],
+    "check": "blanks",
     "prompt": "Complete the recursive loop for a standard JS animation.",
-    "starter_code": "function animate() {\n    updateBoxPosition();\n    \n    # Request the next frame\n    ______(animate);\n}\n\n# Start the loop\n______(animate);",
+    "starter_code": "function animate() {\n    updateBoxPosition();\n    \n    // Request the next frame\n    ______(animate);\n}\n\n// Start the loop\n______(animate);",
     "solution": "requestAnimationFrame\nrequestAnimationFrame",
     "hints": [
       "The function name matches the concept title"
     ],
-    "test_code": "def check(ans): return \"animation\" in ans.lower() and \"frame\" in ans.lower()\nassert check(\"requestAnimationFrame\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "render-pipeline",

@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Parameterized", "Parametrized", "Parameterised"]],
+    "check": "blanks",
     "prompt": "Identify the technique used to prevent SQL injection by separating the SQL command from the data.",
-    "starter_code": "def secure_query(user_id):\n    # BAD: Unsafe string formatting\n    # query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    \n    # GOOD: Using ___________ Questions or Prepared Statements\n    cursor.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cursor.fetchone()",
-    "solution": "Parametrized",
+    "starter_code": "def secure_query(user_id):\n    # BAD: Unsafe string formatting\n    # query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    \n    # GOOD: Using ___________ Queries or Prepared Statements\n    cursor.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cursor.fetchone()",
+    "solution": "Parameterized",
     "hints": [
       "It involves passing 'parameters' separately"
     ],
-    "test_code": "def check(ans): return ans.lower().startswith(\"para\")\nassert check(\"Parametrized\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "database-transactions",

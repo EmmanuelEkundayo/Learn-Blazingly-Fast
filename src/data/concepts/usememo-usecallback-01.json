@@ -23,14 +23,46 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "referential-equality-check",
-      "show_identity_comparison": true,
-      "show_calculation_skipping": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Expensive calc",
+          "sub": "filter(10k rows)",
+          "annotation": "A component filters 10,000 rows on every render — slow if it reruns needlessly."
+        },
+        {
+          "label": "Wrap in useMemo",
+          "sub": "deps [rows,q]",
+          "annotation": "useMemo(() => filter(rows,q), [rows,q]) caches the RESULT, keyed by its dependencies."
+        },
+        {
+          "label": "Deps unchanged",
+          "sub": "cache hit",
+          "annotation": "Parent re-renders but rows and q are unchanged, so useMemo returns the cached array — no recompute."
+        },
+        {
+          "label": "useCallback",
+          "sub": "stable fn ref",
+          "annotation": "useCallback(fn, deps) caches the FUNCTION itself so a memoized child doesn't re-render."
+        },
+        {
+          "label": "Dep changes",
+          "sub": "recompute",
+          "annotation": "When q changes, the dependency array differs, so the value (or function) is recomputed once."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "useMemo"
+      ],
+      [
+        "useCallback"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify which hook to use based on the goal.",
     "starter_code": "goals = {\n    \"Cache the result of sorting 10,000 items\": \"_______\",\n    \"Keep the same function reference across renders\": \"_________\"\n}",
     "solution": "useMemo\nuseCallback",
@@ -38,8 +70,19 @@
       "Memo is for 'Memorizing' a value",
       "Callback is for a 'Function' (callback)"
     ],
-    "test_code": "assert \"Memo\" in goals.values()\nassert \"Callback\" in goals.values()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["usestate-internals", "virtual-dom-reconciliation", "useeffect-internals"],
-  "tags": ["react", "memoization", "hooks", "performance", "optimization", "frontend"]
+  "related": [
+    "usestate-internals",
+    "virtual-dom-reconciliation",
+    "useeffect-internals"
+  ],
+  "tags": [
+    "react",
+    "memoization",
+    "hooks",
+    "performance",
+    "optimization",
+    "frontend"
+  ]
 }

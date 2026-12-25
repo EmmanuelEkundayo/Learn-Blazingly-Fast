@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "kadanes-algorithm",
       "mode": "kadane",
       "show_current_sum": true,
       "show_max_sum": true,

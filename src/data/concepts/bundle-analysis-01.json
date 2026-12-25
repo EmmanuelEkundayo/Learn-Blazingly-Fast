@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Analyzer", "Analyser"]],
+    "check": "blanks",
     "prompt": "Identify the name of the popular optimization tool used to visualize JS bundles as a 'Treemap'.",
     "starter_code": "def identify_tool():\n    name = \"Webpack Bundle ________\"\n    return name",
     "solution": "Analyzer",
     "hints": [
       "It 'analyzes' the bundle"
     ],
-    "test_code": "def check(ans): return \"analyze\" in ans.lower()\nassert check(\"Analyzer\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "tree-shaking",

@@ -40,15 +40,17 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Compute the TTL needed to hold recently invalidated content: an image is cached at an edge for 12 hours, but the origin pushes a purge after 4 hours. How many hours of stale content were served in the worst case?",
-    "starter_code": "cache_ttl_hours = 12\npurge_hours = 4\n\nstale_hours = cache_ttl_hours - purge_hours\n# Result is ______ hours",
+    "answers": [["8"]],
+    "check": "blanks",
+    "prompt": "An image is cached at an edge with a 12-hour TTL. After 4 hours the origin updates it, but no purge is sent. For how many hours can the edge keep serving the stale copy?",
+    "starter_code": "cache_ttl_hours = 12\nupdate_hours = 4\n\nstale_hours = cache_ttl_hours - update_hours\n# Result is ______ hours",
     "solution": "8",
     "hints": [
       "The asset can be served stale until the TTL would have expired naturally",
       "Subtract the time the purge happened from the full TTL",
       "12 - 4 = 8"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 8\n    except: return False\nassert check(\"8\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-video-streaming", "system-design-file-storage", "system-design-api-gateway", "system-design-distributed-cache"],
   "tags": ["system-design", "cdn", "caching", "latency", "edge-computing", "content-delivery", "software-engineering"]

@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -76,13 +76,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["HTTP"]],
+    "check": "blanks",
     "prompt": "Identify the protocol used for communication BETWEEN the reverse proxy and the backend when SSL termination is enabled.",
     "starter_code": "protocol = \"____\"",
     "solution": "HTTP",
     "hints": [
       "It's the unencrypted version"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"HTTP\"\nassert check(\"HTTP\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "tls-ssl-handshake",

@@ -23,6 +23,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "connection-pooling",
       "mode": "pool-sizes",
       "bar_colors": [
         "#3b82f6",
@@ -33,6 +34,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["acquire", "get", "getconn", "checkout"], ["release", "put", "putconn"]],
+    "check": "blanks",
     "prompt": "Complete the pseudocode to safely use and release a database connection.",
     "starter_code": "def get_user(id):\n    conn = pool.________()  # Get connection from pool\n    try:\n        res = conn.query(f\"SELECT * FROM users WHERE id={id}\")\n        return res\n    finally:\n        pool.________(conn) # Critical step: return it!",
     "solution": "acquire\nrelease",
@@ -40,7 +43,7 @@
       "You 'acquire' or 'check out' a connection",
       "You must 'release' or 'return' it in a finally block to avoid leaks"
     ],
-    "test_code": "def check(a, r): return a == \"acquire\" and r == \"release\"\nassert check(\"acquire\", \"release\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "postgresql-internals",

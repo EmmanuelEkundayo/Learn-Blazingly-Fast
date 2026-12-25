@@ -85,12 +85,14 @@ export default function Browse() {
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search by title or tag…"
+              aria-label="Search concepts"
               className="w-full bg-surface-800 border border-surface-600 rounded-lg px-3 py-2.5 pl-9 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-surface-400 transition-colors"
             />
             <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
             {query && (
               <button
                 onClick={() => setQuery('')}
+                aria-label="Clear search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-300 text-sm leading-none"
               >
                 ×
@@ -99,6 +101,7 @@ export default function Browse() {
           </div>
           <select
             value={category}
+            aria-label="Category"
             onChange={e => setCategory(e.target.value)}
             className="bg-surface-800 border border-surface-600 rounded-lg px-3 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-surface-400 transition-colors cursor-pointer shrink-0 max-w-[160px]"
           >

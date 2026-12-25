@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "html",
+    "answers": [["loading"]],
+    "check": "blanks",
     "prompt": "Identify the standard HTML attribute used to enable native browser lazy loading for images.",
     "starter_code": "<img src=\"large-photo.jpg\" ______=\"lazy\" />",
     "solution": "loading",
     "hints": [
       "It's about 'loading' the image"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"loading\"\nassert check(\"loading\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "image-optimization",

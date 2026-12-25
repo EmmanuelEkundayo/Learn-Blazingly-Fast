@@ -1,5 +1,26 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useConceptStore } from './conceptStore.js'
+import { currentStreak, nextStreak } from '../utils/streak.js'
+import { getLearnerName } from '../utils/learnerName.js'
+
+const countPassed = progress => Object.values(progress).filter(p => p.exercise_passed).length
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+}
+
+/** Learners who joined before the profile was stored only have their email saved. */
+function leaderboardProfile(state) {
+  if (state.leaderboard_profile) return state.leaderboard_profile
+  const email = localStorage.getItem('lbf_leaderboard_email')
+  return email ? { name: getLearnerName().split(' ')[0] || 'Learner', email, occupation: 'Learner' } : null
+}
 
 export const useProgressStore = create(
   persist(
@@ -10,29 +31,14 @@ export const useProgressStore = create(
       completion_dates: {},    // Record<domain, timestamp>
       show_support_modal: false, // not persisted (triggered in session)
       leaderboard_opted_in: null, // null = not asked, true = opted in, false = declined
+      leaderboard_profile: null,  // { name, email, occupation } once joined
       active_roadmap_slug: null,  // slug of the currently followed roadmap
       streak: { count: 0, last_date: null },
 
       markViewed(slug) {
         set((state) => {
-          const today = new Date().toISOString().split('T')[0]
-          let nextStreak = { ...state.streak }
-
-          if (state.streak.last_date !== today) {
-            const yesterday = new Date()
-            yesterday.setDate(yesterday.getDate() - 1)
-            const yesterdayStr = yesterday.toISOString().split('T')[0]
-            
-            if (state.streak.last_date === yesterdayStr) {
-              nextStreak.count += 1
-            } else {
-              nextStreak.count = 1
-            }
-            nextStreak.last_date = today
-          }
-
           return {
-            streak: nextStreak,
+            streak: nextStreak(state.streak),
             progress: {
               ...state.progress,
               [slug]: {
@@ -50,50 +56,43 @@ export const useProgressStore = create(
       },
 
       recordAttempt(slug, passed) {
-        if (passed) {
-          const hasCompletedSupport = localStorage.getItem('completed_support') === 'true'
-          if (!hasCompletedSupport) {
-            set({ show_support_modal: true })
-          }
+        const { progress, interacted_concepts, leaderboard_opted_in } = get()
+        const prev = progress[slug] ?? {}
+        const newlyPassed = passed && !prev.exercise_passed
+        const nextProgress = {
+          ...progress,
+          [slug]: {
+            ...prev,
+            exercise_attempts: (prev.exercise_attempts ?? 0) + 1,
+            exercise_passed: prev.exercise_passed || passed,
+            last_seen: Date.now(),
+          },
         }
 
-        set((state) => {
-          const prev = state.progress[slug] ?? {}
-          const newInteracted = [...state.interacted_concepts]
-          if (!newInteracted.includes(slug)) {
-            newInteracted.push(slug)
-          }
-
-          const passedCount = Object.values(state.progress).filter(p => p.exercise_passed).length + (passed ? 1 : 0)
-          const shouldPromptLeaderboard = state.leaderboard_opted_in === null && passedCount === 10
-
-          const nextProgress = {
-            ...state.progress,
-            [slug]: {
-              ...prev,
-              exercise_attempts: (prev.exercise_attempts ?? 0) + 1,
-              exercise_passed: prev.exercise_passed || passed,
-              last_seen: Date.now(),
-            },
-          }
-
-          if (state.leaderboard_opted_in === true && passed) {
-            get().syncLeaderboard(nextProgress)
-          }
-
-          return {
-            interacted_concepts: newInteracted,
-            leaderboard_prompt_pending: shouldPromptLeaderboard,
-            progress: nextProgress
-          }
+        set({
+          progress: nextProgress,
+          interacted_concepts: interacted_concepts.includes(slug) ? interacted_concepts : [...interacted_concepts, slug],
+          leaderboard_prompt_pending: leaderboard_opted_in === null && newlyPassed && countPassed(nextProgress) === 10,
+          ...(passed && localStorage.getItem('completed_support') !== 'true' && { show_support_modal: true }),
         })
+
+        // Best effort: the next pass sends the full totals again
+        if (leaderboard_opted_in === true && newlyPassed) get().syncLeaderboard().catch(() => {})
       },
 
-      setLeaderboardOptIn(optedIn, userData = {}) {
-        set({ leaderboard_opted_in: optedIn, leaderboard_prompt_pending: false })
-        if (optedIn) {
-           get().syncLeaderboard(get().progress, userData)
-        }
+      declineLeaderboard: () => set({ leaderboard_opted_in: false, leaderboard_prompt_pending: false }),
+
+      /** Publishes the learner's entry. Rejects, changing nothing, if the server didn't accept it. */
+      async joinLeaderboard(profile) {
+        await get().syncLeaderboard(profile)
+        set({ leaderboard_profile: profile, leaderboard_opted_in: true, leaderboard_prompt_pending: false })
+      },
+
+      /** Rejects, leaving the learner opted in, if the server didn't remove the entry. */
+      async leaveLeaderboard() {
+        const email = leaderboardProfile(get())?.email
+        if (email) await post('/api/v1/leaderboard/opt-out', { email })
+        set({ leaderboard_profile: null, leaderboard_opted_in: false })
       },
 
       setActiveRoadmap: (slug) => set({ active_roadmap_slug: slug }),
@@ -117,26 +116,17 @@ export const useProgressStore = create(
         return { completed, total, percentage, nextConcept }
       },
 
-      async syncLeaderboard(progressData, userData = {}) {
-        const { streak } = get()
-        const passedCount = Object.values(progressData).filter(p => p.exercise_passed).length
-
-        if (!userData.email) return // skip if no info provided yet
-
-        try {
-          fetch('/api/v1/leaderboard/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              ...userData,
-              concepts_passed: passedCount,
-              streak: streak.count,
-              opted_in: true
-            })
-          })
-        } catch (err) {
-          console.error('Failed to sync leaderboard', err)
-        }
+      /** Sends the current totals for `profile` (default: the saved one). */
+      async syncLeaderboard(profile = leaderboardProfile(get())) {
+        if (!profile) return
+        const { progress, streak, getCompletedDomains } = get()
+        await post('/api/v1/leaderboard/submit', {
+          ...profile,
+          concepts_passed: countPassed(progress),
+          domains_completed: getCompletedDomains(useConceptStore.getState().concepts).length,
+          streak: currentStreak(streak),
+          opted_in: true,
+        })
       },
 
       dismissSupportModal() {
@@ -227,12 +217,18 @@ export const useProgressStore = create(
         }
 
         if (changed) {
-          set({ completion_dates: newDates })
+          // Pages call this while rendering, when updating the store isn't allowed
+          queueMicrotask(() => set({ completion_dates: newDates }))
         }
 
         return completed
       },
     }),
-    { name: 'learnblazinglyfast-progress' }
+    {
+      name: 'learnblazinglyfast-progress',
+      partialize: ({ show_support_modal: _session, ...state }) => state,
+      // Older versions stored the open review form, which then reopened on every visit
+      merge: (saved, current) => ({ ...current, ...saved, show_support_modal: false }),
+    }
   )
 )

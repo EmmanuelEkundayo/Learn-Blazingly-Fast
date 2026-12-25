@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Back", "Behind"]],
+    "check": "blanks",
     "prompt": "Identify the caching strategy where data is written to the cache FIRST, and the database is updated asynchronously later.",
     "starter_code": "strategy = \"Write-____\"",
     "solution": "Back",
     "hints": [
       "Opposite of 'through'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"back\"\nassert check(\"Back\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["consistent-hashing-system", "redis-data-structures", "lru-cache"],
   "tags": ["system-design", "caching", "redis", "memcached", "scalability", "distributed-systems", "software-engineering"]

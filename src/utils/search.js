@@ -1,7 +1,6 @@
 import Fuse from 'fuse.js';
 import { useConceptStore } from '../store/conceptStore.js';
 import { useProjectStore } from '../store/projectStore.js';
-import cheatsheets from '../data/cheatsheets/index.js';
 
 let conceptFuseInstance = null;
 let projectFuseInstance = null;
@@ -10,18 +9,33 @@ let conceptFuseSource = null;
 let projectFuseSource = null;
 let cheatsheetFuseInstance = null;
 
-const cheatsheetItems = cheatsheets.flatMap(sheet =>
-  sheet.sections.flatMap(sec =>
-    sec.items.map(item => ({
-      sheetId: sheet.id,
-      sheetTitle: sheet.title,
-      sectionTitle: sec.title,
-      label: item.label,
-      code: item.code,
-      note: item.note || '',
-    }))
-  )
-);
+// Cheat sheets are ~600 kB of source, so they load the first time search needs them
+let cheatsheetItems = null;
+let cheatsheetsLoading = null;
+
+/** Loads the cheat sheet catalog for searching. Safe to call repeatedly; retries after a failure. */
+export function loadCheatsheets() {
+  cheatsheetsLoading ??= import('../data/cheatsheets/index.js')
+    .then(({ default: cheatsheets }) => {
+      cheatsheetItems = cheatsheets.flatMap(sheet =>
+        sheet.sections.flatMap(sec =>
+          sec.items.map(item => ({
+            sheetId: sheet.id,
+            sheetTitle: sheet.title,
+            sectionTitle: sec.title,
+            label: item.label,
+            code: item.code,
+            note: item.note || '',
+          }))
+        )
+      );
+    })
+    .catch(err => {
+      cheatsheetsLoading = null;
+      throw err;
+    });
+  return cheatsheetsLoading;
+}
 
 export function searchConcepts(query) {
   const concepts = useConceptStore.getState().concepts;
@@ -67,7 +81,9 @@ export function searchProjects(query) {
   return projectFuseInstance.search(query).map(r => r.item);
 }
 
+/** Returns no results until loadCheatsheets() has resolved. */
 export function searchCheatsheets(query) {
+  if (!cheatsheetItems) return [];
   if (!cheatsheetFuseInstance) {
     cheatsheetFuseInstance = new Fuse(cheatsheetItems, {
       keys: [

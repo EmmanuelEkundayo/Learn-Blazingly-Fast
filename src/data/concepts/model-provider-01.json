@@ -36,7 +36,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Model provider routing: a function that maps a provider name to its API endpoint, falling back to a local llama.cpp endpoint for anything unknown.",
     "starter_code": "def endpoint(provider):\n    urls = {\n        \"anthropic\": \"https://api.anthropic.com/v1\",\n        \"openai\": \"https://api.openai.com/v1\",\n    }\n    return urls.___________(provider, \"http://localhost:11434\")\n",
-    "solution": "get(provider, \"http://localhost:11434\")",
+    "solution": "get",
     "hints": [
       "Unknown providers should default to a local endpoint, not raise",
       "dict.get returns the second argument when the key is absent"

@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["ESM", "ES", "ES6", "ES2015"], ["ESM", "ES", "ES6", "ES2015"]],
+    "check": "blanks",
     "prompt": "Identify the mandatory module system for Tree Shaking to work.",
     "starter_code": "def check_shaking_support(module_system):\n    # Tree shaking requires static analysis provided by _____ modules.\n    if module_system == \"______\": \n        return \"Supported\"\n    return \"Unsupported\"",
-    "solution": "ESM",
+    "solution": "ESM\nESM",
     "hints": [
       "It stands for 'ECMAScript Modules'"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"ESM\"\nassert check(\"ESM\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "esm-vs-cjs",

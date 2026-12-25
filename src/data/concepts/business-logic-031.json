@@ -1,51 +1,79 @@
 {
   "id": "bl-95ecb925",
   "slug": "business-logic-031",
-  "title": "Idempotency",
+  "title": "Testing Idempotency: Retries Must Not Double-Charge",
   "domain": "Business Logic",
   "category": "Testing Strategies",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A test for an idempotent operation sends the same request twice and checks two things: both replies are identical, and the side effect happened once. Checking only the reply misses a hidden double charge.",
+    "analogy": "To test a lift button you press it twice. The light looking the same proves little; you also check that only one lift was sent.",
+    "time_complexity": "O(1) per check",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Payment, order or email endpoints that clients may retry",
+      "Consumers of queues that deliver a message at least once",
+      "Reviewing a handler that claims to support idempotency keys"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Comparing only the replies passes code that charges twice",
+      "Counting only charges passes code that returns an error on the retry",
+      "Also send a different key: a processor that ignores every later request looks idempotent too"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 5,
-      "use_case": "login"
+      "steps": [
+        {
+          "label": "First call",
+          "sub": "key 'k1', $100",
+          "annotation": "The test calls charge('k1', 100) and keeps the reply. The processor has made 1 charge."
+        },
+        {
+          "label": "Same call again",
+          "sub": "simulated retry",
+          "annotation": "It repeats the exact call, as a client would after a timeout."
+        },
+        {
+          "label": "Compare replies",
+          "sub": "first == retry",
+          "annotation": "Both replies must match. A processor that answers 'duplicate!' fails here."
+        },
+        {
+          "label": "Count effects",
+          "sub": "charges == 1",
+          "annotation": "The side effect must have happened once. A processor that charges again fails here, even if its replies match."
+        },
+        {
+          "label": "Try a new key",
+          "sub": "charges == 2",
+          "annotation": "charge('k2', 50) must still go through. A processor that ignores all later requests fails here."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Write a reusable check that tells whether a payment processor is idempotent. It must catch a processor that charges twice, one that answers a retry differently, and one that ignores new keys.",
+    "starter_code": "def is_idempotent(processor):\n    # processor.charge(key, amount) returns a reply; processor.charges counts real charges\n    first = processor.charge('k1', 100)\n    retry = ___________              # the client repeats the same request\n    if first != retry:\n        return False\n    if ___________:                  # the side effect must have happened once\n        return False\n    processor.charge('k2', 50)\n    return ___________               # a new key must still be charged",
+    "solution": "processor.charge('k1', 100)\nprocessor.charges != 1\nprocessor.charges == 2",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A retry is the very same call: same key, same amount",
+      "After the retry, processor.charges must still be 1; after the new key it must be 2"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "class Good:\n    def __init__(self): self.seen, self.charges = {}, 0\n    def charge(self, key, amount):\n        if key not in self.seen:\n            self.charges += 1\n            self.seen[key] = ('ok', amount)\n        return self.seen[key]\nclass ChargesTwice(Good):\n    def charge(self, key, amount):\n        self.charges += 1\n        return ('ok', amount)\nclass RejectsRetry(Good):\n    def charge(self, key, amount):\n        if key in self.seen: return ('duplicate', amount)\n        return super().charge(key, amount)\nclass IgnoresLater(Good):\n    def charge(self, key, amount):\n        self.charges = 1\n        return ('ok', 100)\nclass StopsAtTwo(Good):\n    def charge(self, key, amount):\n        self.charges = min(2, self.charges + 1)   # double charge, then a lost order\n        return ('ok', 100)\nassert is_idempotent(Good()) is True, 'a correct processor must pass'\nassert is_idempotent(ChargesTwice()) is False, 'must catch a double charge'\nassert is_idempotent(RejectsRetry()) is False, 'must catch a different reply on retry'\nassert is_idempotent(IgnoresLater()) is False, 'must catch a processor that ignores new keys'\nassert is_idempotent(StopsAtTwo()) is False, 'count the charges right after the retry too'\nprint('PASS')"
   },
   "related": [
-    "business-logic-047"
+    "idempotency",
+    "retry-and-backoff",
+    "property-based-testing"
   ],
   "tags": [
     "idempotency",
-    "advanced",
-    "business"
+    "testing",
+    "payments",
+    "retry-safety",
+    "business-logic"
   ]
 }

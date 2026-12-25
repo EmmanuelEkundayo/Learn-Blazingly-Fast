@@ -1,51 +1,121 @@
 {
   "id": "bl-8e56207d",
   "slug": "business-logic-030",
-  "title": "Circuit Breaker",
+  "title": "Circuit Breaker with Cached Fallback",
   "domain": "Business Logic",
   "category": "Cache Strategies",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "After enough consecutive failures the breaker opens and stops calling the failing dependency, serving the last cached value instead. After a cooldown it probes once to see if the service recovered.",
+    "analogy": "A home fuse trips after a surge to protect the wiring. You wait, then flip it back on once to test; if it holds, power returns.",
+    "time_complexity": "O(1) per call",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A flaky dependency should not be hammered while it is down",
+      "A stale cached value is acceptable during an outage",
+      "You want automatic recovery after a cooldown"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "No cached value means the fallback returns None",
+      "Cooldown too short re-hammers a service that is still down",
+      "Clock skew or wall-clock sleeps make the state hard to test; inject the clock"
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "state-diagram",
     "config": {
-      "events": 6,
-      "timeframe": "release"
+      "states": [
+        {
+          "id": "closed",
+          "label": "Closed",
+          "sub": "calls pass thru"
+        },
+        {
+          "id": "open",
+          "label": "Open",
+          "sub": "serve cache"
+        },
+        {
+          "id": "half",
+          "label": "Half-Open",
+          "sub": "probe once"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "closed",
+          "to": "open",
+          "label": "fails >= N"
+        },
+        {
+          "from": "open",
+          "to": "half",
+          "label": "cooldown ends"
+        },
+        {
+          "from": "half",
+          "to": "closed",
+          "label": "probe ok"
+        },
+        {
+          "from": "half",
+          "to": "open",
+          "label": "probe fails"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "closed",
+          "annotation": "Circuit closed: calls to the payment API succeed and get cached."
+        },
+        {
+          "active_state": "open",
+          "active_transition": {
+            "from": "closed",
+            "to": "open"
+          },
+          "annotation": "Two failures in a row trip the breaker; it opens and serves cache."
+        },
+        {
+          "active_state": "half",
+          "active_transition": {
+            "from": "open",
+            "to": "half"
+          },
+          "annotation": "After the 10s cooldown the breaker goes half-open to test one call."
+        },
+        {
+          "active_state": "closed",
+          "active_transition": {
+            "from": "half",
+            "to": "closed"
+          },
+          "annotation": "The probe call succeeds, so the breaker closes and traffic resumes."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Implement a circuit breaker with a cached fallback. Trip open after `threshold` consecutive failures; on success reset and refresh the cache. The clock is injected.",
+    "starter_code": "class CircuitBreaker:\n    def __init__(self, threshold, cooldown, clock):\n        self.threshold = threshold\n        self.cooldown = cooldown\n        self.clock = clock\n        self.failures = 0\n        self.opened_at = None\n        self.cache = None\n    def call(self, fn, key):\n        now = self.clock()\n        if self.opened_at is not None and now - self.opened_at < self.cooldown:\n            return self.cache          # open: serve cached fallback\n        try:\n            result = fn(key)\n        except Exception:\n            self.failures += 1\n            if ___________:\n                self.opened_at = now   # trip open\n            return self.cache\n        self.failures = 0\n        self.opened_at = None\n        ___________\n        return result",
+    "solution": "self.failures >= self.threshold\nself.cache = result",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Open the circuit once consecutive failures reach the threshold",
+      "On success, refresh the cache with the fresh result before returning"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "t = [0]\nclock = lambda: t[0]\ncb = CircuitBreaker(threshold=2, cooldown=10, clock=clock)\nok = lambda k: 'fresh-' + k\nassert cb.call(ok, 'x') == 'fresh-x', 'success caches the value'\ndef boom(k):\n    raise RuntimeError('down')\nassert cb.call(boom, 'x') == 'fresh-x', 'first failure: still closed, cached'\nassert cb.call(boom, 'x') == 'fresh-x', 'second failure opens, cached'\ncalled = {'n': 0}\ndef spy(k):\n    called['n'] += 1\n    return 'new'\nt[0] = 5   # within cooldown\nassert cb.call(spy, 'x') == 'fresh-x', 'open circuit serves cache'\nassert called['n'] == 0, 'fn must not be called while open'\nt[0] = 100  # cooldown elapsed\nassert cb.call(spy, 'x') == 'new', 'recovers after cooldown'\nprint('PASS')"
   },
   "related": [
-    "business-logic-043"
+    "circuit-breaker",
+    "retry-and-backoff",
+    "redis-caching-patterns"
   ],
   "tags": [
-    "circuit",
-    "advanced",
-    "business"
+    "circuit-breaker",
+    "fallback",
+    "resilience",
+    "caching",
+    "business-logic"
   ]
 }

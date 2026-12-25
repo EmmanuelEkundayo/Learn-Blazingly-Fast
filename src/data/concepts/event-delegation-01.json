@@ -23,6 +23,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "event-delegation",
       "mode": "event-bubbling-path",
       "show_target_vs_current_target": true,
       "show_propagation_flow": true,
@@ -31,13 +32,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["target"]],
+    "check": "blanks",
     "prompt": "Identify the property used to find the actual element that was clicked in a delegated event listener.",
-    "starter_code": "document.getElementById('parent').addEventListener('click', (event) => {\n    # The element that triggered the event\n    const clickedElement = event.______;\n    console.log(clickedElement.tagName);\n});",
+    "starter_code": "document.getElementById('parent').addEventListener('click', (event) => {\n    // The element that triggered the event\n    const clickedElement = event.______;\n    console.log(clickedElement.tagName);\n});",
     "solution": "target",
     "hints": [
       "It's the 'target' of the action"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"target\"\nassert check(\"target\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["dom-internals", "event-loop-browser", "web-components"],
   "tags": ["dom", "events", "performance", "bubbling", "javascript", "frontend"]

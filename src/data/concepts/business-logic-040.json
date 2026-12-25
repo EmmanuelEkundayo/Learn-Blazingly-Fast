@@ -1,51 +1,126 @@
 {
   "id": "bl-37439249",
   "slug": "business-logic-040",
-  "title": "Retry Pattern",
+  "title": "Retry Pattern with Attempt Logging",
   "domain": "Business Logic",
   "category": "Logging & Monitoring",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Call a flaky operation up to a fixed number of attempts, logging each try, retry, and the final success or give-up. Logs make the retry behavior observable instead of a silent black box.",
+    "analogy": "Calling a busy phone line: you redial a few times and jot down each attempt. After the last try you note whether you got through or gave up.",
+    "time_complexity": "O(a) up to a attempts",
+    "space_complexity": "O(a) log",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "An operation fails transiently and may succeed on retry",
+      "You need visibility into how often retries happen",
+      "A bounded number of attempts prevents infinite loops"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Retrying a non-transient error just wastes attempts",
+      "Not logging retries hides a degrading dependency",
+      "On the final attempt you must give up, not loop forever"
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "state-diagram",
     "config": {
-      "events": 8,
-      "timeframe": "sprint"
+      "states": [
+        {
+          "id": "trying",
+          "label": "Trying",
+          "sub": "call attempt"
+        },
+        {
+          "id": "waiting",
+          "label": "Retrying",
+          "sub": "log + retry"
+        },
+        {
+          "id": "success",
+          "label": "Success",
+          "sub": "return value"
+        },
+        {
+          "id": "failed",
+          "label": "Gave Up",
+          "sub": "raise error"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "trying",
+          "to": "success",
+          "label": "call ok"
+        },
+        {
+          "from": "trying",
+          "to": "waiting",
+          "label": "call fails"
+        },
+        {
+          "from": "waiting",
+          "to": "trying",
+          "label": "next attempt"
+        },
+        {
+          "from": "trying",
+          "to": "failed",
+          "label": "max reached"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "trying",
+          "annotation": "Attempt 1 of 5 calls the flaky service and it raises."
+        },
+        {
+          "active_state": "waiting",
+          "active_transition": {
+            "from": "trying",
+            "to": "waiting"
+          },
+          "annotation": "Log ('retry',1) and prepare attempt 2."
+        },
+        {
+          "active_state": "trying",
+          "active_transition": {
+            "from": "waiting",
+            "to": "trying"
+          },
+          "annotation": "Attempt 2 also fails; log ('retry',2) and try once more."
+        },
+        {
+          "active_state": "success",
+          "active_transition": {
+            "from": "trying",
+            "to": "success"
+          },
+          "annotation": "Attempt 3 returns 'ok'; log ('success',3) and stop."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "prompt": "Implement a retry loop that logs each step. On the final attempt it must give up and re-raise; otherwise it logs a retry and tries again.",
+    "starter_code": "def retry(fn, max_attempts, log):\n    last_err = None\n    for attempt in range(1, max_attempts + 1):\n        log.append(('attempt', attempt))\n        try:\n            result = fn()\n            log.append(('success', attempt))\n            return result\n        except Exception as e:\n            last_err = e\n            if ___________:\n                log.append(('giveup', attempt))\n                raise\n            ___________",
+    "solution": "attempt == max_attempts\nlog.append(('retry', attempt))",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Give up when the current attempt equals max_attempts",
+      "Otherwise record a ('retry', attempt) entry before the loop tries again"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "calls = {'n': 0}\ndef flaky():\n    calls['n'] += 1\n    if calls['n'] < 3:\n        raise ValueError('fail')\n    return 'ok'\nlog = []\nassert retry(flaky, 5, log) == 'ok', 'succeeds on the third try'\nassert ('success', 3) in log\nassert ('retry', 1) in log and ('retry', 2) in log, 'retries are logged'\nassert calls['n'] == 3, 'stopped calling after success'\nlog2 = []\ndef always_bad():\n    raise RuntimeError('down')\ntry:\n    retry(always_bad, 2, log2)\n    assert False, 'should have raised after exhausting attempts'\nexcept RuntimeError:\n    pass\nassert ('giveup', 2) in log2, 'logged give-up on the final attempt'\nprint('PASS')"
   },
   "related": [
-    "business-logic-018"
+    "retry-and-backoff",
+    "circuit-breaker",
+    "distributed-tracing"
   ],
   "tags": [
     "retry",
-    "beginner",
-    "business"
+    "resilience",
+    "logging",
+    "transient-failure",
+    "business-logic"
   ]
 }

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "longest-increasing-subsequence",
       "mode": "lis",
       "show_tails": true,
       "step_annotations": true

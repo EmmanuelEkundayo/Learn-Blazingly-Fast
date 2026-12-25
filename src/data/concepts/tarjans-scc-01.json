@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "tarjans-scc",
       "mode": "tarjans",
       "show_disc_low": true,
       "show_stack": true,

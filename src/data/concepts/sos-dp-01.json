@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "sos-dp",
       "mode": "sos-dp",
       "show_bit_pass": true,
       "step_annotations": true

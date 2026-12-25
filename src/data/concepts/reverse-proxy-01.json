@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -68,13 +68,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["backend", "origin", "server", "internal"]],
+    "check": "blanks",
     "prompt": "Identify the primary benefit of a reverse proxy for security.",
     "starter_code": "benefit = \"It hides the ________ IP address from the public internet.\"",
     "solution": "backend",
     "hints": [
       "Hides the servers in the 'back'"
     ],
-    "test_code": "def check(ans): return \"back\" in ans.lower()\nassert check(\"backend\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "nginx-config",

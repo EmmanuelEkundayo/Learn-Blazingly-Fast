@@ -1,51 +1,116 @@
 {
   "id": "bl-353dfcc1",
   "slug": "business-logic-023",
-  "title": "Reactive Streams",
+  "title": "Reactive Streams: Demand-Driven Publisher",
   "domain": "Business Logic",
   "category": "Design Patterns",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A subscriber signals how many items it can handle by calling request(n); the publisher emits at most that many. Demand flows upstream, so a slow consumer is never flooded.",
+    "analogy": "At a tapas bar you order a few plates at a time. The kitchen only cooks what you asked for, so dishes never pile up cold in front of you.",
+    "time_complexity": "O(k) per request of k",
+    "space_complexity": "O(n) buffered",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A fast producer can overwhelm a slower consumer",
+      "You need pull-based flow control rather than fire-and-forget",
+      "Composing async pipelines that must not drop or buffer unboundedly"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Emitting more than the requested demand breaks the contract",
+      "Forgetting to track position double-sends or skips items",
+      "Unbounded internal buffering defeats the point of backpressure"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "state-diagram",
     "config": {
-      "layers": 3,
-      "services": "db"
+      "states": [
+        {
+          "id": "idle",
+          "label": "Idle",
+          "sub": "demand = 0"
+        },
+        {
+          "id": "active",
+          "label": "Delivering",
+          "sub": "demand > 0"
+        },
+        {
+          "id": "done",
+          "label": "Completed",
+          "sub": "source ended"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "idle",
+          "to": "active",
+          "label": "request(n)"
+        },
+        {
+          "from": "active",
+          "to": "idle",
+          "label": "demand met"
+        },
+        {
+          "from": "active",
+          "to": "done",
+          "label": "source empty"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "idle",
+          "annotation": "No demand yet: the publisher holds all items and emits nothing."
+        },
+        {
+          "active_state": "active",
+          "active_transition": {
+            "from": "idle",
+            "to": "active"
+          },
+          "annotation": "Subscriber calls request(3); the publisher emits items 0, 1, 2."
+        },
+        {
+          "active_state": "idle",
+          "active_transition": {
+            "from": "active",
+            "to": "idle"
+          },
+          "annotation": "Demand of 3 is satisfied; the counter resets to 0 and pauses."
+        },
+        {
+          "active_state": "done",
+          "active_transition": {
+            "from": "active",
+            "to": "done"
+          },
+          "annotation": "A later request finds only 2 items left, then the source ends."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Implement demand-driven emission. The publisher must return at most n items from its current position; the subscriber collects what it receives.",
+    "starter_code": "class Publisher:\n    def __init__(self, items):\n        self.items = list(items)\n        self.pos = 0\n    def request(self, n):\n        # emit at most n items, honoring demand\n        out = ___________\n        self.pos += len(out)\n        return out\n\nclass Subscriber:\n    def __init__(self):\n        self.received = []\n    def consume(self, pub, demand):\n        batch = pub.request(demand)\n        ___________\n        return len(batch)",
+    "solution": "self.items[self.pos:self.pos + n]\nself.received.extend(batch)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Slice from the current position up to n items: items[pos:pos+n]",
+      "The subscriber should extend its received list with the batch"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "pub = Publisher(range(10))\nsub = Subscriber()\nassert sub.consume(pub, 3) == 3, 'first demand of 3'\nassert sub.received == [0, 1, 2], f'got {sub.received}'\nassert sub.consume(pub, 4) == 4, 'next demand of 4'\nassert sub.received == [0, 1, 2, 3, 4, 5, 6], 'cumulative receipt'\nassert sub.consume(pub, 10) == 3, 'only 3 left, no overrun'\nassert sub.consume(pub, 5) == 0, 'stream exhausted'\nprint('PASS')"
   },
   "related": [
-    "business-logic-043"
+    "pubsub-pattern",
+    "observer-pattern",
+    "event-driven-architecture"
   ],
   "tags": [
-    "reactive",
-    "advanced",
-    "business"
+    "reactive-streams",
+    "backpressure",
+    "flow-control",
+    "publisher-subscriber",
+    "business-logic"
   ]
 }

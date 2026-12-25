@@ -25,6 +25,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "aho-corasick",
       "mode": "aho-corasick",
       "show_failure_links": true,
       "show_output": true,

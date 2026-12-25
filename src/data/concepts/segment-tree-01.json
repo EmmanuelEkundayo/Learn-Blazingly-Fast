@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "segment-tree",
       "mode": "segment-tree",
       "show_ranges": true,
       "step_annotations": true

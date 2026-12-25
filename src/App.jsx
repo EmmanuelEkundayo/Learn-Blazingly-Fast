@@ -1,13 +1,13 @@
 import { useEffect, lazy } from 'react'
 import { Routes, Route, Navigate } from 'react-router'
 import { Toaster } from 'react-hot-toast'
+import { MotionConfig } from 'framer-motion'
 import ErrorBoundary from './components/ui/ErrorBoundary.jsx'
 import OnboardingTrigger from './components/ui/OnboardingTrigger.jsx'
 import Layout from './components/ui/Layout.jsx'
 import { useConceptStore } from './store/conceptStore.js'
 import { useProjectStore } from './store/projectStore.js'
-import { initAnalytics } from './services/analytics.js'
- //Hi 
+
 // Route components are lazy-loaded so heavy per-route deps (Monaco, D3) split
 // into their own chunks instead of bloating the initial bundle. The Suspense
 // boundary lives in Layout, around <Outlet />, so the nav/footer stay put.
@@ -33,9 +33,6 @@ const Stats        = lazy(() => import('./pages/Stats.jsx'))
 export default function App() {
   const setConcepts = useConceptStore(s => s.setConcepts)
   const setProjects = useProjectStore(s => s.setProjects)
-  useEffect(() => {
-    initAnalytics()
-  }, [])
 
   useEffect(() => { 
     async function loadData() {
@@ -56,6 +53,8 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      {/* Honour the system's reduced-motion setting across every animation */}
+      <MotionConfig reducedMotion="user">
       <Toaster position="top-center" />
       <OnboardingTrigger />
       <Routes>
@@ -84,6 +83,7 @@ export default function App() {
           <Route path="*"                element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
+      </MotionConfig>
     </ErrorBoundary>
   )
 }

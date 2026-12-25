@@ -25,7 +25,7 @@ const STATE_BRANCH = 'autopost-state'
 const LAUNCH_AGENT = path.join(os.homedir(), 'Library', 'LaunchAgents', 'tech.learnblazinglyfast.autopost.plist')
 
 const SECRET_NAMES = [
-  'TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET',
+  'TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET', 'BUFFER_API_KEY',
   'YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET',
   'PINTEREST_CLIENT_ID', 'PINTEREST_CLIENT_SECRET',
 ]
@@ -33,6 +33,7 @@ const SECRET_NAMES = [
 // left out on purpose: the runner has no uploader or upload credentials, so cloud runs post TikTok videos only.
 const VARIABLE_NAMES = [
   'TIKTOK_ENABLED', 'TIKTOK_INTERVAL_HOURS', 'TIKTOK_PRIVACY_LEVEL', 'TIKTOK_FORMATS',
+  'TIKTOK_VIA', 'BUFFER_TIKTOK_CHANNEL_ID', 'SOCIAL_MEDIA_URL_PREFIX',
   'YOUTUBE_ENABLED', 'YOUTUBE_INTERVAL_HOURS', 'YOUTUBE_PRIVACY_STATUS',
   'PINTEREST_ENABLED', 'PINTEREST_INTERVAL_HOURS', 'PINTEREST_BOARD_ID', 'PINTEREST_API_BASE',
   'SOCIAL_VIDEO_SECONDS', 'SOCIAL_SITE_URL',
@@ -193,16 +194,18 @@ async function setup() {
     ? opt('repo')
     : run('gh', ['repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner']).stdout.trim()
 
-  const tokens = readJson(TOKENS_FILE, null)
+  // TikTok through Buffer needs only an API key, so there may be no OAuth tokens at all
+  const usesBuffer = PLATFORMS.tiktok.via === 'buffer' && Boolean(process.env.BUFFER_API_KEY)
+  const tokens = readJson(TOKENS_FILE, usesBuffer ? {} : null)
   if (!tokens) throw new Error('No .social/tokens.json. Run `node scripts/social/autopost.js auth <platform>` first.')
 
   const secrets = SECRET_NAMES.filter(n => process.env[n])
   const variables = VARIABLE_NAMES.filter(n => process.env[n])
   const enabled = Object.keys(PLATFORMS).filter(p => PLATFORMS[p].enabled)
-  const missingTokens = enabled.filter(p => !tokens[p]?.refresh_token)
+  const missingTokens = enabled.filter(p => !(p === 'tiktok' && usesBuffer) && !tokens[p]?.refresh_token)
 
   console.log(`Repository:  ${repo}`)
-  console.log(`Secrets:     SOCIAL_TOKENS (${Object.keys(tokens).join(', ')}), ${secrets.join(', ') || '(no client keys in .env)'}`)
+  console.log(`Secrets:     SOCIAL_TOKENS (${Object.keys(tokens).join(', ') || 'none'}), ${secrets.join(', ') || '(no client keys in .env)'}`)
   console.log(`Variables:   ${[...variables, 'AUTOPOST_ENABLED'].join(', ')}`)
   console.log(`Enabled:     ${enabled.join(', ') || 'none (set TIKTOK_ENABLED=1 etc. in .env)'}`)
   if (missingTokens.length) console.log(`Warning:     no credentials for ${missingTokens.join(', ')}; run autopost.js auth for them first.`)
@@ -213,7 +216,7 @@ async function setup() {
 
   // Values go over stdin, never argv, so they don't show up in the process list
   const setSecret = (name, value) => run('gh', ['secret', 'set', name, '--repo', repo], { input: value })
-  setSecret('SOCIAL_TOKENS', fs.readFileSync(TOKENS_FILE, 'utf8'))
+  if (fs.existsSync(TOKENS_FILE)) setSecret('SOCIAL_TOKENS', fs.readFileSync(TOKENS_FILE, 'utf8'))
   for (const name of secrets) setSecret(name, process.env[name])
 
   const pat = process.env.AUTOPOST_SECRETS_PAT || await ask(

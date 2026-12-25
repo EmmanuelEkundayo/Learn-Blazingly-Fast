@@ -1,51 +1,79 @@
 {
   "id": "bl-15ba62b4",
   "slug": "business-logic-001",
-  "title": "Factory Method Pattern",
+  "title": "Factory Method with Pooled Object Reuse",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A factory hands out objects, but instead of building a new one every time it reuses idle objects from a pool. This saves the cost of repeatedly creating expensive resources like DB connections.",
+    "analogy": "A tool library: instead of buying a new drill each time, you borrow one, return it when done, and the next person reuses it.",
+    "time_complexity": "O(1) per acquire/release",
+    "space_complexity": "O(k) for pool of size k",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Objects are expensive to create (connections, threads, buffers)",
+      "You acquire and release the same kind of object many times",
+      "You want to cap how many live objects exist at once"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Forgetting to release an object leaks it out of the pool forever",
+      "Reusing a dirty object: reset its state before handing it back out",
+      "An unbounded pool can hold more idle objects than you ever needed"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 4,
-      "use_case": "auth"
+      "steps": [
+        {
+          "label": "acquire #1",
+          "sub": "pool empty",
+          "annotation": "Pool is empty, so the factory builds connection c0. created=1."
+        },
+        {
+          "label": "acquire #2",
+          "sub": "pool empty",
+          "annotation": "Still empty, factory builds c1. created=2, max_size is 2."
+        },
+        {
+          "label": "release c0,c1",
+          "sub": "back to pool",
+          "annotation": "Both connections returned. The pool now holds [c0, c1]; created stays 2."
+        },
+        {
+          "label": "acquire #3",
+          "sub": "reuse c1",
+          "annotation": "Pool is not empty, so c1 is popped and reused. created stays 2 — no new build."
+        },
+        {
+          "label": "release x3",
+          "sub": "capped at 2",
+          "annotation": "Releasing a third connection is dropped: pool is capped at max_size=2."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the object pool. acquire() reuses a pooled connection when one is free, otherwise the factory builds one; release() returns it, up to max_size.",
+    "starter_code": "class ConnectionPool:\n    def __init__(self, factory, max_size):\n        self._factory = factory\n        self._max = max_size\n        self._free = []\n        self.created = 0\n\n    def acquire(self):\n        if self._free:\n            return ___________\n        self.created += 1\n        return self._factory()\n\n    def release(self, conn):\n        if len(self._free) < ___________:\n            self._free.append(conn)",
+    "solution": "self._free.pop()\nself._max",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A free connection is reused by popping it off the free list",
+      "Only keep a released connection if the pool has not reached max_size"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "ids = iter(range(100))\npool = ConnectionPool(lambda: next(ids), max_size=2)\na = pool.acquire(); b = pool.acquire()\nassert (a, b) == (0, 1), (a, b)\nassert pool.created == 2, pool.created\npool.release(a); pool.release(b)\nassert len(pool._free) == 2\nc = pool.acquire()\nassert c == b, f'should reuse last released, got {c}'\nassert pool.created == 2, f'no new object expected, created={pool.created}'\nassert len(pool._free) == 1, pool._free\npool.release(c); pool.release(b)\nassert len(pool._free) == 2, f'pool must cap at 2, got {len(pool._free)}'\nprint('PASS')"
   },
   "related": [
-    "business-logic-010"
+    "factory-pattern",
+    "connection-pooling",
+    "singleton-pattern"
   ],
   "tags": [
     "factory",
-    "beginner",
-    "business"
+    "object-pool",
+    "performance",
+    "reuse",
+    "resources"
   ]
 }

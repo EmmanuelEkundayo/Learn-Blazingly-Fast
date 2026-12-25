@@ -23,6 +23,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "code-coverage",
       "mode": "source-line-execution-map",
       "show_branch_vs_statement_cov": true,
       "show_cold_spots_untested": true,
@@ -31,13 +32,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Branch", "Decision"]],
+    "check": "blanks",
     "prompt": "Identify the type of coverage that checks if both the 'true' and 'false' paths of an 'if' statement have been tested.",
     "starter_code": "cov_type = \"______ Coverage\"",
     "solution": "Branch",
     "hints": [
       "A tree has many _______"
     ],
-    "test_code": "def check(ans): return \"branch\" in ans.lower()\nassert check(\"Branch\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "mutation-testing",

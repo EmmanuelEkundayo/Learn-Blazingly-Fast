@@ -1,51 +1,79 @@
 {
   "id": "bl-d48b0e23",
   "slug": "business-logic-004",
-  "title": "Observer Pattern",
+  "title": "Observer Pattern for Build Pipeline Notifications",
   "domain": "Business Logic",
   "category": "DevOps & CI/CD",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The pipeline is the subject; observers (Slack, email, dashboard) subscribe to status changes. It notifies them only when the status actually changes, so duplicates are suppressed.",
+    "analogy": "A departures board with people watching it: it only announces a gate when the status flips, not every second it stays the same.",
+    "time_complexity": "O(o) per change, o observers",
+    "space_complexity": "O(o) registered observers",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Many channels must react to pipeline or job state changes",
+      "You want to add or remove notifiers at runtime",
+      "Repeated identical states should not spam observers"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Skipping the change check sends duplicate notifications",
+      "Removing an unknown observer raises — guard or catch it",
+      "Mutating the observer list mid-notify can skip or repeat observers"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 5,
-      "timeframe": "release"
+      "steps": [
+        {
+          "label": "subscribe",
+          "sub": "slack listens",
+          "annotation": "Slack notifier subscribes to the pipeline. No status has been set yet."
+        },
+        {
+          "label": "running",
+          "sub": "notify",
+          "annotation": "Status set to 'running'. It changed from None, so Slack is notified once."
+        },
+        {
+          "label": "running again",
+          "sub": "ignored",
+          "annotation": "Status set to 'running' again. No change, so no notification is sent."
+        },
+        {
+          "label": "passed",
+          "sub": "notify",
+          "annotation": "Status flips to 'passed'. That is a real change, so Slack is notified."
+        },
+        {
+          "label": "unsubscribe",
+          "sub": "silent",
+          "annotation": "Slack unsubscribes. A later 'failed' status reaches no observers."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the pipeline subject. set_status() notifies every observer, but only when the status actually changes from the current one.",
+    "starter_code": "class Pipeline:\n    def __init__(self):\n        self._observers = []\n        self._status = None\n\n    def subscribe(self, obs):\n        self._observers.append(obs)\n\n    def unsubscribe(self, obs):\n        self._observers.remove(obs)\n\n    def set_status(self, status):\n        if status == ___________:\n            return\n        self._status = status\n        for obs in ___________:\n            obs(status)",
+    "solution": "self._status\nself._observers",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Only notify when the new status differs from the current status",
+      "Notifying means calling each registered observer with the status"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "p = Pipeline()\nevents = []\ncb = lambda s: events.append(s)\np.subscribe(cb)\np.set_status('running')\np.set_status('running')\np.set_status('passed')\nassert events == ['running', 'passed'], events\np.unsubscribe(cb)\np.set_status('failed')\nassert events == ['running', 'passed'], f'unsubscribed observer notified: {events}'\nprint('PASS')"
   },
   "related": [
-    "business-logic-043"
+    "observer-pattern",
+    "pubsub-pattern",
+    "cicd-pipelines"
   ],
   "tags": [
     "observer",
-    "advanced",
-    "business"
+    "notifications",
+    "ci-cd",
+    "events",
+    "pipeline"
   ]
 }

@@ -69,13 +69,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Horizontal"]],
+    "check": "blanks",
     "prompt": "Identify the scaling type that involves adding more machines to your resource pool.",
     "starter_code": "type = \"__________ Scaling\"",
     "solution": "Horizontal",
     "hints": [
       "Like the horizon line"
     ],
-    "test_code": "def check(ans): return \"horiz\" in ans.lower()\nassert check(\"Horizontal\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "stateless-services",

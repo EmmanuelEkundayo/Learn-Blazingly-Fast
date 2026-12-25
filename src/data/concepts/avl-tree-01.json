@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "avl-tree",
       "mode": "avl",
       "show_balance_factor": true,
       "show_rotations": true,
@@ -34,7 +35,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Complete the AVL left-rotation. After rotating, update heights of the swapped nodes.",
     "starter_code": "class AVLNode:\n    def __init__(self, val):\n        self.val = val; self.left = self.right = None; self.height = 1\n\ndef height(n): return n.height if n else 0\n\ndef update_height(n):\n    n.height = 1 + max(height(n.left), height(n.right))\n\ndef balance_factor(n): return height(n.left) - height(n.right)\n\ndef rotate_left(z):\n    \"\"\"Left rotation: z's right child (y) becomes the new root.\"\"\"\n    y       = z.right\n    T2      = y.left          # T2 moves from y's left to z's right\n    y.left  = z\n    z.right = ___________     # attach T2\n    update_height(___________) # update z first (it's now lower)\n    update_height(y)           # then y\n    return y                   # y is the new subtree root",
-    "solution": "z.right = T2\nupdate_height(z)",
+    "solution": "T2\nz",
     "hints": [
       "z.right = T2 — the subtree T2 (which was y's left child) becomes z's new right child after y takes z's place",
       "Update z's height first (z is now a child of y), then update y's height — order matters because y's height depends on z's"

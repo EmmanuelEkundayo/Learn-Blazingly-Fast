@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "server": "node server/index.js",
-    "build": "vite build",
+    "build": "node scripts/generate_sitemap.js && vite build && node scripts/prerender_meta.js",
+    "sitemap": "node scripts/generate_sitemap.js",
+    "og:render": "node scripts/render_og_cards.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

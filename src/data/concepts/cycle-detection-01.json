@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "cycle-detection",
       "mode": "cycle-detection",
       "show_slow": true,
       "show_fast": true,

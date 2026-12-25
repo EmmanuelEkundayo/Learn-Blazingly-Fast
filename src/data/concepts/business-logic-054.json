@@ -1,51 +1,80 @@
 {
   "id": "bl-84347abf",
   "slug": "business-logic-054",
-  "title": "CQRS",
+  "title": "CQRS with a Command Audit Log",
   "domain": "Business Logic",
   "category": "Logging & Monitoring",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Only commands change state, so only commands are written to the audit log. Queries read freely and are never logged, which keeps the trail small and meaningful.",
+    "analogy": "A ledger that records every withdrawal and deposit, but not the times someone just checked their balance.",
+    "time_complexity": "O(n) over n operations",
+    "space_complexity": "O(c) for c commands logged",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You need an audit trail of state changes for compliance",
+      "Reads vastly outnumber writes and should not clutter the log",
+      "You want metrics on how many writes versus reads occur"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Logging queries too makes the audit trail noisy and huge",
+      "A command that forgets to log leaves a gap in the trail",
+      "The log must be written before or with the change, not after a crash"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "credit 100",
+          "sub": "audit +1",
+          "annotation": "A command. Append (credit,100) to the audit log, then balance 0 -> 100."
+        },
+        {
+          "label": "balance?",
+          "sub": "no log",
+          "annotation": "A query. It reads balance=100 but writes nothing to the audit log."
+        },
+        {
+          "label": "debit 30",
+          "sub": "audit +1",
+          "annotation": "A command. Append (debit,30) to the log, then balance 100 -> 70."
+        },
+        {
+          "label": "balance?",
+          "sub": "no log",
+          "annotation": "Another query reads 70. The audit log still holds just the two commands."
+        },
+        {
+          "label": "Audit",
+          "sub": "2 entries",
+          "annotation": "The trail contains only the state-changing commands: credit and debit."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Commands change state and are audited; queries only read and are never logged. Complete the test that decides whether an op is a command.",
+    "starter_code": "def run(ops, audit):\n    balance = 0\n    for op in ops:\n        kind, amount = op\n        if ___________:\n            audit.append(op)                 # command side: record the change\n            balance += amount if kind == 'credit' else -amount\n        # queries (e.g. 'balance') read only and are not logged\n    return balance",
+    "solution": "kind in ('credit', 'debit')",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Only state-changing operations belong in the audit log.",
+      "credit and debit are commands; balance is a query.",
+      "Queries should fall through without touching the audit list."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "audit = []\nops = [('credit', 100), ('balance', 0), ('debit', 30), ('balance', 0)]\nassert run(ops, audit) == 70, run(ops, audit)\nassert audit == [('credit', 100), ('debit', 30)], audit\nassert len(audit) == 2, 'queries must not be logged'\nprint('PASS')"
   },
   "related": [
-    "business-logic-002"
+    "cqrs",
+    "event-sourcing",
+    "observability-logs-metrics-traces"
   ],
   "tags": [
     "cqrs",
-    "advanced",
-    "business"
+    "audit-log",
+    "monitoring",
+    "commands",
+    "queries"
   ]
 }

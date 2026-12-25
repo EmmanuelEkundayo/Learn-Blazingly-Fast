@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Sidecar"]],
+    "check": "blanks",
     "prompt": "Identify the architectural pattern where a proxy container runs next to each application container to handle communication.",
     "starter_code": "pattern = \"_______ Pattern\"",
     "solution": "Sidecar",
     "hints": [
       "The small seat next to a motorcycle"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"sidecar\"\nassert check(\"Sidecar\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-api-gateway", "distributed-tracing", "kubernetes-basics"],
   "tags": ["service-mesh", "istio", "linkerd", "microservices", "infrastructure", "software-engineering"]

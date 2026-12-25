@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "open-addressing",
       "mode": "open-addressing",
       "show_probe_sequence": true,
       "step_annotations": true

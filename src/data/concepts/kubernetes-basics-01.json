@@ -69,13 +69,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Pod", "Pods"]],
+    "check": "blanks",
     "prompt": "Identify the smallest deployable unit in Kubernetes that can contain one or more containers.",
     "starter_code": "unit = \"___\"",
     "solution": "Pod",
     "hints": [
       "Like a 'pod' of peas"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"pod\"\nassert check(\"Pod\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "kubernetes-services-deployments",

@@ -23,6 +23,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "redis-data-structures",
       "mode": "redis-types-table",
       "show_strings_lists_sets": true,
       "show_ttl_countdown": true,

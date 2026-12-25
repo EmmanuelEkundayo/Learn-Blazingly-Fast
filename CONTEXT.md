@@ -4,7 +4,7 @@
 > flight, what's verified, and how to pick up** — so an interrupted session doesn't
 > start from a blank slate. Update it at the end of any meaningful work chunk.
 
-**Last updated:** 2026-11-07
+**Last updated:** 2026-12-24
 **Repo:** `/Users/emmanuelekundayo/Documents/Learning-Platform` (macOS) · branch `main`
 **See also:** [`MINDMAP.md`](./MINDMAP.md) for architecture.
 
@@ -14,7 +14,7 @@
 
 | Check | Result |
 |---|---|
-| `npm test` (`vitest run`) | **108 tests / 12 files passing** |
+| `npm test` (`vitest run`) | **165 tests / 16 files passing** |
 | `node scripts/validate_concepts.js` | **556 / 556 concepts valid; all related/roadmap/project references resolve** |
 | `node scripts/validate_prerequisites.js` | **18 / 18 concepts with prerequisites validated** |
 | `npm run build` (`vite build`) | **passes**; concept catalog is one lazy chunk (40 assets, was ~600) |
@@ -22,7 +22,7 @@
 | `npm audit` | **8 vulnerabilities** (down from 15; remaining are dev-only or require breaking upgrades) |
 | `npm run server` | Express API on port 3001 with auth, Helmet, rate limiting, CORS, input validation |
 | `npm run dev` | Frontend on port 5173; `/api/*` proxied to `npm run server` (3001) |
-| `npx playwright test` | **16 / 16 e2e passing** (stable across 3 runs, retries off) |
+| `npx playwright test` | **23 / 23 e2e passing** (retries off; runs against a fresh production build on port 4174) |
 
 ---
 
@@ -213,6 +213,19 @@ Audit of code originally written by another agent that invented references. Foun
 
 ---
 
+## Care Pass (2026-12-24)
+
+- **Theme-strip damage:** `Layout.jsx` had lost border widths and small text sizes (invisible page spinner, no header/drawer edge). Restored; daily card shows its domain colour again.
+- **First load:** cheat sheets (`loadCheatsheets()` in `utils/search.js`), PostHog and jsPDF now load on demand. Entry chunk 894 kB → ~91 kB. PostHog calls are queued until it loads; `initAnalytics()` runs in `main.jsx` before render, so landing page views are now counted (they were dropped before).
+- **SEO:** every page declared the homepage as canonical. `<SEO>` now sets a per-page canonical/og:url; `index.html` keeps only `data-rh` defaults. `scripts/generate_sitemap.js` runs in `npm run build` (509 → 652 URLs; 134 concepts had been missing).
+- **Outages:** Leaderboard and Testimonials crashed when the API returned an error; both now show a message.
+- **Correctness:** KNN lesson highlighted the wrong points and predicted the wrong class (now computed from the data); Stats "Completed" was always 0; the leaderboard's inverted "top N%" is now a plain rank.
+- **UX/a11y:** new pages open at the top, ⌘K label on Apple devices, skip link, input labels, reduced-motion support.
+
+**Testimonials:** removed the hard-coded five stars (the review form never asks for a rating). Subtitle no longer claims reviews are "Unfiltered, anonymous" (they are moderated and show first names).
+
+---
+
 ## Social Autopost Pipeline (2026-11-05)
 
 - `scripts/social/autopost.js` posts concepts unattended: TikTok video every 2h, YouTube Short every 4h, Pinterest card every 3h (all configurable in `.env`).
@@ -220,7 +233,20 @@ Audit of code originally written by another agent that invented references. Foun
 - Caption builders moved to DOM-free `src/utils/socialCaptions.js` (re-exported from `tiktokExport.js`).
 - State (OAuth tokens, ledger, renders, log) lives in gitignored `.social/`. Scheduled via a LaunchAgent (`autopost.js launchd`).
 - Cloud option: `.github/workflows/social-autopost.yml` (every 30 min, opt-in via repo variable `AUTOPOST_ENABLED`) + `scripts/social/cloud.js` (setup, due check, token masking/rotation write-back, ledger on the `autopost-state` branch). Tokens only ever in GitHub Secrets; repo is public.
+- **TikTok via Buffer (2026-11-15):** TikTok's API keeps unaudited-app posts private and its audit rejects personal upload tools, so TikTok now posts through Buffer's GraphQL API (`platforms/buffer.js`, `TIKTOK_VIA=buffer`, `BUFFER_API_KEY`, `BUFFER_TIKTOK_CHANNEL_ID`). Renders are hosted on the single-commit `autopost-media` branch via jsDelivr (`media-host.js`) or `SOCIAL_MEDIA_URL_PREFIX`. Tested against a mocked Buffer API and a local git remote only; no real post yet (needs the owner's Buffer account + key).
 - **Status:** dry run verified (renders all formats); publishing tested against mocked APIs only. Needs developer-app credentials per platform; see `docs/social-autopost.md`. The workflow has not run on GitHub yet.
+
+---
+
+## Concept audit (2026-12-25)
+
+All 556 concepts were checked for content, exercise and visual.
+
+- **Business Logic (58):** were placeholders with unpassable exercises; rewritten with real, distinct content. Slugs and ids unchanged, titles are new.
+- **Exercises:** ~230 were broken or accepted any answer. 376 run Python against a real test. 180 (vocabulary, JS, CSS, SQL, HTML) use `exercise.check: "blanks"` with `answers: [[accepted, ...], ...]`, one list per blank, graded by `src/utils/blanks.js` without loading Python.
+- **Visuals:** ~150 showed another concept's animation or a generic pipeline. 114 now set `visualization.config.frames: "<slug>"`; `src/utils/frames/*` runs the algorithm and emits frames, `FrameViz.jsx` draws them, and `visualizerPlayback.js` draws the same frames in video export. Others got concrete `config.steps`.
+- **Guard:** `src/data/concepts/concepts.test.js` fails on placeholders, unsolvable blanks, unknown types, duplicate titles, and visuals that are static, contain NaN, or are identical to another concept's. It does not execute the Python tests.
+- `dependency-injection` accepts any class names on purpose.
 
 ---
 
@@ -268,4 +294,4 @@ npm run test:e2e                     # Playwright E2E tests (16 tests)
 - [ ] **TypeScript migration** — infra set up, only 3 example files converted. Continue converting `src/utils/*`, `src/store/*`, `src/components/ui/*` next.
 
 ### Medium Priority (UX)
-- [ ] **Social sharing images** — OG meta tags exist but no dynamic OG image generation per concept.
+- [x] **Social sharing** — `scripts/prerender_meta.js` (last step of `npm run build`) writes `dist/<route>/index.html` with each page's own title, description, canonical and share image, because preview bots don't run JS. Images are one PNG per topic in `public/og/` (`npm run og:render` after editing `SHARE_CARDS` in `src/utils/seo.ts`). `api/og.js` returns SVG, which social sites don't show; nothing uses it any more.

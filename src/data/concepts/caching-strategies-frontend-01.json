@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Stale"], ["Revalidate", "Revalidating"]],
+    "check": "blanks",
     "prompt": "Identify the caching strategy that returns old data immediately while updating the cache in the background.",
     "starter_code": "strategy = \"_____ while __________\"",
-    "solution": "Stale Revalidate",
+    "solution": "Stale\nRevalidate",
     "hints": [
       "It uses 'Stale' data and will 'Revalidate' later"
     ],
-    "test_code": "def check(ans): return \"stale\" in ans.lower() and \"revalidate\" in ans.lower()\nassert check(\"Stale while Revalidate\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "service-workers",

@@ -60,6 +60,7 @@ export default function Projects() {
             <input
               type="text"
               placeholder="Search projects..."
+              aria-label="Search projects"
               value={query}
               onChange={e => setQuery(e.target.value)}
               className="w-full bg-surface-800 border border-surface-600 rounded-lg px-3 py-2 pl-10 text-sm focus:outline-none focus:border-surface-400 transition-colors"
@@ -67,6 +68,7 @@ export default function Projects() {
           </div>
           <select
             value={category}
+            aria-label="Category"
             onChange={e => setCategory(e.target.value)}
             className="bg-surface-800 border border-surface-600 rounded-lg px-3 py-2 text-sm text-gray-300 focus:outline-none focus:border-surface-400 transition-colors cursor-pointer"
           >

@@ -9,12 +9,9 @@ import {
 } from '../../utils/pyodide.js'
 import { LightbulbIcon, FrownIcon, MehIcon, SmileIcon } from '../ui/Icons.jsx'
 import { monacoBeforeMount, EDITOR_OPTIONS } from '../../utils/monacoConfig.js'
+import { checkBlanks, countBlanks } from '../../utils/blanks.js'
 
 // ─── static term-matching fallback ────────────────────────────────────────────
-
-function countBlanks(code) {
-  return (code.match(/___________/g) ?? []).length
-}
 
 function termValidate(userCode, solution) {
   const expected = solution
@@ -51,6 +48,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
 
   const runAccent  = domain === 'DSA' ? 'bg-dsa-600 hover:bg-dsa-500' : 'bg-ml-500 hover:bg-ml-400'
   const hintAccent = domain === 'DSA' ? 'border-dsa-500' : 'border-ml-500'
+  const isBlanks       = exercise.check === 'blanks'
   const staticHints    = exercise.hints ?? []
   const totalHints     = staticHints.length
   const blanksInStarter = countBlanks(exercise.starter_code)
@@ -65,9 +63,23 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
       const n = countBlanks(code)
       setExecResult({
         stdout: '', stderr: '',
-        error: `${n} blank${n > 1 ? 's' : ''} still unfilled — replace every ___________ before running.`,
+        error: `${n} blank${n > 1 ? 's' : ''} still unfilled — replace every ____ before running.`,
         passed: false,
       })
+      return
+    }
+
+    // Vocabulary and non-Python snippets are graded blank by blank, no runtime needed
+    if (isBlanks) {
+      const { passed, results } = checkBlanks(exercise, code)
+      setExecResult({
+        stdout: results ? results.map((ok, i) => `Blank ${i + 1}: ${ok ? '✓ correct' : '✗ not quite'}`).join('\n') : '',
+        stderr: '',
+        error: results ? null : 'Only replace the blanks — the code around them should stay as it was.',
+        passed,
+      })
+      if (passed) { if (onPass) onPass() }
+      else        { if (onFail) onFail() }
       return
     }
 
@@ -111,7 +123,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
 
     if (passed) { if (onPass) onPass() }
     else        { if (onFail) onFail() }
-  }, [code, exercise, pyStatus, onPass, onFail])
+  }, [code, exercise, isBlanks, pyStatus, onPass, onFail])
 
   const handleHint = useCallback(async () => {
     // Show next static hint if available
@@ -159,9 +171,10 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
 
   // ── Run button label / state ─────────────────────────────────────────────────
 
-  const runBusy   = isRunning || pyStatus === 'loading'
+  const runBusy   = !isBlanks && (isRunning || pyStatus === 'loading')
   const runLabel  =
-    isRunning         ? 'Running…'
+    isBlanks          ? 'Check answer'
+    : isRunning       ? 'Running…'
     : pyStatus === 'loading' ? 'Loading Python…'
     : '▶  Run'
 
@@ -174,7 +187,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
       {blanksInStarter > 0 && (
         <p className="text-xs text-gray-400 font-mono">
           {blanksInStarter} blank{blanksInStarter > 1 ? 's' : ''} to fill
-          {' '}(<code className="text-gray-400">___________</code>)
+          {' '}(<code className="text-gray-400">____</code>)
         </p>
       )}
 
@@ -186,7 +199,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
       }`}>
         <Editor
           height={editorHeight}
-          language="python"
+          language={exercise.language ?? 'python'}
           theme="lbf-dark"
           value={code}
           onChange={handleCodeChange}
@@ -250,7 +263,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
                 execResult.passed ? 'text-green-400' : 'text-red-400'
               }`}
             >
-              {execResult.passed ? '✓ Tests passed' : '✗ Tests failed'}
+              {execResult.passed ? (isBlanks ? '✓ Correct' : '✓ Tests passed') : (isBlanks ? '✗ Not quite' : '✗ Tests failed')}
             </motion.span>
           )}
         </AnimatePresence>
@@ -272,7 +285,7 @@ export default function FillInBlank({ exercise, concept, domain = 'DSA', onPass,
 
       {/* ── Pyodide first-load notice ── */}
       <AnimatePresence>
-        {pyStatus === 'loading' && (
+        {!isBlanks && pyStatus === 'loading' && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

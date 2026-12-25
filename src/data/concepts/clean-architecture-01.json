@@ -80,13 +80,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["inward", "inwards"]],
+    "check": "blanks",
     "prompt": "Identify the primary rule of Clean Architecture regarding dependencies.",
     "starter_code": "rule = \"Dependencies can only point _______.\"",
     "solution": "inward",
     "hints": [
       "Toward the center of the onion"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"inward\"\nassert check(\"inward\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "solid-principles",

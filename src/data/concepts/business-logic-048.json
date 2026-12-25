@@ -1,51 +1,80 @@
 {
   "id": "bl-4300eb70",
   "slug": "business-logic-048",
-  "title": "SOLID Single Responsibility Principle",
+  "title": "Single Responsibility in the Data Layer",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Validation and persistence are separate reasons to change, so they live in separate functions. A coordinator calls one then the other.",
+    "analogy": "A restaurant kitchen: one person checks the order is valid, another cooks it. Each has one job and one reason to change.",
+    "time_complexity": "O(1) per registration",
+    "space_complexity": "O(n) stored records",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A class is mixing rules, persistence, and formatting",
+      "You want to test validation without a database",
+      "Changes to storage keep forcing edits to business rules"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Putting SQL inside a rule class couples it to the database",
+      "Splitting too eagerly creates a maze of tiny classes",
+      "A coordinator that also validates has quietly taken a second job"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 4,
-      "services": "api"
+      "steps": [
+        {
+          "label": "Validate",
+          "sub": "rules only",
+          "annotation": "register gets {'email':'a@b.com'}. validate_user checks '@' is present: passes."
+        },
+        {
+          "label": "Persist",
+          "sub": "storage only",
+          "annotation": "Validation passed, so save_user appends the record to the db. It knows nothing about rules."
+        },
+        {
+          "label": "Return id",
+          "sub": "len=1",
+          "annotation": "save_user returns the new size of the db, 1, as the record id."
+        },
+        {
+          "label": "Bad input",
+          "sub": "no @",
+          "annotation": "register gets {'email':'nope'}. validate_user fails, so save_user is never called."
+        },
+        {
+          "label": "DB intact",
+          "sub": "len=1",
+          "annotation": "The invalid record is rejected; the db still holds only the one valid record."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Validation and persistence each have one job. The coordinator validates first, then persists. Complete the persistence call.",
+    "starter_code": "def validate_user(user):\n    # one responsibility: validation rules only\n    return '@' in user.get('email', '')\n\ndef save_user(db, user):\n    # one responsibility: persistence only\n    db.append(user)\n    return len(db)\n\ndef register(db, user):\n    if not validate_user(user):\n        return None\n    return ___________",
+    "solution": "save_user(db, user)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The coordinator does not validate or store itself; it delegates.",
+      "Once the user is valid, hand it to the persistence function.",
+      "save_user returns the id to pass straight back."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "db = []\nassert register(db, {'email': 'a@b.com'}) == 1\nassert register(db, {'email': 'nope'}) is None, 'invalid user is rejected'\nassert len(db) == 1, 'rejected user was not stored'\nassert register(db, {'email': 'c@d.com'}) == 2\nprint('PASS')"
   },
   "related": [
-    "business-logic-015"
+    "solid-principles",
+    "dependency-injection",
+    "repository-pattern"
   ],
   "tags": [
+    "srp",
     "solid",
-    "advanced",
-    "business"
+    "separation-of-concerns",
+    "persistence",
+    "validation"
   ]
 }

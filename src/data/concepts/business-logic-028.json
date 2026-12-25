@@ -1,51 +1,79 @@
 {
   "id": "bl-a441afce",
   "slug": "business-logic-028",
-  "title": "Event Sourcing",
+  "title": "Event Sourcing for a Deployment Audit Log",
   "domain": "Business Logic",
   "category": "DevOps & CI/CD",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Store every deploy and rollback as an immutable event, never overwriting. The current released version is derived by replaying the log, which doubles as a complete audit trail.",
+    "analogy": "A ship's logbook records every course change in ink. You never erase a line; to know the current heading you read the log forward.",
+    "time_complexity": "O(e) to replay e events",
+    "space_complexity": "O(e)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You need a full audit trail of how state was reached",
+      "Rollback and time-travel debugging matter",
+      "The sequence of changes is as valuable as the final state"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Events are facts: never mutate or delete past entries",
+      "Replaying a long log is slow without periodic snapshots",
+      "Changing event meaning later breaks old replays"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 5,
-      "timeframe": "historical"
+      "steps": [
+        {
+          "label": "Deploy v1",
+          "sub": "append event",
+          "annotation": "Record ('deploy','v1'); history is [v1] and current is v1."
+        },
+        {
+          "label": "Deploy v2",
+          "sub": "append event",
+          "annotation": "Record ('deploy','v2'); history is [v1,v2] and current is v2."
+        },
+        {
+          "label": "Deploy v3",
+          "sub": "append event",
+          "annotation": "Record ('deploy','v3'); history is [v1,v2,v3], current v3."
+        },
+        {
+          "label": "Rollback",
+          "sub": "append event",
+          "annotation": "Record a rollback; replay pops to [v1,v2], so current is v2."
+        },
+        {
+          "label": "Replay",
+          "sub": "fold events",
+          "annotation": "All 5 events are kept; folding them again always yields v2."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement an append-only deployment log. record stores an immutable event; current_version replays the log, where a rollback steps back one release.",
+    "starter_code": "class DeployLog:\n    def __init__(self):\n        self.events = []   # append-only\n    def record(self, kind, version):\n        # events are immutable facts; never overwrite\n        ___________\n    def current_version(self):\n        version = None\n        history = []\n        for kind, ver in self.events:\n            if kind == 'deploy':\n                history.append(ver)\n                version = ver\n            elif kind == 'rollback' and len(history) >= 2:\n                history.pop()\n                version = ___________\n        return version",
+    "solution": "self.events.append((kind, version))\nhistory[-1]",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "record appends the (kind, version) tuple; it never edits past events",
+      "After popping the last release, the current version is history's new last element"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "log = DeployLog()\nlog.record('deploy', 'v1')\nlog.record('deploy', 'v2')\nlog.record('deploy', 'v3')\nassert log.current_version() == 'v3', 'latest deploy'\nlog.record('rollback', None)\nassert log.current_version() == 'v2', 'rolled back one release'\nlog.record('rollback', None)\nassert log.current_version() == 'v1', 'rolled back again'\nassert len(log.events) == 5, 'all events retained (append-only)'\nprint('PASS')"
   },
   "related": [
-    "business-logic-011"
+    "event-sourcing",
+    "cqrs",
+    "cicd-pipelines"
   ],
   "tags": [
-    "event",
-    "intermediate",
-    "business"
+    "event-sourcing",
+    "audit-log",
+    "rollback",
+    "immutable-events",
+    "business-logic"
   ]
 }

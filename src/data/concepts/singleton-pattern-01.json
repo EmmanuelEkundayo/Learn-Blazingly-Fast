@@ -23,22 +23,64 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "singleton-instance-check",
-      "show_global_access_point": true,
-      "show_private_constructor_block": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "getInstance() #1",
+          "sub": "instance is None",
+          "annotation": "A client calls Config.getInstance(). The static _instance field is still None."
+        },
+        {
+          "label": "Create instance",
+          "sub": "new Config()",
+          "annotation": "Since none exists, construct one Config object and store it in _instance."
+        },
+        {
+          "label": "Return it",
+          "sub": "→ obj @0x1A",
+          "annotation": "Return the stored instance (address 0x1A) to the caller."
+        },
+        {
+          "label": "getInstance() #2",
+          "sub": "instance exists",
+          "annotation": "Another caller calls getInstance(); _instance is already set, so skip construction."
+        },
+        {
+          "label": "Same object",
+          "sub": "→ 0x1A (==)",
+          "annotation": "It returns the same 0x1A object — one shared instance with a global access point."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [
+      [
+        "private"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the keyword used in most languages to ensure a class's constructor cannot be called from the outside to enforce a Singleton.",
-    "starter_code": "class Database {\n    _______ constructor() {}\n}",
+    "starter_code": "class Database {\n  static #instance;\n  _______ constructor() {}   // TypeScript / Java / C#\n}",
     "solution": "private",
     "hints": [
-      "Opposite of 'public'"
+      "Opposite of 'public'",
+      "Guard the constructor and expose a static getInstance() that lazily creates the one instance and caches it for reuse."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"private\"\nassert check(\"private\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["factory-pattern", "solid-principles", "dependency-inversion"],
-  "tags": ["design-patterns", "creational", "singleton", "oop", "global-state", "software-engineering"]
+  "related": [
+    "factory-pattern",
+    "solid-principles",
+    "dependency-inversion"
+  ],
+  "tags": [
+    "design-patterns",
+    "creational",
+    "singleton",
+    "oop",
+    "global-state",
+    "software-engineering"
+  ]
 }

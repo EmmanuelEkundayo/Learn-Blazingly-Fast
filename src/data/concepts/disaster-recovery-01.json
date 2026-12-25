@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -79,13 +79,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["RTO"]],
+    "check": "blanks",
     "prompt": "Identify the acronym for the maximum amount of TIME it should take to bring a system back online after a disaster.",
     "starter_code": "metric = \"___ (Recovery Time Objective)\"",
     "solution": "RTO",
     "hints": [
       "Three letters, starts with R"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"RTO\"\nassert check(\"RTO\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "backup-strategies",

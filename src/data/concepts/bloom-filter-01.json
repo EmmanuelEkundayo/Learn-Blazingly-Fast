@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "bloom-filter",
       "mode": "bloom-filter",
       "show_bit_array": true,
       "step_annotations": true

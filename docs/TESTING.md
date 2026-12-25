@@ -99,8 +99,8 @@ npm run test:e2e:ui     # interactive mode (trace, time-travel)
 ```
 
 **Config** (`playwright.config.js`):
-- `testDir: ./e2e`, baseURL `http://localhost:5173`
-- **auto-starts `npm run dev`** (`reuseExistingServer: true` — uses yours if already running)
+- `testDir: ./e2e`, baseURL `http://localhost:4174` (a fresh production build served by `vite preview`)
+- **builds and serves the app itself** (`reuseExistingServer: false`, so it never tests a stale build)
 - Chromium only, `retries: 1`, screenshot on failure
 
 **Spec files:**
@@ -185,7 +185,7 @@ Copy into your PR description if you like:
 | :--- | :--- |
 | Vitest: `localStorage is not defined` | Setup file not running — confirm `test.setupFiles` in `vite.config.js` |
 | Vitest can't find tests | Filename must match `*.test.js(x)` / `*.spec.js(x)` under `src/` |
-| Playwright: port 5173 in use | Config reuses existing server — good; if it's a stale server, kill it |
+| Playwright: port 4174 in use | A previous run is still serving; stop it. The config never reuses a server, so tests can't hit a stale build |
 | Playwright: browser missing | `npx playwright install chromium` |
 | E2E flaky on search | Prefer asserting URL/heading over exact result counts |
 | Validator: slug errors after renaming | Renames must update **every** `related`, roadmap, project, and prerequisite ref |

@@ -1,51 +1,129 @@
 {
   "id": "bl-4f5ff1e2",
   "slug": "business-logic-007",
-  "title": "Circuit Breaker",
+  "title": "Circuit Breaker State Machine",
   "domain": "Business Logic",
   "category": "Design Patterns",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The breaker is a three-state machine: closed lets calls through, open rejects them, and half-open allows a single probe. Transitions are driven by successes and failures.",
+    "analogy": "A traffic signal: green lets cars flow, red stops them, and a brief amber tests whether it is safe to go green again.",
+    "time_complexity": "O(1) per transition",
+    "space_complexity": "O(1) current state",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You need to reason about resilience as explicit states",
+      "You want one place that owns all valid transitions",
+      "You are implementing a breaker from first principles"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A failure in half-open must send you back to open, not closed",
+      "Only a probe (not normal traffic) should move open to half-open",
+      "Define what counts as the trip condition before anything else"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "state-diagram",
     "config": {
-      "choices": 3,
-      "use_case": "login"
+      "states": [
+        {
+          "id": "closed",
+          "label": "Closed",
+          "sub": "calls pass"
+        },
+        {
+          "id": "open",
+          "label": "Open",
+          "sub": "fail fast"
+        },
+        {
+          "id": "half",
+          "label": "Half-Open",
+          "sub": "one probe"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "closed",
+          "to": "open",
+          "label": "fails>=3"
+        },
+        {
+          "from": "open",
+          "to": "half",
+          "label": "probe"
+        },
+        {
+          "from": "half",
+          "to": "closed",
+          "label": "success"
+        },
+        {
+          "from": "half",
+          "to": "open",
+          "label": "failure"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "closed",
+          "annotation": "Service healthy. Calls to the payment API pass through. Failure count is 0."
+        },
+        {
+          "active_state": "open",
+          "active_transition": {
+            "from": "closed",
+            "to": "open"
+          },
+          "annotation": "The 3rd straight failure trips the breaker; it opens and stops forwarding calls."
+        },
+        {
+          "active_state": "half",
+          "active_transition": {
+            "from": "open",
+            "to": "half"
+          },
+          "annotation": "After cooldown, one probe call is allowed to test if the API recovered."
+        },
+        {
+          "active_state": "closed",
+          "active_transition": {
+            "from": "half",
+            "to": "closed"
+          },
+          "annotation": "The probe succeeds, so the breaker closes and normal traffic resumes."
+        },
+        {
+          "active_state": "open",
+          "active_transition": {
+            "from": "half",
+            "to": "open"
+          },
+          "annotation": "Had the probe failed, the breaker would snap straight back to open."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the pure transition function for a circuit breaker. Given the current state and an event, return the next state.",
+    "starter_code": "def next_state(state, event, fails, threshold):\n    if state == 'closed':\n        if event == 'failure' and fails + 1 >= threshold:\n            return ___________\n        return 'closed'\n    if state == 'open':\n        return 'half-open' if event == 'probe' else 'open'\n    return 'closed' if event == 'success' else ___________",
+    "solution": "'open'\n'open'",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Reaching the failure threshold while closed trips the breaker open",
+      "A failed probe in half-open sends the breaker back to open"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "assert next_state('closed', 'success', 0, 3) == 'closed'\nassert next_state('closed', 'failure', 1, 3) == 'closed'\nassert next_state('closed', 'failure', 2, 3) == 'open'\nassert next_state('open', 'probe', 0, 3) == 'half-open'\nassert next_state('half-open', 'success', 0, 3) == 'closed'\nassert next_state('half-open', 'failure', 0, 3) == 'open'\nprint('PASS')"
   },
   "related": [
-    "business-logic-018"
+    "circuit-breaker",
+    "retry-and-backoff",
+    "rate-limiting"
   ],
   "tags": [
-    "circuit",
-    "beginner",
-    "business"
+    "circuit-breaker",
+    "state-machine",
+    "resilience",
+    "design-patterns",
+    "transitions"
   ]
 }

@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["getByRole"]],
+    "check": "blanks",
     "prompt": "Identify the most recommended query type in RTL because it mimics how screen readers find elements.",
-    "starter_code": "test('loads and displays greeting', async () => {\n    render(<Greeting />)\n    # Prefer this over getByTestId or querySelector\n    const button = screen._________('button', { name: /login/i })\n    # ...\n})",
+    "starter_code": "test('loads and displays greeting', async () => {\n    render(<Greeting />)\n    // Prefer this over getByTestId or querySelector\n    const button = screen._________('button', { name: /login/i })\n    // ...\n})",
     "solution": "getByRole",
     "hints": [
       "It gets an element by its ARIA 'Role'"
     ],
-    "test_code": "def check(ans): return \"role\" in ans.lower()\nassert check(\"getByRole\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "unit-vs-integration-e2e",

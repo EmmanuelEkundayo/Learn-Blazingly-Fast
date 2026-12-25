@@ -83,13 +83,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Limiting", "Limit", "Limits"]],
+    "check": "blanks",
     "prompt": "Identify a common concern that is BEST handled at the API Gateway instead of in every individual microservice.",
     "starter_code": "concern = \"Rate ________\"",
     "solution": "Limiting",
     "hints": [
       "Keeping things within a 'limit'"
     ],
-    "test_code": "def check(ans): return \"limit\" in ans.lower()\nassert check(\"Limiting\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "load-balancer-internals",

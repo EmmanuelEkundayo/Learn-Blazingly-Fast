@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "digit-dp",
       "mode": "digit-dp",
       "show_tight": true,
       "step_annotations": true
@@ -37,7 +38,7 @@
     "hints": [
       "new_tight is True only when we're currently tight AND we chose the maximum allowed digit (d == limit) — otherwise we're free"
     ],
-    "test_code": "# Numbers 0..99 with digit sum == 10: 19,28,37,46,55,64,73,82,91 = 9 numbers\nassert count_digit_sum(99, 10) == 9\nassert count_digit_sum(100, 1) == 2   # 1 and 10\nassert count_digit_sum(20, 2)  == 3   # 2, 11, 20\nassert count_digit_sum(0, 0)   == 1   # only 0\nassert count_digit_sum(9, 9)   == 1   # only 9\nprint('PASS')"
+    "test_code": "# Numbers 0..99 with digit sum == 10: 19,28,37,46,55,64,73,82,91 = 9 numbers\nassert count_digit_sum(99, 10) == 9\nassert count_digit_sum(100, 1) == 3   # 1, 10, 100\nassert count_digit_sum(20, 2)  == 3   # 2, 11, 20\nassert count_digit_sum(0, 0)   == 1   # only 0\nassert count_digit_sum(9, 9)   == 1   # only 9\nfor N, t in [(352, 9), (215, 7), (1040, 5)]:\n    brute = sum(sum(map(int, str(x))) == t for x in range(N + 1))\n    assert count_digit_sum(N, t) == brute, f'count_digit_sum({N}, {t}) should be {brute}'\nprint('PASS')"
   },
   "related": ["bitmask-dp", "memoization-vs-tabulation", "dynamic-programming-knapsack", "sos-dp"],
   "tags": ["digit-dp", "dynamic-programming", "counting", "tight-constraint", "digit-sum"]

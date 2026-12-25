@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Minor"]],
+    "check": "blanks",
     "prompt": "If you add a new feature that DOES NOT break existing code, which part of the version (X.Y.Z) do you increment?",
     "starter_code": "ans = \"Increment the ___ part (the Y)\"",
     "solution": "Minor",
     "hints": [
       "Not Major (breaking) and not Patch (fix)"
     ],
-    "test_code": "def check(ans): return \"minor\" in ans.lower()\nassert check(\"Minor\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "git-internals-dag",

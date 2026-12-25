@@ -1,51 +1,74 @@
 {
   "id": "bl-b8536e22",
   "slug": "business-logic-021",
-  "title": "SOLID Single Responsibility Principle",
+  "title": "Single Responsibility: Domain Logic vs Repository",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Keep the pricing rule in a domain function and keep storage in a repository, so each has one reason to change. Changing how you save an order never touches how you price it.",
+    "analogy": "A chef cooks and a cashier handles money. The chef never rings up a sale, and the cashier never seasons the soup, so a new menu does not break the till.",
+    "time_complexity": "O(n) over order items",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A class mixes business rules with database or file access",
+      "Tests need to run without a real database",
+      "The same rule is reused across different storage backends"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Putting a SQL call inside a pricing method forces a database to unit-test the math",
+      "A single change (new tax rule) should not ripple into the save path",
+      "Over-splitting trivial code into many tiny classes hurts readability"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 7,
-      "timeframe": "sprint"
+      "steps": [
+        {
+          "label": "Place order",
+          "sub": "items + discount",
+          "annotation": "place_order receives items [(10,2),(5,1)] and a discount of 0.1."
+        },
+        {
+          "label": "Compute total",
+          "sub": "domain rule only",
+          "annotation": "order_total sums 10*2+5*1=25, then applies 10% off, giving 22.5."
+        },
+        {
+          "label": "Persist",
+          "sub": "repository only",
+          "annotation": "The repository saves {'A1': 22.5}; it holds no pricing logic at all."
+        },
+        {
+          "label": "Read back",
+          "sub": "load by id",
+          "annotation": "repo.load('A1') returns 22.5; pricing and storage stayed fully separate."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Finish the split between a pure pricing rule and a storage-only repository. order_total must do the math; place_order must persist it.",
+    "starter_code": "class OrderRepo:\n    \"\"\"Only persistence. No business rules here.\"\"\"\n    def __init__(self):\n        self.rows = {}\n    def save(self, oid, total):\n        self.rows[oid] = total\n    def load(self, oid):\n        return self.rows.get(oid)\n\ndef order_total(items, discount_rate):\n    \"\"\"Only the pricing rule. No I/O here.\"\"\"\n    subtotal = ___________\n    return round(subtotal * (1 - discount_rate), 2)\n\ndef place_order(repo, oid, items, discount_rate):\n    total = order_total(items, discount_rate)\n    ___________\n    return total",
+    "solution": "sum(p * q for p, q in items)\nrepo.save(oid, total)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The subtotal is the sum of price times quantity for every (price, qty) pair",
+      "place_order is the only place allowed to touch storage: call repo.save"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "repo = OrderRepo()\nt = place_order(repo, 'A1', [(10.0, 2), (5.0, 1)], 0.1)\nassert t == 22.5, f'expected 22.5 got {t}'\nassert repo.load('A1') == 22.5, 'order total was not persisted'\nassert order_total([], 0.0) == 0.0, 'empty order should total 0'\nassert repo.load('missing') is None, 'unknown order should be None'\nprint('PASS')"
   },
   "related": [
-    "business-logic-048"
+    "solid-principles",
+    "repository-pattern",
+    "dependency-injection"
   ],
   "tags": [
     "solid",
-    "beginner",
-    "business"
+    "single-responsibility",
+    "repository",
+    "separation-of-concerns",
+    "business-logic"
   ]
 }

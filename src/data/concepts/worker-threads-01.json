@@ -23,6 +23,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "worker-threads",
       "mode": "thread-counts",
       "bar_colors": [
         "#3b82f6",
@@ -32,14 +33,17 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["postMessage"], ["message"], ["postMessage"]],
+    "check": "blanks",
     "prompt": "Complete the Node.js pseudocode for sending data to and from a worker thread.",
-    "starter_code": "if (isMainThread):\n    const worker = new Worker(__filename);\n    # Send data to worker\n    worker.__________({ task: \"heavy_calc\" });\nelse:\n    # Receive data in worker\n    parentPort.on(\"________\", (data) => {\n        const result = doWork(data);\n        # Send result back\n        parentPort.__________(result);\n    });",
+    "starter_code": "if (isMainThread) {\n  const worker = new Worker(__filename);\n  // Send data to the worker\n  worker.__________({ task: 'heavy_calc' });\n} else {\n  // Receive data in the worker\n  parentPort.on('________', (data) => {\n    const result = doWork(data);\n    // Send the result back\n    parentPort.__________(result);\n  });\n}",
     "solution": "postMessage\nmessage\npostMessage",
     "hints": [
       "You 'postMessage' to communicate",
       "You listen for the 'message' event"
     ],
-    "test_code": "def check(pm, m): return pm == \"postMessage\" and m == \"message\"\nassert check(\"postMessage\", \"message\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "threads-vs-processes",

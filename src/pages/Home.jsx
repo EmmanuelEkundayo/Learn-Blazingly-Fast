@@ -7,6 +7,7 @@ import { useConceptStore }  from '../store/conceptStore.js'
 import { useProjectStore }  from '../store/projectStore.js'
 import { useProgressStore } from '../store/progressStore.js'
 import { generateCertificate } from '../utils/generateCertificate.js'
+import { currentStreak } from '../utils/streak.js'
 import { searchAll } from '../utils/search.js'
 import { getDailyConcept, isDailyHidden, hideDailyForToday } from '../utils/dailyConcept.js'
 import { getLearnerName, setLearnerName } from '../utils/learnerName.js'
@@ -84,7 +85,7 @@ export default function Home() {
 
         <ConceptSearch />
 
-        <StreakBadge streak={useProgressStore(s => s.streak)} />
+        <StreakBadge count={currentStreak(useProgressStore(s => s.streak))} />
       </div>
 
       <DailyConceptCard 
@@ -219,6 +220,7 @@ function ConceptSearch() {
           onFocus={() => { if (query) setOpen(true) }}
           onKeyDown={handleKeyDown}
           placeholder="Search concepts, tags, categories…"
+          aria-label="Search concepts and projects"
           className="w-full bg-surface-800 border border-surface-600 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-dsa-500/60 focus:ring-1 focus:ring-dsa-500/20 transition-colors"
           autoComplete="off"
           spellCheck={false}
@@ -358,8 +360,8 @@ function ProgressRing({ completed, total, pct }) {
     <svg width="88" height="88" viewBox="0 0 88 88" className="shrink-0">
       {/* Track */}
       <circle cx="44" cy="44" r={r} fill="none" stroke="#26262e" strokeWidth="7" />
-      {/* Fill */}
-      <circle
+      {/* Fill (skipped at zero: the round cap would still draw a dot) */}
+      {completed > 0 && <circle
         cx="44" cy="44" r={r}
         fill="none"
         stroke="#16a34a"
@@ -369,7 +371,7 @@ function ProgressRing({ completed, total, pct }) {
         transform="rotate(-90 44 44)"
         strokeLinecap="round"
         style={{ transition: 'stroke-dasharray 0.5s ease' }}
-      />
+      />}
       {/* Center: count */}
       <text x="44" y="40" textAnchor="middle" fill="white" fontSize="18" fontWeight="700" fontFamily="Inter,sans-serif">
         {completed}
@@ -569,12 +571,6 @@ function TestimonialCard({ review }) {
 
   return (
     <div className="bg-surface-800 border border-surface-700 p-5 rounded-xl h-full flex flex-col space-y-4 shadow-xl">
-      <div className="flex gap-0.5 text-yellow-500">
-        {[...Array(5)].map((_, i) => (
-          <span key={i} className="text-xs">★</span>
-        ))}
-      </div>
-
       <p className="text-sm text-gray-300 italic leading-relaxed flex-1">
         "{text}"
         {!expanded && isLong && (
@@ -704,13 +700,13 @@ function DailyConceptCard({ concepts, viewedSlugs, progress }) {
   const prog = progress[concept.slug] ?? {}
   const isViewed = prog.viewed
   const DOMAIN_ACCENT = {
-    DSA: 'border-dsa-500',
-    ML: 'border-ml-500',
-    AI: 'border-ai-500',
-    Frontend: 'border-frontend-500',
-    Backend: 'border-backend-500',
-    'Software Engineering': 'border-se-500',
-    'Business Logic': 'border-blue-500',
+    DSA: 'border-l-dsa-500',
+    ML: 'border-l-ml-500',
+    AI: 'border-l-ai-500',
+    Frontend: 'border-l-frontend-500',
+    Backend: 'border-l-backend-500',
+    'Software Engineering': 'border-l-se-500',
+    'Business Logic': 'border-l-blue-500',
   }
 
   const handleSkip = () => {
@@ -722,30 +718,30 @@ function DailyConceptCard({ concepts, viewedSlugs, progress }) {
     <motion.div
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`relative bg-surface-800 border border-surface-700 rounded-2xl p-6 shadow-2xl border-l-[6px] ${DOMAIN_ACCENT[concept.domain] || 'border-gray-500'}`}
+      className={`relative bg-surface-800 border border-surface-700 rounded-2xl p-6 shadow-2xl border-l-[6px] ${DOMAIN_ACCENT[concept.domain] || 'border-l-gray-500'}`}
     >
-      <div className="flex justify-between items-start mb-4">
-        <div className="space-y-1">
+      <div className="space-y-1 mb-4">
+        <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-black bg-gray-700 text-gray-300 px-2 py-0.5 rounded tracking-tighter">DAILY CONCEPT</span>
             <span className="text-[10px] text-gray-400 font-bold">{new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2 text-left">
-            {concept.title}
-            {isViewed && <span className="text-green-500 text-lg">✓</span>}
-          </h2>
-          <p className="text-gray-400 text-sm italic text-left">"{concept.card.intuition}"</p>
+          <button
+            onClick={handleSkip}
+            className="text-gray-400 hover:text-gray-200 text-xs font-bold uppercase tracking-widest transition-colors shrink-0"
+          >
+            Skip today
+          </button>
         </div>
-        <button 
-          onClick={handleSkip}
-          className="text-gray-400 hover:text-gray-400 text-xs font-bold uppercase tracking-widest transition-colors shrink-0 ml-4"
-        >
-          Skip today
-        </button>
+        <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2 text-left">
+          {concept.title}
+          {isViewed && <span className="text-green-500 text-lg">✓</span>}
+        </h2>
+        <p className="text-gray-400 text-sm italic text-left">"{concept.card.intuition}"</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 mb-6 text-[10px] font-bold uppercase tracking-widest">
-        <span className={`px-2 py-0.5 rounded border ${DOMAIN_CHIP[concept.domain]}`}>{concept.domain}</span>
+        <span className={`px-2 py-0.5 rounded border border-transparent ${DOMAIN_CHIP[concept.domain]}`}>{concept.domain}</span>
         <span className="bg-surface-700 text-gray-400 px-2 py-0.5 rounded border border-surface-600 font-mono tracking-tight">{concept.category}</span>
         <span className={`px-2 py-0.5 rounded border ${DIFF_STYLE_INNER[concept.difficulty]}`}>{concept.difficulty}</span>
       </div>
@@ -821,8 +817,8 @@ function MathTricksSection() {
 
 // ─── Streak Badge ────────────────────────────────────────────────────────────
 
-function StreakBadge({ streak }) {
-  if (!streak || streak.count <= 1) return null
+function StreakBadge({ count }) {
+  if (count <= 1) return null
   return (
     <motion.div 
       initial={{ scale: 0.9, opacity: 0 }}
@@ -831,7 +827,7 @@ function StreakBadge({ streak }) {
     >
       <span className="flex items-center justify-center"><FlameIcon className="w-4 h-4 text-orange-400" /></span>
       <span className="text-[10px] font-black text-orange-400 uppercase tracking-widest">
-        {streak.count} day streak
+        {count} day streak
       </span>
     </motion.div>
   )

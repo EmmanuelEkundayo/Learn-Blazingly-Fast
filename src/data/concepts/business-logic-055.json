@@ -1,51 +1,80 @@
 {
   "id": "bl-27431330",
   "slug": "business-logic-055",
-  "title": "Exponential Backoff",
+  "title": "Exponential Backoff as an Injected Policy",
   "domain": "Business Logic",
   "category": "SOLID Principles",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The retry loop does not hardcode the wait. It depends on an injected backoff policy, so you can swap the strategy without touching the loop.",
+    "analogy": "A metronome you hand to the band: the players keep the same routine while you alone decide the tempo.",
+    "time_complexity": "O(k) for k attempts",
+    "space_complexity": "O(k) for the recorded waits",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You want to retry transient failures without pounding a service",
+      "The backoff strategy might change per environment",
+      "You are applying dependency inversion to a retry utility"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Hardcoding the delay couples the loop to one strategy",
+      "Backoff without a cap can grow to absurd waits",
+      "Real sleeping in the loop makes it slow and hard to test"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 5,
-      "services": "web"
+      "steps": [
+        {
+          "label": "Attempt 0",
+          "sub": "fails",
+          "annotation": "action() fails. The loop asks the injected policy for the wait: policy(0) = 1."
+        },
+        {
+          "label": "Wait 1",
+          "sub": "sleep(1)",
+          "annotation": "It sleeps 1 unit via the injected sleep and records 1 in waits."
+        },
+        {
+          "label": "Attempt 1",
+          "sub": "fails",
+          "annotation": "action() fails again. policy(1) = 2, so it sleeps 2 and records it."
+        },
+        {
+          "label": "Attempt 2",
+          "sub": "succeeds",
+          "annotation": "action() returns True on the third try. The loop returns n=2 and waits [1,2]."
+        },
+        {
+          "label": "Swap policy",
+          "sub": "no loop edit",
+          "annotation": "A constant or jittered policy can replace the exponential one with no change to retry()."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "The retry loop gets its wait from an injected policy, not a hardcoded value. Complete the line that asks the policy for the delay.",
+    "starter_code": "def retry(action, policy, max_attempts, sleep):\n    waits = []\n    for n in range(max_attempts):\n        if action():\n            return n, waits\n        delay = ___________\n        waits.append(delay)\n        sleep(delay)\n    return -1, waits",
+    "solution": "policy(n)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The loop must not decide the delay itself.",
+      "Ask the injected policy for the wait for attempt n.",
+      "An exponential policy would return 2 ** n, but the loop should not care."
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "slept = []\nsleep = lambda d: slept.append(d)\npolicy = lambda n: 2 ** n          # injected exponential backoff\ncalls = {'n': 0}\ndef action():\n    calls['n'] += 1\n    return calls['n'] >= 3         # succeeds on the third attempt\nn, waits = retry(action, policy, 5, sleep)\nassert n == 2, n\nassert waits == [1, 2], waits\nassert slept == [1, 2], slept\nprint('PASS')"
   },
   "related": [
-    "business-logic-017"
+    "retry-and-backoff",
+    "dependency-injection",
+    "solid-principles"
   ],
   "tags": [
-    "exponential",
-    "intermediate",
-    "business"
+    "exponential-backoff",
+    "retry",
+    "solid",
+    "dependency-inversion",
+    "policy"
   ]
 }

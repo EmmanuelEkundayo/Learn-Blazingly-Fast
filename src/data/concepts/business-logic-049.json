@@ -1,51 +1,80 @@
 {
   "id": "bl-b466bc7e",
   "slug": "business-logic-049",
-  "title": "CAP Theorem",
+  "title": "CAP Theorem: Trading Consistency for Latency",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "During a network partition you must choose. An AP system serves possibly-stale local data fast; a CP system refuses rather than return something that might be wrong.",
+    "analogy": "Two cashiers who lost their phone line. One keeps selling from their own stock list (fast, maybe wrong); the other stops until they can confirm (slow, correct).",
+    "time_complexity": "O(1) per read decision",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Deciding how a replica should behave when it cannot reach the primary",
+      "Low latency matters more than perfectly fresh reads",
+      "Tuning a system that is already distributed across regions"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "You only trade C vs A during a partition; with no partition you can have both",
+      "AP can return stale data, which some features cannot tolerate",
+      "CP adds latency or errors exactly when the network is already struggling"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "No partition",
+          "sub": "read primary",
+          "annotation": "Network healthy. read returns the fresh primary value regardless of mode. Both C and A hold."
+        },
+        {
+          "label": "Partition hits",
+          "sub": "primary lost",
+          "annotation": "The replica can no longer reach the primary. Now it must pick: availability or consistency."
+        },
+        {
+          "label": "AP mode",
+          "sub": "serve local",
+          "annotation": "mode=AP returns the local replica value immediately, even though it may be stale. Low latency."
+        },
+        {
+          "label": "CP mode",
+          "sub": "refuse",
+          "annotation": "mode=CP raises Unavailable rather than risk a stale read. The caller must wait or retry."
+        },
+        {
+          "label": "Heals",
+          "sub": "both again",
+          "annotation": "Partition clears. The replica catches up and reads return the fresh primary once more."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Under a partition the reader must choose. Complete the condition so AP serves fast local data while CP falls through to raising Unavailable.",
+    "starter_code": "class Unavailable(Exception):\n    pass\n\ndef read(local, primary, partitioned, mode):\n    if not partitioned:\n        return primary          # healthy: strong and available\n    if ___________:\n        return local            # AP: available, possibly stale\n    raise Unavailable('refusing a stale read to stay consistent')",
+    "solution": "mode == 'AP'",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "With no partition you simply return the fresh primary value.",
+      "Only the AP mode is willing to serve the local, possibly-stale value.",
+      "CP falls through to the raise, trading availability for consistency."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "assert read('stale', 'fresh', False, 'CP') == 'fresh'\nassert read('stale', 'fresh', True, 'AP') == 'stale'\ntry:\n    read('stale', 'fresh', True, 'CP')\n    assert False, 'CP must refuse under a partition'\nexcept Unavailable:\n    pass\nprint('PASS')"
   },
   "related": [
-    "business-logic-014"
+    "cap-theorem",
+    "eventual-consistency",
+    "database-replication"
   ],
   "tags": [
-    "cap",
-    "advanced",
-    "business"
+    "cap-theorem",
+    "availability",
+    "consistency",
+    "latency",
+    "partition"
   ]
 }

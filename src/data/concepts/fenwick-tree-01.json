@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "fenwick-tree",
       "mode": "fenwick-tree",
       "show_bit_ranges": true,
       "step_annotations": true

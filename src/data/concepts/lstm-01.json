@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "lstm-unrolled",
-      "show_gates": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Inputs",
+          "sub": "xₜ, hₜ₋₁, cₜ₋₁",
+          "annotation": "Step t sees input xₜ, previous hidden hₜ₋₁ and cell state cₜ₋₁=1.0."
+        },
+        {
+          "label": "Forget gate fₜ",
+          "sub": "σ → erase from cₜ₋₁",
+          "annotation": "fₜ=σ(...)=0.9 keeps 90% of the old cell: 0.9·1.0 = 0.9 retained."
+        },
+        {
+          "label": "Input gate iₜ",
+          "sub": "write candidate",
+          "annotation": "iₜ=0.6 scales candidate c̃ₜ=0.5, writing 0.6·0.5 = 0.3 of new info into the cell."
+        },
+        {
+          "label": "New cell cₜ",
+          "sub": "f·c + i·c̃ = 1.2",
+          "annotation": "cₜ = 0.9 + 0.3 = 1.2. The update is additive, so gradients vanish far more slowly than in a plain RNN."
+        },
+        {
+          "label": "Output gate oₜ",
+          "sub": "hₜ=o·tanh(cₜ)",
+          "annotation": "oₜ=0.8 exposes part of the cell: hₜ = 0.8·tanh(1.2) = 0.67."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,23 @@
     "starter_code": "import math\n\ndef sigmoid(x): return 1.0 / (1.0 + math.exp(-max(-30,min(30,x))))\ndef tanh_(x):   return math.tanh(x)\n\ndef lstm_cell(x, h_prev, c_prev, Wf, Wi, Wg, Wo, bf, bi, bg, bo):\n    \"\"\"\n    One LSTM step. All weight matrices have shape (d_h, d_in+d_h).\n    x      : input vector (d_in,)\n    h_prev : previous hidden (d_h,)\n    c_prev : previous cell   (d_h,)\n    Returns (h_next, c_next).\n    \"\"\"\n    xh = x + h_prev  # concatenate\n    def gate(W, b, act):\n        return [act(sum(W[i][j]*xh[j] for j in range(len(xh))) + b[i])\n                for i in range(len(b))]\n\n    f = gate(Wf, bf, sigmoid)          # forget gate\n    i = gate(Wi, bi, sigmoid)          # input gate\n    g = gate(Wg, bg, tanh_)            # cell gate (candidate)\n    o = gate(Wo, bo, sigmoid)          # output gate\n\n    c_next = [f[k]*c_prev[k] + i[k]*g[k] for k in range(len(f))]\n    h_next = [o[k] * ___________       for k in range(len(o))]\n    return h_next, c_next",
     "solution": "tanh_(c_next[k])",
     "hints": [
-      "The hidden state is the output gate multiplied by the tanh of the new cell state: hₜ = oₜ ⊙ tanh(cₜ)."
+      "The hidden state is the output gate multiplied by the tanh of the new cell state: hₜ = oₜ ⊙ tanh(cₜ).",
+      "The output gate scales tanh(cell): the cell state carries long-term memory while the hidden state is the exposed view of it."
     ],
     "test_code": "import math\n# Minimal 2-hidden, 2-input LSTM\nd_h, d_in = 2, 2\ndim = d_h + d_in  # 4\n\ndef zeros(r, c): return [[0.0]*c for _ in range(r)]\ndef eye2(): return [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0]]\n\n# All-zero weights: gates = sigmoid(0)=0.5, g=tanh(0)=0\nh0, c0 = [0.0,0.0], [0.0,0.0]\nWf = Wi = Wg = Wo = zeros(d_h, dim)\nbf = bi = bg = bo = [0.0]*d_h\nh1, c1 = lstm_cell([1.0,0.0], h0, c0, Wf,Wi,Wg,Wo, bf,bi,bg,bo)\nassert len(h1) == 2 and len(c1) == 2\nassert all(-1 <= v <= 1 for v in h1)\n# With c_prev=0 and g=0: c_next=0, h_next=0\nassert all(abs(v) < 1e-9 for v in c1)\nprint('PASS')"
   },
-  "related": ["rnn", "gru", "seq2seq", "vanishing-exploding-gradients"],
-  "tags": ["LSTM", "long-short-term-memory", "cell-state", "gates", "forget-gate", "sequence-modeling"]
+  "related": [
+    "rnn",
+    "gru",
+    "seq2seq",
+    "vanishing-exploding-gradients"
+  ],
+  "tags": [
+    "LSTM",
+    "long-short-term-memory",
+    "cell-state",
+    "gates",
+    "forget-gate",
+    "sequence-modeling"
+  ]
 }

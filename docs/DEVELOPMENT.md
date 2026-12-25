@@ -95,14 +95,14 @@ cp .env.example .env
 | :--- | :--- |
 | `npm run dev` | Vite dev server (:5173) with hot reload + API proxy |
 | `npm run server` | Express API server (:3001) |
-| `npm run build` | Production build (Vite/Rolldown, vendor chunks) |
+| `npm run build` | Regenerates `public/sitemap.xml`, then production build (Vite/Rolldown, vendor chunks) |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | ESLint over the repo (flat config) |
 | `npm run typecheck` | `tsc --noEmit` (TS migration in progress — plain JS still works) |
 | `npm test` | Vitest run (unit/integration, jsdom) |
 | `npm run test:watch` | Vitest watch mode |
 | `npm run test:ui` | Vitest UI |
-| `npm run test:e2e` | Playwright E2E (auto-starts dev server) |
+| `npm run test:e2e` | Playwright E2E (builds, then tests the production build on :4174) |
 | `npm run test:e2e:ui` | Playwright UI mode |
 | `node scripts/validate_concepts.js` | Validate all 556 concept JSONs + cross-references |
 | `node scripts/validate_prerequisites.js` | Validate prerequisite graph |

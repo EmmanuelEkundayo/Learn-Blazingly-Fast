@@ -15,7 +15,6 @@ function normalizeLossMode(rawMode) {
     'bias-variance': 'bias-variance-tradeoff',
     'convex-nonconvex': 'convex-vs-nonconvex',
     'dqn-training': 'deep-q-network',
-    'gradient-descent': 'stochastic-gradient-descent',
     'regularization': 'l1-l2-regularization',
     'lr-schedule': 'learning-rate-scheduling',
     'loss-comparison': 'loss-functions',
@@ -284,8 +283,8 @@ function BiasVarianceChart({ steps, step, xScale, yScale, iH, iW }) {
       <path d={fullVal}   fill="none" stroke="#3d1515" strokeWidth={1.5} strokeDasharray="4 3" />
       {trainPath && <path d={trainPath} fill="none" stroke="#3b82f6" strokeWidth={2} />}
       {valPath   && <path d={valPath}   fill="none" stroke="#ef4444" strokeWidth={2} />}
-      <motion.circle animate={{ cx: xScale(cur.iter), cy: yScale(cur.trainLoss) }} transition={{ duration: 0.28 }} r={5} fill="#3b82f6" stroke="#93c5fd" strokeWidth={2} />
-      <motion.circle animate={{ cx: xScale(cur.iter), cy: yScale(cur.valLoss)   }} transition={{ duration: 0.28 }} r={5} fill="#ef4444" stroke="#fca5a5" strokeWidth={2} />
+      <motion.circle initial={false} animate={{ cx: xScale(cur.iter), cy: yScale(cur.trainLoss) }} transition={{ duration: 0.28 }} r={5} fill="#3b82f6" stroke="#93c5fd" strokeWidth={2} />
+      <motion.circle initial={false} animate={{ cx: xScale(cur.iter), cy: yScale(cur.valLoss)   }} transition={{ duration: 0.28 }} r={5} fill="#ef4444" stroke="#fca5a5" strokeWidth={2} />
       <text x={xScale(steps.length - 1) + 4} y={yScale(steps[steps.length - 1].trainLoss)} fill="#3b82f6" fontSize={9} dominantBaseline="middle">train</text>
       <text x={xScale(steps.length - 1) + 4} y={yScale(steps[steps.length - 1].valLoss)} fill="#ef4444" fontSize={9} dominantBaseline="middle">val</text>
     </>
@@ -329,7 +328,7 @@ function VanishingChart({ steps, step, xScale, yScale }) {
     <>
       <path d={fullPath} fill="none" stroke="#374151" strokeWidth={1.5} strokeDasharray="4 3" />
       <path d={path}     fill="none" stroke="#ef4444" strokeWidth={2} />
-      <motion.circle animate={{ cx: xScale(cur.iter), cy: yScale(cur.loss) }} transition={{ duration: 0.28 }} r={6} fill="#ef4444" stroke="#fca5a5" strokeWidth={2} />
+      <motion.circle initial={false} animate={{ cx: xScale(cur.iter), cy: yScale(cur.loss) }} transition={{ duration: 0.28 }} r={6} fill="#ef4444" stroke="#fca5a5" strokeWidth={2} />
     </>
   )
 }
@@ -346,7 +345,7 @@ function RLChart({ steps, step, xScale, yScale }) {
     <>
       <path d={fullPath} fill="none" stroke="#374151" strokeWidth={1.5} strokeDasharray="4 3" />
       <path d={path}     fill="none" stroke="#22c55e" strokeWidth={2} />
-      <motion.circle animate={{ cx: xScale(cur.iter), cy: yScale(cur.loss) }} transition={{ duration: 0.28 }} r={6} fill="#22c55e" stroke="#86efac" strokeWidth={2} />
+      <motion.circle initial={false} animate={{ cx: xScale(cur.iter), cy: yScale(cur.loss) }} transition={{ duration: 0.28 }} r={6} fill="#22c55e" stroke="#86efac" strokeWidth={2} />
     </>
   )
 }
@@ -549,7 +548,7 @@ export default function LossLandscape({ config = {}, progress, compact = false, 
                 )}
 
                 {/* Moving dot */}
-                <motion.circle
+                <motion.circle initial={false}
                   animate={{ cx: dotX, cy: dotY }}
                   transition={{ duration: 0.28, ease: 'easeOut' }}
                   r={6} fill="#ef4444" stroke="#fca5a5" strokeWidth={2}

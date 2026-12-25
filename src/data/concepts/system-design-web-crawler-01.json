@@ -42,6 +42,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["0.1667", "0.167", "0.17", "1/6"]],
+    "check": "blanks",
     "prompt": "A crawler fetches 10 pages from host A every 60 seconds to be polite. How many requests per second does it allow to that host?",
     "starter_code": "pages = 10\nseconds = 60\n\nrequests_per_second = pages / seconds\n# Result is ___ requests/second",
     "solution": "0.1667",
@@ -49,7 +51,7 @@
       "Divide the number of pages by the time window",
       "10 / 60 = 0.1667"
     ],
-    "test_code": "def check(ans):\n    try: return round(float(ans),2) == 0.17\n    except: return False\nassert check(\"0.1667\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-search-engine", "system-design-message-queue", "system-design-database-sharding", "system-design-file-storage"],
   "tags": ["system-design", "web-crawler", "spider", "distributed-systems", "scraping", "frontier", "software-engineering"]

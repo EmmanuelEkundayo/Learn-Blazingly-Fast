@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -78,6 +78,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["ADD"], ["DROP"]],
+    "check": "blanks",
     "prompt": "Complete the migration file logic for adding an 'age' column.",
     "starter_code": "class AddAgeToUsers:\n    def up(self):\n        # Run when applying the migration\n        execute(\"ALTER TABLE users ____ COLUMN age INT\")\n\n    def down(self):\n        # Run when reverting the migration\n        execute(\"ALTER TABLE users ____ COLUMN age\")",
     "solution": "ADD\nDROP",
@@ -85,7 +87,7 @@
       "In the 'up' method, you 'ADD' the column",
       "In the 'down' method, you 'DROP' the column to revert"
     ],
-    "test_code": "def check(u, d): return u.upper() == \"ADD\" and d.upper() == \"DROP\"\nassert check(\"ADD\", \"DROP\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "orm-patterns",

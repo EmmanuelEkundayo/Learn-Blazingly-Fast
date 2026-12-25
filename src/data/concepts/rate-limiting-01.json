@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -84,7 +84,7 @@
       "You need to increment the count in Redis",
       "If the count is already 100 or more, return False"
     ],
-    "test_code": "class MockRedis: \n    def __init__(self): self.c=0\n    def incr(self, k, v): self.c += v\n    def get(self, k): return self.c\nredis = MockRedis()\nassert is_allowed(\"user1\") == True\nredis.c = 100\nassert is_allowed(\"user1\") == False\nprint(\"PASS\")"
+    "test_code": "def get_current_window(): return 0\nclass MockRedis: \n    def __init__(self): self.c=0\n    def incr(self, k, v): self.c += v\n    def get(self, k): return self.c\nredis = MockRedis()\nassert is_allowed(\"user1\") == True\nredis.c = 100\nassert is_allowed(\"user1\") == False\nprint(\"PASS\")"
   },
   "related": [
     "cdn-basics",

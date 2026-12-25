@@ -23,6 +23,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "n-plus-one-query",
       "mode": "n-plus-one-queries",
       "tables": [
         "users",
@@ -33,13 +34,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Complete the ORM-style code to fix the N+1 problem using eager loading.",
-    "starter_code": "# BAD: Triggers N+1 queries\nusers = db.query(User).all()\nfor u in users:\n    print(u.profile.bio)  # Fires 1 query per user!\n\n# GOOD: Loads everything in 1 or 2 queries total\nusers = db.query(User).__________ (User.profile).all()",
+    "answers": [["joinedload"]],
+    "check": "blanks",
+    "prompt": "Complete the SQLAlchemy query to fix the N+1 problem using eager loading.",
+    "starter_code": "# BAD: triggers N+1 queries\nusers = db.query(User).all()\nfor u in users:\n    print(u.profile.bio)  # fires 1 query per user!\n\n# GOOD: loads everything in one query with a JOIN\nusers = db.query(User).options(__________(User.profile)).all()",
     "solution": "joinedload",
     "hints": [
       "In SQLAlchemy/ActiveRecord, you often use 'include' or 'joinedload' or 'prefetch'"
     ],
-    "test_code": "def check(ans): return ans.lower() in [\"joinedload\", \"include\", \"prefetch_related\"]\nassert check(\"joinedload\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "sql-joins",

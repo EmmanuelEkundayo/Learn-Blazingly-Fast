@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "diffusion",
-      "show_forward_reverse": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Clean image x₀",
+          "sub": "t = 0",
+          "annotation": "Start with a real image x₀. The forward process will corrupt it over T=1000 steps."
+        },
+        {
+          "label": "Add noise step",
+          "sub": "xₜ=√ᾱₜx₀+√(1-ᾱₜ)ε",
+          "annotation": "At the step where ᾱ = 0.5: xₜ = √0.5·x₀ + √0.5·ε ≈ 0.71·x₀ + 0.71·ε, equal parts image and Gaussian noise."
+        },
+        {
+          "label": "Pure noise",
+          "sub": "t=T, x_T~N(0,I)",
+          "annotation": "By t=1000 the image is indistinguishable from random Gaussian noise."
+        },
+        {
+          "label": "Predict noise ε̂",
+          "sub": "UNet(xₜ, t)",
+          "annotation": "Reverse process: a trained UNet predicts the noise ε̂ contained in xₜ, given xₜ and t."
+        },
+        {
+          "label": "Denoise one step",
+          "sub": "xₜ → xₜ₋₁",
+          "annotation": "Remove a scaled share of the predicted noise to get xₜ₋₁; repeat T times from pure noise to a sharp sample."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,23 @@
     "starter_code": "import math, random\n\ndef ddpm_forward(x0, t, betas):\n    \"\"\"\n    Sample x_t from q(x_t | x_0) using the closed-form:\n      x_t = sqrt(alpha_bar_t) * x0 + sqrt(1 - alpha_bar_t) * eps\n    where eps ~ N(0,1) and alpha_bar_t = prod(1-beta_s for s in 1..t).\n    x0   : list of floats (1D signal for simplicity)\n    t    : noise level (1-indexed, 1 <= t <= len(betas))\n    betas: noise schedule list, length T\n    Returns (x_t, eps) both as lists.\n    \"\"\"\n    alpha_bar_t = 1.0\n    for s in range(t):\n        alpha_bar_t *= (1.0 - betas[s])\n    sqrt_ab  = math.sqrt(alpha_bar_t)\n    sqrt_1ab = math.sqrt(1.0 - alpha_bar_t)\n    eps = [random.gauss(0, 1) for _ in x0]\n    x_t = [___________  for x, e in zip(x0, eps)]\n    return x_t, eps",
     "solution": "sqrt_ab * x + sqrt_1ab * e",
     "hints": [
-      "Closed-form: xₜ = √ᾱₜ · x₀ + √(1−ᾱₜ) · ε. Combine the signal term (scaled x0) and the noise term (scaled epsilon)."
+      "Closed-form: xₜ = √ᾱₜ · x₀ + √(1−ᾱₜ) · ε. Combine the signal term (scaled x0) and the noise term (scaled epsilon).",
+      "sqrt_ab weights the original signal x0 and sqrt_1ab weights the noise epsilon; their squares sum to 1."
     ],
-    "test_code": "import math, random\nrandom.seed(42)\n\n# Linear beta schedule\nT = 100\nbetas = [0.0001 + 0.02 * i / (T-1) for i in range(T)]\n\nx0 = [1.0, 0.5, -0.5, 2.0]\n\n# t=1: very little noise\nxt_low, eps_low = ddpm_forward(x0, t=1, betas=betas)\nfor orig, noisy in zip(x0, xt_low):\n    assert abs(orig - noisy) < 0.1, 'Small t should barely change signal'\n\n# t=T: mostly noise\nxt_high, _ = ddpm_forward(x0, t=T, betas=betas)\nalpha_bar_T = 1.0\nfor b in betas: alpha_bar_T *= (1-b)\nassert abs(math.sqrt(alpha_bar_T)) < 0.1, 'At t=T signal should be almost gone'\n\n# Output length matches input\nassert len(xt_low) == len(x0)\nprint('PASS')"
+    "test_code": "import math, random\nrandom.seed(42)\n\n# Linear beta schedule\nT = 1000\nbetas = [0.0001 + 0.02 * i / (T-1) for i in range(T)]\n\nx0 = [1.0, 0.5, -0.5, 2.0]\n\n# t=1: very little noise\nxt_low, eps_low = ddpm_forward(x0, t=1, betas=betas)\nfor orig, noisy in zip(x0, xt_low):\n    assert abs(orig - noisy) < 0.1, 'Small t should barely change signal'\n\n# t=T: mostly noise\nxt_high, _ = ddpm_forward(x0, t=T, betas=betas)\nalpha_bar_T = 1.0\nfor b in betas: alpha_bar_T *= (1-b)\nassert abs(math.sqrt(alpha_bar_T)) < 0.1, 'At t=T signal should be almost gone'\n\n# Output length matches input\nassert len(xt_low) == len(x0)\nprint('PASS')"
   },
-  "related": ["vae", "gan", "umap"],
-  "tags": ["diffusion-models", "DDPM", "DDIM", "stable-diffusion", "forward-process", "denoising", "generative-model"]
+  "related": [
+    "vae",
+    "gan",
+    "umap"
+  ],
+  "tags": [
+    "diffusion-models",
+    "DDPM",
+    "DDIM",
+    "stable-diffusion",
+    "forward-process",
+    "denoising",
+    "generative-model"
+  ]
 }

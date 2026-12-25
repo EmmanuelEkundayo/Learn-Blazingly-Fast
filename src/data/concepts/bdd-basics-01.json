@@ -59,13 +59,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Given"], ["When"], ["Then"]],
+    "check": "blanks",
     "prompt": "Identify the three keywords used in Gherkin syntax to define a BDD scenario.",
     "starter_code": "scenario = {\n    \"Initial State\": \"_____ \",\n    \"Action\": \"____ \",\n    \"Expected Result\": \"____ \"\n}",
     "solution": "Given\nWhen\nThen",
     "hints": [
       "G____, W___, T___"
     ],
-    "test_code": "assert \"given\" in solution.lower()\nassert \"when\" in solution.lower()\nassert \"then\" in solution.lower()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "tdd-cycle",

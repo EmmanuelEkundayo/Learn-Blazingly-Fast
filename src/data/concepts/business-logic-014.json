@@ -1,51 +1,79 @@
 {
   "id": "bl-aee02716",
   "slug": "business-logic-014",
-  "title": "CAP Theorem",
+  "title": "CAP Theorem Trade-offs in Microservices",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "During a network partition a distributed service can keep consistency or availability, not both. A CP service rejects requests to stay correct; an AP service answers but may serve stale data.",
+    "analogy": "Two shop tills that lose their link: one refuses to sell (consistent) while the other keeps selling from its own stock count (available but maybe stale).",
+    "time_complexity": "O(1) per request decision",
+    "space_complexity": "O(1) per node",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Designing how a service behaves when replicas can't talk",
+      "Deciding whether stale reads or refusals are the lesser evil",
+      "Reasoning about multi-region or multi-node consistency"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "CAP only forces a choice during a partition, not in normal operation",
+      "AP systems need a reconciliation plan for conflicting writes",
+      "'Consistency' here means linearizability, not ACID consistency"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 3,
-      "use_case": "auth"
+      "steps": [
+        {
+          "label": "healthy",
+          "sub": "all synced",
+          "annotation": "Nodes A and B both hold balance=100 and replicate writes normally."
+        },
+        {
+          "label": "partition",
+          "sub": "link down",
+          "annotation": "The network splits A from B at t=0. Neither can see the other's updates."
+        },
+        {
+          "label": "CP choice",
+          "sub": "reject",
+          "annotation": "CP mode: a write to A is refused as 'unavailable' to avoid diverging from B."
+        },
+        {
+          "label": "AP choice",
+          "sub": "accept",
+          "annotation": "AP mode: A accepts the write (balance=140) and serves reads, risking stale data on B."
+        },
+        {
+          "label": "heal",
+          "sub": "reconcile",
+          "annotation": "Link returns. AP must reconcile conflicting values; CP stayed consistent throughout."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete handle_request. During a partition, a CP service refuses with ('error','unavailable') while an AP service stays available. With no partition, both behave normally.",
+    "starter_code": "def handle_request(mode, partitioned, op, node_value, request_value=None):\n    if partitioned:\n        if mode == 'CP':\n            return ___________\n        if op == 'read':\n            return ('ok', node_value)\n        return ('ok', request_value)\n    if op == 'read':\n        return ('ok', node_value)\n    return ('ok', ___________)",
+    "solution": "('error', 'unavailable')\nrequest_value",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A CP service under partition refuses with ('error', 'unavailable')",
+      "A normal write returns ok with the value the client sent"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "assert handle_request('CP', True, 'read', 5) == ('error', 'unavailable')\nassert handle_request('CP', True, 'write', 5, 9) == ('error', 'unavailable')\nassert handle_request('AP', True, 'read', 5) == ('ok', 5)\nassert handle_request('AP', True, 'write', 5, 9) == ('ok', 9)\nassert handle_request('CP', False, 'write', 5, 9) == ('ok', 9)\nassert handle_request('AP', False, 'read', 5) == ('ok', 5)\nprint('PASS')"
   },
   "related": [
-    "business-logic-049"
+    "cap-theorem",
+    "eventual-consistency",
+    "database-replication"
   ],
   "tags": [
-    "cap",
-    "advanced",
-    "business"
+    "cap-theorem",
+    "consistency",
+    "availability",
+    "partition",
+    "microservices"
   ]
 }

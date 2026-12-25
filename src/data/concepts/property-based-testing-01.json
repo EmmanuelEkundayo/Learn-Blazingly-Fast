@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Shrinking", "Shrink"]],
+    "check": "blanks",
     "prompt": "Identify the process where a property-based testing tool finds a failure and then tries to find the SMALLEST possible input that still causes the failure.",
     "starter_code": "process = \"_________\"",
     "solution": "Shrinking",
     "hints": [
       "Making it smaller"
     ],
-    "test_code": "def check(ans): return \"shrink\" in ans.lower()\nassert check(\"Shrinking\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "mutation-testing",

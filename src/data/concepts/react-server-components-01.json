@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["client"]],
+    "check": "blanks",
     "prompt": "Identify the directive used at the top of a file to mark a component as interactive (client-side).",
-    "starter_code": "# top of file\n'use ______'\n\nexport function Counter() { \n    const [count, setCount] = useState(0);\n    # ... \n}",
+    "starter_code": "// top of file\n'use ______'\n\nexport function Counter() { \n    const [count, setCount] = useState(0);\n    // ... \n}",
     "solution": "client",
     "hints": [
       "Where does it run? On the ______"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"client\"\nassert check(\"client\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "hydration-islands",

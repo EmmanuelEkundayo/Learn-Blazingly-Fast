@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Predict the order of output (1, 2, 3).",
-    "starter_code": "print('Start') # 1\n\n# Macrotask\nsetTimeout(lambda: print('Timeout'), 0) # ?\n\n# Microtask\nPromise.resolve().then(lambda: print('Promise')) # ?\n\nprint('End') # 2\n\n# Output order: 1, 2, ______, ______",
+    "language": "javascript",
+    "answers": [["Promise"], ["Timeout"]],
+    "check": "blanks",
+    "prompt": "Predict the order in which these lines are logged. The first two are Start and End.",
+    "starter_code": "console.log('Start');\n\n// Macrotask\nsetTimeout(() => console.log('Timeout'), 0);\n\n// Microtask\nPromise.resolve().then(() => console.log('Promise'));\n\nconsole.log('End');\n\n// Output order: Start, End, ______, ______",
     "solution": "Promise\nTimeout",
     "hints": [
       "Microtasks (Promises) ALWAYS finish before the next Macrotask (Timeout) starts"
     ],
-    "test_code": "def check(ans1, ans2): return ans1 == \"Promise\" and ans2 == \"Timeout\"\nassert check(\"Promise\", \"Timeout\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "event-loop-browser",

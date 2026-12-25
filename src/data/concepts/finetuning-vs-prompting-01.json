@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "finetuning-vs-prompting",
       "mode": "finetuning-vs-prompting",
       "show_comparison": true,
       "step_annotations": true

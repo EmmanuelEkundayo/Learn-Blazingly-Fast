@@ -23,22 +23,64 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "query-lifecycle",
-      "show_fetching_stale_cache": true,
-      "show_background_refetch": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "useQuery mounts",
+          "sub": "key ['todos']",
+          "annotation": "Component calls useQuery(['todos'], fetchTodos). The key ['todos'] identifies this cache entry."
+        },
+        {
+          "label": "Cache miss → fetch",
+          "sub": "status: loading",
+          "annotation": "No cached data, so it fires fetchTodos(); status is 'loading'."
+        },
+        {
+          "label": "Store + render",
+          "sub": "status: success",
+          "annotation": "The response is cached under ['todos'] and the component re-renders with data."
+        },
+        {
+          "label": "Serve from cache",
+          "sub": "instant on remount",
+          "annotation": "A second component with the same key gets the cached data instantly, with no refetch while the data is still fresh."
+        },
+        {
+          "label": "Background refetch",
+          "sub": "stale → revalidate",
+          "annotation": "After staleTime, React Query silently refetches and updates the cache, e.g. on window refocus."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [
+      [
+        "useQuery"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the primary hook used to fetch data in TanStack Query.",
     "starter_code": "const { data, isLoading } = ______(['todos'], fetchTodos);",
     "solution": "useQuery",
     "hints": [
-      "It 'uses' a 'query'"
+      "It 'uses' a 'query'",
+      "useQuery takes a query key and a fetch function; the key identifies the cache entry that is shared across components."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"usequery\"\nassert check(\"useQuery\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["context-api", "zustand-redux-patterns", "useeffect-internals"],
-  "tags": ["react-query", "data-fetching", "caching", "async", "swr", "frontend"]
+  "related": [
+    "context-api",
+    "zustand-redux-patterns",
+    "useeffect-internals"
+  ],
+  "tags": [
+    "react-query",
+    "data-fetching",
+    "caching",
+    "async",
+    "swr",
+    "frontend"
+  ]
 }

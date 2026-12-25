@@ -23,19 +23,23 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "css-grid",
       "mode": "grid-layout",
       "columns": 4
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "css",
+    "answers": [["columns"]],
+    "check": "blanks",
     "prompt": "Identify the CSS property used to define the number and size of columns in a grid.",
     "starter_code": ".grid {\n    display: grid;\n    grid-template-_______: 1fr 2fr 1fr;\n}",
     "solution": "columns",
     "hints": [
       "The vertical sections of a table"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"columns\"\nassert check(\"columns\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "flexbox-algorithm",

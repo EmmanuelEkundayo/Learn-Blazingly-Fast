@@ -1,8 +1,8 @@
-import { Outlet, NavLink, Link, useLocation, useNavigate } from 'react-router'
+import { Outlet, NavLink, Link, useLocation, useNavigate, useNavigationType } from 'react-router'
 import SupportModal from './SupportModal'
 import SearchPalette from './SearchPalette.jsx'
 import AdminReviewModal from './AdminReviewModal.jsx'
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect, useLayoutEffect, Suspense } from 'react'
 import { toast } from 'react-hot-toast'
 import { useProgressStore } from '../../store/progressStore.js'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -36,14 +36,24 @@ const MORE_LINKS = [
 
 const ALL_LINKS = [...PRIMARY_LINKS, ...MORE_LINKS]
 
+// The shortcut accepts either modifier; show the one on the learner's keyboard
+const IS_APPLE = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+const SEARCH_SHORTCUT = IS_APPLE ? '⌘K' : 'Ctrl+K'
+
 export default function Layout() {
   const [isSearchOpen, setIsSearchOpen]   = useState(false)
   const [isMobileOpen, setIsMobileOpen]   = useState(false)
   const [isAdminOpen, setIsAdminOpen]     = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
+  const navigationType = useNavigationType()
   const leaderboardPromptPending = useProgressStore(s => s.leaderboard_prompt_pending)
-  const setLeaderboardOptIn = useProgressStore(s => s.setLeaderboardOptIn)
+  const declineLeaderboard = useProgressStore(s => s.declineLeaderboard)
+
+  // New pages start at the top; Back/Forward keep the browser's restored position
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0)
+  }, [location.pathname, navigationType])
 
   useEffect(() => {
     setIsMobileOpen(false)
@@ -95,14 +105,14 @@ export default function Layout() {
     toast((t) => (
         <div className="flex flex-col gap-3 p-1">
           <div className="space-y-1">
-            <p className="flex items-center gap-1.5 font-bold text-white">You've completed 10 concepts! <PartyIcon className="w-4 h-4 text-yellow-400" /></p>
-            <p className="text-gray-400">Join the public leaderboard to track your rank.</p>
+            <p className="flex items-center gap-1.5 text-sm font-bold text-white">You've completed 10 concepts! <PartyIcon className="w-4 h-4 text-yellow-400" /></p>
+            <p className="text-xs text-gray-400">Join the public leaderboard to track your rank.</p>
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => {
                 toast.dismiss(t.id)
-                setLeaderboardOptIn(false)
+                declineLeaderboard()
                 navigate('/leaderboard')
               }}
               className="flex-1 px-3 py-2 bg-blue-600 text-white text-xs rounded-lg font-bold hover:bg-blue-500 transition-colors"
@@ -110,8 +120,8 @@ export default function Layout() {
               Join
             </button>
             <button
-              onClick={() => { toast.dismiss(t.id); setLeaderboardOptIn(false) }}
-              className="flex-1 px-3 py-2 bg-surface-700 text-gray-300 rounded-lg font-bold hover:bg-surface-600"
+              onClick={() => { toast.dismiss(t.id); declineLeaderboard() }}
+              className="flex-1 px-3 py-2 bg-surface-700 text-gray-300 text-xs rounded-lg font-bold hover:bg-surface-600"
             >
               No thanks
             </button>
@@ -122,12 +132,18 @@ export default function Layout() {
       position: 'bottom-right',
       style: { background: '#171717', color: '#fff', border: '1px solid #262626', borderRadius: '16px', padding: '16px', boxShadow: '0 25px 50px -12px rgba(0,0,0,.5)' },
     })
-  }, [leaderboardPromptPending, setLeaderboardOptIn, navigate])
+  }, [leaderboardPromptPending, declineLeaderboard, navigate])
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-sm focus:font-bold"
+      >
+        Skip to content
+      </a>
       {/* ── Header ── */}
-      <header className="sticky top-0 z-50 border-surface-700 bg-surface-900/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-surface-700 bg-surface-900/95 backdrop-blur-md">
         <nav className="max-w-7xl mx-auto px-4 flex items-center justify-between h-14">
 
           {/* Logo */}
@@ -165,10 +181,11 @@ export default function Layout() {
             <button
               onClick={() => setIsSearchOpen(true)}
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-400 hover:text-gray-300 hover:bg-surface-800 transition-colors"
-              title="Search (Ctrl+K)"
+              title={`Search (${SEARCH_SHORTCUT})`}
+              aria-label="Search"
             >
               <SearchIcon className="w-4 h-4" />
-              <span className="hidden sm:inline text-gray-400 font-mono">Ctrl+K</span>
+              <span className="hidden sm:inline text-xs text-gray-400 font-mono">{SEARCH_SHORTCUT}</span>
             </button>
 
             {/* Hamburger - mobile only */}
@@ -206,7 +223,7 @@ export default function Layout() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="lg:hidden fixed top-14 left-0 right-0 z-40 bg-surface-900 border-surface-700 shadow-2xl"
+              className="lg:hidden fixed top-14 left-0 right-0 z-40 bg-surface-900 border-b border-surface-700 shadow-2xl"
             >
               <div className="max-w-7xl mx-auto px-4 py-4">
                 {/* Nav links in 2-column grid */}
@@ -232,11 +249,11 @@ export default function Layout() {
                 {/* Search shortcut */}
                 <button
                   onClick={() => { setIsMobileOpen(false); setIsSearchOpen(true) }}
-                  className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-800 border border-surface-700 text-gray-400 hover:text-white transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-800 border border-surface-700 text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   <SearchIcon className="w-4 h-4 shrink-0" />
                   <span className="flex-1 text-left">Search everything…</span>
-                  <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-surface-700 border border-surface-600 font-mono">Ctrl+K</kbd>
+                  <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-surface-700 border border-surface-600 font-mono">{SEARCH_SHORTCUT}</kbd>
                 </button>
               </div>
             </motion.div>
@@ -244,7 +261,7 @@ export default function Layout() {
         )}
       </AnimatePresence>
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <SearchPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
         <SupportModal />
         <AdminReviewModal isOpen={isAdminOpen} onClose={() => setIsAdminOpen(false)} />
@@ -271,7 +288,7 @@ export default function Layout() {
 
             {/* Center */}
             <div>
-              <p className="uppercase tracking-wider text-gray-400 mb-3">Explore</p>
+              <p className="text-xs uppercase tracking-wider text-gray-400 mb-3">Explore</p>
               <div className="flex flex-col gap-1.5">
                 {[
                   ['/browse',       'Concepts'],
@@ -294,7 +311,7 @@ export default function Layout() {
 
             {/* Right */}
             <div>
-              <p className="uppercase tracking-wider text-gray-400 mb-3">Get in touch</p>
+              <p className="text-xs uppercase tracking-wider text-gray-400 mb-3">Get in touch</p>
               <p className="text-gray-400 mb-3">Found a bug or have feedback?</p>
               <div className="flex flex-col gap-2">
                 <a
@@ -318,7 +335,7 @@ export default function Layout() {
           </div>
 
           {/* Bottom bar */}
-          <div className="border-t border-surface-700 mt-6 pt-4 flex flex-col md:flex-row items-center justify-between gap-2 text-gray-400">
+          <div className="border-t border-surface-700 mt-6 pt-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-400">
             <span>© 2026 Learn Blazingly Fast. All rights reserved.</span>
             <span>
               Built with love by{' '}
@@ -343,7 +360,7 @@ export default function Layout() {
 function PageFallback() {
   return (
     <div className="flex items-center justify-center min-h-[60vh]" role="status" aria-label="Loading">
-      <div className="w-6 h-6 border-surface-600 border-t-white rounded-full animate-spin" />
+      <div className="w-6 h-6 border-2 border-surface-600 border-t-white rounded-full animate-spin" />
     </div>
   )
 }
@@ -388,6 +405,7 @@ function MoreDropdown({ links }) {
     <div className="relative" data-more-menu>
       <button
         onClick={() => setOpen(v => !v)}
+        aria-expanded={open}
         className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
           anyActive
             ? 'bg-surface-700 text-white'

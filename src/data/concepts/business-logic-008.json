@@ -1,51 +1,79 @@
 {
   "id": "bl-98645238",
   "slug": "business-logic-008",
-  "title": "Consistent Hashing",
+  "title": "Consistent Hashing for Cache Node Distribution",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Nodes and keys are hashed onto a ring; each key is served by the first node clockwise from it. Adding or removing a node only remaps the keys in one arc, not everything.",
+    "analogy": "A clock face with shops at some hours: to find your shop you walk clockwise from your minute to the next shop — moving one shop barely affects the others.",
+    "time_complexity": "O(log n) lookup with bisect",
+    "space_complexity": "O(n) ring positions",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Distributing cache keys across a changing set of nodes",
+      "You want minimal key movement when scaling in or out",
+      "Sharding where rehashing everything is too expensive"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Few nodes give an uneven ring — use virtual nodes to balance load",
+      "A key hashing past the last node must wrap to the first node",
+      "Changing the hash function reshuffles the entire ring"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 5,
-      "use_case": "login"
+      "steps": [
+        {
+          "label": "place nodes",
+          "sub": "A10 B20 C30",
+          "annotation": "Nodes A, B, C are hashed onto the ring at positions 10, 20, 30."
+        },
+        {
+          "label": "key k1=5",
+          "sub": "-> A",
+          "annotation": "Key k1 hashes to 5. Walking clockwise, the first node at or after 5 is A(10)."
+        },
+        {
+          "label": "key k3=25",
+          "sub": "-> C",
+          "annotation": "Key k3 hashes to 25. The first node clockwise is C(30)."
+        },
+        {
+          "label": "key k4=99",
+          "sub": "wrap -> A",
+          "annotation": "Key k4 hashes to 99, past the last node, so it wraps around to the first node A."
+        },
+        {
+          "label": "add D=15",
+          "sub": "few remap",
+          "annotation": "Adding D at 15 only steals keys in (10,15]; A, B, C keep the rest."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Complete the hash ring. get() finds the first node clockwise from the item's hash, wrapping to the first node when it falls past the last one. The hash function is injected for determinism.",
+    "starter_code": "import bisect\n\nclass HashRing:\n    def __init__(self, hash_fn):\n        self._hash = hash_fn\n        self._keys = []\n        self._nodes = []\n\n    def add(self, node):\n        h = self._hash(node)\n        i = bisect.bisect(self._keys, h)\n        self._keys.insert(i, h)\n        self._nodes.insert(i, node)\n\n    def get(self, item):\n        if not self._keys:\n            return None\n        h = self._hash(item)\n        i = bisect.bisect_left(self._keys, h)\n        if i == len(self._keys):\n            i = ___________\n        return self._nodes[___________]",
+    "solution": "0\ni",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Falling past the last node wraps around to index 0",
+      "Return the node sitting at the resolved ring index"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "pos = {'A': 10, 'B': 20, 'C': 30, 'k1': 5, 'k2': 15, 'k3': 25, 'k4': 99}\nring = HashRing(lambda x: pos[x])\nfor n in ['A', 'B', 'C']:\n    ring.add(n)\nassert ring.get('k1') == 'A', ring.get('k1')\nassert ring.get('k2') == 'B', ring.get('k2')\nassert ring.get('k3') == 'C', ring.get('k3')\nassert ring.get('k4') == 'A', f'wrap expected A, got {ring.get(\"k4\")}'\nassert HashRing(lambda x: 0).get('x') is None\nprint('PASS')"
   },
   "related": [
-    "business-logic-032"
+    "consistent-hashing",
+    "consistent-hashing-system",
+    "database-sharding"
   ],
   "tags": [
-    "consistent",
-    "intermediate",
-    "business"
+    "consistent-hashing",
+    "ring",
+    "sharding",
+    "caching",
+    "distribution"
   ]
 }

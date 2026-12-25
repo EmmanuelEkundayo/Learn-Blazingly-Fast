@@ -34,6 +34,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["initialize", "initialise", "init", "initialize_population"], ["evaluate", "evaluate_fitness"], ["mutants"]],
+    "check": "blanks",
     "prompt": "Identify the basic steps of a Genetic Algorithm cycle in order.",
     "starter_code": "def run_ga():\n    population = __________()\n    while not converged:\n         fitness_scores = __________()\n         parents = undergo_selection(population, fitness_scores)\n         children = undergo_crossover(parents)\n         __________ = undergo_mutation(children)\n         population = next_gen(parents, mutants)",
     "solution": "initialize\nevaluate\nmutants",
@@ -42,7 +44,7 @@
       "Then you 'evaluate' fitness scores.",
       "Finally, children become 'mutants' over mutation."
     ],
-    "test_code": "print('PASS')"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "neat",

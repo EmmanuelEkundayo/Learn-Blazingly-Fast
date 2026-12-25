@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "bipartite-matching",
       "mode": "bipartite-matching",
       "show_matching": true,
       "step_annotations": true

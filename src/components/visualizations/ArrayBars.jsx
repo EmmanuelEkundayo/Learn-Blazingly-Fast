@@ -95,19 +95,20 @@ export default function ArrayBars({
 
     const arr = steps[0].array
     const n   = arr.length
-    const max = d3.max(arr)
+    // Bars grow from zero, so arrays with negative values hang below the line
+    const domain = [Math.min(0, d3.min(arr)), Math.max(0, d3.max(arr))]
 
     const xScale = d3.scaleBand().domain(d3.range(n)).range([0, inner_W]).padding(0.12)
-    const yScale = d3.scaleLinear().domain([0, max]).range([inner_H, 0])
+    const yScale = d3.scaleLinear().domain(domain).range([inner_H, 0])
 
     // Bars
     const bars = g.selectAll('rect')
       .data(arr)
       .enter().append('rect')
       .attr('x',      (_, i) => xScale(i))
-      .attr('y',      d => yScale(d))
+      .attr('y',      d => yScale(Math.max(0, d)))
       .attr('width',  xScale.bandwidth())
-      .attr('height', d => inner_H - yScale(d))
+      .attr('height', d => Math.abs(yScale(d) - yScale(0)))
       .attr('fill', '#1d4ed8')
       .attr('rx', 3)
 
@@ -117,7 +118,7 @@ export default function ArrayBars({
       .enter().append('text')
       .attr('class', 'val-label')
       .attr('x', (_, i) => xScale(i) + xScale.bandwidth() / 2)
-      .attr('y', d => yScale(d) - 5)
+      .attr('y', d => yScale(Math.max(0, d)) - 5)
       .attr('text-anchor', 'middle')
       .attr('fill', '#9ca3af')
       .attr('font-family', 'JetBrains Mono, monospace')
@@ -144,30 +145,29 @@ export default function ArrayBars({
       .attr('stroke-width', 1.5)
       .attr('stroke-dasharray', '4,3')
 
-    barsRef.current   = { bars, valLabels, xScale, yScale, inner_H, max }
+    barsRef.current   = { bars, valLabels, xScale, yScale }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // ── step update ─────────────────────────────────────────────────────────
   useEffect(() => {
     if (!barsRef.current || !current) return
-    const { bars, valLabels, xScale, yScale, inner_H, max } = barsRef.current
+    const { bars, valLabels, xScale, yScale } = barsRef.current
 
     const arr    = current.array
-    const yS     = d3.scaleLinear().domain([0, max]).range([inner_H, 0])
 
     if (isReadOnly) {
       bars
         .data(arr)
         .interrupt()
-        .attr('y',      d => yS(d))
-        .attr('height', d => inner_H - yS(d))
+        .attr('y',      d => yScale(Math.max(0, d)))
+        .attr('height', d => Math.abs(yScale(d) - yScale(0)))
         .attr('fill', (_, i) => barColor(i, current, activeColor))
 
       valLabels
         .data(arr)
         .interrupt()
-        .attr('y', d => yS(d) - 5)
+        .attr('y', d => yScale(Math.max(0, d)) - 5)
         .text(d => d)
         .attr('fill', (_, i) =>
           current.sorted[i] ? '#4ade80'
@@ -178,14 +178,14 @@ export default function ArrayBars({
       bars
         .data(arr)
         .transition().duration(compact ? 70 : 180)
-        .attr('y',      d => yS(d))
-        .attr('height', d => inner_H - yS(d))
+        .attr('y',      d => yScale(Math.max(0, d)))
+        .attr('height', d => Math.abs(yScale(d) - yScale(0)))
         .attr('fill', (_, i) => barColor(i, current, activeColor))
 
       valLabels
         .data(arr)
         .transition().duration(compact ? 70 : 180)
-        .attr('y', d => yS(d) - 5)
+        .attr('y', d => yScale(Math.max(0, d)) - 5)
         .text(d => d)
         .attr('fill', (_, i) =>
           current.sorted[i] ? '#4ade80'

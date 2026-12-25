@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -75,13 +75,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["dynamically"]],
+    "check": "blanks",
     "prompt": "Identify the primary benefit of Decorator over Inheritance.",
     "starter_code": "ans = \"It allows adding behavior __________ at runtime instead of statically at compile time.\"",
     "solution": "dynamically",
     "hints": [
       "On the fly"
     ],
-    "test_code": "def check(ans): return \"dynam\" in ans.lower()\nassert check(\"dynamically\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "strategy-pattern",

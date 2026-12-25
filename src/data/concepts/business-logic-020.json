@@ -1,51 +1,131 @@
 {
   "id": "bl-1312c9fa",
   "slug": "business-logic-020",
-  "title": "State Pattern",
+  "title": "State Pattern for Deployment Lifecycle",
   "domain": "Business Logic",
   "category": "DevOps & CI/CD",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A deployment's allowed actions depend on its state. A transition table encodes which events are legal from each state, so illegal moves (like succeeding before starting) are rejected.",
+    "analogy": "A vending machine: you can't get a drink before inserting coins — each state only accepts certain actions.",
+    "time_complexity": "O(1) per transition",
+    "space_complexity": "O(s + t) states and transitions",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "An object behaves differently depending on its state",
+      "You want illegal transitions rejected in one place",
+      "Modeling lifecycles like orders, deployments, or jobs"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Forgetting a terminal state lets objects transition out of 'done'",
+      "Scattering state checks across methods instead of one table",
+      "A rejected event must leave the current state unchanged"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "state-diagram",
     "config": {
-      "layers": 5,
-      "services": "web"
+      "states": [
+        {
+          "id": "pending",
+          "label": "Pending",
+          "sub": "queued"
+        },
+        {
+          "id": "deploying",
+          "label": "Deploying",
+          "sub": "in progress"
+        },
+        {
+          "id": "live",
+          "label": "Live",
+          "sub": "serving"
+        },
+        {
+          "id": "failed",
+          "label": "Failed",
+          "sub": "error"
+        },
+        {
+          "id": "rolled_back",
+          "label": "Rolled Back",
+          "sub": "reverted"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "pending",
+          "to": "deploying",
+          "label": "start"
+        },
+        {
+          "from": "deploying",
+          "to": "live",
+          "label": "succeed"
+        },
+        {
+          "from": "deploying",
+          "to": "failed",
+          "label": "fail"
+        },
+        {
+          "from": "failed",
+          "to": "rolled_back",
+          "label": "rollback"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "pending",
+          "annotation": "Release v2.3 is queued. State is pending; only a 'start' event is accepted."
+        },
+        {
+          "active_state": "deploying",
+          "active_transition": {
+            "from": "pending",
+            "to": "deploying"
+          },
+          "annotation": "'start' fired: v2.3 rolls out to the cluster. State becomes deploying."
+        },
+        {
+          "active_state": "failed",
+          "active_transition": {
+            "from": "deploying",
+            "to": "failed"
+          },
+          "annotation": "A health check fails. deploying -> failed; live traffic is never switched over."
+        },
+        {
+          "active_state": "rolled_back",
+          "active_transition": {
+            "from": "failed",
+            "to": "rolled_back"
+          },
+          "annotation": "'rollback' fired: the previous version is restored. rolled_back is terminal."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Complete the deployment state machine. fire() moves to the next state only for a legal event, else raises; is_terminal() reports when no transitions remain.",
+    "starter_code": "TRANSITIONS = {\n    'pending': {'start': 'deploying'},\n    'deploying': {'succeed': 'live', 'fail': 'failed'},\n    'failed': {'rollback': 'rolled_back'},\n    'live': {},\n    'rolled_back': {},\n}\n\nclass Deployment:\n    def __init__(self):\n        self.state = 'pending'\n        self.history = ['pending']\n\n    def fire(self, event):\n        allowed = TRANSITIONS[self.state]\n        if event not in allowed:\n            raise ValueError(f'cannot {event} from {self.state}')\n        self.state = ___________\n        self.history.append(self.state)\n        return self.state\n\n    def is_terminal(self):\n        return TRANSITIONS[self.state] == ___________",
+    "solution": "allowed[event]\n{}",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A legal event maps to its target state in the transition table",
+      "A state is terminal when it has no outgoing transitions (an empty dict)"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "d = Deployment()\nassert d.fire('start') == 'deploying'\nassert d.fire('succeed') == 'live'\nassert d.is_terminal() is True\nassert d.history == ['pending', 'deploying', 'live']\nd2 = Deployment()\ntry:\n    d2.fire('succeed'); assert False\nexcept ValueError:\n    pass\nassert d2.state == 'pending'\nd3 = Deployment(); d3.fire('start'); d3.fire('fail'); d3.fire('rollback')\nassert d3.state == 'rolled_back' and d3.is_terminal()\nprint('PASS')"
   },
   "related": [
-    "business-logic-050"
+    "command-pattern",
+    "cicd-pipelines",
+    "blue-green-deployment"
   ],
   "tags": [
-    "state",
-    "intermediate",
-    "business"
+    "state-pattern",
+    "state-machine",
+    "lifecycle",
+    "deployment",
+    "transitions"
   ]
 }

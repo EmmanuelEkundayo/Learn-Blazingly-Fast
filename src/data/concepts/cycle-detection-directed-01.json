@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "cycle-detection-directed",
       "mode": "cycle-directed",
       "show_colors": true,
       "step_annotations": true

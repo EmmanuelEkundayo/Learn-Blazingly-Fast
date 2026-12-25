@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["database", "datastore", "data store", "store", "db"]],
+    "check": "blanks",
     "prompt": "Where do stateless services typically store session data (e.g., shopping cart items)?",
     "starter_code": "storage = \"An external __________ like Redis or PostgreSQL.\"",
     "solution": "database",
     "hints": [
       "D-B"
     ],
-    "test_code": "def check(ans): return \"db\" in ans.lower() or \"database\" in ans.lower()\nassert check(\"database\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "horizontal-vs-vertical-scaling",

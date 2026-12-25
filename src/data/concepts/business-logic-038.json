@@ -1,51 +1,79 @@
 {
   "id": "bl-57885e8e",
   "slug": "business-logic-038",
-  "title": "Exponential Backoff",
+  "title": "Exponential Backoff for Login Throttling",
   "domain": "Business Logic",
   "category": "Security Best Practices",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "After each failed login the required wait doubles, capped at a maximum. This slows brute-force attempts fast while staying friendly to a user who simply mistyped once.",
+    "analogy": "A phone lockscreen makes you wait longer after each wrong passcode: a few seconds, then a minute, then longer, never forever.",
+    "time_complexity": "O(1) per attempt",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Throttling repeated failed logins or API calls",
+      "Retrying a transient failure without hammering a service",
+      "You want growth that is aggressive but bounded"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Without a cap the wait grows absurdly large",
+      "No jitter means many clients retry in lockstep (thundering herd)",
+      "Count attempts from 0 or you are off by one doubling"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "beginner",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "Attempt 0",
+          "sub": "base delay",
+          "annotation": "The first retry waits base * 2^0 = 1 second."
+        },
+        {
+          "label": "Attempt 1",
+          "sub": "double it",
+          "annotation": "The second retry waits base * 2^1 = 2 seconds."
+        },
+        {
+          "label": "Attempt 3",
+          "sub": "grows fast",
+          "annotation": "The fourth retry waits base * 2^3 = 8 seconds."
+        },
+        {
+          "label": "Attempt 10",
+          "sub": "hit the cap",
+          "annotation": "2^10 is 1024, but the 60s cap holds the wait at 60."
+        },
+        {
+          "label": "Next allowed",
+          "sub": "last + delay",
+          "annotation": "After a fail at t=100 on attempt 3, retry is allowed at 108."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement capped exponential backoff. backoff_delay doubles with each attempt up to a cap; allowed_at returns when the next attempt is permitted.",
+    "starter_code": "def backoff_delay(attempt, base=1, cap=60):\n    # attempt is 0 for the first retry\n    delay = ___________\n    return min(delay, cap)\n\ndef allowed_at(last_fail_time, attempt, base=1, cap=60):\n    # earliest time a new attempt is permitted\n    return ___________",
+    "solution": "base * (2 ** attempt)\nlast_fail_time + backoff_delay(attempt, base, cap)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The raw delay is base times 2 raised to the attempt number",
+      "The next attempt is permitted at the last failure time plus the (capped) delay"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "assert backoff_delay(0) == 1, 'first retry waits base'\nassert backoff_delay(1) == 2\nassert backoff_delay(3) == 8\nassert backoff_delay(10) == 60, 'capped at 60'\nassert allowed_at(100, 0) == 101, 'next attempt one second later'\nassert allowed_at(100, 3) == 108\nassert allowed_at(100, 10) == 160, 'capped delay applied'\nprint('PASS')"
   },
   "related": [
-    "business-logic-005"
+    "retry-and-backoff",
+    "rate-limiting",
+    "password-hashing"
   ],
   "tags": [
-    "exponential",
-    "beginner",
-    "business"
+    "exponential-backoff",
+    "throttling",
+    "login-security",
+    "retry",
+    "business-logic"
   ]
 }

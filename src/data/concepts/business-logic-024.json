@@ -1,51 +1,116 @@
 {
   "id": "bl-2d3feddd",
   "slug": "business-logic-024",
-  "title": "Actor Model",
+  "title": "Actor Model for Serialized Account Writes",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Each account is an actor with a private mailbox. Messages are queued on send and processed one at a time, so state changes serialize without locks and never interleave.",
+    "analogy": "A single bank teller handles one customer at a time from a queue. No two customers edit the same ledger line at once, so the balance can't get corrupted.",
+    "time_complexity": "O(m) per m messages",
+    "space_complexity": "O(m) mailbox",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Many concurrent updates target the same entity's state",
+      "You want to avoid shared-memory locks and race conditions",
+      "Writes to one entity must be strictly ordered"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Messages must be processed in order, or invariants break",
+      "A full mailbox needs a backpressure or drop policy",
+      "Blocking inside message handling stalls the whole actor"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "state-diagram",
     "config": {
-      "layers": 5,
-      "services": "db"
+      "states": [
+        {
+          "id": "idle",
+          "label": "Idle",
+          "sub": "mailbox empty"
+        },
+        {
+          "id": "queued",
+          "label": "Queued",
+          "sub": "msgs waiting"
+        },
+        {
+          "id": "proc",
+          "label": "Processing",
+          "sub": "one at a time"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "idle",
+          "to": "queued",
+          "label": "send(msg)"
+        },
+        {
+          "from": "queued",
+          "to": "proc",
+          "label": "run()"
+        },
+        {
+          "from": "proc",
+          "to": "idle",
+          "label": "drained"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "idle",
+          "annotation": "Account actor at rest; balance is 100 and the mailbox is empty."
+        },
+        {
+          "active_state": "queued",
+          "active_transition": {
+            "from": "idle",
+            "to": "queued"
+          },
+          "annotation": "send deposit 50 and two withdraws; messages just queue, nothing runs."
+        },
+        {
+          "active_state": "proc",
+          "active_transition": {
+            "from": "queued",
+            "to": "proc"
+          },
+          "annotation": "run() applies each message in order, serially, with no locks."
+        },
+        {
+          "active_state": "idle",
+          "active_transition": {
+            "from": "proc",
+            "to": "idle"
+          },
+          "annotation": "Withdraw of 500 is rejected; final balance 120, mailbox cleared."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Implement an account actor. send only enqueues; run processes messages in order and rejects a withdrawal that would overdraw.",
+    "starter_code": "class AccountActor:\n    def __init__(self, balance=0):\n        self.balance = balance\n        self.mailbox = []\n    def send(self, msg):\n        # async: enqueue only, do not process yet\n        ___________\n    def run(self):\n        # process messages one at a time, in order\n        for op, amount in self.mailbox:\n            if op == 'deposit':\n                self.balance += amount\n            elif op == 'withdraw' and ___________:\n                self.balance -= amount\n        self.mailbox.clear()\n        return self.balance",
+    "solution": "self.mailbox.append(msg)\namount <= self.balance",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "send should append the message tuple to the mailbox",
+      "A withdrawal is allowed only when the amount does not exceed the balance"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "a = AccountActor(100)\na.send(('deposit', 50))\na.send(('withdraw', 30))\na.send(('withdraw', 500))   # must be rejected: insufficient funds\nassert a.run() == 120, f'expected 120 got {a.balance}'\nassert a.mailbox == [], 'mailbox should be drained'\na.send(('withdraw', 120))\nassert a.run() == 0, 'can withdraw the full balance'\nassert a.run() == 0, 'empty mailbox leaves balance unchanged'\nprint('PASS')"
   },
   "related": [
-    "business-logic-043"
+    "event-driven-architecture",
+    "database-transactions",
+    "pubsub-pattern"
   ],
   "tags": [
-    "actor",
-    "advanced",
-    "business"
+    "actor-model",
+    "mailbox",
+    "serialization",
+    "concurrency",
+    "business-logic"
   ]
 }

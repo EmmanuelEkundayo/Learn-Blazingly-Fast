@@ -29,13 +29,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["postMessage"], ["onmessage"]],
+    "check": "blanks",
     "prompt": "Complete the logic for sending data to a worker and listening for a response.",
-    "starter_code": "// Main Thread\nconst myWorker = new Worker('worker.js');\n\n// Send data\nmyWorker.______( [1, 2, 3] );\n\n// Receive data\nmyWorker.______( (e) => {\n    console.log('Result from worker:', e.data);\n});",
+    "starter_code": "// Main thread\nconst myWorker = new Worker('worker.js');\n\n// Send data\nmyWorker.______([1, 2, 3]);\n\n// Receive data\nmyWorker.______ = (e) => {\n  console.log('Result from worker:', e.data);\n};",
     "solution": "postMessage\nonmessage",
     "hints": [
       "You 'post' a message and then handle the 'on' message event"
     ],
-    "test_code": "def check(pm, om): return pm == \"postMessage\" and om == \"onmessage\"\nassert check(\"postMessage\", \"onmessage\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "service-workers",

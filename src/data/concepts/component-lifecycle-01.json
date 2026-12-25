@@ -29,6 +29,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["[]"], ["id"]],
+    "check": "blanks",
     "prompt": "Match the lifecycle stage to the useEffect dependency array.",
     "starter_code": "stages = {\n    \"Runs once on Mount\": \"useEffect(fn, ___)\",\n    \"Runs on every render\": \"useEffect(fn)\",\n    \"Runs on Mount and when 'id' changes\": \"useEffect(fn, [___])\"\n}",
     "solution": "[]\nid",
@@ -36,7 +38,7 @@
       "An empty list means 'no dependencies', so it only runs once",
       "Passing 'id' means it watches that specific variable"
     ],
-    "test_code": "assert \"[]\" in stages.values()\nassert \"id\" in stages.values()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "useeffect-internals",

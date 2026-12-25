@@ -24,14 +24,50 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "websocket-flow",
-      "show_handshake": true,
-      "show_bidirectional": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "HTTP handshake",
+          "sub": "Upgrade: websocket",
+          "annotation": "Client sends a normal HTTP GET with 'Upgrade: websocket' and a Sec-WebSocket-Key header."
+        },
+        {
+          "label": "101 Switching",
+          "sub": "server accepts",
+          "annotation": "Server replies 101 Switching Protocols; the same TCP connection is now a WebSocket."
+        },
+        {
+          "label": "Open channel",
+          "sub": "full-duplex",
+          "annotation": "Both sides can send frames at any time — no request/response turn-taking."
+        },
+        {
+          "label": "Exchange frames",
+          "sub": "ping/pong, data",
+          "annotation": "Server pushes 'price=42' without a client request; the client sends a message back on the same socket."
+        },
+        {
+          "label": "Close",
+          "sub": "close frame",
+          "annotation": "Either side sends a close frame and the TCP connection is torn down."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "websocket"
+      ],
+      [
+        "receive",
+        "recv"
+      ],
+      [
+        "send"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Complete the pseudocode for a simple WebSocket server event loop.",
     "starter_code": "def run_ws_server():\n    for connection in listen():\n        # Upgrade standard HTTP to WebSocket\n        if connection.request.header[\"Upgrade\"] == \"________\":\n            handle_handshake(connection)\n            \n            while connection.is_open():\n                message = connection.____()\n                if message:\n                    # Push back instantly\n                    connection.____(f\"Echo: {message}\")",
     "solution": "websocket\nreceive\nsend",
@@ -39,7 +75,7 @@
       "The 'Upgrade' header must be set to 'websocket'",
       "You 'receive' a message from the client and then 'send' one back"
     ],
-    "test_code": "def mock_server(header, msg):\n    if header == \"websocket\":\n        return f\"Echo: {msg}\"\n    return \"Error\"\n\nassert mock_server(\"websocket\", \"hello\") == \"Echo: hello\"\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "server-sent-events",

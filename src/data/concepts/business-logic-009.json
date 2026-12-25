@@ -1,51 +1,79 @@
 {
   "id": "bl-fddf9989",
   "slug": "business-logic-009",
-  "title": "Event Sourcing",
+  "title": "Event Sourcing with Replay-Based Testing",
   "domain": "Business Logic",
   "category": "Testing Strategies",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "State is a pure fold over an append-only event log. Because replay is deterministic, tests just feed a list of events and assert the rebuilt state — no mocks or databases needed.",
+    "analogy": "A bank passbook: your balance is just every stamped line added up, so anyone can recompute it by replaying the entries.",
+    "time_complexity": "O(n) to replay n events",
+    "space_complexity": "O(1) folded state",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You want deterministic, side-effect-free tests of state logic",
+      "The full history of changes must be auditable",
+      "You need to rebuild state at any point in time"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The apply function must be pure — no clocks, IO, or randomness",
+      "Events after a terminal event (like close) must be ignored",
+      "Changing an old event's meaning breaks every past replay"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "opened",
+          "sub": "balance=0",
+          "annotation": "Replay starts. The 'opened' event sets balance=0 and closed=False."
+        },
+        {
+          "label": "deposited 100",
+          "sub": "balance=100",
+          "annotation": "Fold applies the deposit: balance goes from 0 to 100."
+        },
+        {
+          "label": "withdrawn 40",
+          "sub": "balance=60",
+          "annotation": "The withdrawal folds in: balance drops from 100 to 60."
+        },
+        {
+          "label": "closed",
+          "sub": "locked",
+          "annotation": "The 'closed' event sets closed=True. The account is now terminal."
+        },
+        {
+          "label": "deposited 999",
+          "sub": "ignored",
+          "annotation": "Because the account is closed, this post-close event is ignored. balance stays 60."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Complete the event-sourced account. apply() is a pure fold step; replay() rebuilds state from an event log. Events after 'closed' must be ignored.",
+    "starter_code": "def apply(state, event):\n    kind, data = event\n    if kind == 'opened':\n        return {'balance': 0, 'closed': False}\n    if state['closed']:\n        return state\n    if kind == 'deposited':\n        return {**state, 'balance': state['balance'] + data}\n    if kind == 'withdrawn':\n        return {**state, 'balance': state['balance'] - data}\n    if kind == 'closed':\n        return {**state, 'closed': ___________}\n    return state\n\ndef replay(events):\n    state = None\n    for event in events:\n        state = ___________\n    return state",
+    "solution": "True\napply(state, event)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The 'closed' event marks the account closed",
+      "Replay folds each event through apply, carrying state forward"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "log = [('opened', None), ('deposited', 100), ('withdrawn', 40), ('closed', None), ('deposited', 999)]\nstate = replay(log)\nassert state['balance'] == 60, state\nassert state['closed'] is True\nassert replay(log) == replay(log)\nassert replay(log)['balance'] == 60\nprint('PASS')"
   },
   "related": [
-    "business-logic-013"
+    "event-sourcing",
+    "cqrs",
+    "property-based-testing"
   ],
   "tags": [
-    "event",
-    "advanced",
-    "business"
+    "event-sourcing",
+    "replay",
+    "testing",
+    "pure-functions",
+    "fold"
   ]
 }

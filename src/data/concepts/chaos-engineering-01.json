@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Chaos"], ["Monkey"]],
+    "check": "blanks",
     "prompt": "Identify the famous tool created by Netflix to randomly disable production instances to test resiliency.",
     "starter_code": "tool = \"_____ ______\"",
-    "solution": "Chaos Monkey",
+    "solution": "Chaos\nMonkey",
     "hints": [
       "An ape that brings disorder"
     ],
-    "test_code": "def check(ans): return \"monkey\" in ans.lower()\nassert check(\"Chaos Monkey\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "circuit-breaker",

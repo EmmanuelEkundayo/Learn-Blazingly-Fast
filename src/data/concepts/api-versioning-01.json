@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -77,14 +77,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the three main ways to version an API.",
+    "answers": [["v1", "1"], ["2", "v2"], ["Header", "Headers"]],
+    "check": "blanks",
+    "prompt": "Complete the three main ways to version an API: v1 in the URL path, version 2 as a query parameter, and a custom X-API-Version field.",
     "starter_code": "versioning_methods = [\n    \"URL path (e.g., /api/____/users)\",\n    \"Query parameter (e.g., /users?version=____)\",\n    \"HTTP ____ (e.g., X-API-Version: 2)\"\n]",
     "solution": "v1\n2\nHeader",
     "hints": [
       "URL path usually uses 'v1', 'v2', etc.",
       "Query params and Headers use the version number or string"
     ],
-    "test_code": "assert \"v1\" in versioning_methods[0]\nassert \"Header\" in versioning_methods[2]\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "rest-api-design",

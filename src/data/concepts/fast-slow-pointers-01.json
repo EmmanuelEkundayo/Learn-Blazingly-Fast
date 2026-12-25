@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "fast-slow-pointers",
       "mode": "fast-slow",
       "show_slow": true,
       "show_fast": true,

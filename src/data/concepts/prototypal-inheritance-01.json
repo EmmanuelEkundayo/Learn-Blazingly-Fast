@@ -23,6 +23,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "prototypal-inheritance",
       "mode": "prototype-chain-lookup",
       "show_property_shadowing": true,
       "show_builtin_prototypes": true,
@@ -31,13 +32,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Object"]],
+    "check": "blanks",
     "prompt": "Identify the top-most object in the prototype chain that is the 'parent' of almost all JS objects.",
-    "starter_code": "def find_root():\n    # In JS: array.__proto__.__proto__ === _______.prototype\n    root = \"Object\"\n    return root",
+    "starter_code": "def find_root():\n    # In JS: array.__proto__.__proto__ is its prototype\n    root = \"_______\"\n    return root",
     "solution": "Object",
     "hints": [
       "Everything in JS is basically an ______"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"object\"\nassert check(\"Object\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["this-binding", "closures-js", "esm-vs-cjs"],
   "tags": ["javascript", "inheritance", "prototype", "oop", "frontend"]

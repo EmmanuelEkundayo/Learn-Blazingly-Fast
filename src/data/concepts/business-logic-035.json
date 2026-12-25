@@ -1,51 +1,79 @@
 {
   "id": "bl-ff177e53",
   "slug": "business-logic-035",
-  "title": "Strategy Pattern",
+  "title": "Strategy Pattern for Pluggable Query Backends",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A repository delegates its search to an interchangeable strategy. Swapping from a substring scan to an exact-match query changes behavior without touching the repository's own code.",
+    "analogy": "A power drill takes different bits. Swap the bit to drill, drive, or sand; the drill body stays the same.",
+    "time_complexity": "O(n) linear scan",
+    "space_complexity": "O(1) extra",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "The same operation has several interchangeable algorithms",
+      "You want to pick behavior at runtime",
+      "Avoiding a sprawl of if/else branches for each variant"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Every strategy must honor the same input/output contract",
+      "Strategies with hidden shared state cause surprises",
+      "A trivial single algorithm does not need the indirection"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "intermediate",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "Pick strategy",
+          "sub": "scan algorithm",
+          "annotation": "The repo is built with scan_strategy (a substring linear scan)."
+        },
+        {
+          "label": "Find 'ali'",
+          "sub": "substring",
+          "annotation": "scan returns alice and alicia, both of which contain 'ali'."
+        },
+        {
+          "label": "Swap strategy",
+          "sub": "exact match",
+          "annotation": "set_strategy(exact_strategy) with no change to find() itself."
+        },
+        {
+          "label": "Find 'alice'",
+          "sub": "exact only",
+          "annotation": "The exact strategy now returns only the record for alice."
+        },
+        {
+          "label": "Find 'ali'",
+          "sub": "no match",
+          "annotation": "The exact strategy finds nothing for the substring 'ali'."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement a repository whose search is a pluggable strategy. find delegates to the current strategy; exact_strategy matches names exactly.",
+    "starter_code": "class UserRepo:\n    def __init__(self, users, strategy):\n        self.users = users           # list of dicts\n        self.strategy = strategy     # pluggable search algorithm\n    def set_strategy(self, strategy):\n        self.strategy = strategy\n    def find(self, query):\n        return ___________\n\ndef scan_strategy(users, query):\n    # O(n) substring scan\n    return [u for u in users if query in u['name']]\n\ndef exact_strategy(users, query):\n    # exact match only\n    return ___________",
+    "solution": "self.strategy(self.users, query)\n[u for u in users if u['name'] == query]",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "find should call the current strategy with the users and the query",
+      "exact_strategy keeps only users whose name equals the query exactly"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "data = [{'name': 'alice'}, {'name': 'alicia'}, {'name': 'bob'}]\nrepo = UserRepo(data, scan_strategy)\nassert [u['name'] for u in repo.find('ali')] == ['alice', 'alicia'], 'substring scan'\nrepo.set_strategy(exact_strategy)\nassert [u['name'] for u in repo.find('alice')] == ['alice'], 'exact match strategy'\nassert repo.find('ali') == [], 'exact strategy finds no substring'\nassert repo.find('bob') == [{'name': 'bob'}], 'exact match on bob'\nprint('PASS')"
   },
   "related": [
-    "business-logic-006"
+    "strategy-pattern",
+    "repository-pattern",
+    "factory-pattern"
   ],
   "tags": [
-    "strategy",
-    "intermediate",
-    "business"
+    "strategy-pattern",
+    "pluggable",
+    "query",
+    "repository",
+    "business-logic"
   ]
 }

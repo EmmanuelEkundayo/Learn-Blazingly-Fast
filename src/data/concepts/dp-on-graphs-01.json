@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "dp-on-graphs",
       "mode": "dag-dp",
       "show_dp_values": true,
       "step_annotations": true

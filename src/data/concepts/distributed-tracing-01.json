@@ -41,13 +41,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Span"]],
+    "check": "blanks",
     "prompt": "Identify the term for a single unit of work within a trace, representing a start and end time in one service.",
     "starter_code": "term = \"____\"",
     "solution": "Span",
     "hints": [
       "A bridge ____s a river"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"span\"\nassert check(\"Span\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["service-mesh", "system-design-api-gateway", "profiling-benchmarking"],
   "tags": ["tracing", "observability", "microservices", "jaeger", "opentelemetry", "software-engineering"]

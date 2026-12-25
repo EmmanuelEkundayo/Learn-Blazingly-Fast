@@ -32,13 +32,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["cosine"]],
+    "check": "blanks",
     "prompt": "Identify the mathematical function most commonly used to measure the similarity between two vectors.",
     "starter_code": "def measure_similarity(vec1, vec2):\n    # Calculates the angle between vectors 0 to 1\n    method = \"______ similarity\"\n    return method",
     "solution": "cosine",
     "hints": [
       "It is a trigonometric function"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"cosine\"\nassert check(\"Cosine\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["rag-retrieval-augmented-generation", "vector-embeddings-faiss", "database-indexing"],
   "tags": ["vector-db", "ai", "llm", "semantic-search", "embeddings", "backend"]

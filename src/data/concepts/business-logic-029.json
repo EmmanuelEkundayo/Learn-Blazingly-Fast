@@ -1,51 +1,79 @@
 {
   "id": "bl-10c4bd85",
   "slug": "business-logic-029",
-  "title": "SOLID Open/Closed Principle",
+  "title": "Open/Closed: Composable Password Validators",
   "domain": "Business Logic",
   "category": "Security Best Practices",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A password policy is a list of rule functions. Validation runs each rule and collects failures; tightening the policy means adding a rule, not editing the validator.",
+    "analogy": "Airport security is a chain of checkpoints. Adding a new screening step means adding a station, not rebuilding the whole checkpoint lane.",
+    "time_complexity": "O(r) over r rules",
+    "space_complexity": "O(r)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Security rules change and grow over time",
+      "You want each rule testable in isolation",
+      "Policies differ per tenant or environment"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Baking rules into the validator forces edits for every new rule",
+      "Short-circuiting hides which other rules also failed",
+      "Rule order can matter when messages are shown to users"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 5,
-      "services": "api"
+      "steps": [
+        {
+          "label": "Define policy",
+          "sub": "empty rule list",
+          "annotation": "PasswordPolicy starts out with no rules registered."
+        },
+        {
+          "label": "Add rules",
+          "sub": "length + digit",
+          "annotation": "Register 'at least 8 chars' and 'needs a digit' as functions."
+        },
+        {
+          "label": "Validate",
+          "sub": "run each rule",
+          "annotation": "'abcd1234' passes both rules, so validate returns True."
+        },
+        {
+          "label": "Reject",
+          "sub": "collect errors",
+          "annotation": "'abcdefgh' has no digit, so validate returns False."
+        },
+        {
+          "label": "Extend",
+          "sub": "add uppercase",
+          "annotation": "Add an uppercase rule; the validate() code is never touched."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement an extensible password policy. add_rule registers a rule; validate returns True only when no rule reports an error.",
+    "starter_code": "class PasswordPolicy:\n    def __init__(self):\n        self.rules = []\n    def add_rule(self, rule):\n        # rule: (password) -> error string, or None if OK\n        ___________\n    def validate(self, password):\n        errors = []\n        for rule in self.rules:\n            err = rule(password)\n            if err:\n                errors.append(err)\n        return ___________",
+    "solution": "self.rules.append(rule)\nlen(errors) == 0",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Register a rule by appending it to the rules list",
+      "The password is valid when the errors list is empty"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "p = PasswordPolicy()\np.add_rule(lambda s: None if len(s) >= 8 else 'too short')\np.add_rule(lambda s: None if any(c.isdigit() for c in s) else 'need a digit')\nassert p.validate('abcd1234') is True, 'meets all rules'\nassert p.validate('abcdefgh') is False, 'missing a digit'\nassert p.validate('a1') is False, 'too short'\np.add_rule(lambda s: None if any(c.isupper() for c in s) else 'need uppercase')\nassert p.validate('abcd1234') is False, 'now requires uppercase'\nassert p.validate('Abcd1234') is True, 'satisfies the extended policy'\nprint('PASS')"
   },
   "related": [
-    "business-logic-050"
+    "solid-principles",
+    "input-validation",
+    "password-hashing"
   ],
   "tags": [
+    "open-closed",
     "solid",
-    "intermediate",
-    "business"
+    "password-policy",
+    "validation",
+    "business-logic"
   ]
 }

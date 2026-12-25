@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["fallback"]],
+    "check": "blanks",
     "prompt": "Identify the mandatory prop for the Suspense component.",
     "starter_code": "<Suspense ______={<Spinner />}>\n    <HeavyComponent />\n</Suspense>",
     "solution": "fallback",
     "hints": [
       "What do you 'fall back' to?"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"fallback\"\nassert check(\"fallback\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "concurrent-mode",

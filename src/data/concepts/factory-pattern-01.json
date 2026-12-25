@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -68,13 +68,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["decoupling", "loose coupling"]],
+    "check": "blanks",
     "prompt": "Identify the primary benefit of the Factory pattern.",
     "starter_code": "benefit = \"It promotes __________ between the client and the concrete classes it creates.\"",
     "solution": "decoupling",
     "hints": [
       "Breaking the tight link"
     ],
-    "test_code": "def check(ans): return \"decoup\" in ans.lower()\nassert check(\"decoupling\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "singleton-pattern",

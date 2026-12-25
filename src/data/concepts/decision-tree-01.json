@@ -35,8 +35,8 @@
   "exercise": {
     "type": "fill-in-the-blank",
     "prompt": "Complete the Gini impurity calculation used to evaluate splits in CART.",
-    "starter_code": "def gini_impurity(y):\n    \"\"\"\n    y: list/array of class labels for a node\n    Returns: Gini impurity in [0, 0.5]\n    \"\"\"\n    n = len(y)\n    if n == 0:\n        return 0.0\n    classes, counts = np.unique(y, return_counts=True)\n    probabilities = ___________\n    return 1 - ___________",
-    "solution": "probabilities = counts / n\n1 - np.sum(probabilities ** 2)",
+    "starter_code": "import numpy as np\n\ndef gini_impurity(y):\n    \"\"\"\n    y: list/array of class labels for a node\n    Returns: Gini impurity in [0, 0.5]\n    \"\"\"\n    n = len(y)\n    if n == 0:\n        return 0.0\n    classes, counts = np.unique(y, return_counts=True)\n    probabilities = ___________\n    return 1 - ___________",
+    "solution": "counts / n\nnp.sum(probabilities ** 2)",
     "hints": [
       "Gini impurity = 1 − Σ p_i². Compute the probability of each class as its count divided by total samples",
       "A perfectly pure node (all one class) has Gini = 0; maximum impurity (50/50 binary) gives 0.5"

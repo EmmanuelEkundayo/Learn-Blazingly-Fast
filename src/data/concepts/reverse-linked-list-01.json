@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "reverse-list",
-      "show_prev_curr": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Setup pointers",
+          "sub": "prev=None cur=1",
+          "annotation": "List 1→2→3. Start with prev=None and cur=head (node 1)."
+        },
+        {
+          "label": "Rewire node 1",
+          "sub": "1.next = None",
+          "annotation": "Save nxt=2. Point cur.next back to prev (None). Advance prev=1, cur=2."
+        },
+        {
+          "label": "Rewire node 2",
+          "sub": "2.next = 1",
+          "annotation": "Save nxt=3. Set 2.next=prev (1). Now 2→1→None. prev=2, cur=3."
+        },
+        {
+          "label": "Rewire node 3",
+          "sub": "3.next = 2",
+          "annotation": "Save nxt=None. Set 3.next=prev (2). Now 3→2→1. prev=3, cur=None."
+        },
+        {
+          "label": "Done",
+          "sub": "new head = prev",
+          "annotation": "cur is None, so stop. New head = prev = 3. List is 3→2→1, done in O(n), O(1) space."
+        }
+      ]
     }
   },
   "exercise": {
@@ -40,6 +64,16 @@
     ],
     "test_code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val; self.next = next\n\ndef make_list(vals):\n    d = ListNode(); c = d\n    for v in vals: c.next = ListNode(v); c = c.next\n    return d.next\n\ndef to_arr(head):\n    r = []\n    while head: r.append(head.val); head = head.next\n    return r\n\nassert to_arr(reverse_list(make_list([1,2,3,4,5]))) == [5,4,3,2,1]\nassert to_arr(reverse_list(make_list([1,2])))        == [2,1]\nassert to_arr(reverse_list(make_list([1])))          == [1]\nassert reverse_list(None) is None\nprint('PASS')"
   },
-  "related": ["fast-slow-pointers", "merge-linked-lists", "doubly-linked-list"],
-  "tags": ["reverse", "linked-list", "in-place", "three-pointer", "O(1)-space"]
+  "related": [
+    "fast-slow-pointers",
+    "merge-linked-lists",
+    "doubly-linked-list"
+  ],
+  "tags": [
+    "reverse",
+    "linked-list",
+    "in-place",
+    "three-pointer",
+    "O(1)-space"
+  ]
 }

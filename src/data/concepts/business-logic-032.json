@@ -1,51 +1,116 @@
 {
   "id": "bl-56b16175",
   "slug": "business-logic-032",
-  "title": "Backpressure",
+  "title": "Backpressure with a Bounded Buffer",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A bounded buffer caps how much work can queue. When it is full, new items are rejected (and counted) instead of growing memory without limit, protecting the system from an overload.",
+    "analogy": "A parking garage with a 'FULL' sign turns cars away at the gate. Better to refuse at the entrance than to double-park and gridlock inside.",
+    "time_complexity": "O(1) offer/drain",
+    "space_complexity": "O(c) capacity",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A producer can outrun the consumer",
+      "Unbounded queues risk out-of-memory under load",
+      "You prefer shedding load to collapsing"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Silently dropping items without counting hides the problem",
+      "Too small a buffer drops bursts that would have drained fine",
+      "Dropping versus blocking is a policy choice, not a default"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "state-diagram",
     "config": {
-      "choices": 3,
-      "use_case": "auth"
+      "states": [
+        {
+          "id": "accepting",
+          "label": "Accepting",
+          "sub": "has capacity"
+        },
+        {
+          "id": "full",
+          "label": "Full",
+          "sub": "drops items"
+        },
+        {
+          "id": "draining",
+          "label": "Draining",
+          "sub": "consumer pulls"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "accepting",
+          "to": "full",
+          "label": "reaches cap"
+        },
+        {
+          "from": "full",
+          "to": "draining",
+          "label": "consumer pulls"
+        },
+        {
+          "from": "draining",
+          "to": "accepting",
+          "label": "room freed"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "accepting",
+          "annotation": "Buffer capacity is 3 and empty; offers are accepted one by one."
+        },
+        {
+          "active_state": "full",
+          "active_transition": {
+            "from": "accepting",
+            "to": "full"
+          },
+          "annotation": "After 3 offers the buffer is full; the fourth offer 'd' is rejected."
+        },
+        {
+          "active_state": "draining",
+          "active_transition": {
+            "from": "full",
+            "to": "draining"
+          },
+          "annotation": "The consumer drains 2 items from the head of the queue."
+        },
+        {
+          "active_state": "accepting",
+          "active_transition": {
+            "from": "draining",
+            "to": "accepting"
+          },
+          "annotation": "Two slots are free again, so the next offer 'd' now succeeds."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Implement a bounded buffer. offer rejects and counts a drop when full; drain removes up to n items from the head.",
+    "starter_code": "class BoundedBuffer:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = []\n        self.dropped = 0\n    def offer(self, item):\n        # apply backpressure: reject when full\n        if ___________:\n            self.dropped += 1\n            return False\n        self.queue.append(item)\n        return True\n    def drain(self, n):\n        taken = self.queue[:n]\n        self.queue = ___________\n        return taken",
+    "solution": "len(self.queue) >= self.capacity\nself.queue[n:]",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Reject when the queue already holds capacity items",
+      "After taking the first n, the queue keeps everything from index n onward"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "buf = BoundedBuffer(capacity=3)\nassert buf.offer('a') is True\nassert buf.offer('b') is True\nassert buf.offer('c') is True\nassert buf.offer('d') is False, 'full buffer rejects (backpressure)'\nassert buf.dropped == 1, 'drop was counted'\nassert buf.drain(2) == ['a', 'b'], 'consumer drains two from the head'\nassert buf.offer('d') is True, 'room freed after drain'\nassert buf.drain(10) == ['c', 'd'], 'drain the rest'\nprint('PASS')"
   },
   "related": [
-    "business-logic-046"
+    "job-queues",
+    "dead-letter-queues",
+    "rate-limiting"
   ],
   "tags": [
     "backpressure",
-    "intermediate",
-    "business"
+    "bounded-buffer",
+    "load-shedding",
+    "flow-control",
+    "business-logic"
   ]
 }

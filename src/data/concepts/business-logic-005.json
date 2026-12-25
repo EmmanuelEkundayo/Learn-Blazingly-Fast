@@ -1,51 +1,79 @@
 {
   "id": "bl-7be1a686",
   "slug": "business-logic-005",
-  "title": "Idempotency",
+  "title": "Idempotency Keys for Safe Payment Retries",
   "domain": "Business Logic",
   "category": "Security Best Practices",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The client sends a unique key with each request. If the same key is seen again, the server returns the stored result instead of running the operation twice, so retries never double-charge.",
+    "analogy": "A coat check ticket: handing in the same ticket twice gets you the same coat, not a second one.",
+    "time_complexity": "O(1) lookup per request",
+    "space_complexity": "O(n) stored keys and results",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Clients may retry after a timeout without knowing the outcome",
+      "The operation has side effects like charging or sending money",
+      "At-least-once delivery can replay the same request"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Keys must be stored durably, or a crash lets a retry run twice",
+      "Keys need expiry, or the store grows without bound",
+      "The same key with a different payload should be rejected, not replayed"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "beginner",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "charge abc",
+          "sub": "first time",
+          "annotation": "Key 'abc' is unseen. The card is charged $100 and the result is stored under 'abc'."
+        },
+        {
+          "label": "timeout",
+          "sub": "no response",
+          "annotation": "The network drops the response. The client does not know if the charge happened."
+        },
+        {
+          "label": "retry abc",
+          "sub": "same key",
+          "annotation": "Client retries with the same key 'abc'. The server finds a stored result."
+        },
+        {
+          "label": "replay",
+          "sub": "no 2nd charge",
+          "annotation": "Stored result is returned. charges stays 1 — the card is not charged again."
+        },
+        {
+          "label": "charge xyz",
+          "sub": "new key",
+          "annotation": "A different key 'xyz' is unseen, so a fresh $50 charge runs. charges=2."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the idempotent payment processor. charge() runs once per key and returns the cached result on any retry with the same key.",
+    "starter_code": "class PaymentProcessor:\n    def __init__(self):\n        self._seen = {}\n        self.charges = 0\n\n    def charge(self, key, amount):\n        if key in ___________:\n            return self._seen[key]\n        self.charges += 1\n        result = {'status': 'ok', 'amount': amount}\n        self._seen[key] = ___________\n        return result",
+    "solution": "self._seen\nresult",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A retry is detected when the key is already in the seen store",
+      "Store the result so a later retry can return exactly the same thing"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "pp = PaymentProcessor()\nr1 = pp.charge('abc', 100)\nr2 = pp.charge('abc', 100)\nassert pp.charges == 1, f'double charge! charges={pp.charges}'\nassert r1 == r2 == {'status': 'ok', 'amount': 100}\nr3 = pp.charge('xyz', 50)\nassert pp.charges == 2 and r3['amount'] == 50\nprint('PASS')"
   },
   "related": [
-    "business-logic-038"
+    "idempotency",
+    "retry-and-backoff",
+    "message-delivery-guarantees"
   ],
   "tags": [
     "idempotency",
-    "beginner",
-    "business"
+    "payments",
+    "retries",
+    "security",
+    "deduplication"
   ]
 }

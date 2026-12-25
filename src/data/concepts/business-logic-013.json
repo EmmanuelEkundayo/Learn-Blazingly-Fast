@@ -1,51 +1,79 @@
 {
   "id": "bl-7fcb91ff",
   "slug": "business-logic-013",
-  "title": "Event Sourcing",
+  "title": "Event Sourcing with an Append-Only Store",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The event store is append-only: you never update or delete past events. To fix a mistake you append a compensating event, keeping a full, honest audit trail of what happened.",
+    "analogy": "Accounting ledgers: you don't erase a wrong entry, you post a correcting entry so the whole history stays intact.",
+    "time_complexity": "O(1) append, O(n) rebuild",
+    "space_complexity": "O(n) immutable event log",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You need a tamper-evident, auditable history",
+      "Corrections must be traceable rather than silent edits",
+      "State can always be derived from the event log"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Never mutate or delete past events — append a reversal instead",
+      "Exposing the log as a mutable list invites accidental edits",
+      "Without snapshots, rebuild cost grows with the log length"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "received 100",
+          "sub": "stock=100",
+          "annotation": "First event appended at version 1. Folding the log gives stock=100."
+        },
+        {
+          "label": "shipped 30",
+          "sub": "stock=70",
+          "annotation": "A shipment of 30 is appended at version 2. Stock folds to 70."
+        },
+        {
+          "label": "shipped 500",
+          "sub": "stock=-430",
+          "annotation": "A bad entry ships 500 at version 3. Stock folds to -430 — clearly wrong."
+        },
+        {
+          "label": "reverse@2",
+          "sub": "append -500",
+          "annotation": "We fix it by appending ('shipped', -500) at version 4 — the bad event is never deleted."
+        },
+        {
+          "label": "fold",
+          "sub": "stock=70",
+          "annotation": "Replaying all 4 events gives stock=70 again. The log still shows the mistake and its fix."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the append-only event store. reverse() undoes a past event by appending its inverse (never deleting), and stock() folds the whole log.",
+    "starter_code": "class EventStore:\n    def __init__(self):\n        self._log = []\n\n    def append(self, kind, qty):\n        self._log.append((kind, qty))\n        return len(self._log)\n\n    def reverse(self, index):\n        kind, qty = self._log[index]\n        return self.append(kind, ___________)\n\n    def stock(self):\n        total = 0\n        for kind, qty in self._log:\n            total += qty if kind == 'received' else ___________\n        return total",
+    "solution": "-qty\n-qty",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A compensating event stores the negated quantity of the original",
+      "A 'received' event adds stock; anything else removes it"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "es = EventStore()\nes.append('received', 100)\nes.append('shipped', 30)\nassert es.stock() == 70, es.stock()\nes.append('shipped', 500)\nassert es.stock() == -430\nes.reverse(2)\nassert es.stock() == 70, es.stock()\nassert len(es._log) == 4\nprint('PASS')"
   },
   "related": [
-    "business-logic-041"
+    "event-sourcing",
+    "cqrs",
+    "database-transactions"
   ],
   "tags": [
-    "event",
-    "advanced",
-    "business"
+    "event-sourcing",
+    "append-only",
+    "audit",
+    "immutability",
+    "ledger"
   ]
 }

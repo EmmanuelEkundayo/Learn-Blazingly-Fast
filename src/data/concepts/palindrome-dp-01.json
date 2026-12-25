@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "palindrome-dp",
       "mode": "dp-boolean",
       "show_fill_order": true,
       "step_annotations": true

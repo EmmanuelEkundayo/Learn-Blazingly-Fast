@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "interval-dp",
       "mode": "interval-dp",
       "show_fill_order": true,
       "step_annotations": true
@@ -37,7 +38,7 @@
     "hints": [
       "dp[i][k] = coins from bursting balloons between i and k (excluding i and k themselves); add dp[k][j] for the right half; then add the coins for bursting k last (with i and j as its neighbours)"
     ],
-    "test_code": "assert max_coins([3,1,5,8]) == 167\nassert max_coins([1,5]) == 10\nassert max_coins([5]) == 5\nassert max_coins([1]) == 1\nassert max_coins([2,4,3,5]) == 54\nprint('PASS')"
+    "test_code": "assert max_coins([3,1,5,8]) == 167\nassert max_coins([1,5]) == 10\nassert max_coins([5]) == 5\nassert max_coins([1]) == 1\nassert max_coins([2,4,3,5]) == 115\nprint('PASS')"
   },
   "related": ["matrix-chain-multiplication", "palindrome-dp", "divide-conquer-dp", "memoization-vs-tabulation"],
   "tags": ["interval-dp", "burst-balloons", "dynamic-programming", "O(n^3)", "split-point"]

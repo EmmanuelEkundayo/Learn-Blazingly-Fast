@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["SLI"]],
+    "check": "blanks",
     "prompt": "Identify the acronym for the actual METRIC being measured (e.g. latency or error rate).",
     "starter_code": "metric = \"___ (Service Level Indicator)\"",
     "solution": "SLI",
     "hints": [
       "Three letters, starts with S, ends with I"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"SLI\"\nassert check(\"SLI\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "disaster-recovery",

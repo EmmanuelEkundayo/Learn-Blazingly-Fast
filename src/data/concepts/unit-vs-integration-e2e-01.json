@@ -54,6 +54,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Unit", "Unit test"], ["E2E", "End-to-end", "End to end"], ["Integration", "Integration test"]],
+    "check": "blanks",
     "prompt": "Match the test tool to its typical category.",
     "starter_code": "tools = {\n    \"Jest (testing a math util)\": \"____\",\n    \"Cypress / Playwright (clicking buttons)\": \"___\",\n    \"React Testing Library (rendering a form)\": \"___________\"\n}",
     "solution": "Unit\nE2E\nIntegration",
@@ -62,7 +64,7 @@
       "Cypress is for 'End to End' (E2E)",
       "RTL is for 'Integration'"
     ],
-    "test_code": "assert \"Unit\" in tools.values()\nassert \"E2E\" in tools.values()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "testing-pyramid-frontend",

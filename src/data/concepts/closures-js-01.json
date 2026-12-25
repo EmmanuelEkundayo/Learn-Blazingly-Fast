@@ -55,12 +55,20 @@
   "exercise": {
     "type": "fill-in-the-blank",
     "prompt": "Complete the closure that creates a private counter.",
-    "starter_code": "def create_counter():\n    count = 0\n    def increment():\n        # Accessing outer 'count'\n        ______ count += 1 # in Python, this is 'nonlocal'\n        return count\n    return increment\n\nc = create_counter()\nprint(c()) # 1",
-    "solution": "nonlocal",
+    "starter_code": "function createCounter() {\n  let count = 0;            // private: only the closure can see it\n  return function increment() {\n    ______ += 1;\n    return count;\n  };\n}\n\nconst c = createCounter();\nconsole.log(c()); // 1\nconsole.log(c()); // 2",
+    "solution": "count",
     "hints": [
-      "In Python, to modify an outer scope variable in a closure, you use the 'nonlocal' keyword"
+      "The inner function keeps access to variables of the function that created it",
+      "Which outer variable holds the running total?"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"nonlocal\"\nassert check(\"nonlocal\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers",
+    "check": "blanks",
+    "answers": [
+      [
+        "count"
+      ]
+    ],
+    "language": "javascript"
   },
   "related": [
     "event-loop-browser",

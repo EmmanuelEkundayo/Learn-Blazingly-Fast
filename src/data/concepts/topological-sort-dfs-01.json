@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "topological-sort-dfs",
       "mode": "topological-dfs",
       "show_colors": true,
       "show_finish_order": true,

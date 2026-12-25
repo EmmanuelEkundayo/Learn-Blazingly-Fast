@@ -1,51 +1,122 @@
 {
   "id": "bl-a530bf52",
   "slug": "business-logic-060",
-  "title": "Circuit Breaker",
+  "title": "Circuit Breaker Between Microservices",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "After enough failures the breaker trips open and rejects calls immediately, giving the failing service room to recover instead of being hammered.",
+    "analogy": "An electrical breaker that cuts the circuit after a surge, so you reset it rather than letting the wiring burn.",
+    "time_complexity": "O(1) per call",
+    "space_complexity": "O(1) for the breaker state",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A downstream service is failing and retries make it worse",
+      "You want to fail fast instead of piling up timeouts",
+      "Protecting a caller from a cascading outage"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Never resetting the failure count can trip on scattered failures",
+      "An open breaker that never tests recovery stays open forever",
+      "Too low a threshold trips on normal transient errors"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "state-diagram",
     "config": {
-      "layers": 4,
-      "services": "api"
+      "states": [
+        {
+          "id": "closed",
+          "label": "Closed",
+          "sub": "calls pass"
+        },
+        {
+          "id": "open",
+          "label": "Open",
+          "sub": "reject fast"
+        },
+        {
+          "id": "half",
+          "label": "Half-Open",
+          "sub": "trial call"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "closed",
+          "to": "open",
+          "label": "threshold hit"
+        },
+        {
+          "from": "open",
+          "to": "half",
+          "label": "cooldown"
+        },
+        {
+          "from": "half",
+          "to": "closed",
+          "label": "trial ok"
+        },
+        {
+          "from": "half",
+          "to": "open",
+          "label": "trial fails"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "closed",
+          "annotation": "Breaker starts Closed. Calls pass through; failures are counted toward threshold 3."
+        },
+        {
+          "active_state": "open",
+          "active_transition": {
+            "from": "closed",
+            "to": "open"
+          },
+          "annotation": "A third failure hits the threshold, so the breaker trips to Open and rejects calls."
+        },
+        {
+          "active_state": "half",
+          "active_transition": {
+            "from": "open",
+            "to": "half"
+          },
+          "annotation": "After a cooldown the breaker goes Half-Open and lets one trial call through."
+        },
+        {
+          "active_state": "closed",
+          "active_transition": {
+            "from": "half",
+            "to": "closed"
+          },
+          "annotation": "The trial succeeds, so the breaker resets to Closed and normal traffic resumes."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "The breaker trips after too many failures. Complete the condition that moves it to the open state once the failure count reaches the threshold.",
+    "starter_code": "class CircuitBreaker:\n    def __init__(self, threshold):\n        self.threshold = threshold\n        self.failures = 0\n        self.state = 'closed'\n\n    def call(self, ok):\n        if self.state == 'open':\n            raise RuntimeError('circuit open')\n        if ok:\n            self.failures = 0\n            return 'success'\n        self.failures += 1\n        if ___________:\n            self.state = 'open'\n        return 'failure'",
+    "solution": "self.failures >= self.threshold",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A success resets the failure count back to zero.",
+      "Trip to open once the failures reach the configured threshold.",
+      "While open, every call is rejected immediately."
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "cb = CircuitBreaker(3)\nassert cb.call(True) == 'success'\nassert cb.call(False) == 'failure'\nassert cb.call(False) == 'failure'\nassert cb.state == 'closed', 'two failures must not trip a threshold of 3'\nassert cb.call(False) == 'failure'\nassert cb.state == 'open', 'third failure trips the breaker'\ntry:\n    cb.call(True)\n    assert False, 'an open circuit rejects calls'\nexcept RuntimeError:\n    pass\nprint('PASS')"
   },
   "related": [
-    "business-logic-006"
+    "circuit-breaker",
+    "retry-and-backoff",
+    "dead-letter-queues"
   ],
   "tags": [
-    "circuit",
-    "intermediate",
-    "business"
+    "circuit-breaker",
+    "resilience",
+    "microservices",
+    "fail-fast",
+    "state-machine"
   ]
 }

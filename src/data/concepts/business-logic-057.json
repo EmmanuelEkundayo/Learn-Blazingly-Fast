@@ -1,51 +1,80 @@
 {
   "id": "bl-ef664bbc",
   "slug": "business-logic-057",
-  "title": "CAP Theorem",
+  "title": "CAP for a Token Store: Fail Closed",
   "domain": "Business Logic",
   "category": "Security Best Practices",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "For a security check, consistency wins. When the revocation list might be stale during a partition, deny access rather than risk accepting a revoked token.",
+    "analogy": "A door guard who loses contact with head office stops letting anyone in, rather than waving through someone who might be banned.",
+    "time_complexity": "O(1) per check",
+    "space_complexity": "O(r) for r revoked tokens",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A stale read could grant access that should be denied",
+      "Security or correctness matters more than availability",
+      "You would rather reject and retry than allow a wrong decision"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Failing open under a partition can accept a revoked credential",
+      "Fail-closed hurts availability exactly when the network is flaky",
+      "A membership check that returns None instead of a bool silently passes"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 3,
-      "services": "web"
+      "steps": [
+        {
+          "label": "Healthy",
+          "sub": "check list",
+          "annotation": "No partition. check_token(\"t1\") sees t1 not in {t2}, so it returns True (allow)."
+        },
+        {
+          "label": "Revoked",
+          "sub": "t2 denied",
+          "annotation": "Still healthy. check_token(\"t2\") finds t2 in the revoked set and returns False."
+        },
+        {
+          "label": "Partition",
+          "sub": "list stale",
+          "annotation": "The revocation list may now be out of date; the check cannot be trusted."
+        },
+        {
+          "label": "Fail closed",
+          "sub": "deny all",
+          "annotation": "check_token raises SecurityUnavailable, denying access rather than risk a stale allow."
+        },
+        {
+          "label": "Recovered",
+          "sub": "resume",
+          "annotation": "Partition heals, the list is fresh again, and normal allow/deny decisions resume."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "The partition case already fails closed by raising. Complete the healthy-path check that allows a token only when it is not revoked.",
+    "starter_code": "class SecurityUnavailable(Exception):\n    pass\n\ndef check_token(token, revoked, partitioned):\n    if partitioned:\n        # cannot trust the revocation list, so deny (choose consistency)\n        raise SecurityUnavailable('deny: revocation list may be stale')\n    return ___________",
+    "solution": "token not in revoked",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Under a partition the code already denies by raising.",
+      "On the healthy path, allow only tokens that are not in the revoked set.",
+      "Return an explicit boolean, not a truthy value."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "revoked = {'t2'}\nassert check_token('t1', revoked, False) is True\nassert check_token('t2', revoked, False) is False\ntry:\n    check_token('t1', revoked, True)\n    assert False, 'must deny under a partition'\nexcept SecurityUnavailable:\n    pass\nprint('PASS')"
   },
   "related": [
-    "business-logic-014"
+    "cap-theorem",
+    "jwt-authentication",
+    "eventual-consistency"
   ],
   "tags": [
-    "cap",
-    "advanced",
-    "business"
+    "cap-theorem",
+    "security",
+    "fail-closed",
+    "revocation",
+    "consistency"
   ]
 }

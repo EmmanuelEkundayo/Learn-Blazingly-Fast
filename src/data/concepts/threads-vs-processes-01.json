@@ -23,6 +23,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "threads-vs-processes",
       "mode": "thread-counts",
       "bar_colors": [
         "#3b82f6",
@@ -32,6 +33,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Process", "Processes"], ["Thread", "Threads"], ["Process", "Processes"], ["Thread", "Threads"]],
+    "check": "blanks",
     "prompt": "Identify if the characteristic belongs to a Process or a Thread.",
     "starter_code": "characteristics = {\n    \"Own memory space, high isolation\": \"________\",\n    \"Shared memory space, low overhead\": \"________\",\n    \"Context switching is expensive\": \"________\",\n    \"Context switching is cheaper\": \"________\"\n}",
     "solution": "Process\nThread\nProcess\nThread",
@@ -39,7 +42,7 @@
       "Processes 'own' their memory",
       "Threads share it"
     ],
-    "test_code": "assert \"Process\" in characteristics[\"Own memory space, high isolation\"]\nassert \"Thread\" in characteristics[\"Shared memory space, low overhead\"]\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "worker-threads",

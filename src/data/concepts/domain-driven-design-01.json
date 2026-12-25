@@ -80,13 +80,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Ubiquitous"]],
+    "check": "blanks",
     "prompt": "Identify the term for a shared language between developers and domain experts in DDD.",
     "starter_code": "term = \"__________ Language\"",
     "solution": "Ubiquitous",
     "hints": [
       "Starting with 'U', meaning everywhere"
     ],
-    "test_code": "def check(ans): return \"ubiquit\" in ans.lower()\nassert check(\"Ubiquitous\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "clean-architecture",

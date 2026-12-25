@@ -26,11 +26,31 @@
     "type": "timeline-step",
     "config": {
       "steps": [
-        { "label": "Read from the window", "sub": "recall versus read", "annotation": "Parametric knowledge is recalled from frozen parameters; contextual knowledge is read from the window right now." },
-        { "label": "Agent loads the docs", "sub": "task, files, AGENTS.md", "annotation": "The user's task, files read in, tool results, and AGENTS.md are typical sources loaded into context." },
-        { "label": "Answers track the facts", "sub": "far fewer hallucinations", "annotation": "Hallucinations drop sharply when the answer is in front of the model instead of dredged up from memory." },
-        { "label": "Contextual wins conflicts", "sub": "docs beat stale memory", "annotation": "Paste current API docs and the model follows them, though the old version can still bleed through late in a session." },
-        { "label": "Costs tokens and attention", "sub": "finite budget", "annotation": "Everything loaded spends tokens and competes for attention, so load the relevant facts, not all the facts." }
+        {
+          "label": "Read from the window",
+          "sub": "recall versus read",
+          "annotation": "Parametric knowledge is recalled from frozen parameters; contextual knowledge is read from the window right now."
+        },
+        {
+          "label": "Agent loads the docs",
+          "sub": "task, files, AGENTS.md",
+          "annotation": "The user's task, files read in, tool results, and AGENTS.md are typical sources loaded into context."
+        },
+        {
+          "label": "Answers track the facts",
+          "sub": "far fewer hallucinations",
+          "annotation": "Hallucinations drop sharply when the answer is in front of the model instead of dredged up from memory."
+        },
+        {
+          "label": "Contextual wins conflicts",
+          "sub": "docs beat stale memory",
+          "annotation": "Paste current API docs and the model follows them, though the old version can still bleed through late in a session."
+        },
+        {
+          "label": "Costs tokens and attention",
+          "sub": "finite budget",
+          "annotation": "Everything loaded spends tokens and competes for attention, so load the relevant facts, not all the facts."
+        }
       ]
     }
   },
@@ -38,13 +58,25 @@
     "type": "fill-in-the-blank",
     "prompt": "Classify which knowledge source answers a fact: contextual when it is read from the loaded window, otherwise parametric.",
     "starter_code": "def knowledge_source(fact, loaded_window, parameters):\n    # Returns 'contextual' when the fact is read from the window,\n    # otherwise 'parametric' (recalled from frozen parameters).\n    if ___________:\n        return 'contextual'\n    return 'parametric'",
-    "solution": "fact in loaded_window",
+    "solution": "any(fact in doc for doc in loaded_window)",
     "hints": [
-      "Contextual knowledge is whatever is present in the window at the moment it is needed.",
-      "Check membership of the fact in the loaded_window list to decide the source."
+      "loaded_window is a list of documents, so look inside each one",
+      "any(... for doc in loaded_window) is True as soon as one document mentions the fact"
     ],
     "test_code": "assert knowledge_source('parseAsync', ['parseAsync docs'], {}) == 'contextual'\nassert knowledge_source('parseAsync', [], {'parseAsync': 'old'}) == 'parametric'\nassert knowledge_source('parseAsync', ['other docs'], {'parseAsync': 'old'}) == 'parametric'\nprint('PASS')"
   },
-  "related": ["parametric-knowledge", "hallucination", "attention-budget", "token", "context"],
-  "tags": ["contextual-knowledge", "context-window", "attention-budget", "hallucination", "agent"]
+  "related": [
+    "parametric-knowledge",
+    "hallucination",
+    "attention-budget",
+    "token",
+    "context"
+  ],
+  "tags": [
+    "contextual-knowledge",
+    "context-window",
+    "attention-budget",
+    "hallucination",
+    "agent"
+  ]
 }

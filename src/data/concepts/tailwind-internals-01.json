@@ -9,7 +9,7 @@
     "intuition": "A utility-first CSS framework that scans your source code for class names (like `flex`, `pt-4`) and generates a minimized CSS file containing ONLY the styles you actually used.",
     "analogy": "A custom toolbelt: instead of buying a giant pre-filled toolbox where you only use 3 tools (Bootstrap), you tell a robot (Tailwind CLI) exactly which 3 tools you need, and it builds you a tiny, perfectly sized belt.",
     "time_complexity": "O(N) at build time (scanning files)",
-    "space_complexity": "Very small production CSS",
+    "space_complexity": "O(U) in the final CSS for U unique utilities actually used — unused classes are never generated, so output stays small.",
     "when_to_use": [
       "Rapidly prototyping UIs without leaving your HTML/JSX",
       "Ensuring consistent spacing and color tokens across a project",
@@ -23,22 +23,84 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "jit-compiler-flow",
-      "show_file_scanning_process": true,
-      "show_unused_style_purging": true,
-      "step_annotations": true
+      "layers": [
+        {
+          "label": "Source Scan",
+          "items": [
+            "*.jsx / *.html",
+            "class regex"
+          ]
+        },
+        {
+          "label": "JIT Engine",
+          "items": [
+            "Match utilities",
+            "Resolve tokens"
+          ]
+        },
+        {
+          "label": "Generate CSS",
+          "items": [
+            ".pt-4{...}",
+            ".flex{...}"
+          ]
+        },
+        {
+          "label": "Purge & Output",
+          "items": [
+            "Drop unused",
+            "style.css < 10KB"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "The build scans source files for class strings and finds 'flex' and 'pt-4' used in Button.jsx."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The JIT engine matches each class to a rule and resolves tokens: pt-4 → padding-top:1rem from the scale."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "It generates only those rules: .flex{display:flex} and .pt-4{padding-top:1rem}."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Classes never found in source are never generated, so the production CSS stays tiny (< 10KB)."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "JIT"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the Tailwind compiler engine (introduced in v3) that generates CSS on-the-fly as you type.",
     "starter_code": "engine = \"___ (Just-In-Time)\"",
     "solution": "JIT",
     "hints": [
-      "It's just 'in' 'time'"
+      "It's just 'in' 'time'",
+      "The JIT engine emits a utility's CSS only when it finds that exact class string in source, so dynamic class names are missed."
     ],
-    "test_code": "def check(ans): return ans.upper() == \"JIT\"\nassert check(\"JIT\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["css-in-js-tradeoffs", "bundlers-internals", "tree-shaking"],
-  "tags": ["css", "tailwind", "utility-first", "jit", "purging", "frontend"]
+  "related": [
+    "css-in-js-tradeoffs",
+    "bundlers-internals",
+    "tree-shaking"
+  ],
+  "tags": [
+    "css",
+    "tailwind",
+    "utility-first",
+    "jit",
+    "purging",
+    "frontend"
+  ]
 }

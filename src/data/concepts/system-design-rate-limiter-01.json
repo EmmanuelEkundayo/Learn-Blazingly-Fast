@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["bursts"]],
+    "check": "blanks",
     "prompt": "Identify the primary advantage of the 'Token Bucket' algorithm over the 'Fixed Window Counter' algorithm.",
     "starter_code": "logic = \"Token Bucket allows for short ________ of traffic, whereas Fixed Window is strictly rigid.\"",
     "solution": "bursts",
     "hints": [
       "A sudden, fast increase in size or speed"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"bursts\"\nassert check(\"bursts\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-api-gateway", "redis-data-structures", "load-balancer-internals"],
   "tags": ["system-design", "rate-limiting", "security", "distributed-systems", "algorithms", "software-engineering"]

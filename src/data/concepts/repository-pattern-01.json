@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["repository"], ["repository"]],
+    "check": "blanks",
     "prompt": "Identify where the database query (e.g., SELECT * FROM...) should live.",
     "starter_code": "def handle_request(id):\n    # 1. Controller calls the ____\n    user = user_repository.find(id)\n    \n    # 2. The ____ contains the raw SQL/DB logic\n    # SELECT * FROM users WHERE id = ...\n    return user",
     "solution": "repository\nrepository",
     "hints": [
       "The repository handles all the 'dirty' details of talking to the database"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"repository\"\nassert check(\"repository\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "dependency-injection",

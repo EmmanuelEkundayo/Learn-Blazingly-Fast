@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -79,13 +79,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the standard defense against CSRF that involves adding a unique, secret value to ogni non-GET request.",
+    "answers": [["csrf", "xsrf"]],
+    "check": "blanks",
+    "prompt": "Identify the standard defense against CSRF that involves adding a unique, secret value to every non-GET request.",
     "starter_code": "def validate_request(request):\n    # Check for the secret token in the body\n    sent_token = request.form.get(\"______-token\")\n    if sent_token == request.session[\"token\"]:\n        return \"Success\"\n    return \"Forbidden (Insecure Request)\"",
     "solution": "csrf",
     "hints": [
       "It matches the acronym of the attack"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"csrf\"\nassert check(\"csrf\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "xss-cross-site-scripting",

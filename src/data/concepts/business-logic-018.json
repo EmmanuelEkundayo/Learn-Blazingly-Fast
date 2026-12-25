@@ -1,51 +1,79 @@
 {
   "id": "bl-03a2e26e",
   "slug": "business-logic-018",
-  "title": "Byzantine Fault Tolerance",
+  "title": "Byzantine Fault Tolerance Quorum Voting",
   "domain": "Business Logic",
   "category": "SOLID Principles",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "With up to f faulty or lying nodes among n, you accept a value only if more than two-thirds of nodes agree. That quorum guarantees honest nodes outvote any Byzantine ones.",
+    "analogy": "A jury that must reach a supermajority: a few dishonest jurors can't swing the verdict if enough honest ones agree.",
+    "time_complexity": "O(n) to tally n votes",
+    "space_complexity": "O(d) distinct values",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Nodes may fail arbitrarily or act maliciously",
+      "You need agreement despite untrusted participants",
+      "Consensus in blockchains or replicated state machines"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "You need n >= 3f + 1 nodes to tolerate f Byzantine faults",
+      "A simple majority is not enough against liars — use >2/3",
+      "A tie or split vote must yield no decision, not a guess"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 6,
-      "services": "api"
+      "steps": [
+        {
+          "label": "collect votes",
+          "sub": "4 nodes",
+          "annotation": "Four nodes report values: A, A, A, B. One node (B) may be faulty."
+        },
+        {
+          "label": "tally",
+          "sub": "A:3 B:1",
+          "annotation": "Counting gives A three votes and B one vote."
+        },
+        {
+          "label": "quorum",
+          "sub": "need 3",
+          "annotation": "Quorum for n=4 is 2*4//3 + 1 = 3. A value needs at least 3 to win."
+        },
+        {
+          "label": "decide A",
+          "sub": "3 >= 3",
+          "annotation": "A has 3 votes, meeting the quorum, so the decision is A despite the faulty node."
+        },
+        {
+          "label": "tie case",
+          "sub": "no decision",
+          "annotation": "If votes were A,A,B,B, no value reaches 3, so the result is 'no quorum'."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "prompt": "Complete the Byzantine quorum vote. Accept a value only if it has more than two-thirds of the n votes; otherwise raise 'no quorum'.",
+    "starter_code": "def bft_decision(votes, n):\n    counts = {}\n    for v in votes:\n        counts[v] = counts.get(v, 0) + 1\n    quorum = ___________\n    for value, c in counts.items():\n        if c >= quorum:\n            return value\n    raise ___________",
+    "solution": "2 * n // 3 + 1\nValueError('no quorum')",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A supermajority quorum is more than two-thirds: 2*n//3 + 1",
+      "If no value reaches quorum, raise ValueError('no quorum')"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "assert bft_decision(['A', 'A', 'A', 'B'], 4) == 'A'\nassert bft_decision(['X', 'X', 'X', 'X', 'X', 'Y', 'Z'], 7) == 'X'\nfor bad, nn in [(['A', 'A', 'B', 'B'], 4), (['X', 'X', 'X', 'X', 'Y', 'Y', 'Z'], 7)]:\n    try:\n        bft_decision(bad, nn); assert False\n    except ValueError:\n        pass\nprint('PASS')"
   },
   "related": [
-    "business-logic-044"
+    "database-replication",
+    "eventual-consistency",
+    "cap-theorem"
   ],
   "tags": [
     "byzantine",
-    "beginner",
-    "business"
+    "quorum",
+    "consensus",
+    "fault-tolerance",
+    "voting"
   ]
 }

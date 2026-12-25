@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "matrix-chain-multiplication",
       "mode": "interval-dp",
       "show_fill_order": true,
       "step_annotations": true
@@ -37,7 +38,7 @@
     "hints": [
       "The cost of multiplying the left and right parts together is dims[i] * dims[k+1] * dims[j+1] — rows of left part × inner dimension × columns of right part"
     ],
-    "test_code": "# 4 matrices: 10x30, 30x5, 5x60 -> min = 27000\nassert matrix_chain([10,30,5,60]) == 27000\n# Classic: 40x20, 20x30, 30x10, 10x30\nassert matrix_chain([40,20,30,10,30]) == 26000\n# Single matrix\nassert matrix_chain([5,10]) == 0\n# Two matrices\nassert matrix_chain([2,3,4]) == 24  # 2*3*4 = 24\nprint('PASS')"
+    "test_code": "# 4 matrices: 10x30, 30x5, 5x60 -> (AB)C = 1500 + 3000 = 4500\nassert matrix_chain([10,30,5,60]) == 4500\n# 40x20, 20x30, 30x10, 10x30\nassert matrix_chain([40,20,30,10,30]) == 26000\n# Single matrix\nassert matrix_chain([5,10]) == 0\n# Two matrices\nassert matrix_chain([2,3,4]) == 24  # 2*3*4 = 24\nprint('PASS')"
   },
   "related": ["interval-dp", "dynamic-programming-knapsack", "memoization-vs-tabulation", "divide-conquer-dp"],
   "tags": ["matrix-chain", "interval-dp", "dynamic-programming", "O(n^3)", "parenthesisation"]

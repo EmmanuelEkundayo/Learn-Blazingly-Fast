@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -68,6 +68,9 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "plaintext",
+    "answers": [["message"], ["HelloReply"]],
+    "check": "blanks",
     "prompt": "Complete the Protobuf definition for a Greeter service.",
     "starter_code": "syntax = \"proto3\";\n\nmessage HelloRequest {\n  string name = 1;\n}\n\nmessage HelloReply {\n  string _______ = 1;\n}\n\nservice Greeter {\n  rpc SayHello (HelloRequest) returns (__________) {}\n}",
     "solution": "message\nHelloReply",
@@ -75,7 +78,7 @@
       "A reply usually contains a 'message'",
       "The service method 'SayHello' accepts a Request and returns a Reply"
     ],
-    "test_code": "proto = \"\"\"\nmessage HelloReply { string message = 1; }\nservice Greeter { rpc SayHello (HelloRequest) returns (HelloReply) {} }\n\"\"\"\nassert \"HelloReply\" in proto\nassert \"service Greeter\" in proto\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "rest-principles",

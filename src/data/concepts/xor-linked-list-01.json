@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "xor-list",
-      "show_npx": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Store XOR link",
+          "sub": "npx = prev⊕next",
+          "annotation": "Each node stores one field npx = addr(prev) XOR addr(next) instead of two pointers."
+        },
+        {
+          "label": "Head node",
+          "sub": "npx = 0⊕B = B",
+          "annotation": "Head A has no prev (0), so A.npx = 0 XOR addr(B) = addr(B)."
+        },
+        {
+          "label": "Traverse forward",
+          "sub": "next = prev⊕npx",
+          "annotation": "At B, arriving from A: next = addr(A) XOR B.npx. XOR cancels A, leaving addr(C)."
+        },
+        {
+          "label": "Step on",
+          "sub": "carry prev addr",
+          "annotation": "Keep the address you came from; at C: next = addr(B) XOR C.npx = addr(D)."
+        },
+        {
+          "label": "Reverse too",
+          "sub": "swap roles",
+          "annotation": "Walk backward the same way using the next address — one field, O(n) traversal, half the pointer memory."
+        }
+      ]
     }
   },
   "exercise": {
@@ -40,6 +64,15 @@
     ],
     "test_code": "nodes, head = build_xor_list([10, 20, 30, 40, 50])\nassert traverse_xor_list(nodes, head) == [10,20,30,40,50], 'Forward traversal'\nnodes2, head2 = build_xor_list([1])\nassert traverse_xor_list(nodes2, head2) == [1], 'Single node'\nnodes3, head3 = build_xor_list([7, 8])\nassert traverse_xor_list(nodes3, head3) == [7,8], 'Two nodes'\nprint('PASS')"
   },
-  "related": ["doubly-linked-list", "reverse-linked-list"],
-  "tags": ["xor-linked-list", "bitwise", "memory", "doubly-linked", "advanced"]
+  "related": [
+    "doubly-linked-list",
+    "reverse-linked-list"
+  ],
+  "tags": [
+    "xor-linked-list",
+    "bitwise",
+    "memory",
+    "doubly-linked",
+    "advanced"
+  ]
 }
