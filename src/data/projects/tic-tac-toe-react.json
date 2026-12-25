@@ -1,0 +1,47 @@
+{
+  "id": "tic-tac-toe-react",
+  "slug": "tic-tac-toe-react",
+  "title": "Tic-Tac-Toe with Undo",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "React",
+    "JavaScript",
+    "CSS"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Build two-player tic-tac-toe with an undo button. Adding undo turns a simple game into a great lesson on why React developers avoid changing data in place.",
+    "how_it_works": "Instead of storing one board, the app stores a list of every board so far. Each move copies the latest board, changes one square, and adds the copy to the list. Undo removes the last board. The next player and the winner are both worked out from the current board.",
+    "what_you_learn": [
+      "Updating arrays without mutating them",
+      "Building undo from a history of states",
+      "Checking winning lines with array methods",
+      "Passing data and callbacks through props"
+    ]
+  },
+  "files": [
+    {
+      "filename": "App.jsx",
+      "language": "javascript",
+      "description": "The game and its board. Drop it into a new Vite React app as src/App.jsx.",
+      "code": "import { useState } from 'react';\nimport { findWinner } from './winner.js';\n\nconst EMPTY_BOARD = Array(9).fill(null);\n\nfunction Square({ value, onClick }) {\n  return (\n    <button onClick={onClick} style={{ height: 80, fontSize: 32 }} aria-label={value ?? 'Empty square'}>\n      {value}\n    </button>\n  );\n}\n\nexport default function App() {\n  const [history, setHistory] = useState([EMPTY_BOARD]);\n\n  const board = history[history.length - 1];\n  const player = history.length % 2 === 1 ? 'X' : 'O';\n  const winner = findWinner(board);\n  const isDraw = !winner && board.every(Boolean);\n\n  function play(index) {\n    if (board[index] || winner) return;\n    const nextBoard = [...board]; // copy first, so old boards stay untouched\n    nextBoard[index] = player;\n    setHistory([...history, nextBoard]);\n  }\n\n  let message = `${player} to play`;\n  if (winner) message = `${winner} wins!`;\n  if (isDraw) message = 'It is a draw';\n\n  return (\n    <main>\n      <h1>{message}</h1>\n      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 80px)', gap: 6 }}>\n        {board.map((value, i) => (\n          <Square key={i} value={value} onClick={() => play(i)} />\n        ))}\n      </div>\n      <button disabled={history.length === 1} onClick={() => setHistory(history.slice(0, -1))}>\n        Undo\n      </button>\n      <button onClick={() => setHistory([EMPTY_BOARD])}>New game</button>\n    </main>\n  );\n}"
+    },
+    {
+      "filename": "winner.js",
+      "language": "javascript",
+      "description": "A plain function that finds the winner, easy to test on its own.",
+      "code": "const LINES = [\n  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows\n  [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns\n  [0, 4, 8], [2, 4, 6],            // diagonals\n];\n\nexport function findWinner(board) {\n  const line = LINES.find(([a, b, c]) =>\n    board[a] && board[a] === board[b] && board[a] === board[c]);\n  return line ? board[line[0]] : null;\n}"
+    }
+  ],
+  "concepts_used": [
+    "usestate-internals",
+    "component-lifecycle"
+  ],
+  "tags": [
+    "react",
+    "game",
+    "immutability",
+    "beginner"
+  ]
+}

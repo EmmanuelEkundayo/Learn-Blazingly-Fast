@@ -1,0 +1,47 @@
+{
+  "id": "kanban-board",
+  "slug": "kanban-board",
+  "title": "Drag-and-Drop Kanban Board",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "50 mins",
+  "overview": {
+    "what": "Build a mini Trello: add tasks and drag them between To do, Doing and Done. Your board is saved in the browser, so it is still there tomorrow.",
+    "how_it_works": "All tasks live in one array, and the page is always redrawn from that array. The browser's drag events carry the id of the dragged task, and dropping it updates that task's column. Every change goes through one save function, which writes to localStorage and redraws.",
+    "what_you_learn": [
+      "Using the HTML Drag and Drop API",
+      "Keeping data as the single source of truth",
+      "Saving and loading JSON with localStorage",
+      "Providing a keyboard-friendly alternative to dragging"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The form, columns and styles. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Kanban</title>\n  <style>\n    body { font-family: system-ui; padding: 24px; }\n    #board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }\n    .column { background: #f1f5f9; border-radius: 8px; padding: 12px; min-height: 240px; }\n    .task { background: white; border-radius: 6px; padding: 10px; margin-bottom: 8px; cursor: grab; }\n  </style>\n</head>\n<body>\n  <form id=\"new-task\">\n    <input name=\"title\" aria-label=\"New task\" placeholder=\"New task\" required />\n    <button>Add</button>\n  </form>\n  <div id=\"board\">\n    <section class=\"column\" data-column=\"todo\"><h2>To do</h2><div class=\"list\"></div></section>\n    <section class=\"column\" data-column=\"doing\"><h2>Doing</h2><div class=\"list\"></div></section>\n    <section class=\"column\" data-column=\"done\"><h2>Done</h2><div class=\"list\"></div></section>\n  </div>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Stores the tasks, draws them, and handles dragging.",
+      "code": "const ORDER = ['todo', 'doing', 'done'];\nconst board = document.getElementById('board');\nconst form = document.getElementById('new-task');\n\nlet tasks = JSON.parse(localStorage.getItem('tasks') ?? '[]');\n\nfunction save(nextTasks) {\n  tasks = nextTasks;\n  localStorage.setItem('tasks', JSON.stringify(tasks));\n  render();\n}\n\nfunction moveTask(id, column) {\n  save(tasks.map((task) => (task.id === id ? { ...task, column } : task)));\n}\n\nfunction createCard(task) {\n  const card = document.createElement('div');\n  card.className = 'task';\n  card.draggable = true;\n  card.textContent = `${task.title} `;\n  card.addEventListener('dragstart', (event) => event.dataTransfer.setData('text/plain', task.id));\n\n  // Dragging needs a mouse, so also offer a button that works from the keyboard.\n  const nextColumn = ORDER[ORDER.indexOf(task.column) + 1];\n  const button = document.createElement('button');\n  button.textContent = nextColumn ? 'Move on' : 'Delete';\n  button.addEventListener('click', () => {\n    if (nextColumn) moveTask(task.id, nextColumn);\n    else save(tasks.filter((other) => other.id !== task.id));\n  });\n\n  card.append(button);\n  return card;\n}\n\nfunction render() {\n  for (const section of board.children) {\n    const cards = tasks.filter((task) => task.column === section.dataset.column).map(createCard);\n    section.querySelector('.list').replaceChildren(...cards);\n  }\n}\n\n// Without preventDefault, the browser refuses the drop.\nboard.addEventListener('dragover', (event) => event.preventDefault());\nboard.addEventListener('drop', (event) => {\n  event.preventDefault();\n  const section = event.target.closest('.column');\n  if (section) moveTask(event.dataTransfer.getData('text/plain'), section.dataset.column);\n});\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const title = form.elements.title.value.trim();\n  if (!title) return;\n  save([...tasks, { id: String(Date.now()), title, column: 'todo' }]);\n  form.reset();\n});\n\nrender();"
+    }
+  ],
+  "concepts_used": [
+    "event-delegation",
+    "dom-internals"
+  ],
+  "tags": [
+    "drag-and-drop",
+    "localstorage",
+    "productivity",
+    "beginner"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "quotes-scraper-python",
+  "slug": "quotes-scraper-python",
+  "title": "Multi-Page Quotes Scraper",
+  "category": "Web Scraping",
+  "difficulty": "beginner",
+  "stack": [
+    "Python",
+    "Requests",
+    "Beautiful Soup"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Collect quotes from a website that spans several pages and save them to a JSON file. The target, quotes.toscrape.com, was made for scraping practice, so you can experiment freely.",
+    "how_it_works": "The scraper downloads a page, finds each quote with CSS selectors, and then looks for the Next button. If there is one, it follows the link and repeats until the last page. It pauses between requests to be polite and stops with a clear error if the site returns a problem.",
+    "what_you_learn": [
+      "Selecting page elements with CSS selectors",
+      "Following pagination links",
+      "Being polite with delays and a clear user agent",
+      "Saving structured data as JSON"
+    ]
+  },
+  "files": [
+    {
+      "filename": "scraper.py",
+      "language": "python",
+      "description": "The scraper. Run: pip install requests beautifulsoup4, then python scraper.py",
+      "code": "import json\nimport time\nfrom urllib.parse import urljoin\n\nimport requests\nfrom bs4 import BeautifulSoup\n\nSTART_URL = \"https://quotes.toscrape.com/\"\n\n\ndef parse_page(html):\n    \"\"\"Return the quotes on a page and the link to the next page, if any.\"\"\"\n    soup = BeautifulSoup(html, \"html.parser\")\n    quotes = [\n        {\n            \"text\": box.select_one(\".text\").get_text(strip=True),\n            \"author\": box.select_one(\".author\").get_text(strip=True),\n            \"tags\": [tag.get_text(strip=True) for tag in box.select(\".tag\")],\n        }\n        for box in soup.select(\".quote\")\n    ]\n    next_link = soup.select_one(\"li.next a\")\n    return quotes, next_link[\"href\"] if next_link else None\n\n\ndef scrape(start_url, max_pages=20, delay=1.0):\n    session = requests.Session()  # reuses the connection between pages\n    session.headers[\"User-Agent\"] = \"beginner-quotes-scraper/1.0\"\n\n    results = []\n    url = start_url\n    for page in range(1, max_pages + 1):\n        response = session.get(url, timeout=10)\n        response.raise_for_status()\n        response.encoding = \"utf-8\"\n\n        quotes, next_href = parse_page(response.text)\n        results.extend(quotes)\n        print(f\"Page {page}: {len(quotes)} quotes\")\n\n        if not next_href:\n            break\n        url = urljoin(url, next_href)  # turns /page/2/ into a full address\n        time.sleep(delay)\n    return results\n\n\nif __name__ == \"__main__\":\n    quotes = scrape(START_URL)\n    with open(\"quotes.json\", \"w\", encoding=\"utf-8\") as file:\n        json.dump(quotes, file, indent=2, ensure_ascii=False)\n    print(f\"Saved {len(quotes)} quotes to quotes.json\")"
+    }
+  ],
+  "concepts_used": [
+    "dom-internals",
+    "retry-and-backoff"
+  ],
+  "tags": [
+    "scraping",
+    "python",
+    "beautifulsoup",
+    "beginner"
+  ]
+}

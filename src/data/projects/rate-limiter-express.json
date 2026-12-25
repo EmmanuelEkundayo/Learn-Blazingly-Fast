@@ -1,0 +1,46 @@
+{
+  "id": "rate-limiter-express",
+  "slug": "rate-limiter-express",
+  "title": "Rate Limiter Middleware",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Express"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Protect an API from being flooded with requests by writing your own rate limiter. It is a great first look at Express middleware, the building block behind most Node servers.",
+    "how_it_works": "The token bucket method gives each visitor a bucket of tokens. Every request spends one, and tokens refill slowly over time. Short bursts are fine, but steady flooding empties the bucket and gets a 429 response. Refills are calculated from the time passed, so no background timer is needed.",
+    "what_you_learn": [
+      "Writing reusable Express middleware",
+      "Understanding the token bucket algorithm",
+      "Responding with 429 and Retry-After",
+      "Testing code that depends on time"
+    ]
+  },
+  "files": [
+    {
+      "filename": "rateLimit.js",
+      "language": "javascript",
+      "description": "The middleware. Pass in how many requests to allow and how fast they refill.",
+      "code": "function rateLimit({ capacity, refillPerSecond, now = Date.now }) {\n  const buckets = new Map(); // one bucket per IP address\n\n  return function (req, res, next) {\n    const time = now();\n    const bucket = buckets.get(req.ip) ?? { tokens: capacity, updatedAt: time };\n\n    // Work out how many tokens came back since the last request.\n    const secondsPassed = (time - bucket.updatedAt) / 1000;\n    bucket.tokens = Math.min(capacity, bucket.tokens + secondsPassed * refillPerSecond);\n    bucket.updatedAt = time;\n    buckets.set(req.ip, bucket);\n\n    if (bucket.tokens < 1) {\n      const wait = Math.ceil((1 - bucket.tokens) / refillPerSecond);\n      res.set('Retry-After', String(wait));\n      return res.status(429).json({ error: `Too many requests. Try again in ${wait}s.` });\n    }\n\n    bucket.tokens -= 1;\n    next();\n  };\n}\n\n// For a public server, also delete old buckets so the Map cannot grow forever.\nmodule.exports = { rateLimit };"
+    },
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "A demo API. Run: npm install express, then node server.js, and refresh quickly.",
+      "code": "const express = require('express');\nconst { rateLimit } = require('./rateLimit');\n\nconst app = express();\n\n// Up to 5 requests at once, then one more every 2 seconds.\napp.use('/api', rateLimit({ capacity: 5, refillPerSecond: 0.5 }));\n\napp.get('/api/time', (req, res) => {\n  res.json({ time: new Date().toISOString() });\n});\n\napp.listen(3000, () => console.log('Try http://localhost:3000/api/time'));"
+    }
+  ],
+  "concepts_used": [
+    "rate-limiting",
+    "middleware-patterns"
+  ],
+  "tags": [
+    "node",
+    "express",
+    "middleware",
+    "beginner"
+  ]
+}

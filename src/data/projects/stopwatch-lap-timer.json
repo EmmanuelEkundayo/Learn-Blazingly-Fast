@@ -1,0 +1,47 @@
+{
+  "id": "stopwatch-lap-timer",
+  "slug": "stopwatch-lap-timer",
+  "title": "Stopwatch with Laps",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Build a stopwatch with start, pause, lap and reset buttons. You will learn why counting ticks gives the wrong time and how to measure elapsed time properly.",
+    "how_it_works": "The stopwatch stores the moment it was started and subtracts it from the current time on every frame. When you pause, the time so far is saved and added back when you resume. requestAnimationFrame redraws the display smoothly and stops using power when the tab is hidden.",
+    "what_you_learn": [
+      "Measuring time with performance.now()",
+      "Updating the screen with requestAnimationFrame",
+      "Keeping running and paused state separate",
+      "Adding list items to the page"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The display, buttons and lap list. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Stopwatch</title>\n  <style>\n    body { font-family: system-ui; text-align: center; margin-top: 48px; }\n    #display { font-size: 3rem; font-variant-numeric: tabular-nums; }\n    ol { display: inline-block; text-align: left; }\n  </style>\n</head>\n<body>\n  <div id=\"display\">00:00.00</div>\n  <button id=\"toggle\">Start</button>\n  <button id=\"lap\" disabled>Lap</button>\n  <button id=\"reset\">Reset</button>\n  <div><ol id=\"laps\"></ol></div>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Tracks elapsed time and responds to the three buttons.",
+      "code": "const display = document.getElementById('display');\nconst toggleButton = document.getElementById('toggle');\nconst lapButton = document.getElementById('lap');\nconst laps = document.getElementById('laps');\n\nlet startedAt = 0;\nlet savedMs = 0; // time collected before the last pause\nlet running = false;\nlet frame = 0;\n\nfunction elapsed() {\n  return running ? savedMs + (performance.now() - startedAt) : savedMs;\n}\n\nfunction format(ms) {\n  const hundredths = Math.floor(ms / 10);\n  const minutes = Math.floor(hundredths / 6000);\n  const seconds = Math.floor(hundredths / 100) % 60;\n  const pad = (n) => String(n).padStart(2, '0');\n  return `${pad(minutes)}:${pad(seconds)}.${pad(hundredths % 100)}`;\n}\n\nfunction draw() {\n  display.textContent = format(elapsed());\n  if (running) frame = requestAnimationFrame(draw);\n}\n\nfunction setRunning(next) {\n  if (next) {\n    startedAt = performance.now();\n  } else {\n    savedMs = elapsed();\n    cancelAnimationFrame(frame);\n  }\n  running = next;\n  toggleButton.textContent = running ? 'Pause' : 'Start';\n  lapButton.disabled = !running;\n  draw();\n}\n\ntoggleButton.addEventListener('click', () => setRunning(!running));\n\nlapButton.addEventListener('click', () => {\n  const item = document.createElement('li');\n  item.textContent = format(elapsed());\n  laps.append(item);\n});\n\ndocument.getElementById('reset').addEventListener('click', () => {\n  setRunning(false);\n  savedMs = 0;\n  laps.replaceChildren();\n  draw();\n});"
+    }
+  ],
+  "concepts_used": [
+    "request-animation-frame",
+    "closures-js"
+  ],
+  "tags": [
+    "javascript",
+    "timers",
+    "animation",
+    "beginner"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "dark-mode-toggle",
+  "slug": "dark-mode-toggle",
+  "title": "Dark Mode Toggle",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "20 mins",
+  "overview": {
+    "what": "Add a light and dark theme switch to a web page, and remember the visitor's choice. This is a feature you can copy straight into your own site.",
+    "how_it_works": "All colors are CSS variables on the root element, and a data-theme attribute swaps their values. On the first visit the page follows the system setting. After that it uses the saved choice from localStorage. The script sits in the head so the right theme is set before the page is drawn, which avoids a white flash.",
+    "what_you_learn": [
+      "Theming a page with CSS custom properties",
+      "Reading the system theme with matchMedia",
+      "Saving preferences in localStorage",
+      "Preventing a flash of the wrong theme"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The themed page. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Theme Toggle</title>\n  <!-- Loaded in the head on purpose: the theme is set before anything is drawn. -->\n  <script src=\"theme.js\"></script>\n  <style>\n    :root { --bg: #ffffff; --text: #1f2937; --accent: #4f46e5; }\n    [data-theme=\"dark\"] { --bg: #0f172a; --text: #e2e8f0; --accent: #a5b4fc; }\n    body { font-family: system-ui; padding: 40px; background: var(--bg); color: var(--text); transition: background 0.2s; }\n    h1 { color: var(--accent); }\n  </style>\n</head>\n<body>\n  <button id=\"toggle\" type=\"button\">Switch theme</button>\n  <h1>Hello!</h1>\n  <p>Every color on this page comes from a CSS variable.</p>\n</body>\n</html>"
+    },
+    {
+      "filename": "theme.js",
+      "language": "javascript",
+      "description": "Picks the starting theme, then switches and saves it on click.",
+      "code": "const root = document.documentElement;\nconst saved = localStorage.getItem('theme');\nconst systemPrefersDark = matchMedia('(prefers-color-scheme: dark)').matches;\n\nroot.dataset.theme = saved ?? (systemPrefersDark ? 'dark' : 'light');\n\n// The button does not exist yet, so wait for the page to finish loading.\ndocument.addEventListener('DOMContentLoaded', () => {\n  document.getElementById('toggle').addEventListener('click', () => {\n    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';\n    root.dataset.theme = next;\n    localStorage.setItem('theme', next);\n  });\n});"
+    }
+  ],
+  "concepts_used": [
+    "css-custom-properties",
+    "css-specificity-cascade"
+  ],
+  "tags": [
+    "css",
+    "theme",
+    "localstorage",
+    "beginner"
+  ]
+}

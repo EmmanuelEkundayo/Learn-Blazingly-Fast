@@ -1,0 +1,41 @@
+{
+  "id": "pomodoro-timer",
+  "slug": "pomodoro-timer",
+  "title": "Pomodoro Focus Timer",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "React",
+    "JavaScript",
+    "CSS"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Build a focus timer that alternates 25 minutes of work with 5 minutes of rest. It is a useful tool to keep, and a clear introduction to effects and cleanup in React.",
+    "how_it_works": "State holds the current mode, the seconds left, and whether the timer is running. While it runs, an effect schedules a one-second timeout and its cleanup function cancels it, so there is never more than one timer alive. When the count reaches zero, the mode flips and the next session begins.",
+    "what_you_learn": [
+      "Running timers inside useEffect",
+      "Cleaning up effects to prevent duplicate timers",
+      "Switching between modes with state",
+      "Formatting seconds as minutes and seconds"
+    ]
+  },
+  "files": [
+    {
+      "filename": "App.jsx",
+      "language": "javascript",
+      "description": "The whole timer. Drop it into a new Vite React app as src/App.jsx.",
+      "code": "import { useEffect, useState } from 'react';\n\nconst DURATIONS = { focus: 25 * 60, rest: 5 * 60 };\n\nfunction formatTime(seconds) {\n  const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');\n  return `${minutes}:${String(seconds % 60).padStart(2, '0')}`;\n}\n\nexport default function App() {\n  const [mode, setMode] = useState('focus');\n  const [secondsLeft, setSecondsLeft] = useState(DURATIONS.focus);\n  const [running, setRunning] = useState(false);\n\n  function switchTo(nextMode) {\n    setMode(nextMode);\n    setSecondsLeft(DURATIONS[nextMode]);\n  }\n\n  useEffect(() => {\n    if (!running) return;\n\n    const timer = setTimeout(() => {\n      if (secondsLeft > 1) {\n        setSecondsLeft(secondsLeft - 1);\n      } else {\n        switchTo(mode === 'focus' ? 'rest' : 'focus');\n      }\n    }, 1000);\n\n    return () => clearTimeout(timer); // runs before the next effect and on unmount\n  }, [running, secondsLeft, mode]);\n\n  return (\n    <main style={{ textAlign: 'center', fontFamily: 'system-ui' }}>\n      <h1>{mode === 'focus' ? 'Time to focus' : 'Take a break'}</h1>\n      <p style={{ fontSize: '4rem', margin: 0 }}>{formatTime(secondsLeft)}</p>\n      <button onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Start'}</button>\n      <button onClick={() => { setRunning(false); switchTo('focus'); }}>Reset</button>\n    </main>\n  );\n}"
+    }
+  ],
+  "concepts_used": [
+    "useeffect-internals",
+    "usestate-internals"
+  ],
+  "tags": [
+    "react",
+    "hooks",
+    "timers",
+    "productivity"
+  ]
+}

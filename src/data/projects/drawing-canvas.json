@@ -1,0 +1,47 @@
+{
+  "id": "drawing-canvas",
+  "slug": "drawing-canvas",
+  "title": "Drawing Pad with Canvas",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Make a drawing pad where you can sketch with a mouse, finger or stylus, change the color and brush size, and save your art as an image.",
+    "how_it_works": "Pointer events cover mouse, touch and pen with the same code. While the pointer is down, each move draws a short line from the last position to the new one, and rounded ends make the joins look smooth. Saving turns the canvas into a PNG file and clicks a temporary download link.",
+    "what_you_learn": [
+      "Drawing lines on an HTML canvas",
+      "Supporting mouse, touch and pen together",
+      "Converting page coordinates to canvas coordinates",
+      "Saving a canvas as an image file"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The canvas and tools. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Drawing Pad</title>\n  <style>\n    body { font-family: system-ui; text-align: center; }\n    /* touch-action: none stops the page scrolling while you draw */\n    canvas { border: 1px solid #ccc; max-width: 100%; touch-action: none; cursor: crosshair; }\n  </style>\n</head>\n<body>\n  <p>\n    <label>Color <input id=\"color\" type=\"color\" value=\"#4f46e5\" /></label>\n    <label>Size <input id=\"size\" type=\"range\" min=\"1\" max=\"40\" value=\"6\" /></label>\n    <button id=\"clear\">Clear</button>\n    <button id=\"save\">Save</button>\n  </p>\n  <canvas id=\"pad\" width=\"800\" height=\"500\"></canvas>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Draws strokes and saves the picture.",
+      "code": "const canvas = document.getElementById('pad');\nconst context = canvas.getContext('2d');\nconst color = document.getElementById('color');\nconst size = document.getElementById('size');\n\nlet last = null; // the previous point, or null when not drawing\n\nfunction getPoint(event) {\n  // The canvas may be shrunk to fit the screen, so scale the position back up.\n  const box = canvas.getBoundingClientRect();\n  return {\n    x: (event.clientX - box.left) * (canvas.width / box.width),\n    y: (event.clientY - box.top) * (canvas.height / box.height),\n  };\n}\n\nfunction drawTo(point) {\n  context.strokeStyle = color.value;\n  context.lineWidth = Number(size.value);\n  context.lineCap = 'round';\n  context.beginPath();\n  context.moveTo(last.x, last.y);\n  context.lineTo(point.x, point.y);\n  context.stroke();\n  last = point;\n}\n\ncanvas.addEventListener('pointerdown', (event) => {\n  canvas.setPointerCapture(event.pointerId); // keep drawing even if the pointer leaves\n  last = getPoint(event);\n  drawTo(last); // a single tap makes a dot\n});\n\ncanvas.addEventListener('pointermove', (event) => {\n  if (last) drawTo(getPoint(event));\n});\n\nconst stop = () => { last = null; };\ncanvas.addEventListener('pointerup', stop);\ncanvas.addEventListener('pointercancel', stop);\n\ndocument.getElementById('clear').addEventListener('click', () => {\n  context.clearRect(0, 0, canvas.width, canvas.height);\n});\n\ndocument.getElementById('save').addEventListener('click', () => {\n  canvas.toBlob((blob) => {\n    const link = document.createElement('a');\n    link.href = URL.createObjectURL(blob);\n    link.download = 'drawing.png';\n    link.click();\n    URL.revokeObjectURL(link.href);\n  });\n});"
+    }
+  ],
+  "concepts_used": [
+    "event-loop-browser",
+    "dom-internals"
+  ],
+  "tags": [
+    "canvas",
+    "drawing",
+    "pointer-events",
+    "beginner"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "document-similarity",
+  "slug": "document-similarity",
+  "title": "Find Similar Documents",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Write a small search engine that ranks documents by how closely they match a question. You will turn text into numbers and compare them, which is the core idea behind modern AI search.",
+    "how_it_works": "Each document becomes a set of word weights using TF-IDF: a word scores highly if it is frequent in that document but rare elsewhere. Cosine similarity then compares two documents by the angle between them, ignoring length. Modern systems use learned embeddings in place of word counts, but the comparison step is the same.",
+    "what_you_learn": [
+      "Representing text as vectors",
+      "Weighting words with TF-IDF",
+      "Comparing vectors with cosine similarity",
+      "Knowing what embeddings improve on"
+    ]
+  },
+  "files": [
+    {
+      "filename": "search.py",
+      "language": "python",
+      "description": "Indexes the documents and answers a query. Run it with: python search.py",
+      "code": "import math\nimport re\nfrom collections import Counter\n\nDOCUMENTS = [\n    \"Python lists store items in order and can change size\",\n    \"Dictionaries in Python map keys to values\",\n    \"Water the tomato plants early in the morning\",\n    \"Tomato sauce needs garlic, basil and olive oil\",\n    \"Bread dough rises faster in a warm kitchen\",\n]\n\n\ndef words_in(text):\n    return re.findall(r\"[a-z]+\", text.lower())\n\n\ndef cosine(a, b):\n    dot = sum(weight * b.get(word, 0) for word, weight in a.items())\n    lengths = math.hypot(*a.values()) * math.hypot(*b.values())\n    return dot / lengths if lengths else 0.0\n\n\nclass SearchEngine:\n    def __init__(self, documents):\n        self.documents = documents\n        # In how many documents does each word appear?\n        appearances = Counter(word for text in documents for word in set(words_in(text)))\n        # Rare words get a high weight; words found everywhere get almost none.\n        self.rarity = {\n            word: math.log(len(documents) / count) for word, count in appearances.items()\n        }\n        self.vectors = [self.vectorize(text) for text in documents]\n\n    def vectorize(self, text):\n        counts = Counter(words_in(text))\n        return {word: n * self.rarity[word] for word, n in counts.items() if word in self.rarity}\n\n    def search(self, query, limit=3):\n        vector = self.vectorize(query)\n        scored = [(cosine(vector, other), text) for other, text in zip(self.vectors, self.documents)]\n        return sorted((pair for pair in scored if pair[0] > 0), reverse=True)[:limit]\n\n\nif __name__ == \"__main__\":\n    engine = SearchEngine(DOCUMENTS)\n    for query in [\"python keys\", \"tomato basil\"]:\n        print(f\"\\n{query}\")\n        for score, text in engine.search(query):\n            print(f\"  {score:.2f}  {text}\")"
+    }
+  ],
+  "concepts_used": [
+    "vector-embeddings-faiss",
+    "vector-databases"
+  ],
+  "tags": [
+    "nlp",
+    "search",
+    "python",
+    "beginner"
+  ]
+}

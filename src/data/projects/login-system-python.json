@@ -1,0 +1,45 @@
+{
+  "id": "login-system-python",
+  "slug": "login-system-python",
+  "title": "Secure Login System",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Build the core of a login system: registering users, checking passwords, and locking accounts after too many wrong tries. You will learn how to store passwords without ever saving the password itself.",
+    "how_it_works": "Each password is mixed with a random salt and passed through scrypt, a function that is slow on purpose. Only the salt and the result are saved. At login, the same calculation is repeated and the results are compared. The salt means two people with the same password still get different hashes.",
+    "what_you_learn": [
+      "Hashing passwords with a salt and scrypt",
+      "Comparing secrets in constant time",
+      "Slowing down attackers with account lockout",
+      "Giving the same error for wrong names and wrong passwords"
+    ]
+  },
+  "files": [
+    {
+      "filename": "auth.py",
+      "language": "python",
+      "description": "Registration, hashing and login checks, using only the standard library.",
+      "code": "import hashlib\nimport hmac\nimport os\nimport time\n\nMAX_ATTEMPTS = 3\nLOCK_SECONDS = 30\n\n\ndef hash_password(password, salt):\n    return hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)\n\n\nclass LoginSystem:\n    def __init__(self, clock=time.monotonic):\n        self.users = {}\n        self.clock = clock\n\n    def register(self, username, password):\n        if username in self.users:\n            raise ValueError(\"That username is taken.\")\n        if len(password) < 8:\n            raise ValueError(\"Use at least 8 characters.\")\n\n        salt = os.urandom(16)\n        self.users[username] = {\n            \"salt\": salt,\n            \"hash\": hash_password(password, salt),\n            \"failures\": 0,\n            \"locked_until\": 0,\n        }\n\n    def login(self, username, password):\n        user = self.users.get(username)\n        if user is None:\n            # Do the same slow work, so timing does not reveal which names exist.\n            hash_password(password, os.urandom(16))\n            return False\n\n        if user[\"failures\"] >= MAX_ATTEMPTS:\n            if self.clock() < user[\"locked_until\"]:\n                return False\n            user[\"failures\"] = 0  # the lock has expired\n\n        if hmac.compare_digest(user[\"hash\"], hash_password(password, user[\"salt\"])):\n            user[\"failures\"] = 0\n            return True\n\n        user[\"failures\"] += 1\n        if user[\"failures\"] >= MAX_ATTEMPTS:\n            user[\"locked_until\"] = self.clock() + LOCK_SECONDS\n        return False"
+    },
+    {
+      "filename": "main.py",
+      "language": "python",
+      "description": "A small demo in the terminal. Run it with: python main.py",
+      "code": "from getpass import getpass\n\nfrom auth import LoginSystem\n\n\ndef main():\n    system = LoginSystem()\n\n    print(\"Create an account\")\n    username = input(\"Username: \")\n    try:\n        system.register(username, getpass(\"Password: \"))  # typing stays hidden\n    except ValueError as error:\n        print(error)\n        return\n\n    print(\"\\nNow log in\")\n    while not system.login(input(\"Username: \"), getpass(\"Password: \")):\n        print(\"Wrong details, or the account is locked for a moment.\")\n    print(\"Welcome!\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    }
+  ],
+  "concepts_used": [
+    "password-hashing",
+    "session-authentication"
+  ],
+  "tags": [
+    "python",
+    "security",
+    "authentication",
+    "beginner"
+  ]
+}

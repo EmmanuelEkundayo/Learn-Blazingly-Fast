@@ -1,0 +1,39 @@
+{
+  "id": "ad-picker-bandit",
+  "slug": "ad-picker-bandit",
+  "title": "Smart Ad Picker",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Write a program that learns which of three ads gets the most clicks while it is still showing them. It is a friendly introduction to learning by trial and error, the basis of reinforcement learning.",
+    "how_it_works": "Most of the time the program shows the ad with the best click rate so far. Now and then it shows a random one, in case its early impressions were wrong. This balance is called explore versus exploit. The simulation compares the learner with picking ads at random, so you can see the difference.",
+    "what_you_learn": [
+      "Balancing exploration and exploitation",
+      "Updating an average without storing every result",
+      "Simulating visitors with random numbers",
+      "Comparing a strategy with a baseline"
+    ]
+  },
+  "files": [
+    {
+      "filename": "bandit.py",
+      "language": "python",
+      "description": "The learner and a simulation. Run it with: python bandit.py",
+      "code": "import random\n\n# How often each ad is really clicked. The learner never sees these numbers.\nCLICK_RATES = {\"red\": 0.04, \"green\": 0.06, \"blue\": 0.11}\n\n\nclass EpsilonGreedy:\n    def __init__(self, options, epsilon, rng):\n        self.shown = {option: 0 for option in options}\n        self.rate = {option: 0.0 for option in options}\n        self.epsilon = epsilon  # the share of visitors used for exploring\n        self.rng = rng\n\n    def choose(self):\n        if self.rng.random() < self.epsilon:\n            return self.rng.choice(list(self.rate))  # explore\n        return max(self.rate, key=self.rate.get)     # exploit\n\n    def learn(self, option, clicked):\n        self.shown[option] += 1\n        # Move the average a little towards the newest result.\n        self.rate[option] += (clicked - self.rate[option]) / self.shown[option]\n\n\ndef simulate(epsilon, visitors=20000, seed=1):\n    rng = random.Random(seed)\n    learner = EpsilonGreedy(CLICK_RATES, epsilon, rng)\n    clicks = 0\n    for _ in range(visitors):\n        ad = learner.choose()\n        clicked = rng.random() < CLICK_RATES[ad]\n        learner.learn(ad, clicked)\n        clicks += clicked\n    return clicks, learner\n\n\nif __name__ == \"__main__\":\n    random_clicks, _ = simulate(epsilon=1.0)  # always explore = pick at random\n    smart_clicks, learner = simulate(epsilon=0.1)\n\n    print(f\"Random choice: {random_clicks} clicks\")\n    print(f\"Learner:       {smart_clicks} clicks\")\n    for ad, count in learner.shown.items():\n        print(f\"  {ad:<6} shown {count:>6} times, estimated rate {learner.rate[ad]:.3f}\")"
+    }
+  ],
+  "concepts_used": [
+    "multi-armed-bandit",
+    "thompson-sampling"
+  ],
+  "tags": [
+    "reinforcement-learning",
+    "simulation",
+    "python",
+    "beginner"
+  ]
+}

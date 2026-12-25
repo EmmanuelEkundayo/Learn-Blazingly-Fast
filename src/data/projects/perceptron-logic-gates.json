@@ -1,0 +1,39 @@
+{
+  "id": "perceptron-logic-gates",
+  "slug": "perceptron-logic-gates",
+  "title": "Perceptron That Learns Logic",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Build a single artificial neuron and train it to behave like AND and OR gates. Then watch it fail at XOR, and learn why real neural networks need more than one layer.",
+    "how_it_works": "The neuron multiplies each input by a weight, adds a bias, and outputs 1 if the total is above zero. When it gets an answer wrong, each weight is nudged a little in the right direction. A single neuron can only separate answers with one straight line, and no straight line can separate the XOR cases.",
+    "what_you_learn": [
+      "Knowing what weights and a bias do",
+      "Training with the perceptron learning rule",
+      "Understanding linear separability",
+      "Seeing why hidden layers are needed"
+    ]
+  },
+  "files": [
+    {
+      "filename": "perceptron.py",
+      "language": "python",
+      "description": "The neuron and three experiments. Run it with: python perceptron.py",
+      "code": "GATES = {\n    \"AND\": [((0, 0), 0), ((0, 1), 0), ((1, 0), 0), ((1, 1), 1)],\n    \"OR\": [((0, 0), 0), ((0, 1), 1), ((1, 0), 1), ((1, 1), 1)],\n    \"XOR\": [((0, 0), 0), ((0, 1), 1), ((1, 0), 1), ((1, 1), 0)],\n}\n\n\nclass Perceptron:\n    def __init__(self, inputs, learning_rate=0.1):\n        self.weights = [0.0] * inputs\n        self.bias = 0.0\n        self.learning_rate = learning_rate\n\n    def predict(self, inputs):\n        total = self.bias + sum(w * x for w, x in zip(self.weights, inputs))\n        return 1 if total > 0 else 0\n\n    def train(self, examples, max_rounds=50):\n        \"\"\"Return the round with no mistakes, or None if that never happens.\"\"\"\n        for round_number in range(1, max_rounds + 1):\n            mistakes = 0\n            for inputs, answer in examples:\n                error = answer - self.predict(inputs)  # -1, 0 or 1\n                if error:\n                    mistakes += 1\n                    step = self.learning_rate * error\n                    self.weights = [w + step * x for w, x in zip(self.weights, inputs)]\n                    self.bias += step\n            if mistakes == 0:\n                return round_number\n        return None\n\n\nif __name__ == \"__main__\":\n    for name, examples in GATES.items():\n        neuron = Perceptron(inputs=2)\n        solved = neuron.train(examples)\n        if solved:\n            print(f\"{name}: learned by round {solved}\")\n        else:\n            print(f\"{name}: never learned, because one straight line cannot split it\")"
+    }
+  ],
+  "concepts_used": [
+    "perceptron",
+    "mlp"
+  ],
+  "tags": [
+    "ml",
+    "neural-networks",
+    "python",
+    "beginner"
+  ]
+}

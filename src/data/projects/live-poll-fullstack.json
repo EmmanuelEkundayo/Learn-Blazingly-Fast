@@ -1,0 +1,53 @@
+{
+  "id": "live-poll-fullstack",
+  "slug": "live-poll-fullstack",
+  "title": "Live Poll",
+  "category": "Full-stack",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Express",
+    "JavaScript"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Run a poll where every open browser sees the votes change instantly. It is an easy way into real-time apps, with no extra libraries beyond Express.",
+    "how_it_works": "Votes are sent with an ordinary POST request. For live results, each page opens a connection that the server keeps open and writes to whenever a vote arrives. This is called server-sent events. It suits one-way updates, and the browser reconnects by itself if the connection drops.",
+    "what_you_learn": [
+      "Sending live updates with server-sent events",
+      "Keeping track of connected clients",
+      "Cleaning up when a visitor leaves",
+      "Choosing between server-sent events and WebSockets"
+    ]
+  },
+  "files": [
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "Counts votes and sends updates. Run: npm install express, then node server.js",
+      "code": "const express = require('express');\nconst path = require('node:path');\n\nconst votes = { Python: 0, JavaScript: 0, Rust: 0 };\nconst clients = new Set(); // every browser that is currently watching\n\nconst app = express();\napp.use(express.json());\napp.use(express.static(path.join(__dirname, 'public')));\n\nfunction send(res) {\n  // Each event is \"data: ...\" followed by a blank line.\n  res.write(`data: ${JSON.stringify(votes)}\\n\\n`);\n}\n\napp.get('/api/live', (req, res) => {\n  res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });\n  send(res); // show the current totals straight away\n  clients.add(res);\n  req.on('close', () => clients.delete(res));\n});\n\napp.post('/api/vote', (req, res) => {\n  const choice = req.body?.choice;\n  if (!Object.hasOwn(votes, choice)) {\n    return res.status(400).json({ error: 'Unknown choice' });\n  }\n  votes[choice] += 1;\n  clients.forEach(send);\n  res.sendStatus(204);\n});\n\napp.listen(3000, () => console.log('Open http://localhost:3000 in two windows'));"
+    },
+    {
+      "filename": "public/index.html",
+      "language": "html",
+      "description": "The poll page. Open it in two windows and vote in one of them.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Live Poll</title>\n  <style>\n    body { font-family: system-ui; max-width: 480px; margin: 40px auto; }\n    .row { display: grid; grid-template-columns: 110px 1fr 40px; gap: 8px; margin-bottom: 8px; align-items: center; }\n    progress { width: 100%; }\n  </style>\n</head>\n<body>\n  <h1>Which language do you like most?</h1>\n  <div id=\"poll\"></div>\n  <script src=\"app.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "public/app.js",
+      "language": "javascript",
+      "description": "Listens for updates, draws the bars and sends votes.",
+      "code": "const poll = document.getElementById('poll');\nconst rows = new Map(); // choice -> the elements that show it\n\nfunction vote(choice) {\n  fetch('/api/vote', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ choice }),\n  });\n  // No need to redraw here: the live connection will tell us the new totals.\n}\n\nfunction createRow(choice) {\n  const row = document.createElement('div');\n  row.className = 'row';\n\n  const button = document.createElement('button');\n  button.textContent = choice;\n  button.addEventListener('click', () => vote(choice));\n\n  const bar = document.createElement('progress');\n  bar.setAttribute('aria-label', `Votes for ${choice}`);\n  const count = document.createElement('span');\n\n  row.append(button, bar, count);\n  poll.append(row);\n  return { bar, count };\n}\n\nconst source = new EventSource('/api/live');\nsource.onmessage = (event) => {\n  const votes = JSON.parse(event.data);\n  const total = Object.values(votes).reduce((sum, n) => sum + n, 0);\n\n  for (const [choice, number] of Object.entries(votes)) {\n    if (!rows.has(choice)) rows.set(choice, createRow(choice));\n    const { bar, count } = rows.get(choice);\n    bar.max = Math.max(total, 1);\n    bar.value = number;\n    count.textContent = number;\n  }\n};"
+    }
+  ],
+  "concepts_used": [
+    "server-sent-events",
+    "websockets"
+  ],
+  "tags": [
+    "full-stack",
+    "real-time",
+    "sse",
+    "beginner"
+  ]
+}

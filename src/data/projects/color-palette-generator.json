@@ -1,0 +1,47 @@
+{
+  "id": "color-palette-generator",
+  "slug": "color-palette-generator",
+  "title": "Color Palette Generator",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Generate a matching five-color palette at the press of a button and copy any color with a click. You will see how the HSL color model makes good-looking palettes easy.",
+    "how_it_works": "HSL describes a color by hue, saturation and lightness. The generator picks one random hue, then steps to neighbouring hues while keeping saturation and lightness steady. Each color is converted to a hex code, and clicking a swatch copies that code to the clipboard.",
+    "what_you_learn": [
+      "Understanding hue, saturation and lightness",
+      "Converting HSL colors to hex codes",
+      "Using the asynchronous Clipboard API",
+      "Building accessible buttons from data"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The palette container and styles. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Palette Generator</title>\n  <style>\n    body { font-family: system-ui; max-width: 720px; margin: 40px auto; }\n    #palette { display: flex; height: 220px; margin-bottom: 16px; }\n    .swatch { flex: 1; border: 0; cursor: pointer; font-size: 1rem; color: #111; }\n  </style>\n</head>\n<body>\n  <h1>Palette Generator</h1>\n  <div id=\"palette\"></div>\n  <button id=\"generate\">New palette</button>\n  <p id=\"status\" role=\"status\">Click a color to copy it.</p>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Creates the colors, draws the swatches and handles copying.",
+      "code": "const palette = document.getElementById('palette');\nconst status = document.getElementById('status');\n\nfunction hslToHex(h, s, l) {\n  const a = s * Math.min(l, 1 - l);\n  const channel = (n) => {\n    const k = (n + h / 30) % 12;\n    const value = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));\n    return Math.round(value * 255).toString(16).padStart(2, '0');\n  };\n  return `#${channel(0)}${channel(8)}${channel(4)}`;\n}\n\nfunction createPalette(count = 5) {\n  const baseHue = Math.floor(Math.random() * 360);\n  // Neighbouring hues, 25 degrees apart, always look related.\n  return Array.from({ length: count }, (_, i) =>\n    hslToHex((baseHue + i * 25) % 360, 0.65, 0.72));\n}\n\nasync function copy(hex) {\n  try {\n    await navigator.clipboard.writeText(hex);\n    status.textContent = `Copied ${hex}`;\n  } catch {\n    status.textContent = `Copy was blocked. The color is ${hex}`;\n  }\n}\n\nfunction render() {\n  const swatches = createPalette().map((hex) => {\n    const button = document.createElement('button');\n    button.className = 'swatch';\n    button.style.backgroundColor = hex;\n    button.textContent = hex;\n    button.addEventListener('click', () => copy(hex));\n    return button;\n  });\n  palette.replaceChildren(...swatches);\n}\n\ndocument.getElementById('generate').addEventListener('click', render);\nrender();"
+    }
+  ],
+  "concepts_used": [
+    "css-custom-properties",
+    "color-contrast-wcag"
+  ],
+  "tags": [
+    "css",
+    "color",
+    "clipboard",
+    "beginner"
+  ]
+}

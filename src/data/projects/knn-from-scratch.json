@@ -1,0 +1,40 @@
+{
+  "id": "knn-from-scratch",
+  "slug": "knn-from-scratch",
+  "title": "K-Nearest Neighbors Flower Classifier",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Teach a program to tell flower types apart by comparing measurements. K-nearest neighbors is the easiest machine learning method to understand, and you will write it with no libraries at all.",
+    "how_it_works": "To classify a new flower, the program measures its distance to every flower it already knows, picks the closest few, and lets them vote. There is no training step. Features are scaled to the same range first, otherwise the measurement with the biggest numbers would dominate the distance.",
+    "what_you_learn": [
+      "Measuring similarity with distance",
+      "Classifying by majority vote",
+      "Scaling features to a common range",
+      "Testing on data the model has not seen"
+    ]
+  },
+  "files": [
+    {
+      "filename": "knn.py",
+      "language": "python",
+      "description": "The classifier and a small dataset. Run it with: python knn.py",
+      "code": "import math\nfrom collections import Counter\n\n# (petal length, petal width) in centimetres\nTRAINING = [\n    ((1.4, 0.2), \"setosa\"), ((1.3, 0.2), \"setosa\"), ((1.5, 0.4), \"setosa\"), ((1.6, 0.2), \"setosa\"),\n    ((4.5, 1.5), \"versicolor\"), ((4.1, 1.3), \"versicolor\"), ((3.9, 1.1), \"versicolor\"), ((4.7, 1.4), \"versicolor\"),\n    ((6.0, 2.5), \"virginica\"), ((5.6, 1.8), \"virginica\"), ((5.8, 2.2), \"virginica\"), ((6.1, 2.3), \"virginica\"),\n]\nTESTING = [((1.5, 0.3), \"setosa\"), ((4.3, 1.3), \"versicolor\"), ((5.9, 2.1), \"virginica\")]\n\n\nclass KNN:\n    def __init__(self, k=3):\n        self.k = k\n\n    def fit(self, examples):\n        columns = list(zip(*(features for features, _ in examples)))\n        self.lows = [min(column) for column in columns]\n        self.highs = [max(column) for column in columns]\n        self.examples = [(self.scale(features), label) for features, label in examples]\n\n    def scale(self, features):\n        # Squeeze every feature into roughly 0 to 1 so they count equally.\n        return [\n            (value - low) / (high - low)\n            for value, low, high in zip(features, self.lows, self.highs)\n        ]\n\n    def predict(self, features):\n        point = self.scale(features)\n        nearest = sorted(self.examples, key=lambda example: math.dist(point, example[0]))\n        votes = Counter(label for _, label in nearest[:self.k])\n        return votes.most_common(1)[0][0]\n\n\nif __name__ == \"__main__\":\n    model = KNN(k=3)\n    model.fit(TRAINING)\n\n    correct = 0\n    for features, actual in TESTING:\n        guess = model.predict(features)\n        correct += guess == actual\n        print(f\"{features} -> {guess} (really {actual})\")\n    print(f\"Accuracy: {correct}/{len(TESTING)}\")"
+    }
+  ],
+  "concepts_used": [
+    "knn",
+    "feature-scaling",
+    "curse-of-dimensionality"
+  ],
+  "tags": [
+    "ml",
+    "python",
+    "classification",
+    "beginner"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "image-carousel",
+  "slug": "image-carousel",
+  "title": "Swipeable Image Carousel",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Build an image carousel that works with buttons, a trackpad, and touch. Modern CSS does most of the hard work, so you need very little JavaScript.",
+    "how_it_works": "The slides sit in a row inside a scrolling container. CSS scroll snapping makes the row settle neatly on one slide at a time. The buttons just scroll the container by one slide width, and an IntersectionObserver reports which slide is showing so the counter stays right however the user moves.",
+    "what_you_learn": [
+      "Building layouts with CSS scroll snap",
+      "Scrolling an element from JavaScript",
+      "Tracking visible elements with IntersectionObserver",
+      "Loading images only when they are needed"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The slides and scroll-snap styles. Swap the image links for your own photos.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Carousel</title>\n  <style>\n    body { font-family: system-ui; max-width: 600px; margin: 40px auto; }\n    #track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }\n    #track img { flex: 0 0 100%; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; scroll-snap-align: start; }\n  </style>\n</head>\n<body>\n  <div id=\"track\" tabindex=\"0\" role=\"region\" aria-label=\"Photo carousel\">\n    <img src=\"https://picsum.photos/id/10/600/400\" alt=\"Forest beside a lake\" />\n    <img src=\"https://picsum.photos/id/29/600/400\" alt=\"Green mountain range\" loading=\"lazy\" />\n    <img src=\"https://picsum.photos/id/37/600/400\" alt=\"Rocky coastline\" loading=\"lazy\" />\n  </div>\n  <button id=\"prev\">Previous</button>\n  <button id=\"next\">Next</button>\n  <span id=\"counter\" role=\"status\"></span>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Moves between slides and keeps the counter up to date.",
+      "code": "const track = document.getElementById('track');\nconst prev = document.getElementById('prev');\nconst next = document.getElementById('next');\nconst counter = document.getElementById('counter');\nconst slides = [...track.children];\n\nfunction move(direction) {\n  track.scrollBy({ left: direction * track.clientWidth, behavior: 'smooth' });\n}\n\nprev.addEventListener('click', () => move(-1));\nnext.addEventListener('click', () => move(1));\n\nfunction showPosition(index) {\n  counter.textContent = `${index + 1} / ${slides.length}`;\n  prev.disabled = index === 0;\n  next.disabled = index === slides.length - 1;\n}\n\n// Runs when a slide becomes more than 60% visible, however the user got there.\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) showPosition(slides.indexOf(entry.target));\n  }\n}, { root: track, threshold: 0.6 });\n\nslides.forEach((slide) => observer.observe(slide));\nshowPosition(0);"
+    }
+  ],
+  "concepts_used": [
+    "flexbox-algorithm",
+    "lazy-loading-frontend",
+    "image-optimization"
+  ],
+  "tags": [
+    "css",
+    "carousel",
+    "scroll",
+    "beginner"
+  ]
+}

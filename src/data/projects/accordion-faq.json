@@ -1,0 +1,48 @@
+{
+  "id": "accordion-faq",
+  "slug": "accordion-faq",
+  "title": "Accessible FAQ Accordion",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "25 mins",
+  "overview": {
+    "what": "Build a list of questions that expand to show their answers, and make it work properly for keyboard and screen reader users. Accessibility is far easier to learn on a small component like this one.",
+    "how_it_works": "Each question is a real button inside a heading, so it can be focused and pressed with the keyboard for free. The aria-expanded attribute tells assistive technology whether the answer is open, and CSS reads the same attribute to rotate the arrow. One attribute drives both, so they stay in step.",
+    "what_you_learn": [
+      "Using buttons instead of clickable divs",
+      "Describing state with aria-expanded and aria-controls",
+      "Styling from attributes instead of extra classes",
+      "Testing a component with only the keyboard"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The questions, answers and styles. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>FAQ</title>\n  <style>\n    body { font-family: system-ui; max-width: 560px; margin: 40px auto; }\n    h2 { margin: 0; border-top: 1px solid #ddd; }\n    h2 button { width: 100%; padding: 16px 0; border: 0; background: none; font-size: 1.1rem; text-align: left; cursor: pointer; }\n    h2 button::before { content: '▸'; display: inline-block; margin-right: 8px; transition: transform 0.2s; }\n    h2 button[aria-expanded=\"true\"]::before { transform: rotate(90deg); }\n  </style>\n</head>\n<body>\n  <h1>Common questions</h1>\n  <div id=\"faq\">\n    <h2><button aria-expanded=\"false\" aria-controls=\"a1\">Do I need to know maths to code?</button></h2>\n    <div id=\"a1\" hidden><p>Basic arithmetic is enough to start. You can learn the rest as you need it.</p></div>\n\n    <h2><button aria-expanded=\"false\" aria-controls=\"a2\">Which language should I learn first?</button></h2>\n    <div id=\"a2\" hidden><p>Pick JavaScript for websites or Python for data. Both are friendly.</p></div>\n\n    <h2><button aria-expanded=\"false\" aria-controls=\"a3\">How long does it take?</button></h2>\n    <div id=\"a3\" hidden><p>Small daily practice beats rare long sessions.</p></div>\n  </div>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Opens and closes the answers with a single listener.",
+      "code": "document.getElementById('faq').addEventListener('click', (event) => {\n  const button = event.target.closest('button[aria-controls]');\n  if (!button) return;\n\n  const isOpen = button.getAttribute('aria-expanded') === 'true';\n  const answer = document.getElementById(button.getAttribute('aria-controls'));\n\n  button.setAttribute('aria-expanded', String(!isOpen));\n  answer.hidden = isOpen;\n});"
+    }
+  ],
+  "concepts_used": [
+    "aria-roles",
+    "keyboard-navigation",
+    "screen-reader-compatibility"
+  ],
+  "tags": [
+    "accessibility",
+    "aria",
+    "dom",
+    "beginner"
+  ]
+}

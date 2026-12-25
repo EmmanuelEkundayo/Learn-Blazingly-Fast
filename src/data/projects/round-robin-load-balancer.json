@@ -1,0 +1,46 @@
+{
+  "id": "round-robin-load-balancer",
+  "slug": "round-robin-load-balancer",
+  "title": "Round-Robin Load Balancer",
+  "category": "Distributed Systems",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Run three copies of a server and write the load balancer that shares requests between them. Stop one of the servers and watch the others carry on without it.",
+    "how_it_works": "The balancer keeps a list of servers and sends each request to the next one in turn. Every two seconds it asks each server if it is healthy and skips any that do not answer. Requests and replies are streamed straight through, so the visitor only ever sees one address.",
+    "what_you_learn": [
+      "Forwarding HTTP requests with a proxy",
+      "Sharing work with round-robin",
+      "Detecting failed servers with health checks",
+      "Understanding horizontal scaling"
+    ]
+  },
+  "files": [
+    {
+      "filename": "balancer.js",
+      "language": "javascript",
+      "description": "The load balancer. Start the servers first, then run: node balancer.js",
+      "code": "const http = require('node:http');\n\nconst servers = [3001, 3002, 3003].map((port) => ({ port, healthy: true }));\nlet turn = 0;\n\nfunction nextServer() {\n  // Try each server once, starting from whoever is next in line.\n  for (let i = 0; i < servers.length; i++) {\n    const server = servers[turn];\n    turn = (turn + 1) % servers.length;\n    if (server.healthy) return server;\n  }\n  return null;\n}\n\nfunction sendError(res, status, message) {\n  if (res.headersSent) return res.destroy();\n  res.writeHead(status, { 'Content-Type': 'text/plain' });\n  res.end(message);\n}\n\nhttp.createServer((req, res) => {\n  const server = nextServer();\n  if (!server) return sendError(res, 503, 'No servers available');\n\n  const options = {\n    host: '127.0.0.1',\n    port: server.port,\n    path: req.url,\n    method: req.method,\n    headers: req.headers,\n  };\n  const forwarded = http.request(options, (reply) => {\n    res.writeHead(reply.statusCode, reply.headers);\n    reply.pipe(res);\n  });\n  forwarded.on('error', () => {\n    server.healthy = false; // stop using it until a health check passes\n    sendError(res, 502, 'The server stopped responding. Please try again.');\n  });\n  req.pipe(forwarded);\n}).listen(3000, () => console.log('Balancer on http://localhost:3000'));\n\nasync function checkHealth(server) {\n  let healthy = false;\n  try {\n    const signal = AbortSignal.timeout(1000);\n    healthy = (await fetch(`http://127.0.0.1:${server.port}/health`, { signal })).ok;\n  } catch {\n    // no answer means not healthy\n  }\n  if (healthy !== server.healthy) {\n    console.log(`Server ${server.port} is ${healthy ? 'back' : 'down'}`);\n  }\n  server.healthy = healthy;\n}\n\nsetInterval(() => servers.forEach(checkHealth), 2000);"
+    },
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "One worker. Run it in three terminals: node server.js 3001, then 3002 and 3003.",
+      "code": "const http = require('node:http');\n\nconst port = Number(process.argv[2] ?? 3001);\nlet handled = 0;\n\nhttp.createServer((req, res) => {\n  if (req.url === '/health') return res.end('ok');\n  handled += 1;\n  res.end(`Hello from server ${port}. I have handled ${handled} request(s).\\n`);\n}).listen(port, () => console.log(`Server ready on port ${port}`));"
+    }
+  ],
+  "concepts_used": [
+    "load-balancing",
+    "reverse-proxy",
+    "horizontal-vs-vertical-scaling"
+  ],
+  "tags": [
+    "node",
+    "load-balancing",
+    "http",
+    "beginner"
+  ]
+}

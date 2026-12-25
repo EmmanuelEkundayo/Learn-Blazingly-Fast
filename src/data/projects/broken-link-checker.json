@@ -1,0 +1,39 @@
+{
+  "id": "broken-link-checker",
+  "slug": "broken-link-checker",
+  "title": "Broken Link Checker",
+  "category": "Web Scraping",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Point this tool at a web page and it reports every link that no longer works. It is handy for your own site or portfolio and uses only Python's standard library.",
+    "how_it_works": "An HTML parser collects the links and converts them to full addresses. A pool of threads then checks several at once, because most of the time is spent waiting for replies. Each link is requested with HEAD first, which skips the page content, and with GET if the server does not accept HEAD.",
+    "what_you_learn": [
+      "Parsing HTML with the standard library",
+      "Turning relative links into full URLs",
+      "Speeding up waiting with threads",
+      "Telling HTTP errors from connection errors"
+    ]
+  },
+  "files": [
+    {
+      "filename": "check_links.py",
+      "language": "python",
+      "description": "The checker. Run it with: python check_links.py https://example.com",
+      "code": "import sys\nfrom concurrent.futures import ThreadPoolExecutor\nfrom html.parser import HTMLParser\nfrom urllib.error import HTTPError\nfrom urllib.parse import urldefrag, urljoin\nfrom urllib.request import Request, urlopen\n\nHEADERS = {\"User-Agent\": \"beginner-link-checker/1.0\"}\n\n\nclass LinkParser(HTMLParser):\n    def __init__(self, base_url):\n        super().__init__()\n        self.base_url = base_url\n        self.links = set()  # a set, so repeated links are checked once\n\n    def handle_starttag(self, tag, attrs):\n        href = dict(attrs).get(\"href\")\n        if tag == \"a\" and href:\n            url, _ = urldefrag(urljoin(self.base_url, href))  # drop any #section\n            if url.startswith((\"http://\", \"https://\")):\n                self.links.add(url)\n\n\ndef fetch_status(url, method):\n    with urlopen(Request(url, method=method, headers=HEADERS), timeout=10) as response:\n        return response.status\n\n\ndef check(url):\n    \"\"\"Return (url, problem). The problem is None when the link works.\"\"\"\n    try:\n        try:\n            fetch_status(url, \"HEAD\")\n        except HTTPError as error:\n            if error.code not in (403, 405, 501):\n                raise\n            fetch_status(url, \"GET\")  # some servers do not accept HEAD\n        return url, None\n    except HTTPError as error:\n        return url, f\"HTTP {error.code}\"\n    except (OSError, ValueError) as error:  # no connection, timeout, bad address\n        return url, str(error)\n\n\ndef main():\n    if len(sys.argv) != 2:\n        sys.exit(\"Usage: python check_links.py https://example.com\")\n    page_url = sys.argv[1]\n\n    with urlopen(Request(page_url, headers=HEADERS), timeout=10) as response:\n        parser = LinkParser(response.url)\n        parser.feed(response.read().decode(\"utf-8\", errors=\"replace\"))\n\n    with ThreadPoolExecutor(max_workers=8) as pool:\n        results = list(pool.map(check, sorted(parser.links)))\n\n    broken = [(url, problem) for url, problem in results if problem]\n    for url, problem in broken:\n        print(f\"BROKEN  {url}  ({problem})\")\n    print(f\"Checked {len(results)} links, {len(broken)} broken.\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    }
+  ],
+  "concepts_used": [
+    "threads-vs-processes",
+    "http-versions"
+  ],
+  "tags": [
+    "scraping",
+    "python",
+    "concurrency",
+    "beginner"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "typing-speed-test",
+  "slug": "typing-speed-test",
+  "title": "Typing Speed Test",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Measure how fast and how accurately you can type. Letters turn green or red as you go, and your words per minute appear when you finish.",
+    "how_it_works": "The sentence is split into one span per letter. The clock starts on your first key press, and every input event compares what you typed with the target, letter by letter. By convention, five characters count as one word, so speed is correct characters divided by five, divided by the minutes taken.",
+    "what_you_learn": [
+      "Comparing strings character by character",
+      "Styling individual letters with spans",
+      "Calculating words per minute and accuracy",
+      "Starting a timer on the first key press"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The sentence, text box and result. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Typing Test</title>\n  <style>\n    body { font-family: system-ui; max-width: 600px; margin: 40px auto; }\n    #target { font: 1.4rem/1.6 monospace; }\n    .right { color: #16a34a; }\n    .wrong { color: #dc2626; background: #fee2e2; }\n    textarea { width: 100%; height: 80px; font: 1.2rem monospace; }\n  </style>\n</head>\n<body>\n  <h1>Typing Test</h1>\n  <p id=\"target\"></p>\n  <textarea id=\"input\" aria-label=\"Type the sentence here\" spellcheck=\"false\"></textarea>\n  <p id=\"result\" role=\"status\">Start typing to begin.</p>\n  <button id=\"restart\">New sentence</button>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Checks each letter and calculates speed and accuracy.",
+      "code": "const SENTENCES = [\n  'Small steps every day add up to big results.',\n  'The best way to learn to code is to write code.',\n  'Read the error message before you change anything.',\n];\n\nconst target = document.getElementById('target');\nconst input = document.getElementById('input');\nconst result = document.getElementById('result');\nlet sentence = '';\nlet startedAt = null;\n\nfunction restart() {\n  sentence = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];\n  startedAt = null;\n  target.replaceChildren(...[...sentence].map((letter) => {\n    const span = document.createElement('span');\n    span.textContent = letter;\n    return span;\n  }));\n  input.value = '';\n  input.disabled = false;\n  input.focus();\n  result.textContent = 'Start typing to begin.';\n}\n\ninput.addEventListener('input', () => {\n  startedAt ??= performance.now(); // only set on the first key press\n  const typed = input.value;\n  let correct = 0;\n\n  [...target.children].forEach((span, i) => {\n    if (i >= typed.length) {\n      span.className = '';\n    } else if (typed[i] === sentence[i]) {\n      span.className = 'right';\n      correct++;\n    } else {\n      span.className = 'wrong';\n    }\n  });\n\n  if (typed.length >= sentence.length) {\n    const minutes = (performance.now() - startedAt) / 60000;\n    const wpm = Math.round(correct / 5 / minutes);\n    const accuracy = Math.round((correct / sentence.length) * 100);\n    result.textContent = `${wpm} words per minute, ${accuracy}% accurate`;\n    input.disabled = true;\n  }\n});\n\ndocument.getElementById('restart').addEventListener('click', restart);\nrestart();"
+    }
+  ],
+  "concepts_used": [
+    "dom-internals",
+    "reflow-vs-repaint"
+  ],
+  "tags": [
+    "javascript",
+    "game",
+    "strings",
+    "beginner"
+  ]
+}

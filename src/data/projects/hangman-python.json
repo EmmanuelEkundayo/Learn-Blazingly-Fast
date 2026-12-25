@@ -1,0 +1,39 @@
+{
+  "id": "hangman-python",
+  "slug": "hangman-python",
+  "title": "Hangman in the Terminal",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Write the classic word-guessing game for your terminal. It is an ideal first Python project, because it uses loops, conditions, strings and sets without needing anything else.",
+    "how_it_works": "The game stores the secret word and a set of guessed letters. Everything else is worked out from those two: the masked word, the wrong guesses, and whether you have won. The rules live in small functions with no printing in them, which makes them simple to test separately from the game loop.",
+    "what_you_learn": [
+      "Using sets to track unique guesses",
+      "Building strings with join",
+      "Checking user input before using it",
+      "Separating game rules from input and output"
+    ]
+  },
+  "files": [
+    {
+      "filename": "hangman.py",
+      "language": "python",
+      "description": "The full game. Run it with: python hangman.py",
+      "code": "import random\n\nWORDS = [\"python\", \"variable\", \"function\", \"keyboard\", \"browser\", \"network\"]\nMAX_MISTAKES = 6\n\n\ndef mask(word, guesses):\n    return \" \".join(letter if letter in guesses else \"_\" for letter in word)\n\n\ndef wrong_guesses(word, guesses):\n    return sorted(guesses - set(word))\n\n\ndef is_solved(word, guesses):\n    return set(word) <= guesses  # every letter of the word has been guessed\n\n\ndef ask_for_letter(guesses):\n    while True:\n        guess = input(\"Guess a letter: \").strip().lower()\n        if len(guess) != 1 or not guess.isalpha():\n            print(\"Please type one letter.\")\n        elif guess in guesses:\n            print(\"You already tried that one.\")\n        else:\n            return guess\n\n\ndef play(word):\n    guesses = set()\n    while True:\n        wrong = wrong_guesses(word, guesses)\n        print(f\"\\n{mask(word, guesses)}\")\n        print(f\"Wrong: {', '.join(wrong) or 'none'}  ({MAX_MISTAKES - len(wrong)} left)\")\n\n        if is_solved(word, guesses):\n            print(\"You got it!\")\n            return True\n        if len(wrong) >= MAX_MISTAKES:\n            print(f\"Out of guesses. The word was {word}.\")\n            return False\n\n        guesses.add(ask_for_letter(guesses))\n\n\nif __name__ == \"__main__\":\n    play(random.choice(WORDS))"
+    }
+  ],
+  "concepts_used": [
+    "hash-table-internals",
+    "unit-vs-integration-e2e"
+  ],
+  "tags": [
+    "python",
+    "game",
+    "sets",
+    "beginner"
+  ]
+}

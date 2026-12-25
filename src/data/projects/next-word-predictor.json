@@ -1,0 +1,40 @@
+{
+  "id": "next-word-predictor",
+  "slug": "next-word-predictor",
+  "title": "Next-Word Predictor",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Build a tiny language model that predicts the next word, like the suggestions above a phone keyboard. The goal is the same one large language models are trained on, at a size you can fully understand.",
+    "how_it_works": "The program reads some text and counts which word follows each word. To predict, it looks up the counts for your last word and suggests the most common followers. To write new text, it picks followers at random, with more frequent ones more likely. A temperature setting controls how adventurous those picks are.",
+    "what_you_learn": [
+      "Building a bigram language model",
+      "Turning counts into weighted choices",
+      "Seeing what temperature does",
+      "Relating small models to large language models"
+    ]
+  },
+  "files": [
+    {
+      "filename": "predictor.py",
+      "language": "python",
+      "description": "Trains on sample text, then predicts and writes. Run it with: python predictor.py",
+      "code": "import random\nimport re\nfrom collections import Counter, defaultdict\n\nTEXT = \"\"\"\nthe cat sat on the mat. the cat ate the fish. the dog sat on the rug.\nthe dog chased the cat. the fish swam in the pond. a bird sat on the fence.\nthe bird watched the cat and the cat watched the bird.\n\"\"\"\n\n\nclass BigramModel:\n    def __init__(self, text):\n        self.followers = defaultdict(Counter)\n        words = re.findall(r\"[a-z']+|\\.\", text.lower())\n        for word, following in zip(words, words[1:]):\n            self.followers[word][following] += 1\n\n    def suggest(self, word, count=3):\n        counts = self.followers.get(word.lower(), Counter())\n        return [following for following, _ in counts.most_common(count)]\n\n    def write(self, start, max_words=12, temperature=1.0, rng=random):\n        words = [start]\n        while len(words) < max_words and words[-1] in self.followers:\n            counts = self.followers[words[-1]]\n            # Low temperature favours common words; high temperature evens things out.\n            weights = [count ** (1 / temperature) for count in counts.values()]\n            words.append(rng.choices(list(counts), weights)[0])\n            if words[-1] == \".\":\n                break\n        return \" \".join(words).replace(\" .\", \".\")\n\n\nif __name__ == \"__main__\":\n    model = BigramModel(TEXT)\n    print(\"After 'the':\", model.suggest(\"the\"))\n    print(\"After 'sat':\", model.suggest(\"sat\"))\n    for temperature in (0.3, 1.0, 3.0):\n        print(f\"Temperature {temperature}: {model.write('the', temperature=temperature)}\")"
+    }
+  ],
+  "concepts_used": [
+    "next-token-prediction",
+    "non-determinism",
+    "training"
+  ],
+  "tags": [
+    "nlp",
+    "language-models",
+    "python",
+    "beginner"
+  ]
+}

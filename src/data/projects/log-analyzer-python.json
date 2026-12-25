@@ -1,0 +1,45 @@
+{
+  "id": "log-analyzer-python",
+  "slug": "log-analyzer-python",
+  "title": "Web Server Log Analyzer",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Read a web server's log file and find out which pages are popular, how many requests failed, and who is visiting most. This is detective work that backend developers do all the time.",
+    "how_it_works": "Every line in the log follows the same pattern, so one regular expression with named groups can pull out the address, path and status code. Counter objects do the tallying. The file is read one line at a time, so the script uses very little memory even if the log is several gigabytes.",
+    "what_you_learn": [
+      "Extracting fields with named regex groups",
+      "Counting things with collections.Counter",
+      "Reading large files line by line",
+      "Understanding HTTP status code ranges"
+    ]
+  },
+  "files": [
+    {
+      "filename": "analyze.py",
+      "language": "python",
+      "description": "The analyzer. Run it with: python analyze.py access.log",
+      "code": "import re\nimport sys\nfrom collections import Counter\n\n# Example line: 10.0.0.5 - - [04/Jan/2026:10:00:01 +0000] \"GET /home HTTP/1.1\" 200 512\nLINE = re.compile(\n    r'(?P<ip>\\S+) \\S+ \\S+ \\[[^\\]]+\\] '\n    r'\"(?P<method>\\S+) (?P<path>\\S+)[^\"]*\" (?P<status>\\d{3})'\n)\n\n\ndef analyze(lines):\n    stats = {\n        \"paths\": Counter(),\n        \"visitors\": Counter(),\n        \"statuses\": Counter(),\n        \"errors\": Counter(),\n    }\n    unreadable = 0\n\n    for line in lines:\n        match = LINE.match(line)\n        if not match:\n            unreadable += 1\n            continue\n        stats[\"paths\"][match[\"path\"]] += 1\n        stats[\"visitors\"][match[\"ip\"]] += 1\n        stats[\"statuses\"][match[\"status\"]] += 1\n        if match[\"status\"][0] in \"45\":  # 4xx and 5xx mean something went wrong\n            stats[\"errors\"][match[\"path\"]] += 1\n\n    return stats, unreadable\n\n\ndef print_top(title, counter, limit=5):\n    print(f\"\\n{title}\")\n    for value, count in counter.most_common(limit):\n        print(f\"{count:>6}  {value}\")\n\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2:\n        sys.exit(\"Usage: python analyze.py access.log\")\n\n    with open(sys.argv[1], encoding=\"utf-8\", errors=\"replace\") as file:\n        stats, unreadable = analyze(file)\n\n    print_top(\"Most visited pages\", stats[\"paths\"])\n    print_top(\"Most active visitors\", stats[\"visitors\"])\n    print_top(\"Status codes\", stats[\"statuses\"])\n    print_top(\"Pages with errors\", stats[\"errors\"])\n    print(f\"\\nLines that could not be read: {unreadable}\")"
+    },
+    {
+      "filename": "access.log",
+      "language": "plaintext",
+      "description": "A short sample log to practise on.",
+      "code": "10.0.0.5 - - [04/Jan/2026:10:00:01 +0000] \"GET /home HTTP/1.1\" 200 512\n10.0.0.5 - - [04/Jan/2026:10:00:04 +0000] \"GET /about HTTP/1.1\" 200 734\n10.0.0.9 - - [04/Jan/2026:10:01:10 +0000] \"GET /home HTTP/1.1\" 200 512\n10.0.0.7 - - [04/Jan/2026:10:02:33 +0000] \"GET /missing HTTP/1.1\" 404 98\n10.0.0.9 - - [04/Jan/2026:10:03:41 +0000] \"POST /login HTTP/1.1\" 500 45\n10.0.0.5 - - [04/Jan/2026:10:04:12 +0000] \"GET /home HTTP/1.1\" 304 0"
+    }
+  ],
+  "concepts_used": [
+    "observability-logs-metrics-traces",
+    "hash-table-internals"
+  ],
+  "tags": [
+    "python",
+    "regex",
+    "logs",
+    "beginner"
+  ]
+}

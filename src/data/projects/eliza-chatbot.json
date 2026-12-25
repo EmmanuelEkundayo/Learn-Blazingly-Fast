@@ -1,0 +1,39 @@
+{
+  "id": "eliza-chatbot",
+  "slug": "eliza-chatbot",
+  "title": "ELIZA-Style Chatbot",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Recreate a 1960s style chatbot that seems to listen by turning your own words back into questions. It has no intelligence at all, which makes it a fun way to think about what understanding means.",
+    "how_it_works": "The bot tries a list of patterns in order. When one matches, it captures the rest of your sentence, swaps words such as my and your, and drops the result into a reply. If nothing matches, it falls back to a general prompt. Comparing this with a modern language model shows how far the field has come.",
+    "what_you_learn": [
+      "Matching sentences with regular expressions",
+      "Reusing captured text in a reply",
+      "Ordering rules from specific to general",
+      "Comparing rule-based bots with learned models"
+    ]
+  },
+  "files": [
+    {
+      "filename": "eliza.py",
+      "language": "python",
+      "description": "The chatbot. Run it with: python eliza.py",
+      "code": "import random\nimport re\n\nRULES = [\n    (r\"i need (.+)\", [\"Why do you need {0}?\", \"Would {0} really help you?\"]),\n    (r\"i(?: am|'m) (.+)\", [\"How long have you been {0}?\", \"Why are you {0}?\"]),\n    (r\"i feel (.+)\", [\"What makes you feel {0}?\", \"Do you often feel {0}?\"]),\n    (r\"because (.+)\", [\"Is that the real reason?\", \"What else could explain it?\"]),\n    (r\"(.+)\\?\", [\"What do you think?\", \"Why do you ask?\"]),\n]\nFALLBACKS = [\"Tell me more.\", \"How does that make you feel?\", \"Please go on.\"]\n\nSWAPS = {\n    \"i\": \"you\", \"me\": \"you\", \"my\": \"your\", \"am\": \"are\", \"mine\": \"yours\",\n    \"you\": \"I\", \"your\": \"my\", \"yours\": \"mine\", \"myself\": \"yourself\",\n}\n\n\ndef reflect(text):\n    \"\"\"Turn 'my job' into 'your job' so the reply makes sense.\"\"\"\n    return \" \".join(SWAPS.get(word, word) for word in text.split())\n\n\ndef reply(message):\n    cleaned = message.lower().strip().rstrip(\".!\")\n    for pattern, answers in RULES:\n        match = re.fullmatch(pattern, cleaned)\n        if match:\n            captured = [reflect(group) for group in match.groups()]\n            return random.choice(answers).format(*captured)\n    return random.choice(FALLBACKS)\n\n\nif __name__ == \"__main__\":\n    print(\"Hello. What is on your mind? (type quit to leave)\")\n    while True:\n        message = input(\"> \")\n        if message.strip().lower() in {\"quit\", \"bye\"}:\n            print(\"Goodbye.\")\n            break\n        print(reply(message))"
+    }
+  ],
+  "concepts_used": [
+    "ai",
+    "hallucination"
+  ],
+  "tags": [
+    "chatbot",
+    "nlp",
+    "regex",
+    "beginner"
+  ]
+}
