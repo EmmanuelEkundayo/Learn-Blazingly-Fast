@@ -10,7 +10,7 @@ Everything you need to run **Learn Blazingly Fast** on your machine and ship cha
 
 | Tool | Version | Notes |
 | :--- | :--- | :--- |
-| **Node.js** | v18+ (v20+ recommended) | Check with `node -v` |
+| **Node.js** | v20.19+ or v22.12+ | Check with `node -v` |
 | **npm** | v9+ | Ships with Node |
 | **Git** | any recent | |
 | **Playwright browser** | only for E2E | `npx playwright install chromium` |
@@ -130,9 +130,9 @@ Learn-Blazingly-Fast/
 │   │   └── ui/             # Layout, SearchPalette, SEO, modals, ErrorBoundary
 │   ├── data/
 │   │   ├── concepts/       # 556 JSON + index.js (single lazy chunk)
-│   │   ├── projects/       # 27 JSON + index.js
+│   │   ├── projects/       # 77 JSON + index.js
 │   │   ├── cheatsheets/    # 51 JS modules + index.js
-│   │   ├── roadmaps/       # index.js (4 roadmaps)
+│   │   ├── roadmaps/       # index.js (8 roadmaps)
 │   │   └── mathTricks/     # index.js
 │   ├── store/              # Zustand: concept, project, progress, notes
 │   ├── hooks/              # useVisualization, useInterval

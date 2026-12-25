@@ -245,7 +245,7 @@ A roadmap is an object in the exported array:
 }
 ```
 
-- **4 roadmaps** ship: FAANG interviews, Frontend 30 days, plus Backend/ML/DevOps tracks (see file).
+- **8 roadmaps** ship: FAANG interviews, frontend, backend, full stack, ML, AI engineer, system design and data structures (see file).
 - `concepts` entries must be valid slugs (validator enforces).
 - Progress per roadmap is stored in `progressStore` (`active_roadmap_slug`); completing steps feeds the **certificate generator**.
 
