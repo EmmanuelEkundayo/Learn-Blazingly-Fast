@@ -1,0 +1,47 @@
+{
+  "id": "contact-book-sqlite",
+  "slug": "contact-book-sqlite",
+  "title": "Contact Book with SQLite",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python",
+    "SQLite"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Build a contact book backed by a real database. SQLite comes with Python, so there is nothing to install, and the SQL you learn carries over to bigger databases.",
+    "how_it_works": "A table holds the contacts, with a rule that every email must be unique. Python passes values to SQL through question-mark placeholders, which keeps user input separate from the query and blocks SQL injection. Each change runs in a transaction, so it either finishes completely or has no effect.",
+    "what_you_learn": [
+      "Creating tables with constraints",
+      "Writing INSERT, SELECT and DELETE queries",
+      "Preventing SQL injection with placeholders",
+      "Using transactions through a with block"
+    ]
+  },
+  "files": [
+    {
+      "filename": "contacts.py",
+      "language": "python",
+      "description": "All the database functions. Each one takes an open connection.",
+      "code": "import sqlite3\n\n\ndef connect(path=\"contacts.db\"):\n    db = sqlite3.connect(path)\n    db.row_factory = sqlite3.Row  # lets us write row[\"name\"]\n    db.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS contacts (\n            id    INTEGER PRIMARY KEY,\n            name  TEXT NOT NULL,\n            email TEXT NOT NULL UNIQUE\n        )\n    \"\"\")\n    return db\n\n\ndef add_contact(db, name, email):\n    \"\"\"Return True if saved, or False if the email is already used.\"\"\"\n    try:\n        with db:  # commits on success, rolls back on error\n            db.execute(\n                \"INSERT INTO contacts (name, email) VALUES (?, ?)\",\n                (name.strip(), email.strip().lower()),\n            )\n        return True\n    except sqlite3.IntegrityError:\n        return False\n\n\ndef find_contacts(db, text=\"\"):\n    pattern = f\"%{text}%\"\n    return db.execute(\n        \"SELECT * FROM contacts WHERE name LIKE ? OR email LIKE ? ORDER BY name\",\n        (pattern, pattern),\n    ).fetchall()\n\n\ndef delete_contact(db, contact_id):\n    with db:\n        cursor = db.execute(\"DELETE FROM contacts WHERE id = ?\", (contact_id,))\n    return cursor.rowcount == 1"
+    },
+    {
+      "filename": "main.py",
+      "language": "python",
+      "description": "A simple menu on top of the database. Run it with: python main.py",
+      "code": "from contacts import add_contact, connect, delete_contact, find_contacts\n\n\ndef main():\n    db = connect()\n    while True:\n        choice = input(\"\\n[a]dd  [f]ind  [d]elete  [q]uit: \").strip().lower()\n\n        if choice == \"a\":\n            saved = add_contact(db, input(\"Name: \"), input(\"Email: \"))\n            print(\"Saved.\" if saved else \"That email is already in your contacts.\")\n        elif choice == \"f\":\n            for row in find_contacts(db, input(\"Search (blank for all): \")):\n                print(f\"{row['id']:>3}  {row['name']}  <{row['email']}>\")\n        elif choice == \"d\":\n            number = input(\"Contact number: \")\n            deleted = number.isdigit() and delete_contact(db, int(number))\n            print(\"Deleted.\" if deleted else \"No contact with that number.\")\n        elif choice == \"q\":\n            db.close()\n            break\n\n\nif __name__ == \"__main__\":\n    main()"
+    }
+  ],
+  "concepts_used": [
+    "sql-injection",
+    "database-transactions",
+    "database-indexing"
+  ],
+  "tags": [
+    "python",
+    "sql",
+    "database",
+    "beginner"
+  ]
+}

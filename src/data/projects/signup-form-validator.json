@@ -1,0 +1,47 @@
+{
+  "id": "signup-form-validator",
+  "slug": "signup-form-validator",
+  "title": "Sign-up Form Validator",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Build a sign-up form that gives clear, helpful messages when something is wrong. You will combine the browser's built-in checks with a rule of your own.",
+    "how_it_works": "HTML attributes such as required and minlength describe most of the rules, and the browser's validity API reports which one failed. A custom rule checks that both passwords match. Errors appear when you leave a field, not while you are still typing, and each message is linked to its input for screen readers.",
+    "what_you_learn": [
+      "Using the Constraint Validation API",
+      "Adding custom rules with setCustomValidity",
+      "Linking errors to inputs with aria-describedby",
+      "Knowing why servers must validate again"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The form with its built-in rules. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Sign up</title>\n  <style>\n    body { font-family: system-ui; max-width: 340px; margin: 40px auto; }\n    label { display: block; margin-top: 16px; }\n    input { width: 100%; padding: 8px; box-sizing: border-box; }\n    input[aria-invalid=\"true\"] { border: 2px solid #dc2626; }\n    .error { color: #dc2626; font-size: 0.875rem; min-height: 1.25em; }\n  </style>\n</head>\n<body>\n  <h1>Create account</h1>\n  <!-- novalidate turns off the browser pop-ups so we can show our own messages -->\n  <form id=\"signup\" novalidate>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" type=\"email\" required aria-describedby=\"email-error\" />\n    <div id=\"email-error\" class=\"error\"></div>\n\n    <label for=\"password\">Password</label>\n    <input id=\"password\" type=\"password\" required minlength=\"8\" aria-describedby=\"password-error\" />\n    <div id=\"password-error\" class=\"error\"></div>\n\n    <label for=\"confirm\">Repeat password</label>\n    <input id=\"confirm\" type=\"password\" required aria-describedby=\"confirm-error\" />\n    <div id=\"confirm-error\" class=\"error\"></div>\n\n    <button>Sign up</button>\n    <p id=\"status\" role=\"status\"></p>\n  </form>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Turns validity results into friendly messages.",
+      "code": "const form = document.getElementById('signup');\nconst password = document.getElementById('password');\nconst confirmInput = document.getElementById('confirm');\nconst status = document.getElementById('status');\nconst inputs = [...form.querySelectorAll('input')];\n\nfunction messageFor(input) {\n  const { validity } = input;\n  if (validity.valueMissing) return 'Please fill this in.';\n  if (validity.typeMismatch) return 'That does not look like an email address.';\n  if (validity.tooShort) return `Use at least ${input.minLength} characters.`;\n  return input.validationMessage; // our custom message, or an empty string\n}\n\nfunction validate(input) {\n  const matches = confirmInput.value === password.value;\n  confirmInput.setCustomValidity(matches ? '' : 'The passwords do not match.');\n\n  const message = messageFor(input);\n  document.getElementById(`${input.id}-error`).textContent = message;\n  input.setAttribute('aria-invalid', String(message !== ''));\n  return message === '';\n}\n\ninputs.forEach((input) => input.addEventListener('blur', () => validate(input)));\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  status.textContent = '';\n\n  const invalid = inputs.filter((input) => !validate(input));\n  if (invalid.length > 0) {\n    invalid[0].focus();\n    return;\n  }\n  // A real app sends the data to a server here, and the server checks it again.\n  status.textContent = 'Looks good! Account ready to create.';\n});"
+    }
+  ],
+  "concepts_used": [
+    "input-validation",
+    "aria-roles"
+  ],
+  "tags": [
+    "forms",
+    "validation",
+    "accessibility",
+    "beginner"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "file-organizer-python",
+  "slug": "file-organizer-python",
+  "title": "Downloads Folder Organizer",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Write a script that tidies a messy folder by moving files into Images, Documents, Music and other subfolders. It is a real time-saver and a gentle start to automating your computer.",
+    "how_it_works": "The script looks at each file's extension and finds the matching category in a dictionary. By default it only prints what it would do, so you can check the plan before anything moves. When you add --apply it moves the files, and adds a number to the name if a file with that name already exists.",
+    "what_you_learn": [
+      "Working with files using pathlib",
+      "Adding a safe preview mode to a script",
+      "Avoiding accidental overwrites",
+      "Looking up categories with a dictionary"
+    ]
+  },
+  "files": [
+    {
+      "filename": "organizer.py",
+      "language": "python",
+      "description": "Preview with: python organizer.py ~/Downloads. Add --apply to move the files.",
+      "code": "import argparse\nimport shutil\nfrom pathlib import Path\n\nCATEGORIES = {\n    \"Images\": {\".jpg\", \".jpeg\", \".png\", \".gif\", \".webp\", \".svg\"},\n    \"Documents\": {\".pdf\", \".docx\", \".txt\", \".md\", \".xlsx\", \".pptx\"},\n    \"Audio\": {\".mp3\", \".wav\", \".m4a\"},\n    \"Video\": {\".mp4\", \".mov\", \".mkv\"},\n    \"Archives\": {\".zip\", \".tar\", \".gz\", \".rar\"},\n}\n\n\ndef category_for(path):\n    for name, extensions in CATEGORIES.items():\n        if path.suffix.lower() in extensions:\n            return name\n    return \"Other\"\n\n\ndef free_path(path):\n    \"\"\"Return path, or path with a number added if it is already taken.\"\"\"\n    candidate = path\n    number = 1\n    while candidate.exists():\n        candidate = path.with_name(f\"{path.stem} ({number}){path.suffix}\")\n        number += 1\n    return candidate\n\n\ndef organize(folder, apply=False):\n    # sorted() makes a full list first, so moving files cannot confuse the loop.\n    for path in sorted(folder.iterdir()):\n        if not path.is_file() or path.name.startswith(\".\"):\n            continue\n\n        target = free_path(folder / category_for(path) / path.name)\n        print(f\"{path.name} -> {target.relative_to(folder)}\")\n\n        if apply:\n            target.parent.mkdir(exist_ok=True)\n            shutil.move(path, target)\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Sort files into folders by type.\")\n    parser.add_argument(\"folder\", type=Path)\n    parser.add_argument(\"--apply\", action=\"store_true\", help=\"really move the files\")\n    args = parser.parse_args()\n\n    folder = args.folder.expanduser()\n    if not folder.is_dir():\n        parser.error(f\"{folder} is not a folder\")\n\n    organize(folder, args.apply)\n    if not args.apply:\n        print(\"\\nPreview only. Add --apply to move the files.\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    }
+  ],
+  "concepts_used": [
+    "filesystem",
+    "idempotency"
+  ],
+  "tags": [
+    "python",
+    "automation",
+    "files",
+    "beginner"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "webhook-receiver-node",
+  "slug": "webhook-receiver-node",
+  "title": "Signed Webhook Receiver",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Express"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Build an endpoint that receives webhooks, the messages that services send to your app when something happens. You will check that each message is genuine and ignore repeats.",
+    "how_it_works": "The sender signs each message body with a secret that only you and they know. Your server calculates the same signature from the raw body and compares the two. If they match, the message is genuine. Senders often deliver the same event more than once, so the server also remembers event ids it has already handled.",
+    "what_you_learn": [
+      "Verifying HMAC signatures",
+      "Reading the raw request body in Express",
+      "Comparing secrets in constant time",
+      "Handling duplicate events safely"
+    ]
+  },
+  "files": [
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "The receiver. Run: npm install express, then node server.js",
+      "code": "const crypto = require('node:crypto');\nconst express = require('express');\n\nconst SECRET = process.env.WEBHOOK_SECRET ?? 'dev-secret';\nconst app = express();\nconst handledEvents = new Set(); // a real app would keep these in a database\n\nfunction isGenuine(rawBody, signature) {\n  const expected = crypto.createHmac('sha256', SECRET).update(rawBody).digest();\n  const received = Buffer.from(signature ?? '', 'hex');\n  // timingSafeEqual needs equal lengths, and does not leak how many bytes matched.\n  return received.length === expected.length && crypto.timingSafeEqual(received, expected);\n}\n\n// The signature covers the exact bytes sent, so read the body raw and parse it later.\napp.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {\n  const body = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);\n  if (!isGenuine(body, req.get('X-Signature'))) {\n    return res.status(401).json({ error: 'Invalid signature' });\n  }\n\n  let event;\n  try {\n    event = JSON.parse(body.toString('utf8'));\n  } catch {\n    return res.status(400).json({ error: 'Invalid JSON' });\n  }\n\n  if (handledEvents.has(event.id)) {\n    return res.json({ status: 'already handled' });\n  }\n  handledEvents.add(event.id);\n  console.log('New event:', event.type);\n  res.json({ status: 'ok' });\n});\n\napp.listen(3000, () => console.log('Listening on http://localhost:3000'));"
+    },
+    {
+      "filename": "send-test.js",
+      "language": "javascript",
+      "description": "Pretends to be the sender. Run it in a second terminal, more than once.",
+      "code": "const crypto = require('node:crypto');\n\nconst SECRET = process.env.WEBHOOK_SECRET ?? 'dev-secret';\n\nasync function main() {\n  const body = JSON.stringify({ id: 'evt_1', type: 'payment.succeeded' });\n  const signature = crypto.createHmac('sha256', SECRET).update(body).digest('hex');\n\n  const response = await fetch('http://localhost:3000/webhook', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json', 'X-Signature': signature },\n    body,\n  });\n  console.log(response.status, await response.json());\n}\n\nmain();"
+    }
+  ],
+  "concepts_used": [
+    "webhooks",
+    "middleware-patterns",
+    "idempotency"
+  ],
+  "tags": [
+    "node",
+    "express",
+    "webhooks",
+    "security"
+  ]
+}

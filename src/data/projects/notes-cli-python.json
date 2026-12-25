@@ -1,0 +1,38 @@
+{
+  "id": "notes-cli-python",
+  "slug": "notes-cli-python",
+  "title": "Command-Line Notes App",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Build a small notes app that lives in your terminal. You can add, list, search and delete notes, and they are all saved to a file between runs.",
+    "how_it_works": "Each command is an argparse subcommand, just like git add or git commit. Notes are stored as a list in a JSON file. Every run loads the list, makes one change, and saves it. Saving writes to a temporary file first and then swaps it in, so a crash cannot leave you with half a file.",
+    "what_you_learn": [
+      "Building commands with argparse subparsers",
+      "Storing data as JSON",
+      "Saving files safely with an atomic replace",
+      "Giving each record a stable id"
+    ]
+  },
+  "files": [
+    {
+      "filename": "notes.py",
+      "language": "python",
+      "description": "Try: python notes.py add \"Buy milk\", then python notes.py list",
+      "code": "import argparse\nimport json\nfrom datetime import date\nfrom pathlib import Path\n\nNOTES_FILE = Path(\"notes.json\")\n\n\ndef load():\n    if not NOTES_FILE.exists():\n        return []\n    return json.loads(NOTES_FILE.read_text(encoding=\"utf-8\"))\n\n\ndef save(notes):\n    # Write a new file, then swap it in. The old file survives if writing fails.\n    temporary = NOTES_FILE.with_suffix(\".tmp\")\n    temporary.write_text(json.dumps(notes, indent=2), encoding=\"utf-8\")\n    temporary.replace(NOTES_FILE)\n\n\ndef show(notes):\n    for note in notes:\n        print(f\"{note['id']:>3}  {note['created']}  {note['text']}\")\n    if not notes:\n        print(\"No notes found.\")\n\n\ndef add(args):\n    notes = load()\n    next_id = max((note[\"id\"] for note in notes), default=0) + 1\n    notes.append({\"id\": next_id, \"created\": date.today().isoformat(), \"text\": args.text})\n    save(notes)\n    print(f\"Saved note {next_id}.\")\n\n\ndef list_notes(args):\n    show(load())\n\n\ndef search(args):\n    word = args.word.lower()\n    show([note for note in load() if word in note[\"text\"].lower()])\n\n\ndef delete(args):\n    notes = load()\n    remaining = [note for note in notes if note[\"id\"] != args.id]\n    if len(remaining) == len(notes):\n        print(f\"There is no note {args.id}.\")\n        return\n    save(remaining)\n    print(f\"Deleted note {args.id}.\")\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Keep notes in your terminal.\")\n    commands = parser.add_subparsers(required=True)\n\n    add_parser = commands.add_parser(\"add\")\n    add_parser.add_argument(\"text\")\n    add_parser.set_defaults(run=add)\n\n    commands.add_parser(\"list\").set_defaults(run=list_notes)\n\n    search_parser = commands.add_parser(\"search\")\n    search_parser.add_argument(\"word\")\n    search_parser.set_defaults(run=search)\n\n    delete_parser = commands.add_parser(\"delete\")\n    delete_parser.add_argument(\"id\", type=int)\n    delete_parser.set_defaults(run=delete)\n\n    args = parser.parse_args()\n    args.run(args)\n\n\nif __name__ == \"__main__\":\n    main()"
+    }
+  ],
+  "concepts_used": [
+    "filesystem"
+  ],
+  "tags": [
+    "python",
+    "cli",
+    "json",
+    "beginner"
+  ]
+}

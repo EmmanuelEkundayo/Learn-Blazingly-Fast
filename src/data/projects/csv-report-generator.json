@@ -1,0 +1,45 @@
+{
+  "id": "csv-report-generator",
+  "slug": "csv-report-generator",
+  "title": "Sales Report from CSV",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "30 mins",
+  "overview": {
+    "what": "Turn a raw spreadsheet export into a clear sales report. Reading a CSV, grouping the rows and adding up totals is one of the most common jobs in programming.",
+    "how_it_works": "Python's csv module reads each row as a dictionary keyed by the column names. The script adds each sale to a running total for its product. Rows with bad data are counted and reported instead of crashing the script. Prices use Decimal, because ordinary floats cannot store values like 0.10 exactly.",
+    "what_you_learn": [
+      "Reading CSV files with DictReader",
+      "Grouping and totalling with defaultdict",
+      "Using Decimal for money",
+      "Handling messy rows without crashing"
+    ]
+  },
+  "files": [
+    {
+      "filename": "report.py",
+      "language": "python",
+      "description": "Reads the CSV and prints totals. Run it with: python report.py sales.csv",
+      "code": "import csv\nimport sys\nfrom collections import defaultdict\nfrom decimal import Decimal, InvalidOperation\n\n\ndef summarize(rows):\n    totals = defaultdict(lambda: {\"units\": 0, \"revenue\": Decimal(\"0\")})\n    skipped = 0\n\n    for row in rows:\n        try:\n            units = int(row[\"units\"])\n            price = Decimal(row[\"price\"])\n        except (ValueError, TypeError, InvalidOperation):\n            skipped += 1\n            continue\n        totals[row[\"product\"]][\"units\"] += units\n        totals[row[\"product\"]][\"revenue\"] += units * price\n\n    return totals, skipped\n\n\ndef print_report(totals, skipped):\n    print(f\"{'Product':<12}{'Units':>8}{'Revenue':>12}\")\n    best_first = sorted(totals.items(), key=lambda item: item[1][\"revenue\"], reverse=True)\n    for product, data in best_first:\n        print(f\"{product:<12}{data['units']:>8}{data['revenue']:>12.2f}\")\n\n    grand_total = sum(data[\"revenue\"] for data in totals.values())\n    print(f\"{'Total':<20}{grand_total:>12.2f}\")\n    if skipped:\n        print(f\"\\nSkipped {skipped} row(s) with missing or invalid numbers.\")\n\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2:\n        sys.exit(\"Usage: python report.py sales.csv\")\n    with open(sys.argv[1], newline=\"\", encoding=\"utf-8\") as file:\n        print_report(*summarize(csv.DictReader(file)))"
+    },
+    {
+      "filename": "sales.csv",
+      "language": "plaintext",
+      "description": "Sample data with one broken row, so you can see how it is handled.",
+      "code": "date,product,units,price\n2026-01-04,Notebook,12,3.50\n2026-01-04,Pen,40,0.90\n2026-01-05,Notebook,5,3.50\n2026-01-05,Backpack,2,39.99\n2026-01-06,Pen,unknown,0.90\n2026-01-07,Backpack,1,39.99"
+    }
+  ],
+  "concepts_used": [
+    "hash-table-internals",
+    "input-validation"
+  ],
+  "tags": [
+    "python",
+    "csv",
+    "data",
+    "beginner"
+  ]
+}

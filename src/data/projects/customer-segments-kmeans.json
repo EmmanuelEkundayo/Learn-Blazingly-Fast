@@ -1,0 +1,40 @@
+{
+  "id": "customer-segments-kmeans",
+  "slug": "customer-segments-kmeans",
+  "title": "Customer Segments with K-Means",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python",
+    "NumPy"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Group customers by how often they visit and how much they spend, without telling the program what the groups are. This is unsupervised learning: finding patterns in data that has no labels.",
+    "how_it_works": "K-means starts with a few center points, assigns each customer to the nearest one, then moves each center to the middle of its group. Repeating those two steps soon settles into stable groups. The starting centers are random, so the program runs several times and keeps the tightest result.",
+    "what_you_learn": [
+      "Understanding unsupervised learning",
+      "Writing the k-means loop with NumPy",
+      "Measuring distances with broadcasting",
+      "Restarting to avoid a poor random start"
+    ]
+  },
+  "files": [
+    {
+      "filename": "kmeans.py",
+      "language": "python",
+      "description": "Creates sample customers and groups them. Run: pip install numpy, then python kmeans.py",
+      "code": "import numpy as np\n\n\ndef run_once(points, k, rng, max_steps=100):\n    centers = points[rng.choice(len(points), k, replace=False)]\n\n    for _ in range(max_steps):\n        # Distance from every point to every center, as a (points, k) table.\n        distances = np.linalg.norm(points[:, None] - centers[None, :], axis=2)\n        groups = distances.argmin(axis=1)\n\n        new_centers = np.array([\n            points[groups == i].mean(axis=0) if np.any(groups == i) else centers[i]\n            for i in range(k)\n        ])\n        if np.allclose(new_centers, centers):\n            break\n        centers = new_centers\n\n    spread = np.sum((points - centers[groups]) ** 2)\n    return groups, spread\n\n\ndef kmeans(points, k, tries=10, seed=0):\n    rng = np.random.default_rng(seed)\n    results = [run_once(points, k, rng) for _ in range(tries)]\n    return min(results, key=lambda result: result[1])[0]  # smallest spread wins\n\n\nif __name__ == \"__main__\":\n    rng = np.random.default_rng(42)\n    # Each row is (visits per month, average spend)\n    customers = np.vstack([\n        rng.normal([2, 15], [1, 4], (40, 2)),    # rare visitors, small baskets\n        rng.normal([12, 20], [2, 5], (40, 2)),   # regulars, small baskets\n        rng.normal([4, 90], [1, 10], (40, 2)),   # rare visitors, big baskets\n    ])\n\n    # Scale first, or spend would matter far more than visits.\n    scaled = (customers - customers.mean(axis=0)) / customers.std(axis=0)\n    groups = kmeans(scaled, k=3)\n\n    for i in range(3):\n        members = customers[groups == i]\n        visits, spend = members.mean(axis=0)\n        print(f\"Group {i + 1}: {len(members)} customers, {visits:.1f} visits, ${spend:.2f} per visit\")"
+    }
+  ],
+  "concepts_used": [
+    "k-means",
+    "feature-scaling"
+  ],
+  "tags": [
+    "ml",
+    "clustering",
+    "numpy",
+    "beginner"
+  ]
+}

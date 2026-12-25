@@ -1,0 +1,46 @@
+{
+  "id": "tcp-chat-room",
+  "slug": "tcp-chat-room",
+  "title": "Terminal Chat Room",
+  "category": "Distributed Systems",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Build a chat room that people join from their terminals. It works directly on TCP, the connection layer underneath the web, so you will see what really happens when computers talk.",
+    "how_it_works": "The server keeps a list of everyone connected and passes each message on to all the others. TCP delivers a stream of bytes, not separate messages, so one message can arrive in two pieces. The readline module solves this by collecting bytes until it sees the end of a line.",
+    "what_you_learn": [
+      "Opening TCP connections with the net module",
+      "Broadcasting messages to many clients",
+      "Splitting a byte stream into messages",
+      "Handling people who leave or lose connection"
+    ]
+  },
+  "files": [
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "The chat server. Run it first with: node server.js",
+      "code": "const net = require('node:net');\nconst readline = require('node:readline');\n\nconst people = new Map(); // socket -> name\n\nfunction broadcast(message, sender) {\n  for (const socket of people.keys()) {\n    if (socket !== sender) socket.write(`${message}\\n`);\n  }\n}\n\nconst server = net.createServer((socket) => {\n  socket.write('What is your name?\\n');\n\n  // readline waits for a full line, even if it arrives in several pieces.\n  readline.createInterface({ input: socket }).on('line', (line) => {\n    const text = line.trim();\n    if (!text) return;\n\n    if (!people.has(socket)) {\n      const name = text.slice(0, 20);\n      people.set(socket, name);\n      socket.write(`Welcome, ${name}! ${people.size} here now.\\n`);\n      broadcast(`* ${name} joined`, socket);\n      return;\n    }\n    broadcast(`${people.get(socket)}: ${text}`, socket);\n  });\n\n  socket.on('error', () => {}); // a lost connection also triggers close, below\n  socket.on('close', () => {\n    const name = people.get(socket);\n    people.delete(socket);\n    if (name) broadcast(`* ${name} left`);\n  });\n});\n\nserver.listen(4000, () => console.log('Chat server on port 4000'));"
+    },
+    {
+      "filename": "client.js",
+      "language": "javascript",
+      "description": "The chat client. Open two terminals and run node client.js in each.",
+      "code": "const net = require('node:net');\nconst readline = require('node:readline');\n\nconst host = process.argv[2] ?? 'localhost';\nconst socket = net.connect(4000, host);\nconst keyboard = readline.createInterface({ input: process.stdin });\n\nsocket.on('data', (data) => process.stdout.write(data));\nkeyboard.on('line', (line) => socket.write(`${line}\\n`));\nkeyboard.on('close', () => socket.end());\n\nsocket.on('error', (error) => {\n  console.error(`Could not reach the chat server: ${error.message}`);\n  process.exitCode = 1;\n});\nsocket.on('close', () => {\n  console.log('Disconnected.');\n  keyboard.close();\n});"
+    }
+  ],
+  "concepts_used": [
+    "tcp-vs-udp",
+    "pubsub-pattern",
+    "system-design-chat"
+  ],
+  "tags": [
+    "node",
+    "networking",
+    "tcp",
+    "beginner"
+  ]
+}

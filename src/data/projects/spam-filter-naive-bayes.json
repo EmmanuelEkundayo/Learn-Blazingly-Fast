@@ -1,0 +1,38 @@
+{
+  "id": "spam-filter-naive-bayes",
+  "slug": "spam-filter-naive-bayes",
+  "title": "Spam Filter with Naive Bayes",
+  "category": "AI",
+  "difficulty": "beginner",
+  "stack": [
+    "Python"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Build a spam filter that learns from examples, using the same idea that powered early email filters. It needs only basic probability and about forty lines of Python.",
+    "how_it_works": "During training, the filter counts how often each word appears in spam and in normal messages. For a new message, it combines the evidence from every word to see which group fits better. Logarithms stop the tiny probabilities from rounding to zero, and adding one to each count handles words it has never seen in a group.",
+    "what_you_learn": [
+      "Turning text into word counts",
+      "Applying Bayes' rule to classification",
+      "Using logarithms to avoid underflow",
+      "Handling unseen words with Laplace smoothing"
+    ]
+  },
+  "files": [
+    {
+      "filename": "spam_filter.py",
+      "language": "python",
+      "description": "Trains the filter and tries it on new messages. Run it with: python spam_filter.py",
+      "code": "import math\nimport re\nfrom collections import Counter\n\nEXAMPLES = [\n    (\"win a free prize now\", \"spam\"),\n    (\"free money click now\", \"spam\"),\n    (\"claim your prize money today\", \"spam\"),\n    (\"limited offer win cash\", \"spam\"),\n    (\"are we still meeting today\", \"normal\"),\n    (\"please review my project notes\", \"normal\"),\n    (\"lunch at noon tomorrow\", \"normal\"),\n    (\"the meeting notes are ready\", \"normal\"),\n]\n\n\ndef words_in(text):\n    return re.findall(r\"[a-z']+\", text.lower())\n\n\nclass NaiveBayes:\n    def fit(self, examples):\n        self.message_counts = Counter(label for _, label in examples)\n        self.word_counts = {label: Counter() for label in self.message_counts}\n        for text, label in examples:\n            self.word_counts[label].update(words_in(text))\n        self.vocabulary = {word for counts in self.word_counts.values() for word in counts}\n\n    def score(self, text, label):\n        counts = self.word_counts[label]\n        # The +1 below (Laplace smoothing) stops one new word making the score zero.\n        total = counts.total() + len(self.vocabulary)\n        score = math.log(self.message_counts[label] / self.message_counts.total())\n        for word in words_in(text):\n            if word in self.vocabulary:\n                score += math.log((counts[word] + 1) / total)\n        return score\n\n    def predict(self, text):\n        return max(self.message_counts, key=lambda label: self.score(text, label))\n\n\nif __name__ == \"__main__\":\n    model = NaiveBayes()\n    model.fit(EXAMPLES)\n    for message in [\"free cash prize\", \"can you review the notes tomorrow\"]:\n        print(f\"{message!r} -> {model.predict(message)}\")"
+    }
+  ],
+  "concepts_used": [
+    "naive-bayes"
+  ],
+  "tags": [
+    "ml",
+    "nlp",
+    "python",
+    "classification"
+  ]
+}

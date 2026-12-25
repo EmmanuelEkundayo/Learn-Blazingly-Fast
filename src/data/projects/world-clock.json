@@ -1,0 +1,47 @@
+{
+  "id": "world-clock",
+  "slug": "world-clock",
+  "title": "World Clock",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "25 mins",
+  "overview": {
+    "what": "Show the current time in several cities at once, updating every second. It is a small project that teaches timers and time zones, two things that trip up almost every new developer.",
+    "how_it_works": "The browser already knows the rules for every time zone, so Intl.DateTimeFormat does the conversion for you. A timer redraws the clocks. Instead of a fixed one-second interval, each tick schedules the next one for the start of the next second, so the clock does not drift.",
+    "what_you_learn": [
+      "Converting times between zones with Intl.DateTimeFormat",
+      "Scheduling work with setTimeout without drift",
+      "Creating page elements from an array of data",
+      "Laying out cards with CSS Grid"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The page and card styles. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>World Clock</title>\n  <style>\n    body { font-family: system-ui; background: #111827; color: white; padding: 32px; }\n    #clocks { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }\n    .card { background: #1f2937; border-radius: 12px; padding: 16px; }\n    .time { font-size: 1.75rem; font-variant-numeric: tabular-nums; }\n  </style>\n</head>\n<body>\n  <h1>World Clock</h1>\n  <div id=\"clocks\"></div>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Builds one card per city and refreshes them every second.",
+      "code": "const cities = [\n  { name: 'Lagos', timeZone: 'Africa/Lagos' },\n  { name: 'London', timeZone: 'Europe/London' },\n  { name: 'New York', timeZone: 'America/New_York' },\n  { name: 'Tokyo', timeZone: 'Asia/Tokyo' },\n];\n\nconst container = document.getElementById('clocks');\n\nconst clocks = cities.map(({ name, timeZone }) => {\n  const card = document.createElement('div');\n  card.className = 'card';\n\n  const title = document.createElement('div');\n  title.textContent = name;\n\n  const time = document.createElement('div');\n  time.className = 'time';\n\n  card.append(title, time);\n  container.append(card);\n\n  const formatter = new Intl.DateTimeFormat('en-GB', { timeZone, timeStyle: 'medium' });\n  return { time, formatter };\n});\n\nfunction tick() {\n  const now = new Date();\n  for (const { time, formatter } of clocks) {\n    time.textContent = formatter.format(now);\n  }\n  // Wait only until the next whole second, so small delays never add up.\n  setTimeout(tick, 1000 - now.getMilliseconds());\n}\n\ntick();"
+    }
+  ],
+  "concepts_used": [
+    "css-grid",
+    "event-loop-browser"
+  ],
+  "tags": [
+    "javascript",
+    "dates",
+    "timers",
+    "beginner"
+  ]
+}

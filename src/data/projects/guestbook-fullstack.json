@@ -1,0 +1,54 @@
+{
+  "id": "guestbook-fullstack",
+  "slug": "guestbook-fullstack",
+  "title": "Full-stack Guestbook",
+  "category": "Full-stack",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Express",
+    "JavaScript"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Build a guestbook where visitors leave messages for everyone to see. It is the smallest project that shows the full round trip from a form, to a server, and back to the page.",
+    "how_it_works": "The page asks the server for messages with fetch and shows them. Submitting the form sends the new message as JSON. The server validates it, stores it in a file, and replies with the saved entry. The page adds messages as plain text, never as HTML, so nobody can slip a script into the guestbook.",
+    "what_you_learn": [
+      "Connecting a page to an API with fetch",
+      "Serving a site and an API from one server",
+      "Validating input on the server",
+      "Displaying user content safely"
+    ]
+  },
+  "files": [
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "The API and page server. Run: npm install express, then node server.js",
+      "code": "const express = require('express');\nconst fs = require('node:fs');\nconst path = require('node:path');\n\nconst FILE = path.join(__dirname, 'messages.json');\nconst messages = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : [];\n\nconst app = express();\napp.use(express.json({ limit: '10kb' }));\napp.use(express.static(path.join(__dirname, 'public')));\n\napp.get('/api/messages', (req, res) => {\n  res.json(messages.slice(-50).reverse()); // the newest 50, newest first\n});\n\napp.post('/api/messages', (req, res) => {\n  const name = String(req.body?.name ?? '').trim();\n  const text = String(req.body?.text ?? '').trim();\n  if (!name || !text || name.length > 40 || text.length > 280) {\n    return res.status(400).json({ error: 'Enter a name (up to 40) and a message (up to 280).' });\n  }\n\n  const message = { name, text, createdAt: new Date().toISOString() };\n  messages.push(message);\n  fs.writeFileSync(FILE, JSON.stringify(messages, null, 2)); // fine for a small demo\n  res.status(201).json(message);\n});\n\napp.listen(3000, () => console.log('Open http://localhost:3000'));"
+    },
+    {
+      "filename": "public/index.html",
+      "language": "html",
+      "description": "The form and message list. The server sends this page to visitors.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Guestbook</title>\n  <style>\n    body { font-family: system-ui; max-width: 480px; margin: 40px auto; }\n    input, textarea { display: block; width: 100%; margin-bottom: 8px; padding: 8px; box-sizing: border-box; }\n  </style>\n</head>\n<body>\n  <h1>Guestbook</h1>\n  <form id=\"form\">\n    <input name=\"visitor\" aria-label=\"Your name\" placeholder=\"Your name\" maxlength=\"40\" required />\n    <textarea name=\"text\" aria-label=\"Your message\" placeholder=\"Say hello\" maxlength=\"280\" required></textarea>\n    <button>Sign</button>\n    <p id=\"error\" role=\"alert\"></p>\n  </form>\n  <ul id=\"messages\"></ul>\n  <script src=\"app.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "public/app.js",
+      "language": "javascript",
+      "description": "Loads messages and sends new ones to the API.",
+      "code": "const form = document.getElementById('form');\nconst list = document.getElementById('messages');\nconst errorBox = document.getElementById('error');\n\nfunction createItem({ name, text, createdAt }) {\n  const item = document.createElement('li');\n  // textContent shows the text exactly as typed, so tags cannot run as code.\n  item.textContent = `${name}: ${text} (${new Date(createdAt).toLocaleString()})`;\n  return item;\n}\n\nasync function load() {\n  const response = await fetch('/api/messages');\n  const messages = await response.json();\n  list.replaceChildren(...messages.map(createItem));\n}\n\nform.addEventListener('submit', async (event) => {\n  event.preventDefault();\n  errorBox.textContent = '';\n\n  const response = await fetch('/api/messages', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({\n      name: form.elements.visitor.value,\n      text: form.elements.text.value,\n    }),\n  });\n  const data = await response.json();\n\n  if (!response.ok) {\n    errorBox.textContent = data.error;\n    return;\n  }\n  list.prepend(createItem(data));\n  form.reset();\n});\n\nload();"
+    }
+  ],
+  "concepts_used": [
+    "xss-cross-site-scripting",
+    "rest-api-design",
+    "input-validation"
+  ],
+  "tags": [
+    "full-stack",
+    "express",
+    "forms",
+    "beginner"
+  ]
+}

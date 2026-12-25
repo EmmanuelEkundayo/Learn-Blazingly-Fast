@@ -1,0 +1,47 @@
+{
+  "id": "markdown-previewer",
+  "slug": "markdown-previewer",
+  "title": "Live Markdown Previewer",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Write Markdown on the left and see it formatted on the right as you type. You will write a tiny converter yourself and learn how to show user text on a page safely.",
+    "how_it_works": "The converter first escapes special HTML characters, so nothing the user types can run as code. Then it goes line by line, turning headings, list items and paragraphs into HTML, and uses regular expressions for bold, italic and inline code. The order matters: escape first, format second.",
+    "what_you_learn": [
+      "Transforming text with regular expressions",
+      "Preventing cross-site scripting by escaping input",
+      "Processing a document line by line",
+      "Building a live preview with input events"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The editor and preview panes. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Markdown Previewer</title>\n  <style>\n    body { font-family: system-ui; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 90vh; }\n    textarea { font: 1rem monospace; padding: 12px; }\n    #preview { border: 1px solid #ddd; padding: 12px; overflow: auto; }\n  </style>\n</head>\n<body>\n  <textarea id=\"editor\" aria-label=\"Markdown\"># Hello\n\nThis is **bold**, this is *italic*, and this is `code`.\n\n- Type on the left\n- Watch the right</textarea>\n  <div id=\"preview\"></div>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "A small, safe Markdown converter.",
+      "code": "const editor = document.getElementById('editor');\nconst preview = document.getElementById('preview');\n\nfunction escapeHtml(text) {\n  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');\n}\n\nfunction formatInline(text) {\n  return text\n    .replace(/`([^`]+)`/g, '<code>$1</code>')\n    .replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>')\n    .replace(/\\*([^*]+)\\*/g, '<em>$1</em>');\n}\n\nfunction markdownToHtml(markdown) {\n  const html = [];\n  let inList = false;\n\n  for (const line of escapeHtml(markdown).split('\\n')) {\n    const heading = line.match(/^(#{1,6}) (.+)/);\n    const item = line.match(/^- (.+)/);\n\n    if (item && !inList) html.push('<ul>');\n    if (!item && inList) html.push('</ul>');\n    inList = Boolean(item);\n\n    if (heading) {\n      const level = heading[1].length;\n      html.push(`<h${level}>${formatInline(heading[2])}</h${level}>`);\n    } else if (item) {\n      html.push(`<li>${formatInline(item[1])}</li>`);\n    } else if (line.trim()) {\n      html.push(`<p>${formatInline(line)}</p>`);\n    }\n  }\n\n  if (inList) html.push('</ul>');\n  return html.join('\\n');\n}\n\nfunction update() {\n  // Safe only because markdownToHtml escapes the input before adding any tags.\n  preview.innerHTML = markdownToHtml(editor.value);\n}\n\neditor.addEventListener('input', update);\nupdate();"
+    }
+  ],
+  "concepts_used": [
+    "xss-cross-site-scripting",
+    "input-validation"
+  ],
+  "tags": [
+    "markdown",
+    "regex",
+    "security",
+    "beginner"
+  ]
+}

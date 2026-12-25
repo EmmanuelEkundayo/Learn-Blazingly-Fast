@@ -1,0 +1,40 @@
+{
+  "id": "book-price-scraper",
+  "slug": "book-price-scraper",
+  "title": "Book Price Finder",
+  "category": "Web Scraping",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Cheerio"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Scrape a practice bookshop, find the best-rated books under a set price, and export them to a spreadsheet file. The target, books.toscrape.com, exists purely for learning.",
+    "how_it_works": "Node's built-in fetch downloads each page and Cheerio lets you search the HTML with familiar CSS selectors. Star ratings are hidden in a class name such as \"star-rating Three\", so the script translates words into numbers. The results are filtered, sorted and written as CSV, with quotes added so commas in titles cause no trouble.",
+    "what_you_learn": [
+      "Extracting data hidden in class names",
+      "Cleaning prices and ratings into numbers",
+      "Filtering and sorting results",
+      "Writing valid CSV files"
+    ]
+  },
+  "files": [
+    {
+      "filename": "scraper.js",
+      "language": "javascript",
+      "description": "The scraper. Run: npm install cheerio, then node scraper.js",
+      "code": "const fs = require('node:fs');\nconst cheerio = require('cheerio');\n\nconst MAX_PRICE = 30;\nconst PAGES = 3;\nconst STARS = { One: 1, Two: 2, Three: 3, Four: 4, Five: 5 };\n\nfunction parseBooks(html) {\n  const $ = cheerio.load(html);\n  return $('.product_pod').toArray().map((element) => {\n    const book = $(element);\n    const ratingWord = book.find('.star-rating').attr('class').split(' ')[1];\n    return {\n      title: book.find('h3 a').attr('title'), // the visible text is cut short\n      price: Number(book.find('.price_color').text().replace(/[^0-9.]/g, '')),\n      stars: STARS[ratingWord],\n    };\n  });\n}\n\nfunction toCsv(books) {\n  // Double any quotes inside a value, then wrap the value in quotes.\n  const quote = (value) => `\"${String(value).replaceAll('\"', '\"\"')}\"`;\n  const lines = books.map((book) => [book.title, book.price, book.stars].map(quote).join(','));\n  return ['title,price,stars', ...lines].join('\\n');\n}\n\nconst wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function main() {\n  const books = [];\n  for (let page = 1; page <= PAGES; page++) {\n    const url = `https://books.toscrape.com/catalogue/page-${page}.html`;\n    const response = await fetch(url);\n    if (!response.ok) throw new Error(`${url} returned ${response.status}`);\n    books.push(...parseBooks(await response.text()));\n    await wait(1000); // be polite: at most one page per second\n  }\n\n  const picks = books\n    .filter((book) => book.price <= MAX_PRICE && book.stars >= 4)\n    .sort((a, b) => b.stars - a.stars || a.price - b.price);\n\n  fs.writeFileSync('books.csv', toCsv(picks));\n  console.log(`Checked ${books.length} books and saved ${picks.length} to books.csv`);\n}\n\nmain().catch((error) => {\n  console.error(error.message);\n  process.exitCode = 1;\n});"
+    }
+  ],
+  "concepts_used": [
+    "dom-internals",
+    "async-await-js"
+  ],
+  "tags": [
+    "scraping",
+    "node",
+    "cheerio",
+    "csv"
+  ]
+}

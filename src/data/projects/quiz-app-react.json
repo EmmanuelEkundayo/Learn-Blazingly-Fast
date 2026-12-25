@@ -1,0 +1,47 @@
+{
+  "id": "quiz-app-react",
+  "slug": "quiz-app-react",
+  "title": "Quiz App in React",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "React",
+    "JavaScript",
+    "CSS"
+  ],
+  "estimated_time": "40 mins",
+  "overview": {
+    "what": "Build a multiple-choice quiz that shows one question at a time, tells you if you were right, and gives a final score. It is good practice for deciding what belongs in state and what does not.",
+    "how_it_works": "The questions live in a plain array outside the component. State stores only the answers chosen so far. The current question number and the score are both worked out from that list, so they can never disagree with each other.",
+    "what_you_learn": [
+      "Choosing the smallest possible state",
+      "Calculating values during render",
+      "Rendering lists of buttons with keys",
+      "Showing different screens with conditional rendering"
+    ]
+  },
+  "files": [
+    {
+      "filename": "App.jsx",
+      "language": "javascript",
+      "description": "The quiz component. Drop it into a new Vite React app as src/App.jsx.",
+      "code": "import { useState } from 'react';\nimport { questions } from './questions.js';\n\nexport default function App() {\n  const [answers, setAnswers] = useState([]);\n  const [selected, setSelected] = useState(null);\n\n  // Both values come from `answers`, so they do not need their own state.\n  const question = questions[answers.length];\n  const score = answers.filter((choice, i) => choice === questions[i].answer).length;\n\n  if (!question) {\n    return (\n      <main>\n        <h1>You scored {score} out of {questions.length}</h1>\n        <button onClick={() => setAnswers([])}>Play again</button>\n      </main>\n    );\n  }\n\n  function next() {\n    setAnswers([...answers, selected]);\n    setSelected(null);\n  }\n\n  return (\n    <main>\n      <p>Question {answers.length + 1} of {questions.length}</p>\n      <h1>{question.text}</h1>\n      {question.options.map((option, i) => (\n        <button key={option} disabled={selected !== null} onClick={() => setSelected(i)}>\n          {option}\n        </button>\n      ))}\n      {selected !== null && (\n        <div>\n          <p>\n            {selected === question.answer\n              ? 'Correct!'\n              : `Not quite. The answer is ${question.options[question.answer]}.`}\n          </p>\n          <button onClick={next}>Next</button>\n        </div>\n      )}\n    </main>\n  );\n}"
+    },
+    {
+      "filename": "questions.js",
+      "language": "javascript",
+      "description": "The quiz data. Add your own questions here; answer is the index of the right option.",
+      "code": "export const questions = [\n  {\n    text: 'Which HTML tag makes a hyperlink?',\n    options: ['<link>', '<a>', '<href>'],\n    answer: 1,\n  },\n  {\n    text: 'What does CSS control?',\n    options: ['How a page looks', 'Where data is stored', 'How a server starts'],\n    answer: 0,\n  },\n  {\n    text: 'What does [1, 2, 3].length return?',\n    options: ['2', '4', '3'],\n    answer: 2,\n  },\n];"
+    }
+  ],
+  "concepts_used": [
+    "usestate-internals",
+    "virtual-dom-reconciliation"
+  ],
+  "tags": [
+    "react",
+    "state",
+    "quiz",
+    "beginner"
+  ]
+}

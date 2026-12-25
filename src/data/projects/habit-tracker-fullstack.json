@@ -1,0 +1,48 @@
+{
+  "id": "habit-tracker-fullstack",
+  "slug": "habit-tracker-fullstack",
+  "title": "Habit Tracker with Streaks",
+  "category": "Full-stack",
+  "difficulty": "beginner",
+  "stack": [
+    "Python",
+    "Flask",
+    "SQLite"
+  ],
+  "estimated_time": "60 mins",
+  "overview": {
+    "what": "Build a web app that tracks daily habits and counts your streaks. The whole site is made with Python, a small database and HTML forms, so you do not need any front-end JavaScript.",
+    "how_it_works": "One table stores habits and another stores each day a habit was done. A rule in the database allows only one check-in per habit per day. Flask reads both tables, counts how many days in a row lead up to today, and fills in an HTML template. After each form, the server redirects, so refreshing the page never repeats the action.",
+    "what_you_learn": [
+      "Building pages with Flask templates",
+      "Linking two tables with a foreign key",
+      "Calculating streaks from dates",
+      "Redirecting after a form is submitted"
+    ]
+  },
+  "files": [
+    {
+      "filename": "app.py",
+      "language": "python",
+      "description": "The whole back end. Run: pip install flask, then python app.py",
+      "code": "import sqlite3\nfrom datetime import date, timedelta\n\nfrom flask import Flask, g, redirect, render_template, request\n\napp = Flask(__name__)\nDATABASE = \"habits.db\"\n\n\ndef get_db():\n    if \"db\" not in g:  # g lasts for one request\n        g.db = sqlite3.connect(DATABASE)\n        g.db.row_factory = sqlite3.Row\n        g.db.execute(\"PRAGMA foreign_keys = ON\")\n        g.db.executescript(\"\"\"\n            CREATE TABLE IF NOT EXISTS habits (\n                id INTEGER PRIMARY KEY,\n                name TEXT NOT NULL UNIQUE\n            );\n            CREATE TABLE IF NOT EXISTS checkins (\n                habit_id INTEGER NOT NULL REFERENCES habits(id),\n                day TEXT NOT NULL,\n                PRIMARY KEY (habit_id, day)\n            );\n        \"\"\")\n    return g.db\n\n\n@app.teardown_appcontext\ndef close_db(error):\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()\n\n\ndef count_streak(days, today):\n    \"\"\"Count the days in a row ending today, or yesterday if today is not done yet.\"\"\"\n    day = today if today.isoformat() in days else today - timedelta(days=1)\n    streak = 0\n    while day.isoformat() in days:\n        streak += 1\n        day -= timedelta(days=1)\n    return streak\n\n\n@app.get(\"/\")\ndef home():\n    db, today = get_db(), date.today()\n    habits = []\n    for habit in db.execute(\"SELECT * FROM habits ORDER BY name\").fetchall():\n        rows = db.execute(\"SELECT day FROM checkins WHERE habit_id = ?\", (habit[\"id\"],))\n        days = {row[\"day\"] for row in rows}\n        habits.append({\n            \"id\": habit[\"id\"],\n            \"name\": habit[\"name\"],\n            \"done\": today.isoformat() in days,\n            \"streak\": count_streak(days, today),\n        })\n    return render_template(\"index.html\", habits=habits)\n\n\n@app.post(\"/habits\")\ndef add_habit():\n    name = request.form.get(\"name\", \"\").strip()\n    if name:\n        with get_db() as db:\n            db.execute(\"INSERT OR IGNORE INTO habits (name) VALUES (?)\", (name,))\n    return redirect(\"/\")\n\n\n@app.post(\"/habits/<int:habit_id>/done\")\ndef mark_done(habit_id):\n    with get_db() as db:\n        # Selecting from habits means an unknown id simply adds nothing.\n        db.execute(\n            \"INSERT OR IGNORE INTO checkins (habit_id, day) SELECT id, ? FROM habits WHERE id = ?\",\n            (date.today().isoformat(), habit_id),\n        )\n    return redirect(\"/\")\n\n\nif __name__ == \"__main__\":\n    app.run(debug=True)  # debug mode is for your own computer only"
+    },
+    {
+      "filename": "templates/index.html",
+      "language": "html",
+      "description": "The page template. Flask fills in the parts inside curly braces.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Habit Tracker</title>\n  <style>\n    body { font-family: system-ui; max-width: 480px; margin: 40px auto; }\n    li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }\n  </style>\n</head>\n<body>\n  <h1>Habit Tracker</h1>\n  <form method=\"post\" action=\"/habits\">\n    <input name=\"name\" aria-label=\"New habit\" placeholder=\"Read 10 pages\" required />\n    <button>Add habit</button>\n  </form>\n  <ul>\n    {% for habit in habits %}\n      <li>\n        <span>{{ habit.name }} · {{ habit.streak }} day streak</span>\n        <form method=\"post\" action=\"/habits/{{ habit.id }}/done\">\n          <button {% if habit.done %}disabled{% endif %}>\n            {{ \"Done today\" if habit.done else \"Mark done\" }}\n          </button>\n        </form>\n      </li>\n    {% else %}\n      <li>No habits yet. Add your first one above.</li>\n    {% endfor %}\n  </ul>\n</body>\n</html>"
+    }
+  ],
+  "concepts_used": [
+    "sql-joins",
+    "database-normalization",
+    "sql-injection"
+  ],
+  "tags": [
+    "full-stack",
+    "python",
+    "flask",
+    "sqlite"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "tip-calculator",
+  "slug": "tip-calculator",
+  "title": "Tip Calculator",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "25 mins",
+  "overview": {
+    "what": "Build a tip calculator that splits a restaurant bill between friends. Type the bill, pick a tip percentage, set the number of people, and the amount each person owes updates as you type.",
+    "how_it_works": "One input listener on the form catches changes from every field, because input events bubble up. Each change reads all three values, checks that they make sense, and recalculates the result. Amounts are worked out in whole cents and rounded up, so the group never pays less than the bill.",
+    "what_you_learn": [
+      "Reading and validating number inputs",
+      "Handling many fields with one event listener",
+      "Avoiding floating-point errors by working in cents",
+      "Formatting currency with Intl.NumberFormat"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The form and result area. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Tip Calculator</title>\n  <style>\n    body { font-family: system-ui; max-width: 320px; margin: 40px auto; }\n    label { display: block; margin-bottom: 12px; }\n    input, select { width: 100%; padding: 8px; box-sizing: border-box; }\n    output { display: block; font-size: 1.5rem; font-weight: bold; }\n  </style>\n</head>\n<body>\n  <h1>Tip Calculator</h1>\n  <form id=\"form\">\n    <label>Bill <input name=\"bill\" type=\"number\" min=\"0\" step=\"0.01\" value=\"50\" /></label>\n    <label>Tip\n      <select name=\"tip\">\n        <option value=\"10\">10%</option>\n        <option value=\"15\" selected>15%</option>\n        <option value=\"20\">20%</option>\n      </select>\n    </label>\n    <label>People <input name=\"people\" type=\"number\" min=\"1\" step=\"1\" value=\"2\" /></label>\n    <output id=\"result\"></output>\n  </form>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Reads the form, does the maths in cents, and shows the result.",
+      "code": "const form = document.getElementById('form');\nconst result = document.getElementById('result');\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nfunction perPersonCents(billCents, tipPercent, people) {\n  const total = billCents + Math.round((billCents * tipPercent) / 100);\n  return Math.ceil(total / people); // round up so the bill is always covered\n}\n\nfunction update() {\n  const bill = Number(form.elements.bill.value);\n  const tip = Number(form.elements.tip.value);\n  const people = Number(form.elements.people.value);\n\n  if (!(bill > 0) || !Number.isInteger(people) || people < 1) {\n    result.textContent = 'Enter a bill and at least 1 person';\n    return;\n  }\n\n  const cents = perPersonCents(Math.round(bill * 100), tip, people);\n  result.textContent = `${money.format(cents / 100)} each`;\n}\n\nform.addEventListener('input', update);\nform.addEventListener('submit', (event) => event.preventDefault());\nupdate();"
+    }
+  ],
+  "concepts_used": [
+    "input-validation",
+    "event-delegation"
+  ],
+  "tags": [
+    "javascript",
+    "forms",
+    "dom",
+    "beginner"
+  ]
+}

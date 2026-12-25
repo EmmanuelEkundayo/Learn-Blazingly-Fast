@@ -1,0 +1,47 @@
+{
+  "id": "calculator-app",
+  "slug": "calculator-app",
+  "title": "Pocket Calculator",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Build a working calculator with a keypad and display. It looks simple, but it makes you think carefully about state: what should happen when someone presses plus twice, or divides by zero?",
+    "how_it_works": "The calculator remembers three things: the number on screen, the stored number, and the waiting operation. Pressing an operator finishes any waiting operation first, which is how pocket calculators chain sums. The keypad uses one click listener and reads what to do from each button's data attributes.",
+    "what_you_learn": [
+      "Modelling a small state machine",
+      "Using data attributes to describe buttons",
+      "Handling edge cases such as dividing by zero",
+      "Avoiding eval by writing your own operations"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The display and keypad. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Calculator</title>\n  <style>\n    body { font-family: system-ui; width: 260px; margin: 40px auto; }\n    #display { background: #111827; color: white; font-size: 2rem; padding: 12px; text-align: right; overflow: hidden; }\n    #keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }\n    button { padding: 16px 0; font-size: 1.1rem; }\n  </style>\n</head>\n<body>\n  <div id=\"display\" role=\"status\">0</div>\n  <div id=\"keys\">\n    <button data-digit=\"7\">7</button><button data-digit=\"8\">8</button><button data-digit=\"9\">9</button><button data-op=\"/\">÷</button>\n    <button data-digit=\"4\">4</button><button data-digit=\"5\">5</button><button data-digit=\"6\">6</button><button data-op=\"*\">×</button>\n    <button data-digit=\"1\">1</button><button data-digit=\"2\">2</button><button data-digit=\"3\">3</button><button data-op=\"-\">−</button>\n    <button data-digit=\"0\">0</button><button data-digit=\".\">.</button><button data-op=\"=\">=</button><button data-op=\"+\">+</button>\n    <button data-clear>C</button>\n  </div>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Stores the calculator state and applies each key press.",
+      "code": "const display = document.getElementById('display');\n\nconst operations = {\n  '+': (a, b) => a + b,\n  '-': (a, b) => a - b,\n  '*': (a, b) => a * b,\n  '/': (a, b) => a / b,\n};\n\nlet current = '0';      // what is on screen\nlet stored = null;      // the number waiting on the left\nlet operator = null;    // the operation waiting to run\nlet startFresh = false; // should the next digit replace the screen?\n\nfunction clear() {\n  current = '0';\n  stored = null;\n  operator = null;\n  startFresh = false;\n}\n\nfunction pressDigit(digit) {\n  if (startFresh) {\n    current = '0';\n    startFresh = false;\n  }\n  if (digit === '.' && current.includes('.')) return;\n  current = current === '0' && digit !== '.' ? digit : current + digit;\n}\n\nfunction pressOperator(next) {\n  // Pressing + then - just swaps the operator; it does not calculate.\n  if (operator && !startFresh) {\n    const result = operations[operator](stored, Number(current));\n    if (!Number.isFinite(result)) {\n      clear();\n      current = 'Error';\n      startFresh = true;\n      return;\n    }\n    // Trim tiny floating-point errors such as 0.1 + 0.2.\n    current = String(Number(result.toPrecision(12)));\n  }\n  if (current === 'Error') return;\n  stored = Number(current);\n  operator = next === '=' ? null : next;\n  startFresh = true;\n}\n\ndocument.getElementById('keys').addEventListener('click', (event) => {\n  const key = event.target.closest('button');\n  if (!key) return;\n  if (key.dataset.digit) pressDigit(key.dataset.digit);\n  else if (key.dataset.op) pressOperator(key.dataset.op);\n  else clear();\n  display.textContent = current;\n});"
+    }
+  ],
+  "concepts_used": [
+    "event-delegation",
+    "css-grid"
+  ],
+  "tags": [
+    "javascript",
+    "calculator",
+    "state",
+    "beginner"
+  ]
+}

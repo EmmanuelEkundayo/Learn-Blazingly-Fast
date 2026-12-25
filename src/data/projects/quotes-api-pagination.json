@@ -1,0 +1,41 @@
+{
+  "id": "quotes-api-pagination",
+  "slug": "quotes-api-pagination",
+  "title": "Quotes API with Pagination",
+  "category": "Backend",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Express"
+  ],
+  "estimated_time": "35 mins",
+  "overview": {
+    "what": "Build a small REST API that serves quotes, with filtering, page-by-page results and a way to add new ones. It is the natural next step after your first Express server.",
+    "how_it_works": "Query parameters choose the author, page and page size. The server checks and limits these values, because anything in a URL can be edited by the caller. Each response includes the total count and number of pages, so a client can draw its own page buttons. New quotes are validated before they are stored.",
+    "what_you_learn": [
+      "Designing REST endpoints",
+      "Filtering and paginating a list",
+      "Validating query strings and request bodies",
+      "Choosing the right HTTP status codes"
+    ]
+  },
+  "files": [
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "The full API. Run: npm install express, then node server.js",
+      "code": "const express = require('express');\n\nconst app = express();\napp.use(express.json());\n\nconst quotes = [\n  { id: 1, author: 'Learner', text: 'Every expert was once confused.' },\n  { id: 2, author: 'Debugger', text: 'The bug is always in the last place you look.' },\n  { id: 3, author: 'Learner', text: 'Done today beats perfect someday.' },\n  { id: 4, author: 'Architect', text: 'Simple is harder than it looks.' },\n  { id: 5, author: 'Debugger', text: 'Print statements are a love language.' },\n];\n\n// Turn a query value into a whole number within a safe range.\nfunction toNumber(value, fallback, max) {\n  const number = Number.parseInt(value, 10);\n  if (Number.isNaN(number) || number < 1) return fallback;\n  return Math.min(number, max);\n}\n\napp.get('/quotes', (req, res) => {\n  const author = String(req.query.author ?? '').toLowerCase();\n  const limit = toNumber(req.query.limit, 2, 50);\n  const page = toNumber(req.query.page, 1, 100000);\n\n  const matches = quotes.filter((quote) => quote.author.toLowerCase().includes(author));\n  const start = (page - 1) * limit;\n\n  res.json({\n    page,\n    pages: Math.ceil(matches.length / limit),\n    total: matches.length,\n    results: matches.slice(start, start + limit),\n  });\n});\n\napp.get('/quotes/:id', (req, res) => {\n  const quote = quotes.find((item) => item.id === Number(req.params.id));\n  if (!quote) return res.status(404).json({ error: 'Quote not found' });\n  res.json(quote);\n});\n\napp.post('/quotes', (req, res) => {\n  const { author, text } = req.body ?? {};\n  const isFilled = (value) => typeof value === 'string' && value.trim() !== '';\n  if (!isFilled(author) || !isFilled(text)) {\n    return res.status(400).json({ error: 'author and text are required' });\n  }\n\n  const quote = { id: quotes.length + 1, author: author.trim(), text: text.trim() };\n  quotes.push(quote);\n  res.status(201).location(`/quotes/${quote.id}`).json(quote);\n});\n\napp.listen(3000, () => console.log('Try http://localhost:3000/quotes?page=2'));"
+    }
+  ],
+  "concepts_used": [
+    "rest-api-design",
+    "api-pagination",
+    "input-validation"
+  ],
+  "tags": [
+    "node",
+    "express",
+    "rest",
+    "beginner"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "memory-card-game",
+  "slug": "memory-card-game",
+  "title": "Memory Card Game",
+  "category": "Frontend",
+  "difficulty": "beginner",
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Make the classic matching game: flip two cards, keep them if they match, and try to clear the board in as few moves as possible. It brings together shuffling, state and timing in one small project.",
+    "how_it_works": "Each emoji is added to the deck twice, then the deck is shuffled with the Fisher-Yates algorithm. One click listener on the board handles every card. After two cards are flipped, the board locks briefly while the game checks for a match, so quick clicks cannot break it.",
+    "what_you_learn": [
+      "Shuffling fairly with Fisher-Yates",
+      "Handling many elements with event delegation",
+      "Locking input while waiting for a timer",
+      "Detecting when a game has been won"
+    ]
+  },
+  "files": [
+    {
+      "filename": "index.html",
+      "language": "html",
+      "description": "The board and card styles. Open this file in your browser to run the project.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Memory Game</title>\n  <style>\n    body { font-family: system-ui; text-align: center; }\n    #board { display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; justify-content: center; }\n    .card { height: 80px; font-size: 2rem; border: 0; border-radius: 10px; background: #6366f1; }\n    .card.open { background: #e0e7ff; }\n  </style>\n</head>\n<body>\n  <h1>Memory Game</h1>\n  <p id=\"status\" role=\"status\"></p>\n  <div id=\"board\"></div>\n  <p><button id=\"restart\">Restart</button></p>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+    },
+    {
+      "filename": "script.js",
+      "language": "javascript",
+      "description": "Shuffles the deck and runs the matching rules.",
+      "code": "const SYMBOLS = ['🍎', '🚀', '🎧', '🐢', '⚽', '🌙', '🎲', '🌵'];\n\nconst board = document.getElementById('board');\nconst status = document.getElementById('status');\nlet deck, open, matched, moves, timer;\n\nfunction shuffle(items) {\n  for (let i = items.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [items[i], items[j]] = [items[j], items[i]];\n  }\n  return items;\n}\n\nfunction start() {\n  clearTimeout(timer);\n  deck = shuffle([...SYMBOLS, ...SYMBOLS]);\n  open = [];\n  matched = new Set();\n  moves = 0;\n  board.replaceChildren(...deck.map((_, i) => {\n    const card = document.createElement('button');\n    card.dataset.index = i;\n    return card;\n  }));\n  render();\n}\n\nfunction render() {\n  [...board.children].forEach((card, i) => {\n    const faceUp = open.includes(i) || matched.has(i);\n    card.className = faceUp ? 'card open' : 'card';\n    card.textContent = faceUp ? deck[i] : '';\n    card.setAttribute('aria-label', faceUp ? deck[i] : `Hidden card ${i + 1}`);\n  });\n  status.textContent = matched.size === deck.length ? `You won in ${moves} moves!` : `Moves: ${moves}`;\n}\n\nboard.addEventListener('click', (event) => {\n  const card = event.target.closest('.card');\n  if (!card || open.length === 2) return; // two open cards means we are still checking\n\n  const index = Number(card.dataset.index);\n  if (open.includes(index) || matched.has(index)) return;\n  open.push(index);\n\n  if (open.length === 2) {\n    moves++;\n    const [a, b] = open;\n    if (deck[a] === deck[b]) {\n      matched.add(a).add(b);\n      open = [];\n    } else {\n      timer = setTimeout(() => { open = []; render(); }, 800);\n    }\n  }\n  render();\n});\n\ndocument.getElementById('restart').addEventListener('click', start);\nstart();"
+    }
+  ],
+  "concepts_used": [
+    "event-delegation",
+    "css-grid"
+  ],
+  "tags": [
+    "javascript",
+    "game",
+    "dom",
+    "beginner"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "pastebin-fullstack",
+  "slug": "pastebin-fullstack",
+  "title": "Mini Pastebin",
+  "category": "Full-stack",
+  "difficulty": "beginner",
+  "stack": [
+    "Node.js",
+    "Express",
+    "JavaScript"
+  ],
+  "estimated_time": "45 mins",
+  "overview": {
+    "what": "Build a site where you paste some text and get a short link to share it. Pastes delete themselves after a day, so you will also learn how to handle data that expires.",
+    "how_it_works": "The server gives each paste a random id that is very hard to guess and keeps it in a Map with an expiry time. Visiting the link returns the text as plain text, so a pasted web page is shown rather than run. Old pastes are removed when someone asks for them, and by an hourly clean-up.",
+    "what_you_learn": [
+      "Generating unguessable ids",
+      "Building shareable links",
+      "Expiring old data",
+      "Setting safe response headers"
+    ]
+  },
+  "files": [
+    {
+      "filename": "server.js",
+      "language": "javascript",
+      "description": "Stores and serves pastes. Run: npm install express, then node server.js",
+      "code": "const crypto = require('node:crypto');\nconst express = require('express');\nconst path = require('node:path');\n\nconst ONE_DAY = 24 * 60 * 60 * 1000;\nconst pastes = new Map(); // id -> { text, expiresAt }\n\nconst app = express();\napp.use(express.json({ limit: '100kb' }));\napp.use(express.static(path.join(__dirname, 'public')));\n\napp.post('/api/pastes', (req, res) => {\n  const text = req.body?.text;\n  if (typeof text !== 'string' || !text.trim()) {\n    return res.status(400).json({ error: 'Paste some text first.' });\n  }\n  const id = crypto.randomBytes(9).toString('base64url'); // 12 URL-safe characters\n  pastes.set(id, { text, expiresAt: Date.now() + ONE_DAY });\n  res.status(201).json({ url: `/p/${id}` });\n});\n\napp.get('/p/:id', (req, res) => {\n  const paste = pastes.get(req.params.id);\n  if (!paste || paste.expiresAt < Date.now()) {\n    pastes.delete(req.params.id);\n    return res.status(404).type('text/plain').send('This paste does not exist or has expired.');\n  }\n  // Plain text plus nosniff means a pasted <script> is displayed, never run.\n  res.set('X-Content-Type-Options', 'nosniff');\n  res.type('text/plain').send(paste.text);\n});\n\nsetInterval(() => {\n  for (const [id, paste] of pastes) {\n    if (paste.expiresAt < Date.now()) pastes.delete(id);\n  }\n}, 60 * 60 * 1000);\n\napp.listen(3000, () => console.log('Open http://localhost:3000'));"
+    },
+    {
+      "filename": "public/index.html",
+      "language": "html",
+      "description": "The paste form and its script, in one page.",
+      "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mini Pastebin</title>\n  <style>\n    body { font-family: system-ui; max-width: 640px; margin: 40px auto; }\n    textarea { width: 100%; height: 240px; font-family: monospace; box-sizing: border-box; }\n  </style>\n</head>\n<body>\n  <h1>Mini Pastebin</h1>\n  <form id=\"form\">\n    <textarea name=\"text\" aria-label=\"Text to share\" required></textarea>\n    <button>Create link</button>\n  </form>\n  <p id=\"result\" role=\"status\"></p>\n\n  <script>\n    const form = document.getElementById('form');\n    const result = document.getElementById('result');\n\n    form.addEventListener('submit', async (event) => {\n      event.preventDefault();\n      const response = await fetch('/api/pastes', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ text: form.elements.text.value }),\n      });\n\n      if (!response.ok) {\n        result.textContent = 'Could not save that. It may be empty or too long.';\n        return;\n      }\n      const { url } = await response.json();\n      const link = document.createElement('a');\n      link.href = url;\n      link.textContent = new URL(url, location.href).href;\n      result.replaceChildren('Share this link: ', link);\n    });\n  </script>\n</body>\n</html>"
+    }
+  ],
+  "concepts_used": [
+    "rest-principles",
+    "hash-table-internals",
+    "system-design-url-shortener"
+  ],
+  "tags": [
+    "full-stack",
+    "sharing",
+    "express",
+    "beginner"
+  ]
+}
