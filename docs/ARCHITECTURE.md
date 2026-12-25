@@ -37,7 +37,7 @@ How **Learn Blazingly Fast** is put together — from the browser to the serverl
 | **Dual backend (Express + Vercel functions)** | Express for local dev (`server/index.js`); serverless functions in `api/` for production. Shared logic lives in `api/_lib/`. |
 | **localStorage-only progress** | No accounts/auth. Progress, streaks, notes, and certificates persist client-side (by design — auth was removed 2026-09-09). |
 | **Lazy route code-splitting** | Monaco, D3, framer-motion etc. only load on routes that need them; `Layout` holds the Suspense boundary so nav stays instant. |
-| **Vendor manual chunks** | `vendor-core`, `vendor-d3`, `vendor-framer`, `vendor-monaco`, `vendor-export` — cache-friendly long-lived bundles. |
+| **Vendor manual chunks** | `vendor-core`, `vendor-framer`, `vendor-monaco`, `vendor-export` — cache-friendly long-lived bundles. |
 
 ---
 
@@ -161,8 +161,8 @@ Two interchangeable implementations of the **same API surface** (see [API.md](AP
 1. URL /concept/dijkstra
 2. Concept.jsx → useConceptStore.getBySlug('dijkstra')   // catalog already loaded
 3. Render card (intuition, analogy, complexity, gotchas)
-4. Render <GraphCanvas config={visualization.config} />  // lazy chunk if cold
-5. User hits Play → StepControls / useVisualization steps through config
+4. Render <SceneViz {...visualization} />
+5. User hits Play → StepControls steps through the scene
 6. User attempts exercise → FillInBlank runs test_code in Pyodide
    ├── pass → progressStore.recordAttempt(slug, true), confetti, streak++
    └── fail → try again; optional POST /api/hint for an AI nudge

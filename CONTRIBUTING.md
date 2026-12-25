@@ -95,14 +95,10 @@ Here's an overview of how the codebase is organized (deep-dive: **[docs/ARCHITEC
 Learn-Blazingly-Fast/
 ├── src/
 │   ├── components/
-│   │   ├── visualizations/   # 14 interactive visualization engines (SVG, Canvas, D3, DOM)
-│   │   │   ├── ArchDiagram.jsx     # Tiered architecture diagrams
-│   │   │   ├── StateDiagram.jsx    # State machines and lifecycle graphs
-│   │   │   ├── TreeCanvas.jsx      # BST, AVL, Trie, BFS/DFS tree traversals
-│   │   │   ├── GraphCanvas.jsx     # Graph node & edge algorithms
-│   │   │   ├── MatrixGrid.jsx      # 2D DP matrices & grid search
-│   │   │   ├── StepControls.jsx    # Playback bar (play/pause, speeds, scrubbing)
-│   │   │   └── ...
+│   │   ├── visualizations/   # Player for the pictures drawn in src/utils/scenes
+│   │   │   ├── SceneViz.jsx        # Step-by-step player
+│   │   │   ├── SceneSvg.jsx        # Paints a scene's shapes as SVG
+│   │   │   └── StepControls.jsx    # Playback bar (play/pause, speeds, scrubbing)
 │   │   ├── exercises/        # Interactive exercises (Fill-in-blank, Spot-the-bug, Quizzes)
 │   │   └── ui/               # Layout, Navbar, SearchPalette, SEO, Toaster
 │   ├── data/

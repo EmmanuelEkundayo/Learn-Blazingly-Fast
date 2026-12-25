@@ -1,6 +1,6 @@
 /**
  * Pre-computes all 0/1 Knapsack DP table filling steps.
- * Returns an array of step snapshots used by MatrixGrid.
+ * Returns an array of step snapshots used by utils/frames/classics.js.
  */
 export function generateKnapsackSteps(weights, values, W) {
   const n = weights.length

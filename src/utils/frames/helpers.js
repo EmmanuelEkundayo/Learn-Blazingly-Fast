@@ -1,6 +1,6 @@
 /**
- * A "frame" is one step of a concept visualization, rendered by FrameViz:
- *   { note, vars?, rows?, table?, bars?, graph? }
+ * A "frame" is one step of a concept visualization, drawn by utils/scenes/frames.js:
+ *   { note, vars?, rows?, table?, bars?, graph?, plot? }
  * Highlight classes: a = active, s = source/compared, d = done/accepted, x = rejected, m = muted
  */
 export const f = (note, parts = {}) => ({ note, ...parts })

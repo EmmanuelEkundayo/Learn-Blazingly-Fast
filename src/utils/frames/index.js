@@ -22,6 +22,3 @@ export function getFrames(config) {
   if (!cache.has(config.frames)) cache.set(config.frames, FRAMES[config.frames]())
   return cache.get(config.frames)
 }
-
-export const frameIndex = (frames, progress) =>
-  Math.min(frames.length - 1, Math.max(0, Math.floor(progress * frames.length)))

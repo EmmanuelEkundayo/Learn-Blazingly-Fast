@@ -58,7 +58,7 @@
    - Vite proxy rules in `vite.config.js` for `/api/reviews` and `/api/leaderboard`.
 
 6. **Production Build & Code-Splitting**:
-   - `manualChunks` in `vite.config.js` (`vendor-core`, `vendor-d3`, `vendor-framer`, `vendor-export`, `vendor-monaco`).
+   - `manualChunks` in `vite.config.js` (`vendor-core`, `vendor-framer`, `vendor-export`, `vendor-monaco`).
 
 ---
 
@@ -260,7 +260,7 @@ All 556 concepts now go through one drawing engine: 195 play a real run of their
 - **How it works:** `docs/ARCHITECTURE.md` 2.4; notation in `docs/CONCEPT_SCHEMA.md`.
 - **Slides, video, covers, zines** use the same scenes. `visualizerPlayback.js` only lays out the card around them; runs longer than 8 steps are thinned out in clips.
 - **Guard:** `src/utils/scenes/scenes.test.js` draws every step of every concept, wide and narrow.
-- **Not used any more:** the old components in `src/components/visualizations/` (everything except `SceneViz`, `SceneSvg`, `StepControls`, `registry.js`) and with them `d3`. Still in the repo.
+- **Removed:** the 15 previous components (`ArrayBars`, `GraphCanvas`, …) and `d3`.
 
 ---
 
