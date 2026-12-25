@@ -23,7 +23,7 @@ const STEPS = [
   {
     icon: Code2,
     title: 'Try the Code Playground',
-    description: 'Run Python and JavaScript directly in your browser. Experiment with algorithms and data structures.',
+    description: 'Run Python, JavaScript, TypeScript, SQL, C, C++, Ruby and Lua directly in your browser. Experiment with algorithms and data structures.',
     target: '/playground',
     color: 'text-purple-400',
     bg: 'from-purple-600/20 to-pink-600/10',

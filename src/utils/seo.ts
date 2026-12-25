@@ -124,7 +124,7 @@ const pages: Record<string, PageMeta> = {
   '/': { title: `${SITE_NAME} — 550+ CS & ML Concepts Visualized`, description: DEFAULT_DESCRIPTION },
   '/browse': { title: `Browse Concepts — ${SITE_NAME}`, description: 'Browse 550+ computer science and machine learning concepts by topic and difficulty.' },
   '/projects': { title: `Projects — ${SITE_NAME}`, description: 'Hands-on projects to practice your skills.' },
-  '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python and JavaScript in your browser.' },
+  '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python, JavaScript, TypeScript, SQL, C, C++, Ruby and Lua in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },
   '/cheatsheets': { title: `Cheat Sheets — ${SITE_NAME}`, description: 'Quick reference guides for programming languages, DSA, system design, ML, AI agents, and DevOps.' },
   '/leaderboard': { title: `Leaderboard — ${SITE_NAME}`, description: 'Top learners on the platform.' },

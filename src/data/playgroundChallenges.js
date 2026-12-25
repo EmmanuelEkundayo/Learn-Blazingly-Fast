@@ -255,19 +255,153 @@ console.log(calls === 2 && results.join() === "10,10,12,10" ? "true" : "false");
       starter_code: "public boolean isPalindrome(String s) {\n    // Your code\n}",
       test_cases: []
     }
-    // ... other Java/Cpp placeholders (no execution)
+    // ... other Java placeholders (no execution)
   ],
   cpp: [
-     {
+    {
       id: "bubble-sort-cpp",
       title: "Bubble Sort",
       language: "cpp",
       difficulty: "beginner",
-      description: "Implement bubble sort for an array of integers.",
+      description: "Implement bubble sort: sort the vector in place, in ascending order.",
       examples: [{ input: "[5,1,4,2]", output: "[1,2,4,5]", explanation: "" }],
       constraints: [],
-      starter_code: "void bubbleSort(int arr[], int n) {\n    // Your code\n}",
-      test_cases: []
+      starter_code: "#include <vector>\n\nvoid bubbleSort(std::vector<int>& nums) {\n    // Your code here\n}",
+      test_cases: [
+        { input: { nums: [5, 1, 4, 2] }, expected: [1, 2, 4, 5] },
+        { input: { nums: [3, -1, 3, 0] }, expected: [-1, 0, 3, 3] }
+      ],
+      test_runner_code: (userCode, testCase) => `
+${userCode}
+#include <cstdio>
+#include <vector>
+int main() {
+  std::vector<int> nums = {${testCase.input.nums.join(', ')}};
+  bubbleSort(nums);
+  printf("\\n[");
+  for (size_t i = 0; i < nums.size(); i++) printf(i ? ",%d" : "%d", nums[i]);
+  printf("]\\n");
+}
+`
+    }
+  ],
+  c: [
+    {
+      id: "gcd-c",
+      title: "Greatest Common Divisor",
+      language: "c",
+      difficulty: "beginner",
+      description: "Return the greatest common divisor of two positive integers.",
+      examples: [{ input: "a = 12, b = 18", output: "6", explanation: "6 is the largest number that divides both." }],
+      constraints: ["1 <= a, b <= 10^9"],
+      starter_code: "int gcd(int a, int b) {\n    // Your code here\n    return 0;\n}",
+      test_cases: [
+        { input: { a: 12, b: 18 }, expected: 6 },
+        { input: { a: 17, b: 5 }, expected: 1 },
+        { input: { a: 1000000000, b: 250000000 }, expected: 250000000 }
+      ],
+      test_runner_code: (userCode, testCase) => `
+${userCode}
+#include <stdio.h>
+int main(void) {
+  printf("\\n%d\\n", gcd(${testCase.input.a}, ${testCase.input.b}));
+  return 0;
+}
+`
+    }
+  ],
+  typescript: [
+    {
+      id: "group-by-ts",
+      title: "Typed Group By",
+      language: "typescript",
+      difficulty: "intermediate",
+      description: "Write a generic `groupBy` that groups items by the string returned from `key`.",
+      examples: [{ input: "[1, 2, 3], n => n % 2 ? 'odd' : 'even'", output: '{"odd":[1,3],"even":[2]}', explanation: "" }],
+      constraints: ["Groups appear in the order their key is first seen"],
+      starter_code: "function groupBy<T>(items: T[], key: (item: T) => string): Record<string, T[]> {\n  // Your code here\n  return {};\n}",
+      test_cases: [
+        { input: { items: [1, 2, 3] }, expected: { odd: [1, 3], even: [2] } },
+        { input: { items: [] }, expected: {} }
+      ],
+      test_runner_code: (userCode, testCase) => `
+${userCode}
+console.log(JSON.stringify(groupBy(${JSON.stringify(testCase.input.items)} as number[], (n) => (n % 2 ? "odd" : "even"))));
+`
+    }
+  ],
+  sql: [
+    {
+      id: "top-spenders-sql",
+      title: "Top Spenders",
+      language: "sql",
+      difficulty: "beginner",
+      description: "Write one query that returns each customer's `name` and the `total` they spent, highest total first. Leave out customers with no orders.\n\nTables:\n  customers(id, name)\n  orders(id, customer_id, amount)",
+      examples: [{ input: "Ada: 20 + 35, Grace: 80, Linus: no orders", output: '[["Grace",80],["Ada",55]]', explanation: "" }],
+      constraints: ["One SELECT query with two columns named name and total"],
+      starter_code: "-- Your query here\nSELECT name, 0 AS total\nFROM customers;",
+      test_cases: [
+        {
+          input: { customers: "(1,'Ada'),(2,'Grace'),(3,'Linus')", orders: "(1,1,20),(2,1,35),(3,2,80)" },
+          expected: [["Grace", 80], ["Ada", 55]]
+        },
+        {
+          input: { customers: "(1,'Alan'),(2,'Edsger')", orders: "(1,2,5),(2,1,9),(3,2,7)" },
+          expected: [["Edsger", 12], ["Alan", 9]]
+        }
+      ],
+      test_runner_code: (userCode, testCase) => `
+CREATE TABLE customers (id INTEGER, name TEXT);
+CREATE TABLE orders (id INTEGER, customer_id INTEGER, amount INTEGER);
+INSERT INTO customers VALUES ${testCase.input.customers};
+INSERT INTO orders VALUES ${testCase.input.orders};
+CREATE TEMP TABLE answer AS
+${userCode}
+;
+SELECT json_group_array(json_array(name, total)) AS result FROM (SELECT name, total FROM answer ORDER BY rowid);
+`
+    }
+  ],
+  ruby: [
+    {
+      id: "anagrams-rb",
+      title: "Group Anagrams",
+      language: "ruby",
+      difficulty: "intermediate",
+      description: "Group the words that are anagrams of each other. Keep groups, and the words in them, in the order they first appear.",
+      examples: [{ input: 'words = ["eat","tan","tea"]', output: '[["eat","tea"],["tan"]]', explanation: "" }],
+      constraints: ["Words are lowercase a-z"],
+      starter_code: "def group_anagrams(words)\n  # Your code here\nend",
+      test_cases: [
+        { input: { words: ["eat", "tan", "tea"] }, expected: [["eat", "tea"], ["tan"]] },
+        { input: { words: [] }, expected: [] }
+      ],
+      test_runner_code: (userCode, testCase) => `
+${userCode}
+require "json"
+puts
+puts JSON.generate(group_anagrams(${JSON.stringify(testCase.input.words)}))
+`
+    }
+  ],
+  lua: [
+    {
+      id: "reverse-words-lua",
+      title: "Reverse Words",
+      language: "lua",
+      difficulty: "beginner",
+      description: "Return the words of `s` in reverse order, joined by single spaces.",
+      examples: [{ input: 's = "the sky is blue"', output: '"blue is sky the"', explanation: "" }],
+      constraints: ["Words contain only letters", "Ignore extra spaces"],
+      starter_code: "function reverse_words(s)\n  -- Your code here\nend",
+      test_cases: [
+        { input: { s: "the sky is blue" }, expected: "blue is sky the" },
+        { input: { s: "  hello   world " }, expected: "world hello" }
+      ],
+      test_runner_code: (userCode, testCase) => `
+${userCode}
+print('\\n"' .. tostring(reverse_words(${JSON.stringify(testCase.input.s)})) .. '"')
+`
     }
   ]
 };
