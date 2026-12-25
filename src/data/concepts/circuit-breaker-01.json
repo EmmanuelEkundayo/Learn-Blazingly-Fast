@@ -29,6 +29,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Closed"], ["Open"], ["Open"]],
+    "check": "blanks",
     "prompt": "Identify the circuit breaker state based on the behavior.",
     "starter_code": "states = {\n    \"Requests flow normally\": \"______\",\n    \"Requests fail immediately (blocked)\": \"____\",\n    \"A few test requests are allowed through\": \"Half-____\"\n}",
     "solution": "Closed\nOpen\nOpen",
@@ -36,7 +38,7 @@
       "Closed means the circuit is complete (flowing)",
       "Open means the circuit is broken (blocked)"
     ],
-    "test_code": "assert states[\"Requests flow normally\"] == \"Closed\"\nassert states[\"Requests fail immediately (blocked)\"] == \"Open\"\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "retry-and-backoff",

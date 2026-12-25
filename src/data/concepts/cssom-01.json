@@ -23,22 +23,64 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "css-parsing-flow",
-      "show_specificity_calculation": true,
-      "show_cascading_rules": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Fetch CSS",
+          "sub": "styles.css",
+          "annotation": "Browser requests styles.css while still parsing HTML; CSS is a render-blocking resource."
+        },
+        {
+          "label": "Tokenize rules",
+          "sub": "body{...} p{...}",
+          "annotation": "Bytes become tokens: 'body { font-size:16px }' and 'p { color:red }'."
+        },
+        {
+          "label": "Build CSSOM tree",
+          "sub": "nodes + props",
+          "annotation": "Rules form a tree mirroring the DOM; a p inside body inherits the 16px font."
+        },
+        {
+          "label": "Cascade rules",
+          "sub": "resolve winners",
+          "annotation": "For each node, conflicting rules are resolved by specificity: #id beats .class beats tag."
+        },
+        {
+          "label": "Merge with DOM",
+          "sub": "→ render tree",
+          "annotation": "CSSOM and DOM combine into the render tree; display:none nodes are dropped before layout."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Does the browser build the DOM and CSSOM in parallel or sequentially?",
-    "starter_code": "def building_process():\n    # They are built _____________, but both are needed for the Render Tree\n    order = \"parallel\"\n    return order",
-    "solution": "parallel",
-    "hints": [
-      "The browser doesn't wait for HTML to finish before starting on CSS it found"
+    "answers": [
+      [
+        "in parallel",
+        "parallel"
+      ]
     ],
-    "test_code": "def check(ans): return ans.lower() == \"parallel\"\nassert check(\"parallel\")\nprint(\"PASS\")"
+    "check": "blanks",
+    "prompt": "Does the browser build the DOM and CSSOM in parallel or sequentially?",
+    "starter_code": "def building_process():\n    # Both are needed for the Render Tree\n    order = \"_____________\"\n    return order",
+    "solution": "in parallel",
+    "hints": [
+      "The browser doesn't wait for HTML to finish before starting on CSS it found",
+      "HTML parsing and CSS fetching/parsing overlap; the DOM and CSSOM are built concurrently, then merged into the render tree."
+    ],
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["dom-internals", "render-pipeline", "critical-rendering-path"],
-  "tags": ["cssom", "css", "browser", "parsing", "rendering", "frontend"]
+  "related": [
+    "dom-internals",
+    "render-pipeline",
+    "critical-rendering-path"
+  ],
+  "tags": [
+    "cssom",
+    "css",
+    "browser",
+    "parsing",
+    "rendering",
+    "frontend"
+  ]
 }

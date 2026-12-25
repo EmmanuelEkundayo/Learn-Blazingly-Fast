@@ -59,13 +59,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["useTransition", "React.useTransition"]],
+    "check": "blanks",
     "prompt": "Identify the React 18 hook used to mark a state update as non-urgent.",
     "starter_code": "const [isPending, startTransition] = _________();\n\nfunction update(val) {\n    startTransition(() => {\n        setSearchQuery(val);\n    });\n}",
     "solution": "useTransition",
     "hints": [
       "It handles the 'transition' between states"
     ],
-    "test_code": "def check(ans): return \"transition\" in ans.lower()\nassert check(\"useTransition\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "react-fiber",

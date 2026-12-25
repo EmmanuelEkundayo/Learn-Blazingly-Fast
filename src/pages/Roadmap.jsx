@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
@@ -6,7 +6,8 @@ import roadmaps from '../data/roadmaps/index.js'
 import { useProgressStore } from '../store/progressStore.js'
 import { useConceptStore }  from '../store/conceptStore.js'
 import { generateCertificate } from '../utils/generateCertificate.js'
-import { getLearnerName } from '../utils/learnerName.js'
+import { getLearnerName, setLearnerName } from '../utils/learnerName.js'
+import NameModal from '../components/ui/NameModal.jsx'
 import { RoadmapIcon, ClockIcon, BookIcon, GraduationIcon } from '../components/ui/Icons.jsx'
 import SEO from '../components/ui/SEO.jsx'
 import { getRoadmapMeta } from '../utils/seo'
@@ -20,6 +21,7 @@ export default function Roadmap() {
   const getRoadmapProgress = useProgressStore(s => s.getRoadmapProgress)
   const setActiveRoadmap = useProgressStore(s => s.setActiveRoadmap)
 
+  const [askName, setAskName] = useState(false)
   const roadmap = useMemo(() => roadmaps.find(r => r.slug === slug), [slug])
   const roadmapProgress = useMemo(() => getRoadmapProgress(roadmap), [roadmap, progress])
 
@@ -43,9 +45,22 @@ export default function Roadmap() {
     }
   }
 
+  const downloadCertificate = (name) => {
+    // Every concept is passed at this point, so the roadmap was finished by the latest activity on it
+    const finishedAt = Math.max(...roadmap.phases.flatMap(p => p.concepts).map(s => progress[s]?.last_seen ?? 0)) || Date.now()
+    generateCertificate(roadmap.title, name, roadmapProgress.total, finishedAt)
+  }
+
   const handleDownloadCertificate = () => {
-    const totalConcepts = roadmap.phases.reduce((acc, p) => acc + p.concepts.length, 0)
-    generateCertificate(roadmap.title, getLearnerName() || 'Learner', totalConcepts, Date.now())
+    const name = getLearnerName()
+    if (name) downloadCertificate(name)
+    else setAskName(true)
+  }
+
+  const handleNameSubmit = (name) => {
+    setLearnerName(name)
+    setAskName(false)
+    downloadCertificate(name)
   }
 
   return (
@@ -188,6 +203,8 @@ export default function Roadmap() {
         ))}
       </div>
 
+      <NameModal isOpen={askName} onSubmit={handleNameSubmit} onCancel={() => setAskName(false)} />
+
       {/* Sticky Bottom Bar */}
       <AnimatePresence>
         {roadmapProgress.percentage < 100 && (
@@ -204,7 +221,7 @@ export default function Roadmap() {
             >
               <div className="relative z-10 flex flex-col items-start">
                 <span className="text-[10px] uppercase tracking-tighter opacity-60">Continue Roadmap</span>
-                <span className="text-sm">NEXT: {concepts.find(c => c.slug === roadmapProgress.nextConcept)?.title}</span>
+                <span className="text-sm">NEXT: {concepts.find(c => c.slug === roadmapProgress.nextConcept)?.title ?? '…'}</span>
               </div>
               <span className="relative z-10 text-xl group-hover:translate-x-2 transition-transform">→</span>
               

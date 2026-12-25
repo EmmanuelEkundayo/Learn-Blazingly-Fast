@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Babel"]],
+    "check": "blanks",
     "prompt": "Identify the popular JS 'compiler' that handles transpilation for most web apps.",
     "starter_code": "def identify_compiler():\n    # Named after a biblical tower associated with languages\n    name = \"_____\"\n    return name",
     "solution": "Babel",
     "hints": [
       "The Tower of _____"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"babel\"\nassert check(\"Babel\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "source-maps",

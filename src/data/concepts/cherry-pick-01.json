@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["cherry"], ["pick"]],
+    "check": "blanks",
     "prompt": "Write the command to apply commit 'abc1234' to your current branch.",
     "starter_code": "cmd = \"git _______-____ abc1234\"",
-    "solution": "cherry-pick",
+    "solution": "cherry\npick",
     "hints": [
       "Fruit picking"
     ],
-    "test_code": "def check(ans): return \"cherry\" in ans.lower()\nassert check(\"cherry-pick\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "merge-vs-rebase",

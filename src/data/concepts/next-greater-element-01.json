@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "next-greater-element",
       "mode": "next-greater",
       "show_stack": true,
       "step_annotations": true

@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -79,13 +79,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "plaintext",
+    "answers": [["VACUUM", "AUTOVACUUM"]],
+    "check": "blanks",
     "prompt": "Fill in the name of the background process that reclaims storage space occupied by dead tuples in PostgreSQL.",
     "starter_code": "To prevent table bloat, PostgreSQL periodically runs the ______ command.",
     "solution": "VACUUM",
     "hints": [
       "It sounds like a household cleaning tool"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"VACUUM\"\nassert check(\"VACUUM\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "database-transactions",

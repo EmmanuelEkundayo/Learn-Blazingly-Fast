@@ -42,6 +42,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["1", "one", "once"]],
+    "check": "blanks",
     "prompt": "A client retries a $50 charge 3 times due to network timeouts, all with the same idempotency key. The provider charged once. How many times is the user's account debited?",
     "starter_code": "attempts = 3\nauthorized_charges = 1\n\ndebits = authorized_charges\n# Result is ___ debit(s)",
     "solution": "1",
@@ -49,7 +51,7 @@
       "The idempotency key deduplicates retries",
       "The user is debited once, matching the single authorized charge"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 1\n    except: return False\nassert check(\"1\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-ecommerce", "system-design-notifications", "system-design-key-value-store", "system-design-chat"],
   "tags": ["system-design", "payments", "ledger", "idempotency", "fintech", "consistency", "software-engineering"]

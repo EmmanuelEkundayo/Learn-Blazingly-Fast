@@ -1,51 +1,80 @@
 {
   "id": "bl-4f7119e5",
   "slug": "business-logic-044",
-  "title": "Byzantine Fault Tolerance",
+  "title": "Byzantine Fault Tolerance by Quorum Vote",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Some nodes may lie or be broken. Accept a value only when more than two thirds of nodes agree, so a minority of faulty nodes cannot force a wrong answer.",
+    "analogy": "Three of four referees must agree on a call. If two disagree, the decision is held; a single cheating referee cannot swing it.",
+    "time_complexity": "O(n) to tally n votes",
+    "space_complexity": "O(k) for k distinct values",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Replicas may return wrong or malicious results, not just crash",
+      "Blockchain or distributed consensus without a trusted leader",
+      "Critical reads where you cross-check several untrusted services"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Tolerating f faulty nodes needs at least 3f + 1 total nodes",
+      "A simple majority is not enough; you need more than two thirds",
+      "Counting the same node twice breaks the quorum guarantee"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "beginner",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "Collect votes",
+          "sub": "4 nodes",
+          "annotation": "Four services report a value for the same key: A, A, A, B. Total nodes = 4."
+        },
+        {
+          "label": "Tally",
+          "sub": "A:3 B:1",
+          "annotation": "Group the votes. A has 3, B has 1. The leading value is A with 3 agreements."
+        },
+        {
+          "label": "Quorum line",
+          "sub": "> 2/3 = >2",
+          "annotation": "Threshold is (2*4)//3 = 2. A value must beat 2 agreements to win."
+        },
+        {
+          "label": "Accept A",
+          "sub": "3 > 2",
+          "annotation": "A has 3 agreements, which is greater than 2, so consensus accepts A."
+        },
+        {
+          "label": "Tie case",
+          "sub": "A:2 B:2",
+          "annotation": "If votes were A,A,B,B the leader has 2, not > 2, so no value is accepted."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "prompt": "Complete the quorum check. A value is accepted only when more than two thirds of the nodes agree on it.",
+    "starter_code": "from collections import Counter\n\ndef consensus(votes, total):\n    counts = Counter(votes)\n    value, agree = counts.most_common(1)[0]\n    if ___________:\n        return value\n    return None",
+    "solution": "agree > (2 * total) // 3",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A simple majority is not safe against lying nodes.",
+      "The agreeing count must exceed two thirds of the total nodes.",
+      "Use integer math: (2 * total) // 3 is the floor of the threshold."
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "assert consensus(['A', 'A', 'A', 'B'], 4) == 'A'\nassert consensus(['A', 'A', 'B', 'B'], 4) is None, 'a 2-2 split has no quorum'\nassert consensus(['A', 'A', 'A', 'A'], 4) == 'A'\nassert consensus(['X', 'Y', 'Z'], 3) is None, 'all different, no agreement'\nprint('PASS')"
   },
   "related": [
-    "business-logic-018"
+    "consistent-hashing",
+    "eventual-consistency",
+    "cap-theorem"
   ],
   "tags": [
-    "byzantine",
-    "beginner",
-    "business"
+    "byzantine-fault-tolerance",
+    "consensus",
+    "quorum",
+    "distributed",
+    "voting"
   ]
 }

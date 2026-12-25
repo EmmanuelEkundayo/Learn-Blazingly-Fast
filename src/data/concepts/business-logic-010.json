@@ -1,51 +1,79 @@
 {
   "id": "bl-3fe0dd46",
   "slug": "business-logic-010",
-  "title": "Strategy Pattern",
+  "title": "Strategy Pattern for Compression Selection",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Compression algorithms share one interface and are chosen at runtime by name. Unknown names fall back to a safe default, so new strategies plug in without changing the caller.",
+    "analogy": "Picking a shipping option at checkout: standard, express, or overnight all fit the same slot — you swap the choice, not the checkout.",
+    "time_complexity": "O(1) dispatch + strategy cost",
+    "space_complexity": "O(1) for the registry lookup",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You have interchangeable algorithms for one task",
+      "The choice is made at runtime by config or input",
+      "You want to add algorithms without editing existing code"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Every strategy must honor the same input/output contract",
+      "An unknown strategy should fall back, not crash",
+      "Hiding a big if/else inside one strategy defeats the pattern"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "beginner",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "input",
+          "sub": "'aaaa'",
+          "annotation": "We want to compress 'aaaa' and ask for strategy 'rle'."
+        },
+        {
+          "label": "lookup rle",
+          "sub": "found",
+          "annotation": "The registry maps 'rle' to run_length. The strategy is selected."
+        },
+        {
+          "label": "run_length",
+          "sub": "size=2",
+          "annotation": "'aaaa' is one run, so RLE encodes it as char+count: size 2."
+        },
+        {
+          "label": "ask gzip",
+          "sub": "unknown",
+          "annotation": "We ask for 'gzip', which is not registered."
+        },
+        {
+          "label": "fallback",
+          "sub": "no_compression",
+          "annotation": "Unknown strategy falls back to no_compression, returning the raw size 4."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the strategy selector. compress() looks up a strategy by name, falling back to no_compression for unknown names, then runs the chosen strategy.",
+    "starter_code": "def no_compression(data):\n    return len(data)\n\ndef run_length(data):\n    if not data:\n        return 0\n    runs = 1\n    for i in range(1, len(data)):\n        if data[i] != data[i - 1]:\n            runs += 1\n    return runs * 2\n\nSTRATEGIES = {'none': no_compression, 'rle': run_length}\n\ndef compress(data, strategy):\n    fn = STRATEGIES.get(strategy, ___________)\n    return ___________(data)",
+    "solution": "no_compression\nfn",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "An unknown strategy name should default to no_compression",
+      "Run the selected strategy function on the data"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "assert compress('aaaa', 'rle') == 2\nassert compress('abab', 'rle') == 8\nassert compress('aaaa', 'none') == 4\nassert compress('aaaa', 'gzip') == 4\nassert compress('', 'rle') == 0\nprint('PASS')"
   },
   "related": [
-    "business-logic-001"
+    "strategy-pattern",
+    "decorator-pattern",
+    "factory-pattern"
   ],
   "tags": [
     "strategy",
-    "beginner",
-    "business"
+    "compression",
+    "dispatch",
+    "performance",
+    "registry"
   ]
 }

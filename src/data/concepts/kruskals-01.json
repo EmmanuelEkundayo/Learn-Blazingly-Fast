@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "kruskals",
       "mode": "kruskals",
       "show_mst_edges": true,
       "show_union_find": true,

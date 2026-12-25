@@ -38,7 +38,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Model the effort ladder: given an effort level and the visible output, compute total billed output tokens as hidden thinking seconds plus shown output.",
     "starter_code": "effort_seconds = {\"low\": 1, \"medium\": 5, \"high\": 20, \"max\": 60}\n\ndef billed_output(level, shown):\n    hidden = effort_seconds.___________(level, 0)\n    return hidden + shown\n",
-    "solution": "get(level, 0)",
+    "solution": "get",
     "hints": [
       "Unknown levels should add zero hidden thinking",
       "Use a dictionary lookup that defaults gracefully for missing keys"

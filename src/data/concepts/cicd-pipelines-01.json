@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -79,13 +79,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Deployment"]],
+    "check": "blanks",
     "prompt": "Identify the acronym for the practice of automatically deploying code to production after passing tests.",
     "starter_code": "practice = \"Continuous __________ (CD)\"",
     "solution": "Deployment",
     "hints": [
       "Opposite of 'pullback'"
     ],
-    "test_code": "def check(ans): return \"deploy\" in ans.lower()\nassert check(\"Deployment\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "github-actions",

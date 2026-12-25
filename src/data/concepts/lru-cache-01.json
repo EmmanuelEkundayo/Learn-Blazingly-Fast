@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "lru-cache",
       "mode": "lru-cache",
       "show_hashmap": true,
       "show_dll": true,

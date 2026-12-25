@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "css",
+    "answers": [["container"]],
+    "check": "blanks",
     "prompt": "Identify the CSS property used on the parent to define it as a queryable container.",
     "starter_code": ".parent {\n    _________-type: size; \n}\n\n@container (min-width: 400px) {\n    .child { color: red; }\n}",
     "solution": "container",
     "hints": [
       "It turns the element into a 'co_______'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"container\"\nassert check(\"container\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "responsive-design",

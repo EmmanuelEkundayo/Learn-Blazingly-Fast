@@ -1,51 +1,101 @@
 {
   "id": "bl-7ee3d91f",
   "slug": "business-logic-045",
-  "title": "CQRS",
+  "title": "CQRS Across Command and Query Services",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The write side turns commands into events. A separate read side folds those events into a query-optimized view. The two services never share a model.",
+    "analogy": "A newsroom: reporters file stories (writes) and a separate editor builds the front page (reads). Neither does the other job.",
+    "time_complexity": "O(1) per command and per query",
+    "space_complexity": "O(n) for the read view",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Reads and writes have very different shapes or load",
+      "You want to scale the query side independently",
+      "Different teams own the command and query services"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The read view is eventually consistent; it lags the write side",
+      "The command side must not read from the query model",
+      "A dropped event leaves the read view permanently out of date"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "architecture-diagram",
     "config": {
-      "choices": 4,
-      "use_case": "auth"
+      "layers": [
+        {
+          "label": "Command API",
+          "items": [
+            "POST /follow",
+            "validate"
+          ]
+        },
+        {
+          "label": "Event Bus",
+          "items": [
+            "followed event",
+            "publish"
+          ]
+        },
+        {
+          "label": "Projector",
+          "items": [
+            "consume event",
+            "update view"
+          ]
+        },
+        {
+          "label": "Query API",
+          "items": [
+            "GET /followers",
+            "read view"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Command API receives follow(bob). It validates and emits, but never touches the read view."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "A (followed, bob) event is published to the bus for any interested service."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "The projector consumes the event and adds bob to the followers set in the read view."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Query API answers GET /followers from the view: {bob}. No write-side code runs."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "CQRS keeps writes and reads separate. The command turns into an event; the projection folds events into the view. Complete the projection step.",
+    "starter_code": "def dispatch(command):\n    action, user = command\n    if action == 'follow':\n        return ('followed', user)\n    if action == 'unfollow':\n        return ('unfollowed', user)\n    return None\n\ndef project(view, event):\n    kind, user = event\n    if kind == 'followed':\n        view.add(user)\n    elif kind == 'unfollowed':\n        view.discard(user)\n    return view\n\ndef run(commands):\n    view = set()\n    for command in commands:\n        event = dispatch(command)\n        view = ___________\n    return view",
+    "solution": "project(view, event)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The write side only produces events; it must not update the view directly.",
+      "Feed each event into the projection to build the read view.",
+      "The view is rebuilt purely from the stream of events."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "cmds = [('follow', 'bob'), ('follow', 'amy'), ('unfollow', 'bob')]\nassert run(cmds) == {'amy'}, run(cmds)\nassert run([]) == set(), 'no commands means an empty view'\nassert run([('follow', 'x')]) == {'x'}\nprint('PASS')"
   },
   "related": [
-    "business-logic-002"
+    "cqrs",
+    "event-sourcing",
+    "event-driven-architecture"
   ],
   "tags": [
     "cqrs",
-    "advanced",
-    "business"
+    "microservices",
+    "projection",
+    "read-model",
+    "events"
   ]
 }

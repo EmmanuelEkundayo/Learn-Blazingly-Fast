@@ -23,6 +23,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "git-internals-dag",
       "mode": "dag-commit-pointers",
       "show_heads_vs_commits": true,
       "show_merges_vs_rebases": true,
@@ -31,13 +32,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["DAG"]],
+    "check": "blanks",
     "prompt": "Identify the data structure Git uses to represent commit history.",
     "starter_code": "ds_name = \"___ (Directed Acyclic Graph)\"",
     "solution": "DAG",
     "hints": [
       "Three letters, starts with D"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"DAG\"\nassert check(\"DAG\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["merge-vs-rebase", "semantic-versioning", "cherry-pick"],
   "tags": ["git", "internals", "dag", "graph", "vcs", "software-engineering"]

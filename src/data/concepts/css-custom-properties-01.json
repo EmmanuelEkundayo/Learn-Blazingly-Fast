@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "css",
+    "answers": [["var"], ["--main-bg"]],
+    "check": "blanks",
     "prompt": "Complete the CSS variable definition and usage.",
     "starter_code": ":root {\n    --main-bg: #ffffff;\n}\n\nbody {\n    background-color: ___(__________);\n}",
     "solution": "var\n--main-bg",
     "hints": [
       "Use the 'var' function and the variable name starting with '--'"
     ],
-    "test_code": "assert \"var\" in solution\nassert \"--\" in solution\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "css-specificity-cascade",

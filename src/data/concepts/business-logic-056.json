@@ -1,51 +1,80 @@
 {
   "id": "bl-816d4c00",
   "slug": "business-logic-056",
-  "title": "Singleton Pattern",
+  "title": "Lazy Singleton for Shared Config",
   "domain": "Business Logic",
   "category": "Design Patterns",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The config object is created once on first use and cached. Every later call returns that same instance, so all callers share one piece of state.",
+    "analogy": "A building has one shared mailbox. Everyone uses it; nobody installs a second one.",
+    "time_complexity": "O(1) per access",
+    "space_complexity": "O(1) for the single instance",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Exactly one shared resource should exist, like a config or connection pool",
+      "Creating the resource is expensive and should happen once",
+      "Many callers need to see the same shared state"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Global singletons make tests hard to isolate and reset",
+      "Under real threads, lazy creation needs a lock to avoid two instances",
+      "Hidden shared state can turn into a tangle of dependencies"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 5,
-      "use_case": "checkout"
+      "steps": [
+        {
+          "label": "First call",
+          "sub": "instance=None",
+          "annotation": "get_config() sees _instance is None, so it creates the config object once."
+        },
+        {
+          "label": "Cache it",
+          "sub": "store global",
+          "annotation": "The new object is stored in the module-level _instance for reuse."
+        },
+        {
+          "label": "Second call",
+          "sub": "reuse",
+          "annotation": "get_config() sees _instance is set and returns the same object, creating nothing."
+        },
+        {
+          "label": "Shared state",
+          "sub": "a is b",
+          "annotation": "Setting a['extra']=1 is visible through b, proving both names point to one object."
+        },
+        {
+          "label": "One instance",
+          "sub": "always",
+          "annotation": "No matter how many calls, only a single config object ever exists."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "A lazy singleton creates its instance only once. Complete the guard so the object is built on the first call and reused afterward.",
+    "starter_code": "_instance = None\n\ndef get_config():\n    global _instance\n    if ___________:\n        _instance = {'loaded': True}\n    return _instance",
+    "solution": "_instance is None",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Create the object only when none exists yet.",
+      "Check whether the cached instance is still None.",
+      "Every later call should skip creation and reuse the cached object."
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "a = get_config()\nb = get_config()\nassert a is b, 'both calls must return the same instance'\na['extra'] = 1\nassert b['extra'] == 1, 'shared instance shares state'\nassert get_config() is a, 'later calls still return the one instance'\nprint('PASS')"
   },
   "related": [
-    "business-logic-029"
+    "singleton-pattern",
+    "factory-pattern",
+    "dependency-injection"
   ],
   "tags": [
     "singleton",
-    "intermediate",
-    "business"
+    "design-pattern",
+    "lazy-init",
+    "shared-state",
+    "global"
   ]
 }

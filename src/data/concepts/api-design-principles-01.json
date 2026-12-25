@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -81,13 +81,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Idempotency", "Idempotence", "Idempotent"]],
+    "check": "blanks",
     "prompt": "Identify the property of an API operation where making the same request multiple times has the same effect as making it once.",
     "starter_code": "property_name = \"____________\"",
     "solution": "Idempotency",
     "hints": [
       "I-D-E-M-..."
     ],
-    "test_code": "def check(ans): return \"idempot\" in ans.lower()\nassert check(\"Idempotency\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "semantic-versioning",

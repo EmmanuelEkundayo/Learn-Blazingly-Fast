@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "knapsack-unbounded",
       "mode": "dp-table",
       "show_fill_order": true,
       "step_annotations": true

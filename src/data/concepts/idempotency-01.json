@@ -62,7 +62,7 @@
       "Creating (POST) usually adds a new record each time",
       "Replacing (PUT) or Deleting (DELETE) results in the same state regardless of how many times you do it"
     ],
-    "test_code": "assert is_idempotent[\"GET\"] == True\nassert is_idempotent[\"POST\"] == False\nassert is_idempotent[\"PUT\"] == True\nprint(\"PASS\")"
+    "test_code": "assert is_idempotent[\"GET\"] == True\nassert is_idempotent[\"POST\"] == False\nassert is_idempotent[\"PUT\"] == True\nassert is_idempotent[\"DELETE\"] == True\nprint(\"PASS\")"
   },
   "related": [
     "rest-api-design",

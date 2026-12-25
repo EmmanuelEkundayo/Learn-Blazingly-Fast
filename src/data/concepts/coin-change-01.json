@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "coin-change",
       "mode": "dp-1d",
       "show_fill_order": true,
       "step_annotations": true

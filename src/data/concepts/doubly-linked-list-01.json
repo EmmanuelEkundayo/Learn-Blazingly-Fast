@@ -39,7 +39,7 @@
       "The node after new_node (currently node.next) must point its prev to new_node before you overwrite node.next",
       "Update in this order: new_node.prev, new_node.next, then old_successor.prev, then node.next"
     ],
-    "test_code": "dll = DoublyLinkedList()\na = dll.insert_after(dll.head, 1)\nb = dll.insert_after(a, 2)\nc = dll.insert_after(b, 3)\nassert dll.to_list() == [1,2,3], 'Insert three nodes'\nmid = dll.insert_after(a, 10)\nassert dll.to_list() == [1,10,2,3], 'Insert in middle'\nassert mid.prev.val == 1 and mid.next.val == 2, 'Prev/next pointers correct'\nprint('PASS')"
+    "test_code": "dll = DoublyLinkedList()\na = dll.insert_after(dll.head, 1)\nb = dll.insert_after(a, 2)\nc = dll.insert_after(b, 3)\nassert dll.to_list() == [1,2,3], 'Insert three nodes'\nmid = dll.insert_after(a, 10)\nassert dll.to_list() == [1,10,2,3], 'Insert in middle'\nassert mid.prev.val == 1 and mid.next.val == 2, 'Prev/next pointers correct'\nback, node = [], c\nwhile node is not dll.head:\n    back.append(node.val); node = node.prev\nassert back == [3,2,10,1], 'Walking backwards must work too'\nprint('PASS')"
   },
   "related": ["lru-cache", "reverse-linked-list", "xor-linked-list"],
   "tags": ["doubly-linked-list", "linked-list", "prev-next", "O(1)-delete", "deque"]

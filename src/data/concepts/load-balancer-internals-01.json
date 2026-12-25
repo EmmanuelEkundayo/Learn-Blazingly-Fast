@@ -41,13 +41,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Round"], ["Robin"]],
+    "check": "blanks",
     "prompt": "Identify the simplest load balancing algorithm that cycles through servers one by one.",
     "starter_code": "algorithm = \"_____ _____\"",
-    "solution": "Round Robin",
+    "solution": "Round\nRobin",
     "hints": [
       "Taking turns in a circle"
     ],
-    "test_code": "def check(ans): return \"round\" in ans.lower() and \"robin\" in ans.lower()\nassert check(\"Round Robin\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["consistent-hashing-system", "system-design-api-gateway", "nginx-config"],
   "tags": ["load-balancing", "scaling", "high-availability", "networking", "system-design", "software-engineering"]

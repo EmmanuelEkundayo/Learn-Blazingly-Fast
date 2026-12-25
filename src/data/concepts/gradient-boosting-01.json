@@ -31,14 +31,27 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement the gradient boosting loop for regression (MSE loss).",
-    "starter_code": "def gradient_boosting_regression(X, y, n_trees=10, lr=0.1, max_depth=2):\n    \"\"\"\n    Simple gradient boosting for regression with MSE loss.\n    Uses constant-prediction trees (leaf = mean of assigned samples).\n    \"\"\"\n    # Start with mean prediction\n    mean_y = sum(y) / len(y)\n    F = [mean_y] * len(y)  # current predictions\n    trees = [mean_y]       # store leaf values\n\n    for t in range(n_trees):\n        # Negative gradient of MSE = residuals\n        residuals = [___________  for i in range(len(y))]\n        # Fit a very simple model: predict the mean residual\n        # (in practice, fit a full decision tree to residuals)\n        mean_resid = sum(residuals) / len(residuals)\n        # Update predictions\n        F = [F[i] + lr * mean_resid for i in range(len(y))]\n        trees.append(mean_resid)\n\n    def predict(X_new):\n        return [mean_y + lr * sum(trees[1:]) for _ in X_new]\n\n    return predict, F",
-    "solution": "y[i] - F[i]",
+    "prompt": "Implement gradient boosting for regression: each round fits a decision stump to the residuals.",
+    "starter_code": "def fit_stump(X, r):\n    \"\"\"Best single split on a 1-D feature. Returns (threshold, left_mean, right_mean).\"\"\"\n    best = None\n    for t in sorted(set(X))[:-1]:\n        left  = [ri for xi, ri in zip(X, r) if xi <= t]\n        right = [ri for xi, ri in zip(X, r) if xi > t]\n        lm, rm = sum(left) / len(left), sum(right) / len(right)\n        err = sum((v - lm) ** 2 for v in left) + sum((v - rm) ** 2 for v in right)\n        if best is None or err < best[0]:\n            best = (err, t, lm, rm)\n    return best[1:]\n\ndef gradient_boosting(X, y, n_trees=50, lr=0.5):\n    base = sum(y) / len(y)\n    F = [base] * len(y)              # start from the mean\n    stumps = []\n    for _ in range(n_trees):\n        # Negative gradient of squared error = residual\n        residuals = [___________ for i in range(len(y))]\n        t, lm, rm = fit_stump(X, residuals)\n        stumps.append((t, lm, rm))\n        # Take a small step towards the residuals\n        F = [F[i] + ___________ * (lm if X[i] <= t else rm) for i in range(len(y))]\n\n    def predict(x):\n        return base + sum(lr * (lm if x <= t else rm) for t, lm, rm in stumps)\n\n    return predict, F",
+    "solution": "y[i] - F[i]\nlr",
     "hints": [
-      "Residual = y[i] - F[i] — the negative gradient of MSE is exactly the prediction error"
+      "The residual is what the current ensemble still gets wrong",
+      "Shrink every tree by the learning rate"
     ],
-    "test_code": "X = [[1],[2],[3],[4],[5]]\ny = [2.0, 4.0, 6.0, 8.0, 10.0]\npredict, F_final = gradient_boosting_regression(X, y, n_trees=50, lr=0.5)\n# Final predictions should be close to y\nfor i in range(len(y)):\n    assert abs(F_final[i] - y[i]) < 0.5, f'F[{i}]={F_final[i]:.2f} vs y={y[i]}'\npreds = predict(X)\nassert len(preds) == len(X)\nprint('PASS')"
+    "test_code": "X = [1, 2, 3, 4, 5]\ny = [2.0, 4.0, 6.0, 8.0, 10.0]\npredict, F = gradient_boosting(X, y, n_trees=100, lr=0.5)\nfor xi, yi, fi in zip(X, y, F):\n    assert abs(fi - yi) < 0.1, f'x={xi}: predicted {fi:.2f}, expected {yi}'\n    assert abs(predict(xi) - fi) < 1e-9, 'predict() must agree with the training predictions'\n_, F1 = gradient_boosting(X, y, n_trees=1, lr=0.5)\nassert abs(F1[0] - 4.5) < 1e-9, f'One shrunken step from the mean 6.0 should give 4.5, got {F1[0]}'\nprint('PASS')"
   },
-  "related": ["random-forest", "xgboost", "adaboost", "bias-variance-tradeoff"],
-  "tags": ["gradient-boosting", "boosting", "residuals", "ensemble", "sequential", "GBM"]
+  "related": [
+    "random-forest",
+    "xgboost",
+    "adaboost",
+    "bias-variance-tradeoff"
+  ],
+  "tags": [
+    "gradient-boosting",
+    "boosting",
+    "residuals",
+    "ensemble",
+    "sequential",
+    "GBM"
+  ]
 }

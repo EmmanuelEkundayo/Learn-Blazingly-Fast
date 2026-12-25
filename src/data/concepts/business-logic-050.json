@@ -1,51 +1,80 @@
 {
   "id": "bl-32ec4a83",
   "slug": "business-logic-050",
-  "title": "SOLID Open/Closed Principle",
+  "title": "Open/Closed Pipeline Stages in CI/CD",
   "domain": "Business Logic",
   "category": "DevOps & CI/CD",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The pipeline runner never changes. New stages are added by registering more step functions, so the system is open to extension but closed to modification.",
+    "analogy": "A power strip: you plug in new devices without rewiring the wall. The strip stays the same.",
+    "time_complexity": "O(n) over n stages",
+    "space_complexity": "O(1) beyond the stage list",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A workflow gains new steps often",
+      "You want to add behaviour without risking existing code",
+      "Different teams contribute stages to a shared runner"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A giant if/else in the runner means every new stage edits it",
+      "Stages must share one interface or the runner cannot stay generic",
+      "Order still matters; the registration list defines it"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 3,
-      "timeframe": "historical"
+      "steps": [
+        {
+          "label": "lint",
+          "sub": "log=['lint']",
+          "annotation": "Runner calls the first stage, lint(ctx). It appends \"lint\" and returns the context."
+        },
+        {
+          "label": "test",
+          "sub": "+test",
+          "annotation": "The same runner calls test(ctx). log is now [\"lint\",\"test\"]. No runner code changed."
+        },
+        {
+          "label": "Add deploy",
+          "sub": "new step",
+          "annotation": "A new deploy(ctx) function is written and added to the list, not to the runner."
+        },
+        {
+          "label": "deploy",
+          "sub": "+deploy",
+          "annotation": "Runner calls deploy(ctx) like any other stage. log becomes [\"lint\",\"test\",\"deploy\"]."
+        },
+        {
+          "label": "Closed",
+          "sub": "runner same",
+          "annotation": "The pipeline gained a stage with zero edits to run_pipeline: open to extend, closed to modify."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "The runner must call each stage without knowing which ones exist. Complete the loop so stages chain through the shared context.",
+    "starter_code": "def run_pipeline(steps, context):\n    for step in steps:\n        context = ___________\n    return context\n\ndef lint(ctx):\n    ctx['log'].append('lint')\n    return ctx\n\ndef test(ctx):\n    ctx['log'].append('test')\n    return ctx",
+    "solution": "step(context)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The runner treats every stage the same way.",
+      "Call the stage with the context and keep its result for the next stage.",
+      "Adding a new stage must not require editing this loop."
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "def deploy(ctx):\n    ctx['log'].append('deploy')\n    return ctx\nctx = run_pipeline([lint, test, deploy], {'log': []})\nassert ctx['log'] == ['lint', 'test', 'deploy'], ctx['log']\nctx2 = run_pipeline([], {'log': []})\nassert ctx2['log'] == [], 'no stages means no changes'\nprint('PASS')"
   },
   "related": [
-    "business-logic-029"
+    "solid-principles",
+    "cicd-pipelines",
+    "strategy-pattern"
   ],
   "tags": [
+    "open-closed",
     "solid",
-    "intermediate",
-    "business"
+    "pipeline",
+    "cicd",
+    "extensibility"
   ]
 }

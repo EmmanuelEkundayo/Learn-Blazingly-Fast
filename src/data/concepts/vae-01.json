@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "vae",
-      "show_latent_space": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Encode x",
+          "sub": "→ μ, log σ²",
+          "annotation": "Encoder maps input x to a distribution: μ=0.5 and log σ²=−2 (so σ≈0.37), not a single point."
+        },
+        {
+          "label": "Sample ε",
+          "sub": "ε ~ N(0,1)",
+          "annotation": "Draw ε=0.3 from a standard normal. This randomness is pushed outside the network."
+        },
+        {
+          "label": "Reparameterise",
+          "sub": "z = μ+σ·ε",
+          "annotation": "z = 0.5 + 0.37·0.3 = 0.61. Written this way, gradients can flow through μ and σ."
+        },
+        {
+          "label": "Decode z",
+          "sub": "→ x̂",
+          "annotation": "The decoder reconstructs x̂ from the latent z=0.61."
+        },
+        {
+          "label": "Loss",
+          "sub": "recon + KL",
+          "annotation": "Loss = reconstruction error + KL(q(z|x) ‖ N(0,1)), which keeps the latent space smooth."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,24 @@
     "starter_code": "import math, random\n\ndef reparameterise(mu, log_var):\n    \"\"\"\n    Reparameterisation trick: z = mu + std * epsilon, epsilon ~ N(0,1).\n    mu, log_var: lists of floats (latent dimension d)\n    Returns z (list of floats).\n    \"\"\"\n    return [\n        mu[i] + math.exp(0.5 * log_var[i]) * ___________\n        for i in range(len(mu))\n    ]\n\ndef kl_divergence(mu, log_var):\n    \"\"\"\n    Analytical KL(N(mu,sigma^2) || N(0,1)) per dimension, summed.\n    KL = -0.5 * sum(1 + log_var - mu^2 - exp(log_var))\n    \"\"\"\n    return -0.5 * sum(1 + log_var[i] - mu[i]**2 - math.exp(log_var[i])\n                      for i in range(len(mu)))\n\ndef vae_loss(x, x_recon, mu, log_var):\n    \"\"\"ELBO = reconstruction (MSE) + KL.\"\"\"\n    recon = sum((x[i]-x_recon[i])**2 for i in range(len(x)))\n    return recon + kl_divergence(mu, log_var)",
     "solution": "random.gauss(0, 1)",
     "hints": [
-      "Sample epsilon from standard normal N(0,1) using random.gauss(0,1) — then scale and shift by std and mean."
+      "Sample epsilon from standard normal N(0,1) using random.gauss(0,1) — then scale and shift by std and mean.",
+      "Sample epsilon from N(0,1), then z = mu + sigma*epsilon; the randomness lives in epsilon so gradients flow through mu and sigma."
     ],
     "test_code": "import math, random\nrandom.seed(42)\n\n# Reparameterisation preserves expected value\nmu      = [1.0, -2.0]\nlog_var = [0.0,  0.0]  # std=1\n\nsamples = [reparameterise(mu, log_var) for _ in range(2000)]\nmean_z  = [sum(s[i] for s in samples)/2000 for i in range(2)]\nassert abs(mean_z[0] - 1.0) < 0.1, f'E[z0] ≈ mu[0]: {mean_z[0]:.3f}'\nassert abs(mean_z[1] - (-2.0)) < 0.1\n\n# KL for standard normal (mu=0, log_var=0) should be 0\nassert abs(kl_divergence([0.0],[0.0])) < 1e-9\n\n# KL positive for non-standard\nassert kl_divergence([1.0],[0.0]) > 0\n\n# VAE loss is non-negative for reasonable inputs\nx = [0.5, 0.3]; xr = [0.5, 0.3]  # perfect recon\nloss = vae_loss(x, xr, [0.0], [0.0])\nassert loss >= 0\nprint('PASS')"
   },
-  "related": ["gan", "diffusion-models", "mlp", "activation-functions"],
-  "tags": ["VAE", "variational-autoencoder", "reparameterisation", "ELBO", "KL-divergence", "latent-space", "generative-model"]
+  "related": [
+    "gan",
+    "diffusion-models",
+    "mlp",
+    "activation-functions"
+  ],
+  "tags": [
+    "VAE",
+    "variational-autoencoder",
+    "reparameterisation",
+    "ELBO",
+    "KL-divergence",
+    "latent-space",
+    "generative-model"
+  ]
 }

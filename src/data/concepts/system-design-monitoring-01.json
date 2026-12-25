@@ -41,6 +41,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["0.06"]],
+    "check": "blanks",
     "prompt": "A service serves 2,000,000 requests in a day with 1,200 errors. What is the error rate as a percentage?",
     "starter_code": "total = 2_000_000\nerrors = 1200\n\nerror_rate_pct = (errors / total) * 100\n# Result is ___%  (round to 2 decimals)",
     "solution": "0.06",
@@ -48,7 +50,7 @@
       "Divide errors by total requests, then multiply by 100",
       "1200 / 2000000 * 100 = 0.06%"
     ],
-    "test_code": "def check(ans):\n    try: return round(float(ans),2) == 0.06\n    except: return False\nassert check(\"0.06\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["distributed-tracing", "system-design-notifications", "service-mesh", "system-design-message-queue"],
   "tags": ["system-design", "monitoring", "observability", "metrics", "slo", "alerts", "software-engineering"]

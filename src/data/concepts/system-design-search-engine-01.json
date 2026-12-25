@@ -40,6 +40,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["25"]],
+    "check": "blanks",
     "prompt": "A search cluster indexes 40 million documents across 8 shards. If each shard can return its top 10 results for a query in 20 ms, what is the approximate end-to-end query latency if shards run in parallel and merge takes 5 ms?",
     "starter_code": "shard_query_ms = 20\nmerge_ms = 5\n\nend_to_end_ms = shard_query_ms + merge_ms\n# Result is ___ ms",
     "solution": "25",
@@ -47,7 +49,7 @@
       "Shards run in parallel, so we take the max shard time, not the sum",
       "20 + 5 = 25 ms"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 25\n    except: return False\nassert check(\"25\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-search-autocomplete", "system-design-video-streaming", "system-design-web-crawler", "system-design-database-sharding"],
   "tags": ["system-design", "search", "inverted-index", "ranking", "distributed-systems", "full-text", "software-engineering"]

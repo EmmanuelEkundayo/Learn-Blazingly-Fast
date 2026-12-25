@@ -31,14 +31,31 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the strategy that saves ONLY the data that has changed since the last full backup.",
+    "prompt": "Identify the strategy that saves everything changed since the last FULL backup (an incremental backup only saves changes since the last backup of any kind).",
     "starter_code": "strategy = \"___________ Backup\"",
-    "solution": "Incremental",
+    "solution": "Differential",
     "hints": [
-      "Going up in little 'increments'"
+      "It is not 'incremental' — that one restarts from the previous backup, full or not",
+      "The backup stores the difference from the last full backup"
     ],
-    "test_code": "def check(ans): return \"increm\" in ans.lower()\nassert check(\"Incremental\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers",
+    "check": "blanks",
+    "answers": [
+      [
+        "Differential"
+      ]
+    ]
   },
-  "related": ["disaster-recovery", "sql-joins", "database-scaling-patterns"],
-  "tags": ["backup", "data-safety", "reliability", "storage", "software-engineering"]
+  "related": [
+    "disaster-recovery",
+    "sql-joins",
+    "database-scaling-patterns"
+  ],
+  "tags": [
+    "backup",
+    "data-safety",
+    "reliability",
+    "storage",
+    "software-engineering"
+  ]
 }

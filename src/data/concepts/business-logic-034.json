@@ -1,51 +1,98 @@
 {
   "id": "bl-aa1503ae",
   "slug": "business-logic-034",
-  "title": "SOLID Open/Closed Principle",
+  "title": "Open/Closed: Prefix-Based Service Routing",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "An API gateway holds an ordered list of (prefix, handler) routes and dispatches a request to the first matching prefix. Adding a service means registering a route, not editing the dispatcher.",
+    "analogy": "A building directory lists which floor each department is on. A new department just gets a new line in the directory; the lobby's lookup process never changes.",
+    "time_complexity": "O(r) prefix scan",
+    "space_complexity": "O(r)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "New backend services are added behind one gateway over time",
+      "You want routing rules as data, not hard-coded branches",
+      "Dispatch logic must stay stable as services grow"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Order matters: a broad prefix can shadow a specific one",
+      "An unmatched request needs a clear 404, not a crash",
+      "Editing the dispatcher for each new service breaks open/closed"
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
-      "events": 6,
-      "timeframe": "sprint"
+      "layers": [
+        {
+          "label": "Request",
+          "items": [
+            "/payments/9"
+          ]
+        },
+        {
+          "label": "Gateway",
+          "items": [
+            "routes[]"
+          ]
+        },
+        {
+          "label": "Match",
+          "items": [
+            "prefix scan"
+          ]
+        },
+        {
+          "label": "Services",
+          "items": [
+            "users",
+            "orders",
+            "payments"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "A request for /payments/9 arrives at the gateway."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The gateway holds an ordered list of (prefix, handler) routes."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "It scans prefixes in order; /payments matches /payments/9."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "The payments service handles it; adding a service needs no edit."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement an extensible gateway. register adds a route; dispatch sends the request to the first matching prefix, or returns 404.",
+    "starter_code": "class Gateway:\n    def __init__(self):\n        self.routes = []   # ordered list of (prefix, handler)\n    def register(self, prefix, handler):\n        ___________\n    def dispatch(self, path, payload):\n        for prefix, handler in self.routes:\n            if path.startswith(prefix):\n                return ___________\n        return {'status': 404}",
+    "solution": "self.routes.append((prefix, handler))\nhandler(path, payload)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Register a route by appending the (prefix, handler) tuple",
+      "On a match, call the handler with path and payload and return its result"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "gw = Gateway()\ngw.register('/users', lambda p, d: {'status': 200, 'svc': 'users'})\ngw.register('/orders', lambda p, d: {'status': 200, 'svc': 'orders'})\nassert gw.dispatch('/users/42', {})['svc'] == 'users'\nassert gw.dispatch('/orders/7', {})['svc'] == 'orders'\nassert gw.dispatch('/unknown', {})['status'] == 404, 'no route matched'\ngw.register('/payments', lambda p, d: {'status': 200, 'svc': 'payments'})\nassert gw.dispatch('/payments/9', {})['svc'] == 'payments', 'new service, no dispatch edit'\nprint('PASS')"
   },
   "related": [
-    "business-logic-048"
+    "solid-principles",
+    "api-gateway",
+    "strategy-pattern"
   ],
   "tags": [
+    "open-closed",
     "solid",
-    "advanced",
-    "business"
+    "routing",
+    "api-gateway",
+    "business-logic"
   ]
 }

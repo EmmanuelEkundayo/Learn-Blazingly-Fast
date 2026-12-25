@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "min-stack",
       "mode": "min-stack",
       "show_min_tracker": true,
       "step_annotations": true

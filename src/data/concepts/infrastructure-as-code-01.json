@@ -23,22 +23,85 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "iac-plan-apply-lifecycle",
-      "show_resource_dependency_graph": true,
-      "show_state_drift_detection": true,
-      "step_annotations": true
+      "layers": [
+        {
+          "label": "Code",
+          "items": [
+            "main.tf",
+            "variables.tf"
+          ]
+        },
+        {
+          "label": "Plan",
+          "items": [
+            "terraform plan",
+            "diff vs state"
+          ]
+        },
+        {
+          "label": "State File",
+          "items": [
+            "terraform.tfstate",
+            "resource map"
+          ]
+        },
+        {
+          "label": "Cloud Provider",
+          "items": [
+            "AWS EC2 / S3",
+            "apply changes"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Declare the desired infra in code: an aws_instance 't2.micro' block in main.tf, versioned in Git."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "terraform plan diffs the code against recorded state and prints '+1 to add, 0 to change, 0 to destroy'."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "The state file maps each code resource to a real cloud id (i-0abc123) so Terraform knows what already exists."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "terraform apply calls the AWS API to create the EC2 instance, then writes its id back into the state file."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "Terraform",
+        "OpenTofu"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the most popular cloud-agnostic IaC tool used to define resources using HCL (HashiCorp Configuration Language).",
     "starter_code": "tool = \"_________\"",
     "solution": "Terraform",
     "hints": [
-      "Terra-something"
+      "Terra-something",
+      "Terraform reads .tf files, diffs them against its state file, and calls the cloud provider's API to reach the desired state."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"terraform\"\nassert check(\"Terraform\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["environment-management", "kubernetes-basics", "cicd-pipelines"],
-  "tags": ["devops", "iac", "terraform", "automation", "cloud", "software-engineering"]
+  "related": [
+    "environment-management",
+    "kubernetes-basics",
+    "cicd-pipelines"
+  ],
+  "tags": [
+    "devops",
+    "iac",
+    "terraform",
+    "automation",
+    "cloud",
+    "software-engineering"
+  ]
 }

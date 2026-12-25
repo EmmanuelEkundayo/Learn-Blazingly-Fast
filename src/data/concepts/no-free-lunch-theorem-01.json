@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "no-free-lunch-theorem",
       "mode": "no-free-lunch",
       "show_algorithm_comparison": true,
       "step_annotations": true

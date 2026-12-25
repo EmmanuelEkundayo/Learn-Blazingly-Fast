@@ -1,6 +1,27 @@
 const SITE_NAME = 'Learn Blazingly Fast'
 const DEFAULT_DESCRIPTION = 'Master algorithms, system design, and software engineering with interactive visualizations and hands-on exercises.'
 export const BASE_URL = 'https://learnblazinglyfast.tech'
+export const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`
+
+/** Share images in public/og/, rendered by scripts/render_og_cards.js. */
+export const SHARE_CARDS: Record<string, { title: string; subtitle: string; color: string }> = {
+  'dsa': { title: 'Data Structures & Algorithms', subtitle: 'Step through each algorithm, then code it.', color: '#3b82f6' },
+  'ml': { title: 'Machine Learning', subtitle: 'See how models learn, then build the pieces.', color: '#f59e0b' },
+  'ai': { title: 'AI Engineering', subtitle: 'LLMs, agents and retrieval, explained visually.', color: '#06b6d4' },
+  'frontend': { title: 'Frontend', subtitle: 'How browsers, CSS and React really work.', color: '#8b5cf6' },
+  'backend': { title: 'Backend', subtitle: 'APIs, databases and systems that scale.', color: '#10b981' },
+  'software-engineering': { title: 'Software Engineering', subtitle: 'Patterns, testing and shipping with confidence.', color: '#f43f5e' },
+  'business-logic': { title: 'Business Logic', subtitle: 'Turn real-world rules into working code.', color: '#f97316' },
+  'projects': { title: 'Hands-on Projects', subtitle: 'Put the concepts to work, step by step.', color: '#3b82f6' },
+  'cheatsheets': { title: 'Cheat Sheets', subtitle: 'The syntax you need, on one page.', color: '#3b82f6' },
+  'roadmaps': { title: 'Roadmaps', subtitle: 'Know what to learn next.', color: '#3b82f6' },
+  'math': { title: 'Math Tricks', subtitle: 'Move the sliders and watch the maths happen.', color: '#3b82f6' },
+}
+
+function shareImage(card: string): string {
+  const name = card.toLowerCase().replace(/ /g, '-')
+  return name in SHARE_CARDS ? `${BASE_URL}/og/${name}.png` : DEFAULT_IMAGE
+}
 
 interface Concept {
   title: string
@@ -45,7 +66,7 @@ export function getConceptMeta(concept: Concept): ArticleMeta {
     title: `${concept.title} — ${SITE_NAME}`,
     description: concept.card?.intuition?.slice(0, 160) || `${concept.title} — interactive lesson with visualization and exercises.`,
     url: `${BASE_URL}/concept/${concept.slug}`,
-    image: `${BASE_URL}/api/og?title=${encodeURIComponent(concept.title)}&domain=${encodeURIComponent(concept.domain)}&category=${encodeURIComponent(concept.category)}`,
+    image: shareImage(concept.domain),
     type: 'article',
   }
 }
@@ -55,7 +76,7 @@ export function getProjectMeta(project: Project): ArticleMeta {
     title: `${project.title} — ${SITE_NAME}`,
     description: project.overview?.what?.slice(0, 160) || `${project.title} — hands-on project.`,
     url: `${BASE_URL}/project/${project.slug}`,
-    image: `${BASE_URL}/api/og?title=${encodeURIComponent(project.title)}&domain=${encodeURIComponent(project.domain || '')}&category=Project`,
+    image: shareImage('projects'),
     type: 'article',
   }
 }
@@ -65,7 +86,7 @@ export function getCheatsheetMeta(sheet: Cheatsheet): ArticleMeta {
     title: `${sheet.title} — ${SITE_NAME}`,
     description: `Quick reference for ${sheet.title}. Syntax, examples, and best practices.`,
     url: `${BASE_URL}/cheatsheets/${sheet.id}`,
-    image: `${BASE_URL}/api/og?title=${encodeURIComponent(sheet.title)}&domain=${encodeURIComponent(sheet.domain || '')}&category=Cheat%20Sheet`,
+    image: shareImage('cheatsheets'),
     type: 'article',
   }
 }
@@ -75,7 +96,26 @@ export function getRoadmapMeta(roadmap: Roadmap): ArticleMeta {
     title: `${roadmap.title} — ${SITE_NAME}`,
     description: roadmap.description || `Career roadmap: ${roadmap.title}`,
     url: `${BASE_URL}/roadmaps/${roadmap.slug}`,
-    image: `${BASE_URL}/api/og?title=${encodeURIComponent(roadmap.title)}&domain=&category=Roadmap`,
+    image: shareImage('roadmaps'),
+    type: 'article',
+  }
+}
+
+interface MathTrick {
+  title: string
+  slug: string
+  category?: string
+  tagline?: string
+}
+
+export function getMathTrickMeta(trick: MathTrick): ArticleMeta {
+  return {
+    title: `${trick.title} — ${SITE_NAME}`,
+    description: trick.tagline
+      ? `${trick.tagline} — ${trick.category} concept on ${SITE_NAME}.`
+      : `Explore ${trick.title} interactively on ${SITE_NAME}.`,
+    url: `${BASE_URL}/math/${trick.slug}`,
+    image: shareImage('math'),
     type: 'article',
   }
 }
@@ -92,8 +132,11 @@ const pages: Record<string, PageMeta> = {
   '/notes': { title: `My Notes — ${SITE_NAME}`, description: 'Your personal notes on every concept, saved in your browser.' },
   '/certificates': { title: `Certificates — ${SITE_NAME}`, description: 'Earn a certificate for every domain you complete.' },
   '/testimonials': { title: `Testimonials — ${SITE_NAME}`, description: 'What developers say about learning with Learn Blazingly Fast.' },
+  '/stats': { title: `Open Analytics & Platform Stats — ${SITE_NAME}`, description: `Public platform statistics, open analytics, and transparent metrics for ${SITE_NAME}.` },
   '/math': { title: `Math Tricks — ${SITE_NAME}`, description: 'Interactive math visualizations.' },
 }
+
+export const PAGE_PATHS = Object.keys(pages)
 
 export function getPageMeta(path: string): PageMeta {
   return pages[path] ?? { title: SITE_NAME, description: DEFAULT_DESCRIPTION }

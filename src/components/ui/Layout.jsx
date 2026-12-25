@@ -48,7 +48,7 @@ export default function Layout() {
   const navigate = useNavigate()
   const navigationType = useNavigationType()
   const leaderboardPromptPending = useProgressStore(s => s.leaderboard_prompt_pending)
-  const setLeaderboardOptIn = useProgressStore(s => s.setLeaderboardOptIn)
+  const declineLeaderboard = useProgressStore(s => s.declineLeaderboard)
 
   // New pages start at the top; Back/Forward keep the browser's restored position
   useLayoutEffect(() => {
@@ -112,7 +112,7 @@ export default function Layout() {
             <button
               onClick={() => {
                 toast.dismiss(t.id)
-                setLeaderboardOptIn(false)
+                declineLeaderboard()
                 navigate('/leaderboard')
               }}
               className="flex-1 px-3 py-2 bg-blue-600 text-white text-xs rounded-lg font-bold hover:bg-blue-500 transition-colors"
@@ -120,7 +120,7 @@ export default function Layout() {
               Join
             </button>
             <button
-              onClick={() => { toast.dismiss(t.id); setLeaderboardOptIn(false) }}
+              onClick={() => { toast.dismiss(t.id); declineLeaderboard() }}
               className="flex-1 px-3 py-2 bg-surface-700 text-gray-300 text-xs rounded-lg font-bold hover:bg-surface-600"
             >
               No thanks
@@ -132,7 +132,7 @@ export default function Layout() {
       position: 'bottom-right',
       style: { background: '#171717', color: '#fff', border: '1px solid #262626', borderRadius: '16px', padding: '16px', boxShadow: '0 25px 50px -12px rgba(0,0,0,.5)' },
     })
-  }, [leaderboardPromptPending, setLeaderboardOptIn, navigate])
+  }, [leaderboardPromptPending, declineLeaderboard, navigate])
 
   return (
     <div className="min-h-screen flex flex-col">

@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "css",
+    "answers": [["display"]],
+    "check": "blanks",
     "prompt": "Identify the CSS property used to control the FOUT/FOIT behavior.",
-    "starter_code": "@font-face {\n    font-family: 'MyFont';\n    src: url('font.woff2');\n    # Use 'swap' to show fallback text immediately\n    font-_______: swap;\n}",
+    "starter_code": "@font-face {\n    font-family: 'MyFont';\n    src: url('font.woff2');\n    /* Use 'swap' to show fallback text immediately */\n    font-_______: swap;\n}",
     "solution": "display",
     "hints": [
       "It determines how the font is 'displayed'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"display\"\nassert check(\"display\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "prefetching-preloading",

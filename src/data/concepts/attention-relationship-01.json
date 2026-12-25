@@ -43,7 +43,7 @@
       "The max() function needs a key that ranks each candidate by its attention strength.",
       "Pass the local strength function as the key argument to max()."
     ],
-    "test_code": "assert top_antecedent('her', ['home', 'Sarah', 'went']) == 'Sarah'\nassert top_antecedent('home', ['Sarah', 'home', 'went']) == 'home'\nprint('PASS')"
+    "test_code": "assert top_antecedent('her', ['home', 'Sarah', 'went']) == 'Sarah'\nassert top_antecedent('her', ['went', 'home']) == 'home'\nprint('PASS')"
   },
   "related": ["attention-budget", "attention-degradation", "smart-zone", "token", "context"],
   "tags": ["attention-relationship", "attention", "context-window", "next-token-prediction", "attention-budget"]

@@ -1,51 +1,92 @@
 {
   "id": "bl-e7af68dc",
   "slug": "business-logic-019",
-  "title": "Adapter Pattern",
+  "title": "Adapter Pattern for Deployment Providers",
   "domain": "Business Logic",
   "category": "DevOps & CI/CD",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Each cloud provider has its own incompatible API. An adapter wraps each one behind a common deploy() method, so your code targets one interface and works with any provider.",
+    "analogy": "A travel plug adapter: your laptop charger stays the same while the adapter fits whatever wall socket the country uses.",
+    "time_complexity": "O(1) per delegated call",
+    "space_complexity": "O(1) per adapter",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Integrating third-party APIs with mismatched interfaces",
+      "You want to swap providers without touching caller code",
+      "Wrapping a legacy API to fit a new expected interface"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The adapter should translate, not add business logic",
+      "Error shapes differ per provider — normalize them too",
+      "A leaky adapter that exposes provider quirks defeats the point"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "architecture-diagram",
     "config": {
-      "choices": 5,
-      "use_case": "auth"
+      "layers": [
+        {
+          "label": "App",
+          "items": [
+            "deploy('web')"
+          ]
+        },
+        {
+          "label": "Adapters",
+          "items": [
+            "AwsAdapter",
+            "GcpAdapter"
+          ]
+        },
+        {
+          "label": "Provider SDKs",
+          "items": [
+            "create_stack()",
+            "launch()"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "App calls one method deploy('web'); it does not know which cloud runs underneath."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "AwsAdapter.deploy translates the call into the AWS client's create_stack('web')."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "GcpAdapter.deploy translates the same call into the GCP client's launch('web')."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "Each adapter returns a unified result; adding Azure means one new adapter, no app change."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Complete the adapters so each exposes a common deploy() method over a different provider SDK, and deploy_all() calls that one interface on every adapter.",
+    "starter_code": "class AwsClient:\n    def create_stack(self, name):\n        return 'aws:' + name\n\nclass GcpClient:\n    def launch(self, service):\n        return 'gcp:' + service\n\nclass AwsAdapter:\n    def __init__(self, client):\n        self.client = client\n    def deploy(self, app):\n        return self.client.create_stack(app)\n\nclass GcpAdapter:\n    def __init__(self, client):\n        self.client = client\n    def deploy(self, app):\n        return self.client.___________(app)\n\ndef deploy_all(adapters, app):\n    return [adapter.___________(app) for adapter in adapters]",
+    "solution": "launch\ndeploy",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The GCP SDK exposes launch(), which the adapter must call",
+      "deploy_all relies on the common deploy() method each adapter provides"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "adapters = [AwsAdapter(AwsClient()), GcpAdapter(GcpClient())]\nassert deploy_all(adapters, 'web') == ['aws:web', 'gcp:web']\nassert GcpAdapter(GcpClient()).deploy('api') == 'gcp:api'\nassert AwsAdapter(AwsClient()).deploy('db') == 'aws:db'\nprint('PASS')"
   },
   "related": [
-    "business-logic-020"
+    "adapter-pattern",
+    "facade-pattern",
+    "dependency-injection"
   ],
   "tags": [
     "adapter",
-    "intermediate",
-    "business"
+    "deployment",
+    "providers",
+    "interface",
+    "devops"
   ]
 }

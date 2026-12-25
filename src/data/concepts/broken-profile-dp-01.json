@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "broken-profile-dp",
       "mode": "profile-dp",
       "show_profile": true,
       "step_annotations": true

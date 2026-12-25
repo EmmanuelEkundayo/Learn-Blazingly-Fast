@@ -1,51 +1,79 @@
 {
   "id": "bl-ab4a4b1a",
   "slug": "business-logic-012",
-  "title": "Factory Method Pattern",
+  "title": "Factory Method for Logger Creation",
   "domain": "Business Logic",
   "category": "Logging & Monitoring",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A factory maps a kind string to a logger class and returns a configured instance, so callers never hard-code a concrete logger. Unknown kinds fail loudly instead of returning something broken.",
+    "analogy": "A vending machine: you press 'json' or 'text' and it dispenses the right product — you never reach in and assemble it yourself.",
+    "time_complexity": "O(1) registry lookup",
+    "space_complexity": "O(k) registered kinds",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Object creation depends on a runtime value or config",
+      "You want one place that knows how to build each variant",
+      "Callers should depend on an interface, not a concrete class"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "An unknown kind should raise, not silently return None",
+      "Returning the class instead of an instance is a common slip",
+      "A giant factory can become a dumping ground — keep it focused"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "ask 'json'",
+          "sub": "request",
+          "annotation": "Caller asks the factory for a logger of kind 'json'."
+        },
+        {
+          "label": "check registry",
+          "sub": "known",
+          "annotation": "'json' is in the registry mapped to JsonLogger. The kind is valid."
+        },
+        {
+          "label": "instantiate",
+          "sub": "JsonLogger()",
+          "annotation": "The factory builds and returns a JsonLogger instance."
+        },
+        {
+          "label": "format('hi')",
+          "sub": "json out",
+          "annotation": "The logger formats 'hi' as {\"msg\": \"hi\"} — caller never knew the class."
+        },
+        {
+          "label": "ask 'xml'",
+          "sub": "unknown",
+          "annotation": "'xml' is not registered, so the factory raises ValueError instead of guessing."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Complete the logger factory. It raises for an unknown kind and otherwise returns a new instance of the matching logger class.",
+    "starter_code": "class JsonLogger:\n    def format(self, msg):\n        return '{\"msg\": \"%s\"}' % msg\n\nclass TextLogger:\n    def format(self, msg):\n        return 'LOG: ' + msg\n\ndef logger_factory(kind, registry=None):\n    registry = registry or {'json': JsonLogger, 'text': TextLogger}\n    if kind not in ___________:\n        raise ValueError('unknown logger: ' + kind)\n    cls = registry[kind]\n    return ___________",
+    "solution": "registry\ncls()",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A kind is valid only if it is a key in the registry",
+      "Return a new instance of the chosen class, not the class itself"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "j = logger_factory('json')\nassert isinstance(j, JsonLogger)\nassert j.format('hi') == '{\"msg\": \"hi\"}'\nt = logger_factory('text')\nassert t.format('hi') == 'LOG: hi'\ntry:\n    logger_factory('xml'); assert False\nexcept ValueError:\n    pass\nprint('PASS')"
   },
   "related": [
-    "business-logic-059"
+    "factory-pattern",
+    "observability-logs-metrics-traces",
+    "dependency-injection"
   ],
   "tags": [
     "factory",
-    "advanced",
-    "business"
+    "logging",
+    "registry",
+    "instantiation",
+    "monitoring"
   ]
 }

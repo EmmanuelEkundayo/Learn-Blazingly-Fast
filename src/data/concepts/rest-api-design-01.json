@@ -54,6 +54,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["PATCH"], ["42"], ["PATCH"]],
+    "check": "blanks",
     "prompt": "Correct the non-RESTful URL and choose the right HTTP verb to update just the email of user 42.",
     "starter_code": "operation = {\n    \"Bad URL\": \"POST /updateUserEmail/42\",\n    \"RESTful URL\": \"____ /users/____\",\n    \"Verb\": \"____\"\n}",
     "solution": "PATCH\n42\nPATCH",
@@ -61,7 +63,7 @@
       "The URL should be just the resource: /users/42",
       "A partial update uses the PATCH verb"
     ],
-    "test_code": "assert \"/users/42\" in operation.values()\nassert \"PATCH\" in operation.values()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "rest-principles",

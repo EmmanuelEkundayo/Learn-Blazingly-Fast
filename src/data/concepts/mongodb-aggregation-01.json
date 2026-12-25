@@ -23,6 +23,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "mongodb-aggregation",
       "mode": "aggregation-pipeline",
       "show_stages": ["$match", "$group", "$project"],
       "show_data_transformation": true,

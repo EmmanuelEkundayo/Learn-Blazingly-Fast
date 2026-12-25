@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "sliding-window-max",
       "mode": "sliding-window-max",
       "show_deque": true,
       "highlight_window": true,
@@ -34,7 +35,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Find the minimum (not maximum) of every sliding window of size k — same deque technique, opposite comparison.",
     "starter_code": "from collections import deque\n\ndef sliding_window_min(nums, k):\n    dq     = deque()  # indices, increasing by nums value\n    result = []\n    for i, num in enumerate(nums):\n        # Remove expired front\n        while dq and dq[0] < i - k + 1:\n            dq.popleft()\n        # Maintain increasing order — evict larger elements from back\n        while dq and nums[dq[-1]] > num:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            result.append(___________)\n    return result",
-    "solution": "result.append(nums[dq[0]])",
+    "solution": "nums[dq[0]]",
     "hints": [
       "The minimum of the current window is always at the front of the deque: nums[dq[0]]",
       "This is the same structure as sliding-window-max but with the comparison flipped (evict larger instead of smaller)"

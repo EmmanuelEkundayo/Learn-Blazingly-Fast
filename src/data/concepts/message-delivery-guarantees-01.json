@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -77,6 +77,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["most"], ["least"]],
+    "check": "blanks",
     "prompt": "Identify the delivery guarantee described.",
     "starter_code": "guarantees = {\n    \"Message might be lost, but never duplicated\": \"At-____-once\",\n    \"Message is never lost, but might be duplicated\": \"At-____-once\",\n    \"Message is delivered exactly one time\": \"Exactly-once\"\n}",
     "solution": "most\nleast",
@@ -84,7 +86,7 @@
       "Lossy is 'At-most'",
       "Persistent with potential duplicates is 'At-least'"
     ],
-    "test_code": "assert \"most\" in guarantees.values() or \"MOST\" in guarantees.values()\nassert \"least\" in guarantees.values() or \"LEAST\" in guarantees.values()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "idempotency",

@@ -45,11 +45,16 @@ sys.stdout = _al_out
 sys.stderr = _al_err
 `)
 
+  // Each run gets its own namespace: names left over from an earlier run must not
+  // make broken code pass (or a later run fail)
+  const globals = pyodide.toPy({ __name__: '__main__' })
   let jsError = null
   try {
-    await pyodide.runPythonAsync(code)
+    await pyodide.runPythonAsync(code, { globals })
   } catch (err) {
     jsError = cleanPythonError(err.message)
+  } finally {
+    globals.destroy()
   }
 
   // Capture and restore

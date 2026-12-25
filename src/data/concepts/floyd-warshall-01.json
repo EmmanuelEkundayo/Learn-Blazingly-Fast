@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "floyd-warshall",
       "mode": "floyd-warshall",
       "show_intermediate": true,
       "step_annotations": true

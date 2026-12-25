@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the the CSS at-rule used to define a multi-step animation sequence.",
+    "language": "css",
+    "answers": [["keyframes"]],
+    "check": "blanks",
+    "prompt": "Identify the CSS at-rule used to define a multi-step animation sequence.",
     "starter_code": "@_________ slide-in {\n    from { transform: translateX(-100%); }\n    to { transform: translateX(0); }\n}",
     "solution": "keyframes",
     "hints": [
       "It contains 'key' 'frames'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"keyframes\"\nassert check(\"keyframes\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "render-pipeline",

@@ -24,21 +24,57 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "double-hash",
-      "show_hash_values": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Prefix hashes",
+          "sub": "h1[], h2[]",
+          "annotation": "Precompute two prefix-hash arrays h1 (mod M1) and h2 (mod M2) over the string in O(n)."
+        },
+        {
+          "label": "Random base",
+          "sub": "base at runtime",
+          "annotation": "Pick the base randomly at startup so an adversary can't craft a colliding input in advance."
+        },
+        {
+          "label": "Query substring",
+          "sub": "hash1[l..r]",
+          "annotation": "Get v1 = (h1[r+1] − h1[l]·p1^(r-l+1)) mod M1 in O(1)."
+        },
+        {
+          "label": "Second hash",
+          "sub": "hash2[l..r]",
+          "annotation": "Compute v2 the same way under M2. The fingerprint is the pair (v1, v2)."
+        },
+        {
+          "label": "Compare pairs",
+          "sub": "(v1,v2) equal?",
+          "annotation": "Two substrings match only if both hashes agree; collision chance ≈ 1/(M1·M2) ≈ 10⁻¹⁸."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
     "prompt": "Implement double hashing for O(1) substring hash queries.",
-    "starter_code": "import random\n\nclass DoubleHash:\n    MOD1, MOD2 = 10**9 + 7, 10**9 + 9\n\n    def __init__(self, s):\n        n = len(s)\n        BASE1 = random.randint(131, 137)\n        BASE2 = random.randint(139, 149)\n        self.h1 = [0] * (n + 1)\n        self.h2 = [0] * (n + 1)\n        self.p1 = [1] * (n + 1)\n        self.p2 = [1] * (n + 1)\n        for i, c in enumerate(s):\n            self.h1[i+1] = (self.h1[i] * BASE1 + ord(c)) % self.MOD1\n            self.h2[i+1] = (self.h2[i] * BASE2 + ord(c)) % self.MOD2\n            self.p1[i+1] = self.p1[i] * BASE1 % self.MOD1\n            self.p2[i+1] = self.p2[i] * BASE2 % self.MOD2\n\n    def get(self, l, r):\n        \"\"\"Hash of s[l..r] (0-indexed, inclusive) as a (h1, h2) tuple.\"\"\"\n        v1 = (self.h1[r+1] - self.h1[l] * self.p1[r-l+1]) % self.MOD1\n        v2 = ___________\n        return (v1, v2)",
+    "starter_code": "import random\n\nclass DoubleHash:\n    MOD1, MOD2 = 10**9 + 7, 10**9 + 9\n    # Random bases resist anti-hash tests; shared so hashes of different strings compare\n    BASE1, BASE2 = random.randint(131, 10**6), random.randint(131, 10**6)\n\n    def __init__(self, s):\n        n = len(s)\n        self.h1 = [0] * (n + 1)\n        self.h2 = [0] * (n + 1)\n        self.p1 = [1] * (n + 1)\n        self.p2 = [1] * (n + 1)\n        for i, c in enumerate(s):\n            self.h1[i+1] = (self.h1[i] * self.BASE1 + ord(c)) % self.MOD1\n            self.h2[i+1] = (self.h2[i] * self.BASE2 + ord(c)) % self.MOD2\n            self.p1[i+1] = self.p1[i] * self.BASE1 % self.MOD1\n            self.p2[i+1] = self.p2[i] * self.BASE2 % self.MOD2\n\n    def get(self, l, r):\n        \"\"\"Hash of s[l..r] (0-indexed, inclusive) as a (h1, h2) tuple.\"\"\"\n        v1 = (self.h1[r+1] - self.h1[l] * self.p1[r-l+1]) % self.MOD1\n        v2 = ___________\n        return (v1, v2)",
     "solution": "(self.h2[r+1] - self.h2[l] * self.p2[r-l+1]) % self.MOD2",
     "hints": [
-      "Mirror the h1 formula for h2: v2 = (self.h2[r+1] - self.h2[l] * self.p2[r-l+1]) % self.MOD2"
+      "Mirror the h1 formula for h2: v2 = (self.h2[r+1] - self.h2[l] * self.p2[r-l+1]) % self.MOD2",
+      "Compute the second hash v2 with the same substring formula but using h2, p2 and MOD2, then compare the pair (v1,v2)."
     ],
-    "test_code": "dh = DoubleHash('abcabc')\nassert dh.get(0,2) == dh.get(3,5), 'abc == abc'\nassert dh.get(0,0) == dh.get(3,3), 'a == a'\nassert dh.get(0,2) != dh.get(0,1), 'abc != ab (with overwhelming probability)'\n\n# Pattern matching: find all occurrences of 'ab' in 'ababab'\ntext = 'ababab'; pat = 'ab'\nth = DoubleHash(text); ph = DoubleHash(pat)\nph_hash = ph.get(0, len(pat)-1)\nmatches = [i for i in range(len(text)-len(pat)+1) if th.get(i, i+len(pat)-1) == ph_hash]\nassert matches == [0,2,4]\nprint('PASS')"
+    "test_code": "dh = DoubleHash('abcabc')\nassert dh.get(0,2) == dh.get(3,5), 'abc == abc'\nassert dh.get(0,0) == dh.get(3,3), 'a == a'\nassert dh.get(0,2) != dh.get(0,1), 'abc != ab (with overwhelming probability)'\n\n# Pattern matching: find all occurrences of 'ab' in 'ababab'\ntext = 'ababab'; pat = 'ab'\nth = DoubleHash(text); ph = DoubleHash(pat)\nph_hash = ph.get(0, len(pat)-1)\nmatches = [i for i in range(len(text)-len(pat)+1) if th.get(i, i+len(pat)-1) == ph_hash]\nassert matches == [0,2,4]\nsub = DoubleHash('bca').get(0,2)\nassert dh.get(1,3) == sub and isinstance(sub[1], int) and sub[1] > 0, 'Both hashes must match the substring'\nprint('PASS')"
   },
-  "related": ["rolling-hash", "rabin-karp", "string-hashing", "kmp"],
-  "tags": ["rolling-hash", "double-hash", "anti-hack", "string-hashing", "collision-resistance"]
+  "related": [
+    "rolling-hash",
+    "rabin-karp",
+    "string-hashing",
+    "kmp"
+  ],
+  "tags": [
+    "rolling-hash",
+    "double-hash",
+    "anti-hack",
+    "string-hashing",
+    "collision-resistance"
+  ]
 }

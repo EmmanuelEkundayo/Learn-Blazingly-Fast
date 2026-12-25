@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -69,13 +69,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Undo"], ["Redo"]],
+    "check": "blanks",
     "prompt": "Identify the primary benefit of the Command pattern for user interfaces.",
     "starter_code": "benefit = \"It easily supports ____ and ____ functionality by keeping a history of objects.\"",
     "solution": "Undo\nRedo",
     "hints": [
       "Going backward and forward"
     ],
-    "test_code": "assert \"undo\" in solution.lower()\nassert \"redo\" in solution.lower()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "strategy-pattern",

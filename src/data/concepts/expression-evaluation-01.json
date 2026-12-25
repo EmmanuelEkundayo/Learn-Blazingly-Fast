@@ -25,10 +25,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "expression-evaluation",
-      "show_operator_stack": true,
-      "show_operand_stack": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Read 3",
+          "sub": "num → operands",
+          "annotation": "Scan '3 + 4 * 2'. Push operand 3. operands=[3]."
+        },
+        {
+          "label": "Read +",
+          "sub": "push op",
+          "annotation": "Operator stack empty, so push '+'. operators=[+], operands=[3]."
+        },
+        {
+          "label": "Read 4",
+          "sub": "num → operands",
+          "annotation": "Push operand 4. operands=[3,4]."
+        },
+        {
+          "label": "Read *",
+          "sub": "* > + → push",
+          "annotation": "'*' outranks the '+' on top, so push it too. operators=[+,*]."
+        },
+        {
+          "label": "Read 2, then flush",
+          "sub": "4*2=8, 3+8=11",
+          "annotation": "Push 2. End of input: pop * → 4*2=8, then pop + → 3+8=11. Result is 11."
+        }
+      ]
     }
   },
   "exercise": {
@@ -42,6 +65,16 @@
     ],
     "test_code": "assert evaluate('3+2*2')       == 7\nassert evaluate(' 3/2 ')       == 1\nassert evaluate(' 3+5 / 2 ')   == 5\nassert evaluate('10-3-2')      == 5\nassert evaluate('2*3+4*5')     == 26\nassert evaluate('100*2+12')    == 212\nprint('PASS')"
   },
-  "related": ["monotonic-stack", "min-stack", "deque"],
-  "tags": ["expression-evaluation", "shunting-yard", "stack", "operator-precedence", "parsing"]
+  "related": [
+    "monotonic-stack",
+    "min-stack",
+    "deque"
+  ],
+  "tags": [
+    "expression-evaluation",
+    "shunting-yard",
+    "stack",
+    "operator-precedence",
+    "parsing"
+  ]
 }

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "kinetic-heaps",
       "mode": "kinetic",
       "show_certificates": true,
       "step_annotations": true

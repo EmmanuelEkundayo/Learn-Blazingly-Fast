@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "plaintext",
+    "answers": [["Strong"], ["Consistency"]],
+    "check": "blanks",
     "prompt": "Identify the term for achieving the exact same data across all nodes at the exact same time (the opposite of eventual consistency).",
     "starter_code": "In a distributed system, requiring all nodes to see the same data at all times is called ______ ___________.",
-    "solution": "Strong Consistency",
+    "solution": "Strong\nConsistency",
     "hints": [
       "It is the 'Strong' version of consistency"
     ],
-    "test_code": "def check(ans): return \"strong\" in ans.lower() and \"consistency\" in ans.lower()\nassert check(\"Strong Consistency\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "cap-theorem",

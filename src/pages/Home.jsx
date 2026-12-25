@@ -7,6 +7,7 @@ import { useConceptStore }  from '../store/conceptStore.js'
 import { useProjectStore }  from '../store/projectStore.js'
 import { useProgressStore } from '../store/progressStore.js'
 import { generateCertificate } from '../utils/generateCertificate.js'
+import { currentStreak } from '../utils/streak.js'
 import { searchAll } from '../utils/search.js'
 import { getDailyConcept, isDailyHidden, hideDailyForToday } from '../utils/dailyConcept.js'
 import { getLearnerName, setLearnerName } from '../utils/learnerName.js'
@@ -84,7 +85,7 @@ export default function Home() {
 
         <ConceptSearch />
 
-        <StreakBadge streak={useProgressStore(s => s.streak)} />
+        <StreakBadge count={currentStreak(useProgressStore(s => s.streak))} />
       </div>
 
       <DailyConceptCard 
@@ -816,8 +817,8 @@ function MathTricksSection() {
 
 // ─── Streak Badge ────────────────────────────────────────────────────────────
 
-function StreakBadge({ streak }) {
-  if (!streak || streak.count <= 1) return null
+function StreakBadge({ count }) {
+  if (count <= 1) return null
   return (
     <motion.div 
       initial={{ scale: 0.9, opacity: 0 }}
@@ -826,7 +827,7 @@ function StreakBadge({ streak }) {
     >
       <span className="flex items-center justify-center"><FlameIcon className="w-4 h-4 text-orange-400" /></span>
       <span className="text-[10px] font-black text-orange-400 uppercase tracking-widest">
-        {streak.count} day streak
+        {count} day streak
       </span>
     </motion.div>
   )

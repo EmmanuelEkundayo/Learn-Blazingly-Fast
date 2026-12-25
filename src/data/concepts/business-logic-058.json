@@ -1,51 +1,80 @@
 {
   "id": "bl-b95645b7",
   "slug": "business-logic-058",
-  "title": "Exponential Backoff",
+  "title": "Testing Exponential Backoff with a Fake Clock",
   "domain": "Business Logic",
   "category": "Testing Strategies",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Inject the sleep and clock so no real time passes. The fake sleep advances a fake clock, letting a test assert the exact backoff schedule in milliseconds.",
+    "analogy": "Rehearsing a fire drill with a stopwatch you control: you fast-forward the waits instead of standing around.",
+    "time_complexity": "O(k) for k attempts",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "You need fast, deterministic tests of retry timing",
+      "Real sleeps would make the test suite crawl",
+      "You want to assert the total time spent backing off"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Calling the real time.sleep makes tests slow and flaky",
+      "A fake clock that does not advance hides timing bugs",
+      "Off-by-one in the exponent changes 2**n and breaks the schedule"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 3,
-      "use_case": "checkout"
+      "steps": [
+        {
+          "label": "Attempt 0",
+          "sub": "clock=0",
+          "annotation": "action() fails. Wait base*2**0 = 1. Fake sleep advances the clock 0 -> 1."
+        },
+        {
+          "label": "Attempt 1",
+          "sub": "clock=1",
+          "annotation": "action() fails. Wait base*2**1 = 2. Fake clock advances 1 -> 3."
+        },
+        {
+          "label": "Attempt 2",
+          "sub": "clock=3",
+          "annotation": "action() fails. Wait base*2**2 = 4. Fake clock advances 3 -> 7."
+        },
+        {
+          "label": "Attempt 3",
+          "sub": "succeeds",
+          "annotation": "action() returns True. No more sleeping; the clock stays at 7."
+        },
+        {
+          "label": "Assert",
+          "sub": "now()==7",
+          "annotation": "The test checks total elapsed = 1+2+4 = 7, with no real time spent."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "The backoff is tested with an injected fake clock and sleep. Complete the exponential delay for attempt n.",
+    "starter_code": "def retry_until(action, base, max_attempts, sleep, now):\n    for n in range(max_attempts):\n        if action():\n            return now()\n        sleep(___________)\n    return now()",
+    "solution": "base * (2 ** n)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Each attempt waits twice as long as the previous one.",
+      "The delay is base multiplied by 2 raised to the attempt number.",
+      "The injected sleep advances the fake clock by that delay."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "clock = [0]\nnow = lambda: clock[0]\nsleep = lambda d: clock.__setitem__(0, clock[0] + d)\ncalls = {'n': 0}\ndef action():\n    calls['n'] += 1\n    return calls['n'] == 4        # succeed on the fourth attempt\nfinished = retry_until(action, 1, 10, sleep, now)\nassert finished == 7, finished    # 1 + 2 + 4 = 7\nprint('PASS')"
   },
   "related": [
-    "business-logic-017"
+    "retry-and-backoff",
+    "test-doubles",
+    "circuit-breaker"
   ],
   "tags": [
-    "exponential",
-    "advanced",
-    "business"
+    "exponential-backoff",
+    "testing",
+    "fake-clock",
+    "retry",
+    "determinism"
   ]
 }

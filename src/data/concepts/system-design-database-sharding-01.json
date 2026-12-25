@@ -42,6 +42,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["500"]],
+    "check": "blanks",
     "prompt": "A 10-node shard cluster can sustain 5,000 writes/second total. A hot product causes 2,500 writes/second to a single node. What is the maximum even per-node write rate the cluster can sustain if the load is perfectly balanced?",
     "starter_code": "nodes = 10\npeak_write_rate = 5000\n\nper_node_even = peak_write_rate / nodes\n# Result is ___ writes/second per node",
     "solution": "500",
@@ -49,7 +51,7 @@
       "Evenly distributing means dividing the total capacity by the node count",
       "5000 / 10 = 500"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 500\n    except: return False\nassert check(\"500\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["consistent-hashing-system", "system-design-distributed-cache", "system-design-key-value-store", "system-design-file-storage"],
   "tags": ["system-design", "sharding", "database", "scaling", "partitioning", "distributed-systems", "software-engineering"]

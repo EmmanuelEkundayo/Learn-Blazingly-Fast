@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["MSW"]],
+    "check": "blanks",
     "prompt": "Identify the popular library used to mock network requests at the browser/service-worker level.",
     "starter_code": "def identify_tool():\n    # It stands for 'Mock Service Worker'\n    tool = \"___\"\n    return tool",
     "solution": "MSW",
     "hints": [
       "Three letters: M_W"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"MSW\"\nassert check(\"MSW\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "unit-vs-integration-e2e",

@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Markdown"]],
+    "check": "blanks",
     "prompt": "Identify the most popular lightweight markup language used for 'Documentation as Code'.",
     "starter_code": "language = \"________\"",
     "solution": "Markdown",
     "hints": [
       "It has a .md extension"
     ],
-    "test_code": "def check(ans): return \"markdown\" in ans.lower()\nassert check(\"Markdown\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "cicd-pipelines",

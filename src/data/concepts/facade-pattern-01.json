@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -68,13 +68,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["simplified", "simple", "simpler"]],
+    "check": "blanks",
     "prompt": "What is the main difference between a Facade and an Adapter?",
     "starter_code": "ans = \"Facade provides a _________ interface, while Adapter converts an interface.\"",
     "solution": "simplified",
     "hints": [
       "Makes it 'simple'"
     ],
-    "test_code": "def check(ans): return \"simpl\" in ans.lower()\nassert check(\"simplified\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "adapter-pattern",

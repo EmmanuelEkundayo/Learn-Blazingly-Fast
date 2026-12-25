@@ -20,6 +20,7 @@ export default function SupportModal() {
   const [wordCount, setWordCount] = useState(0)
   const [errors, setErrors] = useState({})
   const [showErrors, setShowErrors] = useState(false)
+  const [submitFailed, setSubmitFailed] = useState(false)
 
   useEffect(() => {
     const words = formData.review_text.trim().split(/\s+/).filter(w => w.length > 0)
@@ -78,6 +79,7 @@ export default function SupportModal() {
       toast.success(`Thank you, ${formData.name} — your review means a lot ✦`)
       dismiss()
     } catch {
+      setSubmitFailed(true)
       toast.error('Failed to submit review. Please try again.')
     } finally {
       setIsSubmitting(false)
@@ -184,6 +186,17 @@ export default function SupportModal() {
                 'Submit Review'
               )}
             </button>
+
+            {/* A server problem must not lock learners out of the site */}
+            {submitFailed && (
+              <button
+                type="button"
+                onClick={dismiss}
+                className="w-full py-2 text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                Continue without submitting
+              </button>
+            )}
 
             <p className="text-[10px] text-gray-400 text-center mt-4 uppercase tracking-widest">
               Learn Blazingly Fast is built by one developer. Your review helps other developers find us.

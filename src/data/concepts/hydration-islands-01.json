@@ -23,21 +23,53 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "selective-hydration-flow",
-      "show_static_vs_interactive_zones": true,
-      "show_event_listener_attachment": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Server renders",
+          "sub": "static markup",
+          "annotation": "Server sends fully-rendered HTML; the page is visible instantly but not yet interactive."
+        },
+        {
+          "label": "Ship JS bundle",
+          "sub": "to browser",
+          "annotation": "Browser downloads the component JS needed to make the markup interactive."
+        },
+        {
+          "label": "Hydrate",
+          "sub": "attach listeners",
+          "annotation": "React walks the existing DOM and attaches event listeners instead of re-creating nodes."
+        },
+        {
+          "label": "Islands only",
+          "sub": "hydrate widgets",
+          "annotation": "Islands architecture hydrates just interactive parts (search box, cart), leaving static text as plain HTML."
+        },
+        {
+          "label": "Interactive",
+          "sub": "clicks work",
+          "annotation": "Only the 2 islands cost JS; the other ~90% stays static, cutting hydration work sharply."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "hydration",
+        "hydrate",
+        "hydrating"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the process of making static HTML interactive in the browser.",
     "starter_code": "def make_interactive(html):\n    # Browser takes the HTML and 'adds life' to it\n    process = \"_________\"\n    return process",
     "solution": "hydration",
     "hints": [
-      "Like adding 'water' to a plant"
+      "Like adding 'water' to a plant",
+      "Hydration reuses the existing server HTML and only attaches event handlers, rather than re-rendering the DOM from scratch."
     ],
-    "test_code": "def check(ans): return \"hydra\" in ans.lower()\nassert check(\"hydration\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "react-server-components",

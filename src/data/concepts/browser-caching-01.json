@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["ETag"]],
+    "check": "blanks",
     "prompt": "Identify the HTTP header used to mark a specific version of a file to check if it has changed (304 Not Modified).",
-    "starter_code": "def check_file_version():\n    # The server sends an ________ (Entity Tag) to the browser\n    header = \"ETag\"\n    return header",
+    "starter_code": "def check_file_version():\n    # The server sends an \"Entity Tag\" to the browser\n    header = \"________\"\n    return header",
     "solution": "ETag",
     "hints": [
       "It stands for 'Entity Tag'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"etag\"\nassert check(\"ETag\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["service-workers", "critical-rendering-path", "cdn-basics"],
   "tags": ["caching", "http", "performance", "optimization", "browser", "frontend"]

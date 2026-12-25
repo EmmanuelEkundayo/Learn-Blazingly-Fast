@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -66,13 +66,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["abstraction", "abstractions", "interface"]],
+    "check": "blanks",
     "prompt": "Instead of high-level code calling low-level code directly, both should depend on a(n) ___________.",
     "starter_code": "ans = \"___________\"",
     "solution": "abstraction",
     "hints": [
       "Something not concrete"
     ],
-    "test_code": "def check(ans): return \"abstra\" in ans.lower()\nassert check(\"abstraction\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "solid-principles",

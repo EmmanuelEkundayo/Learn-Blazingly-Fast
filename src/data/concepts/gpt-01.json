@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "gpt-generation",
-      "show_causal_mask": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Tokenize prompt",
+          "sub": "'The cat'→[464,3797]",
+          "annotation": "Input text becomes token ids: 'The cat' → [464, 3797]."
+        },
+        {
+          "label": "Embed + positions",
+          "sub": "tokens → vectors",
+          "annotation": "Each token id maps to a learned embedding plus a positional encoding."
+        },
+        {
+          "label": "Masked self-attn",
+          "sub": "see only left",
+          "annotation": "The causal mask lets position t attend only to tokens 1..t, never the future."
+        },
+        {
+          "label": "Predict next",
+          "sub": "softmax over vocab",
+          "annotation": "Final layer gives P(next | 'The cat'): e.g. 'sat'=0.4, 'ran'=0.1."
+        },
+        {
+          "label": "Sample & append",
+          "sub": "'sat' → feed back",
+          "annotation": "Pick 'sat', append it, and repeat with 'The cat sat' to generate the following token."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,24 @@
     "starter_code": "import math, random\n\ndef softmax_temp(logits, temperature=1.0):\n    logits_t = [l / temperature for l in logits]\n    m = max(logits_t)\n    e = [math.exp(x - m) for x in logits_t]\n    s = sum(e)\n    return [x/s for x in e]\n\ndef top_k_sample(logits, k, temperature=1.0, seed=None):\n    \"\"\"\n    Keep only the top-k logits, re-normalise, then sample.\n    Returns sampled token index.\n    \"\"\"\n    if seed is not None: random.seed(seed)\n    # Get indices of top-k logits\n    ranked = sorted(range(len(logits)), key=lambda i: logits[i], reverse=True)\n    top_k_idx = ranked[:k]\n    # Zero out non-top-k (set to -inf)\n    filtered = [logits[i] if i in set(top_k_idx) else float('-inf')\n                for i in range(len(logits))]\n    probs = softmax_temp(filtered, temperature)\n    # Sample from distribution\n    r = random.random()\n    cumulative = 0.0\n    for i, p in enumerate(probs):\n        cumulative += p\n        if ___________:\n            return i\n    return len(probs) - 1",
     "solution": "r <= cumulative",
     "hints": [
-      "Inverse CDF sampling: accumulate probabilities and return the first index where the cumulative sum exceeds the random draw r."
+      "Inverse CDF sampling: accumulate probabilities and return the first index where the cumulative sum exceeds the random draw r.",
+      "Walk the probability array summing as you go, and return the first index where the running total passes the random draw r."
     ],
     "test_code": "import random\nrandom.seed(0)\nlogits = [1.0, 5.0, 2.0, 0.5, 3.0]  # token 1 has highest logit\n\n# Top-1 sampling should always return the argmax\nfor _ in range(20):\n    assert top_k_sample(logits, k=1, temperature=1.0) == 1\n\n# Top-k=2 should only return token 1 or 4 (top two)\ncounts = {}\nfor _ in range(500):\n    t = top_k_sample(logits, k=2, temperature=1.0)\n    counts[t] = counts.get(t, 0) + 1\nassert set(counts.keys()).issubset({1, 4}), f'Got unexpected tokens: {counts}'\nassert counts.get(1, 0) > counts.get(4, 0), 'Token 1 should be sampled more'\nprint('PASS')"
   },
-  "related": ["transformer-decoder", "attention-mechanism", "bert", "rlhf"],
-  "tags": ["GPT", "decoder-only", "autoregressive", "causal-mask", "next-token-prediction", "scaling-laws", "top-k-sampling"]
+  "related": [
+    "transformer-decoder",
+    "attention-mechanism",
+    "bert",
+    "rlhf"
+  ],
+  "tags": [
+    "GPT",
+    "decoder-only",
+    "autoregressive",
+    "causal-mask",
+    "next-token-prediction",
+    "scaling-laws",
+    "top-k-sampling"
+  ]
 }

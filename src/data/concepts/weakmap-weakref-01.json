@@ -23,22 +23,63 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "garbage-collection-bypass",
-      "show_weak_vs_strong_ref": true,
-      "show_gc_trigger": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Strong ref",
+          "sub": "map.set(obj,data)",
+          "annotation": "A normal Map holds obj as a key, keeping obj alive even after every other reference is dropped."
+        },
+        {
+          "label": "Use WeakMap",
+          "sub": "wm.set(obj,data)",
+          "annotation": "A WeakMap holds the key weakly: it does not stop the garbage collector from reclaiming obj."
+        },
+        {
+          "label": "Drop obj",
+          "sub": "obj = null",
+          "annotation": "Set obj = null. With a Map it leaks; with a WeakMap the entry becomes eligible for GC."
+        },
+        {
+          "label": "GC runs",
+          "sub": "entry removed",
+          "annotation": "The collector reclaims obj and its WeakMap entry automatically — no manual cleanup, no leak."
+        },
+        {
+          "label": "WeakRef.deref()",
+          "sub": "obj or undefined",
+          "annotation": "A WeakRef reads its target via deref(), which returns undefined once the target has been collected."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "WeakMap"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify which collection type prevents memory leaks when using DOM nodes as keys.",
     "starter_code": "def choose_map(use_case):\n    if use_case == \"Avoid GC issues with objects\":\n        return \"_______\"\n    return \"Map\"",
     "solution": "WeakMap",
     "hints": [
-      "It makes the reference 'Weak'"
+      "It makes the reference 'Weak'",
+      "WeakMap keys are held weakly, so once no other reference exists the entry is garbage-collected automatically — no leaks."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"weakmap\"\nassert check(\"WeakMap\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["memory-management-gc", "closures-js", "dom-internals"],
-  "tags": ["memory", "javascript", "weakmap", "gc", "optimization", "frontend"]
+  "related": [
+    "memory-management-gc",
+    "closures-js",
+    "dom-internals"
+  ],
+  "tags": [
+    "memory",
+    "javascript",
+    "weakmap",
+    "gc",
+    "optimization",
+    "frontend"
+  ]
 }

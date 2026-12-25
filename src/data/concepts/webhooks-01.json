@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -78,6 +78,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["succeeded", "success", "completed", "paid"], ["200"]],
+    "check": "blanks",
     "prompt": "Complete the pseudocode for a simple webhook receiving endpoint.",
     "starter_code": "def on_payment_webhook(request):\n    # 1. Verify the signature\n    sig = request.headers[\"X-Signature\"]\n    if not verify_auth(request.body, sig):\n        return \"Forbidden\", 403\n    \n    # 2. Process data\n    event = request.body[\"type\"]\n    if event == \"payment.______\":\n        handle_success(request.body[\"id\"])\n        \n    # 3. Always acknowledge\n    return \"OK\", ____",
     "solution": "succeeded\n200",
@@ -85,7 +87,7 @@
       "For a payment, you're looking for 'succeeded' or 'completed'",
       "You must return a 200 OK fast so the sender doesn't think the call failed and retry endlessly"
     ],
-    "test_code": "def check(e, status): return e == \"succeeded\" and status == 200\nassert check(\"succeeded\", 200)\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "websockets",

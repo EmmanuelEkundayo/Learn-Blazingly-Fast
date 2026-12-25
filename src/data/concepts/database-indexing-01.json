@@ -23,6 +23,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "database-indexing",
       "mode": "b-tree-index",
       "show_pointer_links": true,
       "show_leaf_nodes": true,
@@ -31,6 +32,9 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "sql",
+    "answers": [["INDEX", "UNIQUE INDEX"], ["users"]],
+    "check": "blanks",
     "prompt": "Complete the SQL command to create an index on the 'email' column of the 'users' table.",
     "starter_code": "CREATE ________ idx_user_email\nON ________ (email);",
     "solution": "INDEX\nusers",
@@ -38,7 +42,7 @@
       "The command starts with 'CREATE INDEX'",
       "You create the index 'ON' a specific table"
     ],
-    "test_code": "def check_idx(sql):\n    return \"CREATE INDEX\" in sql.upper() and \"ON users\" in sql.upper()\n\nassert check_idx(\"CREATE INDEX test ON users(email)\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["query-optimization", "sql-joins", "postgresql-internals"],
   "tags": ["database", "index", "b-tree", "performance", "backend"]

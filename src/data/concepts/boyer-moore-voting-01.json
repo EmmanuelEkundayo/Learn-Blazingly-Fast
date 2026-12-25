@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "boyer-moore-voting",
       "mode": "voting",
       "show_candidate": true,
       "show_count": true,

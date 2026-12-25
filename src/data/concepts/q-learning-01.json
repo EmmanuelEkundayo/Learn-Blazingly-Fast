@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "q-learning",
       "mode": "q-table",
       "show_policy": true,
       "step_annotations": true

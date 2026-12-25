@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -78,13 +78,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["incremental", "gradual", "stepwise", "progressive", "phased"]],
+    "check": "blanks",
     "prompt": "How does a Canary Release differ from a Blue-Green deployment?",
     "starter_code": "ans = \"Canary is __________; Blue-Green is all-at-once.\"",
     "solution": "incremental",
     "hints": [
       "Doing it in small steps"
     ],
-    "test_code": "def check(ans): return \"incre\" in ans.lower() or \"step\" in ans.lower()\nassert check(\"incremental\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "blue-green-deployment",

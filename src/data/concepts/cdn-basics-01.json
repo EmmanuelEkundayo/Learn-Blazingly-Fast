@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -67,13 +67,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Bust"]],
+    "check": "blanks",
     "prompt": "Identify the technique to ensure users always get the latest front-end assets without waiting for CDN TTLs to expire.",
     "starter_code": "def generate_asset_url(filename):\n    # Technique: add a unique hash to the filename based on content\n    # e.g., main.js -> main.ae27b1.js\n    file_hash = get_content_hash(filename)\n    return f\"{filename}.{file_hash}.js\"\n\n# This process is called Cache ____ing.",
     "solution": "Bust",
     "hints": [
       "You are 'busting' the cache by changing the filename"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"bust\"\nassert check(\"Bust\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "dns-resolution",

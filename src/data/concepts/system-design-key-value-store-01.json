@@ -41,14 +41,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "A key-value store holds 900 GB replicated 3x across 9 nodes. If each node is sized for a third of a node's load as headroom, what is the minimum per-node storage you should provision?",
+    "answers": [["300"]],
+    "check": "blanks",
+    "prompt": "A key-value store holds 900 GB of unique data, replicated 3x across 9 nodes. How much data does each node store if it is spread evenly?",
     "starter_code": "total_data_gb = 900\nreplication = 3\nnodes = 9\n\nper_node = (total_data_gb * replication) / nodes\n# Result is ___ GB per node",
     "solution": "300",
     "hints": [
       "Replica count multiplies total stored data",
       "900 * 3 / 9 = 300 GB"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 300\n    except: return False\nassert check(\"300\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["consistent-hashing-system", "system-design-distributed-cache", "system-design-database-sharding", "system-design-file-storage"],
   "tags": ["system-design", "key-value-store", "database", "consistent-hashing", "distributed-systems", "scaling", "software-engineering"]

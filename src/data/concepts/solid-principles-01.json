@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -85,13 +85,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Single"]],
+    "check": "blanks",
     "prompt": "Identify the 'S' in SOLID: A class should have one, and only one, reason to change.",
     "starter_code": "principle = \"______ Responsibility Principle\"",
     "solution": "Single",
     "hints": [
       "Just one"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"single\"\nassert check(\"Single\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "dry-kiss-yagni",

@@ -29,13 +29,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["reducer"]],
+    "check": "blanks",
     "prompt": "Identify the Redux term for the function that takes (state, action) and returns the NEXT state.",
     "starter_code": "def red(state, action):\n    if action == 'INC': return state + 1\n    return state\n\n# This function is called a ________",
     "solution": "reducer",
     "hints": [
       "It 'reduces' an action and state into a new state"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"reducer\"\nassert check(\"reducer\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "context-api",

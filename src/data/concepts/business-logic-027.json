@@ -1,51 +1,98 @@
 {
   "id": "bl-a6f99677",
   "slug": "business-logic-027",
-  "title": "Actor Model",
+  "title": "Actor Model for Microservice Message Routing",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A system holds named actors, each with its own mailbox and handler. Routing a message by name drops it into that actor's inbox; one actor's work never touches another's state.",
+    "analogy": "An office mailroom routes letters to named desks. Each person works through their own tray, independent of what lands on anyone else's desk.",
+    "time_complexity": "O(m) per mailbox",
+    "space_complexity": "O(m)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Independent services process their own message streams",
+      "You want location-transparent addressing by name",
+      "State must stay isolated per service"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Routing to an unregistered name should fail clearly, not silently",
+      "Shared mutable state between actors reintroduces races",
+      "Unbounded mailboxes can exhaust memory under load"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "architecture-diagram",
     "config": {
-      "choices": 2,
-      "use_case": "checkout"
+      "layers": [
+        {
+          "label": "Caller",
+          "items": [
+            "route(name,msg)"
+          ]
+        },
+        {
+          "label": "System",
+          "items": [
+            "actor registry"
+          ]
+        },
+        {
+          "label": "Mailboxes",
+          "items": [
+            "upper inbox",
+            "len inbox"
+          ]
+        },
+        {
+          "label": "Actors",
+          "items": [
+            "upper()",
+            "len()"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "route('upper','hi') sends a message addressed by actor name."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The system looks up the 'upper' actor in its registry."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "The message lands in that actor's mailbox; others untouched."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "tick('upper') processes its inbox and returns ['HI']."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Implement the router. route delivers a message to the named actor's mailbox; tick processes that one actor's inbox.",
+    "starter_code": "class Actor:\n    def __init__(self, handler):\n        self.handler = handler\n        self.inbox = []\n    def tell(self, msg):\n        self.inbox.append(msg)\n    def process(self):\n        results = [self.handler(m) for m in self.inbox]\n        self.inbox.clear()\n        return results\n\nclass System:\n    def __init__(self):\n        self.actors = {}\n    def register(self, name, handler):\n        self.actors[name] = Actor(handler)\n    def route(self, name, msg):\n        # deliver to the named actor only\n        ___________\n    def tick(self, name):\n        return ___________",
+    "solution": "self.actors[name].tell(msg)\nself.actors[name].process()",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "route should tell the actor stored under that name",
+      "tick should call process() on the named actor"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "sys = System()\nsys.register('upper', lambda s: s.upper())\nsys.register('len', len)\nsys.route('upper', 'hi')\nsys.route('upper', 'yo')\nsys.route('len', 'abcd')\nassert sys.tick('upper') == ['HI', 'YO'], 'upper actor processed its inbox'\nassert sys.tick('len') == [4], 'len actor isolated from upper'\nassert sys.tick('upper') == [], 'inbox drained after processing'\nprint('PASS')"
   },
   "related": [
-    "business-logic-060"
+    "event-driven-architecture",
+    "pubsub-pattern",
+    "system-design-message-queue"
   ],
   "tags": [
-    "actor",
-    "intermediate",
-    "business"
+    "actor-model",
+    "message-routing",
+    "microservices",
+    "isolation",
+    "business-logic"
   ]
 }

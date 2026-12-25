@@ -24,6 +24,7 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "frames": "pac-learning",
       "mode": "pac-learning",
       "show_sample_complexity": true,
       "step_annotations": true

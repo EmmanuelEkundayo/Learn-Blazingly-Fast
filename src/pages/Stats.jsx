@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { useConceptStore } from '../store/conceptStore.js'
 import { useProgressStore } from '../store/progressStore.js'
+import { getPageMeta } from '../utils/seo'
 import SEO from '../components/ui/SEO.jsx'
 import { ExternalLink, BarChart3, ShieldCheck, Activity, Users, BookOpen, Sparkles, CheckCircle2 } from 'lucide-react'
 
@@ -35,11 +36,7 @@ export default function Stats() {
 
   return (
     <>
-      <SEO
-        title="Open Analytics & Platform Stats — Learn Blazingly Fast"
-        description="Public platform statistics, open analytics, and transparent metrics for Learn Blazingly Fast."
-        url="https://learnblazinglyfast.tech/stats"
-      />
+      <SEO {...getPageMeta('/stats')} />
 
       <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-10">
         {/* Header */}

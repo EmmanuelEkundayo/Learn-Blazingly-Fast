@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -78,13 +78,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["OPTIONS"]],
+    "check": "blanks",
     "prompt": "Identify the HTTP verb used by browsers for the CORS 'Preflight' check.",
     "starter_code": "def identify_preflight_verb():\n    # Browser asks the server 'Is it okay if I POST to you?'\n    verb = \"_______\"\n    return verb",
     "solution": "OPTIONS",
     "hints": [
       "Select an 'Option'"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"OPTIONS\"\nassert check(\"OPTIONS\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "cors",

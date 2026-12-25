@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["defer", "async"]],
+    "check": "blanks",
     "prompt": "Identify the technique of moving non-critical JS out of the Critical Rendering Path using a script attribute.",
-    "starter_code": "def optimize_path():\n    # Use <script ________> to load JS without blocking HTML parsing\n    attribute = \"defer\"\n    return attribute",
+    "starter_code": "def optimize_path():\n    # Use a <script> attribute to load JS without blocking HTML parsing\n    attribute = \"________\"\n    return attribute",
     "solution": "defer",
     "hints": [
       "It 'defers' the execution until the DOM is ready"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"defer\" or ans.lower() == \"async\"\nassert check(\"defer\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "render-pipeline",

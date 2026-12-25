@@ -60,12 +60,6 @@ function spawnWorker() {
     }
   }
 
-  w.onerror = () => {
-    setStatus('idle')
-    initPromise = null
-    worker = null
-  }
-
   return w
 }
 
@@ -82,6 +76,14 @@ export function initPyodide() {
 
   initPromise = new Promise((resolve, reject) => {
     const origHandler = worker.onmessage
+
+    // Without this a worker that can't start would leave every caller waiting forever
+    worker.onerror = (e) => {
+      setStatus('idle')
+      initPromise = null
+      worker = null
+      reject(new Error(e.message || 'The Python worker could not start.'))
+    }
 
     worker.onmessage = (e) => {
       if (e.data.type === 'ready') {

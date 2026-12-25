@@ -55,13 +55,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["effort", "time", "work"]],
+    "check": "blanks",
     "prompt": "Identify what 'Interest' represents in the context of technical debt.",
     "starter_code": "interest = \"The extra _____ and cost required to build new features in a messy codebase.\"",
     "solution": "effort",
     "hints": [
       "Starts with 'e', rhymes with 'comfort'"
     ],
-    "test_code": "def check(ans): return \"effort\" in ans.lower() or \"time\" in ans.lower()\nassert check(\"effort\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "refactoring-patterns",

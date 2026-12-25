@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Depth-First", "Depth First", "DFS", "preorder", "pre-order"]],
+    "check": "blanks",
     "prompt": "Identify the standard tree traversal method most commonly used by the browser to build the DOM from HTML tokens.",
-    "starter_code": "def build_dom():\n    # Browser uses a stack to build the tree\n    # This is essentially a __________ traversal\n    method = \"Depth-First Search\"\n    return method",
-    "solution": "depth-first",
+    "starter_code": "def build_dom():\n    # Browser uses a stack to build the tree\n    # Each open tag goes one level deeper before its siblings\n    method = \"__________ Search\"\n    return method",
+    "solution": "Depth-First",
     "hints": [
       "The browser goes deep into a tag's children before moving to the next sibling"
     ],
-    "test_code": "def check(ans): return \"depth\" in ans.lower() and \"first\" in ans.lower()\nassert check(\"depth-first\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["cssom", "render-pipeline", "shadow-dom"],
   "tags": ["dom", "browser", "html", "parsing", "web-fundamentals", "frontend"]

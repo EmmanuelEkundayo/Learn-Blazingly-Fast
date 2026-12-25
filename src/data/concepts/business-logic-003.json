@@ -1,51 +1,92 @@
 {
   "id": "bl-eafced75",
   "slug": "business-logic-003",
-  "title": "Observer Pattern",
+  "title": "Observer Pattern for Microservice Event Fan-out",
   "domain": "Business Logic",
   "category": "Microservices",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "One service publishes an event to a bus, and every subscriber of that topic is notified. The publisher never knows who listens, so new consumers can be added without touching it.",
+    "analogy": "A newsletter: the publisher sends one issue, and every subscriber gets a copy — the author does not address each reader by name.",
+    "time_complexity": "O(s) per publish, s subscribers",
+    "space_complexity": "O(t + s) topics and handlers",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Several services must react to the same domain event",
+      "You want loose coupling between producer and consumers",
+      "New consumers should attach without changing the producer"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A slow or throwing subscriber can block or break the fan-out",
+      "Publishing to a topic with no subscribers should be a safe no-op",
+      "Ordering and delivery guarantees depend on the bus, not the pattern"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "architecture-diagram",
     "config": {
-      "choices": 5,
-      "use_case": "checkout"
+      "layers": [
+        {
+          "label": "Publisher",
+          "items": [
+            "Order Service"
+          ]
+        },
+        {
+          "label": "Event Bus",
+          "items": [
+            "topic: order.created"
+          ]
+        },
+        {
+          "label": "Subscribers",
+          "items": [
+            "Inventory",
+            "Email",
+            "Analytics"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Order Service saves order #42 and publishes one event; it names no subscriber."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The bus holds three handlers registered for the topic order.created."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "Fan-out: all three subscribers receive {id:42} and react independently."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "Adding a new subscriber later needs no change to Order Service — it just subscribes."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "prompt": "Complete the event bus. subscribe() registers a handler under a topic; publish() delivers the payload to every subscriber of that topic and returns how many were called.",
+    "starter_code": "class EventBus:\n    def __init__(self):\n        self._subs = {}\n\n    def subscribe(self, topic, handler):\n        self._subs.setdefault(topic, ___________).append(handler)\n\n    def publish(self, topic, payload):\n        delivered = 0\n        for handler in ___________:\n            handler(payload)\n            delivered += 1\n        return delivered",
+    "solution": "[]\nself._subs.get(topic, [])",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "setdefault needs an empty list to append the first handler to",
+      "Publishing to an unknown topic should iterate an empty list, not crash"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "bus = EventBus()\nlog = []\nbus.subscribe('order.created', lambda p: log.append(('inventory', p['id'])))\nbus.subscribe('order.created', lambda p: log.append(('email', p['id'])))\nn = bus.publish('order.created', {'id': 42})\nassert n == 2, f'both subscribers should receive, got {n}'\nassert log == [('inventory', 42), ('email', 42)], log\nassert bus.publish('order.cancelled', {'id': 1}) == 0\nprint('PASS')"
   },
   "related": [
-    "business-logic-044"
+    "observer-pattern",
+    "pubsub-pattern",
+    "event-driven-architecture"
   ],
   "tags": [
     "observer",
-    "beginner",
-    "business"
+    "pubsub",
+    "fan-out",
+    "microservices",
+    "events"
   ]
 }

@@ -1,51 +1,79 @@
 {
   "id": "bl-5583b508",
   "slug": "business-logic-039",
-  "title": "Singleton Pattern",
+  "title": "Singleton Connection Pool",
   "domain": "Business Logic",
   "category": "Performance Optimization",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Expensive connections are created once and shared through a single pool instance. Callers acquire and release connections instead of opening new ones, which caps resource use.",
+    "analogy": "A tool library has one shared set of tools. You check a drill out and return it; nobody buys their own, so the shelf stays small.",
+    "time_complexity": "O(1) acquire/release",
+    "space_complexity": "O(p) pool size",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Connections are costly to open and should be reused",
+      "A single shared instance must coordinate a limited resource",
+      "You want a global access point to one pool"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "A global singleton is hard to isolate in tests; reset it between tests",
+      "Not returning connections leaks them and starves the pool",
+      "A naive singleton is not thread-safe without guarding creation"
     ]
   },
   "visualization": {
-    "type": "decision-boundary",
+    "type": "timeline-step",
     "config": {
-      "choices": 4,
-      "use_case": "auth"
+      "steps": [
+        {
+          "label": "First call",
+          "sub": "create once",
+          "annotation": "instance(2) finds no pool, so it creates one with 2 connections."
+        },
+        {
+          "label": "Second call",
+          "sub": "same object",
+          "annotation": "instance(2) returns the very same pool; a is b is True."
+        },
+        {
+          "label": "Acquire x2",
+          "sub": "check out",
+          "annotation": "Two acquires move connections 1 and 0 into the in_use set."
+        },
+        {
+          "label": "Release",
+          "sub": "return conn",
+          "annotation": "release(c1) puts connection 1 back on the free list."
+        },
+        {
+          "label": "Reuse",
+          "sub": "from pool",
+          "annotation": "The next acquire reuses connection 1; no new one is made."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement a singleton connection pool. instance creates the pool once and returns that same object thereafter; release returns a connection to the free list.",
+    "starter_code": "class ConnectionPool:\n    _instance = None\n    def __init__(self, size):\n        self.available = list(range(size))\n        self.in_use = set()\n    @classmethod\n    def instance(cls, size=2):\n        if cls._instance is None:\n            ___________\n        return cls._instance\n    def acquire(self):\n        conn = self.available.pop()\n        self.in_use.add(conn)\n        return conn\n    def release(self, conn):\n        self.in_use.discard(conn)\n        ___________",
+    "solution": "cls._instance = cls(size)\nself.available.append(conn)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Create the single instance only when _instance is still None",
+      "release should put the connection back onto the available list"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "ConnectionPool._instance = None   # reset for the test\na = ConnectionPool.instance(2)\nb = ConnectionPool.instance(2)\nassert a is b, 'singleton: same instance every time'\nc1 = a.acquire()\nc2 = a.acquire()\nassert len(a.in_use) == 2, 'both connections checked out'\na.release(c1)\nassert len(a.in_use) == 1, 'connection returned to the pool'\nc3 = b.acquire()   # b is the same pool\nassert c3 == c1, 'released connection is reused'\nprint('PASS')"
   },
   "related": [
-    "business-logic-049"
+    "singleton-pattern",
+    "connection-pooling",
+    "factory-pattern"
   ],
   "tags": [
     "singleton",
-    "advanced",
-    "business"
+    "connection-pool",
+    "resource-reuse",
+    "performance",
+    "business-logic"
   ]
 }

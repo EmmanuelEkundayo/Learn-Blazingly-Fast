@@ -29,13 +29,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["deployment", "deploy", "deploys"], ["release", "releases"]],
+    "check": "blanks",
     "prompt": "Identify the primary benefit of feature flags for large teams.",
     "starter_code": "benefit = \"It decouples code __________ from feature _______.\"",
     "solution": "deployment\nrelease",
     "hints": [
       "D-e-p-l-o-y vs R-e-l-e-a-s-e"
     ],
-    "test_code": "assert \"deploy\" in solution.lower()\nassert \"release\" in solution.lower()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "trunk-based-development",

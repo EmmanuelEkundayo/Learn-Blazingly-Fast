@@ -36,7 +36,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Show that output is built one token at a time: autocomplete() walks a chain of next-token lookups and joins the accumulated tokens into a sentence.",
     "starter_code": "def autocomplete(first, nexts, length):\n    out = [first]\n    for _ in range(length - 1):\n        out.append(nexts.___________(out[-1], \"?\"))\n    return \" \".join(out)\n",
-    "solution": "get(out[-1], \"?\")",
+    "solution": "get",
     "hints": [
       "Each step looks up the most recent emitted token in the chain table",
       "Use a dictionary lookup with '?' as the stop token when the chain ends"

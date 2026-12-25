@@ -39,6 +39,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["5"]],
+    "check": "blanks",
     "prompt": "A producer publishes 2,000 messages in a 5-second burst and consumers process 100 messages/second each. How many consumers are needed so the backlog is cleared in 4 seconds?",
     "starter_code": "messages = 2000\nrate_per_consumer = 100\nseconds = 4\n\nconsumers = messages / (rate_per_consumer * seconds)\n# Result is ___ consumers",
     "solution": "5",
@@ -46,7 +48,7 @@
       "Total processing rate needed = 2000 / 4 = 500 messages/second",
       "Each consumer does 100/sec, so 500 / 100 = 5"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 5\n    except: return False\nassert check(\"5\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["event-driven-architecture", "system-design-notifications", "system-design-ecommerce", "distributed-tracing"],
   "tags": ["system-design", "message-queue", "async", "producer-consumer", "decoupling", "event-sourcing", "software-engineering"]

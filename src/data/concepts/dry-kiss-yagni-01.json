@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["YAGNI"]],
+    "check": "blanks",
     "prompt": "Match the acronym: 'Don't build that feature until it's actually requested by a user.'",
     "starter_code": "ans = \"_____\"",
     "solution": "YAGNI",
     "hints": [
       "You Ain't Gonna Need It"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"YAGNI\"\nassert check(\"YAGNI\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "solid-principles",

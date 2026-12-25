@@ -24,9 +24,38 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "merge-lists",
-      "show_two_heads": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Two sorted lists",
+          "sub": "1→3→5 / 2→4",
+          "annotation": "Lists A=1→3→5 and B=2→4, both sorted. Use a dummy head to simplify wiring."
+        },
+        {
+          "label": "Compare heads",
+          "sub": "1 < 2 → take 1",
+          "annotation": "1 < 2, so link 1 into the result and advance A to 3. Result: 1."
+        },
+        {
+          "label": "Compare 3 vs 2",
+          "sub": "2 < 3 → take 2",
+          "annotation": "2 < 3, take 2, advance B to 4. Result: 1→2."
+        },
+        {
+          "label": "Compare 3 vs 4",
+          "sub": "3 < 4 → take 3",
+          "annotation": "3 < 4, take 3, advance A to 5. Result: 1→2→3."
+        },
+        {
+          "label": "Compare 5 vs 4",
+          "sub": "4 < 5 → take 4",
+          "annotation": "4 < 5, take 4; list B is now empty. Result: 1→2→3→4."
+        },
+        {
+          "label": "Append rest",
+          "sub": "attach 5",
+          "annotation": "One list empty, so attach the remainder of A (5). Final: 1→2→3→4→5."
+        }
+      ]
     }
   },
   "exercise": {

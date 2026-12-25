@@ -41,13 +41,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Quadtree", "Quad tree", "Quad-tree"]],
+    "check": "blanks",
     "prompt": "Identify the index type commonly used to recursively divide geographic space into 4 quadrants for efficient proximity searching.",
     "starter_code": "index_type = \"________\"",
     "solution": "Quadtree",
     "hints": [
       "A tree with 4 children"
     ],
-    "test_code": "def check(ans): return \"quad\" in ans.lower()\nassert check(\"Quadtree\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["consistent-hashing-system", "kafka-architecture", "system-design-distributed-cache"],
   "tags": ["system-design", "geospatial", "uber", "real-time", "quadtree", "software-engineering"]

@@ -25,10 +25,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "kmp",
-      "show_lps_array": true,
-      "show_matching_state": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Build failure fn",
+          "sub": "π for 'ababc'",
+          "annotation": "For pattern 'ababc', π=[0,0,1,2,0]: the length of the longest prefix that is also a suffix ending at each position."
+        },
+        {
+          "label": "Match a,b,a,b",
+          "sub": "text 'abababc'",
+          "annotation": "Text 'abababc': indices 0-3 match 'abab'. Next compare text[4]='a' with pattern[4]='c'."
+        },
+        {
+          "label": "Mismatch at 4",
+          "sub": "a ≠ c",
+          "annotation": "Mismatch at pattern index 4. Instead of restarting the search, look up π[3]=2."
+        },
+        {
+          "label": "Jump back",
+          "sub": "j = π[3] = 2",
+          "annotation": "Set pattern index j=2; the text pointer stays at 4. The 'ab' before it is already known to match."
+        },
+        {
+          "label": "Resume compare",
+          "sub": "found at index 2",
+          "annotation": "text[4..6]='abc' matches pattern[2..4], so the match starts at index 2. The text pointer never moved back: O(n+m)."
+        }
+      ]
     }
   },
   "exercise": {
@@ -42,6 +65,17 @@
     ],
     "test_code": "assert compute_lps('abcabc')    == [0,0,0,1,2,3], 'abcabc LPS'\nassert compute_lps('aabaaab')   == [0,1,0,1,2,2,3], 'aabaaab LPS'\nassert compute_lps('aaaa')      == [0,1,2,3],        'All same'\nassert compute_lps('abcde')     == [0,0,0,0,0],      'No repeats'\nassert compute_lps('aabaa')     == [0,1,0,1,2],      'aabaa LPS'\nassert compute_lps('a')         == [0],               'Single char'\nprint('PASS')"
   },
-  "related": ["z-algorithm", "rabin-karp", "aho-corasick"],
-  "tags": ["KMP", "string-matching", "failure-function", "LPS", "prefix-suffix", "O(n)"]
+  "related": [
+    "z-algorithm",
+    "rabin-karp",
+    "aho-corasick"
+  ],
+  "tags": [
+    "KMP",
+    "string-matching",
+    "failure-function",
+    "LPS",
+    "prefix-suffix",
+    "O(n)"
+  ]
 }

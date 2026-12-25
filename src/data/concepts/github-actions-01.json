@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["YAML", "yml"]],
+    "check": "blanks",
     "prompt": "Identify the file format used to define GitHub Actions workflows.",
     "starter_code": "format = \"____\"",
     "solution": "YAML",
     "hints": [
       "Yet Another Markup Language"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"YAML\"\nassert check(\"YAML\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "cicd-pipelines",

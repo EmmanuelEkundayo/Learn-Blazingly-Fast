@@ -42,6 +42,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["85"]],
+    "check": "blanks",
     "prompt": "Inventory has 120 units of an item. Checkout decrements inventory by the quantity sold. After three orders of 5, 20, and 10, how many units remain?",
     "starter_code": "inventory = 120\ndemands = [5, 20, 10]\n\nremaining = inventory - sum(demands)\n# Result is ___ units",
     "solution": "85",
@@ -49,7 +51,7 @@
       "Sum the sold quantities and subtract from starting inventory",
       "120 - (5+20+10) = 85"
     ],
-    "test_code": "def check(ans):\n    try: return int(ans) == 85\n    except: return False\nassert check(\"85\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-payment-system", "system-design-message-queue", "system-design-distributed-cache", "system-design-notifications"],
   "tags": ["system-design", "ecommerce", "shopping-cart", "inventory", "checkout", "catalog", "software-engineering"]

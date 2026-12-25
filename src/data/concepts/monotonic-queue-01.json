@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "monotonic-queue",
       "mode": "monotonic-deque",
       "show_deque": true,
       "step_annotations": true
@@ -33,7 +34,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Sliding window maximum using a monotonic deque. Return the max of each window of size k.",
     "starter_code": "from collections import deque\n\ndef sliding_window_max(nums, k):\n    dq     = deque()  # indices, decreasing by nums value\n    result = []\n    for i, num in enumerate(nums):\n        # Evict expired indices from the front\n        while dq and dq[0] <= i - k:\n            dq.popleft()\n        # Evict smaller elements from the back\n        while dq and nums[dq[-1]] < num:\n            ___________\n        dq.append(i)\n        # Window is full when i >= k-1\n        if i >= k - 1:\n            result.append(___________)\n    return result",
-    "solution": "dq.pop()\nresult.append(nums[dq[0]])",
+    "solution": "dq.pop()\nnums[dq[0]]",
     "hints": [
       "Pop from the back (dq.pop()) when the new element is larger — those smaller elements can never be the window max",
       "The current window maximum is always at the front of the deque: nums[dq[0]]"

@@ -1,51 +1,97 @@
 {
   "id": "bl-c42313de",
   "slug": "business-logic-022",
-  "title": "CQRS",
+  "title": "CQRS with a Cached Read Model",
   "domain": "Business Logic",
   "category": "Cache Strategies",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Split writes from reads: commands update the source of truth, and a separate read model is kept in sync so queries are served from a fast cache instead of recomputing.",
+    "analogy": "A library's master catalog is updated when books arrive, but visitors browse a printed quick-reference list that is reprinted whenever the catalog changes.",
+    "time_complexity": "O(1) reads and writes",
+    "space_complexity": "O(n) for read model",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Reads vastly outnumber writes and must be fast",
+      "The read shape differs from the write shape (denormalized views)",
+      "You want to scale query and command paths independently"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The read model is eventually consistent if updated asynchronously",
+      "Forgetting to update the read model on a write serves stale data",
+      "Two code paths mean more surface area to keep in sync"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "architecture-diagram",
     "config": {
-      "mode": "beginner",
-      "show_transitions": true
+      "layers": [
+        {
+          "label": "Command Side",
+          "items": [
+            "Write API",
+            "Validation"
+          ]
+        },
+        {
+          "label": "Write Store",
+          "items": [
+            "Source of Truth"
+          ]
+        },
+        {
+          "label": "Read Model",
+          "items": [
+            "Denormalized Cache"
+          ]
+        },
+        {
+          "label": "Query Side",
+          "items": [
+            "Read API"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Command: update_price('A',120) enters through the write API."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "The write store records price 120 as the source of truth."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "The read model is updated in the same step so queries stay fast."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Query: get_price('A') returns 120 straight from the read model."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Refactor the following business logic code to apply SOLID principles.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "prompt": "Implement a tiny CQRS store. Writes update both the source of truth and the read cache; reads are served only from the read cache.",
+    "starter_code": "class CQRS:\n    def __init__(self):\n        self.write_store = {}   # source of truth (command side)\n        self.read_cache = {}    # read model (query side)\n\n    def update_price(self, sku, price):\n        self.write_store[sku] = price\n        # keep the read model in sync\n        ___________\n\n    def get_price(self, sku):\n        # queries are served from the read model only\n        return ___________",
+    "solution": "self.read_cache[sku] = price\nself.read_cache.get(sku)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "On a write, mirror the new price into read_cache under the same sku",
+      "get_price must read from read_cache, not from write_store"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "c = CQRS()\nc.update_price('A', 100)\nassert c.get_price('A') == 100, 'read model should reflect the write'\nc.update_price('A', 120)\nassert c.get_price('A') == 120, 'read model should update on rewrite'\nassert c.get_price('B') is None, 'unknown sku returns None'\nassert c.write_store['A'] == 120, 'write store is the source of truth'\nprint('PASS')"
   },
   "related": [
-    "business-logic-026"
+    "cqrs",
+    "event-sourcing",
+    "database-query-caching"
   ],
   "tags": [
     "cqrs",
-    "beginner",
-    "business"
+    "read-model",
+    "caching",
+    "read-write-split",
+    "business-logic"
   ]
 }

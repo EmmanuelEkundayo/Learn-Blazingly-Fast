@@ -24,9 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "gru-unrolled",
-      "show_gates": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Inputs",
+          "sub": "xₜ, hₜ₋₁",
+          "annotation": "Step t sees current input xₜ and previous hidden state hₜ₋₁, e.g. hₜ₋₁=0.5."
+        },
+        {
+          "label": "Reset gate rₜ",
+          "sub": "σ(Wr·[h,x])",
+          "annotation": "rₜ=σ(...)=0.2 decides how much of hₜ₋₁ to use when forming the candidate (0.2 ≈ mostly forget)."
+        },
+        {
+          "label": "Candidate h̃ₜ",
+          "sub": "tanh(W·[rₜ⊙h,x])",
+          "annotation": "Candidate h̃ₜ=tanh(...)=0.8 is a fresh proposal built from the reset-scaled past and xₜ."
+        },
+        {
+          "label": "Update gate zₜ",
+          "sub": "σ(Wz·[h,x])",
+          "annotation": "zₜ=σ(...)=0.7 decides the blend between the old state and the candidate."
+        },
+        {
+          "label": "New state hₜ",
+          "sub": "(1-z)h + z·h̃",
+          "annotation": "hₜ = (1-0.7)·0.5 + 0.7·0.8 = 0.71 — mostly the candidate. No separate cell state."
+        }
+      ]
     }
   },
   "exercise": {
@@ -35,10 +59,23 @@
     "starter_code": "import math\n\ndef sigmoid(x): return 1.0 / (1.0 + math.exp(-max(-30, min(30, x))))\ndef tanh_(x):   return math.tanh(x)\n\ndef gru_cell(x, h_prev, Wz, Wr, Wh, bz, br, bh):\n    \"\"\"\n    One GRU step.\n    x, h_prev: input and previous hidden (same dim or compatible)\n    Wz, Wr, Wh: weight matrices shape (d_h, d_in + d_h)\n    Returns h_next (d_h,).\n    \"\"\"\n    xh = x + h_prev  # concatenate\n    def gate(W, b, act):\n        return [act(sum(W[i][j]*xh[j] for j in range(len(xh))) + b[i])\n                for i in range(len(b))]\n\n    z = gate(Wz, bz, sigmoid)   # update gate\n    r = gate(Wr, br, sigmoid)   # reset gate\n\n    # Candidate: use reset gate on h_prev\n    xrh   = x + [r[k]*h_prev[k] for k in range(len(h_prev))]\n    h_cand = [tanh_(sum(Wh[i][j]*xrh[j] for j in range(len(xrh))) + bh[i])\n               for i in range(len(bh))]\n\n    h_next = [___________  for k in range(len(z))]\n    return h_next",
     "solution": "(1 - z[k]) * h_prev[k] + z[k] * h_cand[k]",
     "hints": [
-      "The GRU update: hₜ = (1−zₜ)⊙hₜ₋₁ + zₜ⊙h̃ₜ. Interpolate between old state and candidate using the update gate."
+      "The GRU update: hₜ = (1−zₜ)⊙hₜ₋₁ + zₜ⊙h̃ₜ. Interpolate between old state and candidate using the update gate.",
+      "When z is near 1 the new state is mostly the candidate; when z is near 0 it keeps the old state almost unchanged."
     ],
     "test_code": "import math\nd_h, d_in = 2, 2\ndim = d_h + d_in\ndef zeros(r,c): return [[0.0]*c for _ in range(r)]\n\nh0 = [0.0, 0.0]\nx  = [1.0, 0.0]\nWz = Wr = Wh = zeros(d_h, dim)\nbz = br = bh = [0.0]*d_h\n\nh1 = gru_cell(x, h0, Wz,Wr,Wh, bz,br,bh)\nassert len(h1) == d_h\nassert all(-1 <= v <= 1 for v in h1)\n# With all-zero weights: z=0.5, r=0.5, h_cand=tanh(0)=0\n# h_next = (1-0.5)*0 + 0.5*0 = 0\nassert all(abs(v) < 1e-9 for v in h1)\nprint('PASS')"
   },
-  "related": ["lstm", "rnn", "seq2seq", "vanishing-exploding-gradients"],
-  "tags": ["GRU", "gated-recurrent-unit", "update-gate", "reset-gate", "sequence-modeling", "recurrent"]
+  "related": [
+    "lstm",
+    "rnn",
+    "seq2seq",
+    "vanishing-exploding-gradients"
+  ],
+  "tags": [
+    "GRU",
+    "gated-recurrent-unit",
+    "update-gate",
+    "reset-gate",
+    "sequence-modeling",
+    "recurrent"
+  ]
 }

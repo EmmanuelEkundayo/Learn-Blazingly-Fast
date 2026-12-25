@@ -55,13 +55,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the #1 risk in the most recent OWASP Top 10 (2021).",
+    "answers": [["Broken Access"]],
+    "check": "blanks",
+    "prompt": "Identify the #1 risk in the OWASP Top 10 (2021 edition).",
     "starter_code": "top_risk = \"_______ Control (A01:2021)\"\n# It means a user can access data they shouldn't see.",
     "solution": "Broken Access",
     "hints": [
       "If the door isn't locked correctly, the access is 'Broken'"
     ],
-    "test_code": "def check(ans): return \"broken\" in ans.lower() and \"access\" in ans.lower()\nassert check(\"Broken Access\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "sql-injection",

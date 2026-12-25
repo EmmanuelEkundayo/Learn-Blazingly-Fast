@@ -1,51 +1,80 @@
 {
   "id": "bl-18d9ec3b",
   "slug": "business-logic-043",
-  "title": "Reactive Streams",
+  "title": "Reactive Streams Backpressure to the Database",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "The subscriber asks for only as many items as it can handle. The publisher never pushes more than requested, so a slow database writer is never overwhelmed.",
+    "analogy": "A diner telling the kitchen \"send me two plates at a time\". The kitchen holds the rest until the diner asks for more.",
+    "time_complexity": "O(n) over n items",
+    "space_complexity": "O(b) for a buffer of size b",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A fast producer feeds a slower consumer like a database",
+      "You must bound memory instead of queuing everything",
+      "Streaming large result sets without loading them all at once"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Ignoring demand and pushing everything defeats backpressure",
+      "Requesting zero and never requesting again stalls the stream forever",
+      "Unbounded buffering between stages just moves the overload, it does not fix it"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "Request 2",
+          "sub": "demand=2",
+          "annotation": "DB writer can take 2 rows. Subscriber signals demand=2 on buffer [1,2,3,4,5]."
+        },
+        {
+          "label": "Emit 2",
+          "sub": "[1,2]",
+          "annotation": "Publisher emits min(2,5)=2 items: [1,2]. Remaining buffer is [3,4,5]."
+        },
+        {
+          "label": "Writer busy",
+          "sub": "no demand",
+          "annotation": "Demand is 0 while the DB flushes [1,2]. Publisher holds [3,4,5], nothing emitted."
+        },
+        {
+          "label": "Request 10",
+          "sub": "demand=10",
+          "annotation": "Writer recovers and asks for 10. Only 3 remain, so emit min(10,3)=3: [3,4,5]."
+        },
+        {
+          "label": "Drained",
+          "sub": "buffer=[]",
+          "annotation": "Buffer is empty. Backpressure kept at most 2 rows in flight the whole time."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "A reactive publisher must honor the subscriber demand. Complete the line so it never emits more items than requested.",
+    "starter_code": "def emit(buffer, demand):\n    # Reactive Streams: emit at most `demand` items; the rest stay buffered.\n    n = ___________\n    emitted = buffer[:n]\n    remaining = buffer[n:]\n    return emitted, remaining",
+    "solution": "min(demand, len(buffer))",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "You can never emit more than the subscriber asked for, nor more than you hold.",
+      "The count is the smaller of demand and the number of buffered items.",
+      "If demand exceeds the buffer, you simply emit everything left."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "out, rem = emit([1, 2, 3, 4, 5], 2)\nassert out == [1, 2], out\nassert rem == [3, 4, 5], rem\nout2, rem2 = emit(rem, 10)\nassert out2 == [3, 4, 5], out2\nassert rem2 == [], rem2\nout3, rem3 = emit([], 3)\nassert out3 == [] and rem3 == [], 'nothing to emit from empty buffer'\nprint('PASS')"
   },
   "related": [
-    "business-logic-059"
+    "message-queue-concepts",
+    "job-queues",
+    "eventual-consistency"
   ],
   "tags": [
-    "reactive",
-    "advanced",
-    "business"
+    "reactive-streams",
+    "backpressure",
+    "streaming",
+    "database",
+    "flow-control"
   ]
 }

@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -65,13 +65,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["incompatible"]],
+    "check": "blanks",
     "prompt": "Identify the primary goal of the Adapter pattern.",
     "starter_code": "goal = \"To make ______________ interfaces work together.\"",
     "solution": "incompatible",
     "hints": [
       "Things that don't 'fit'"
     ],
-    "test_code": "def check(ans): return \"incomp\" in ans.lower()\nassert check(\"incompatible\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "facade-pattern",

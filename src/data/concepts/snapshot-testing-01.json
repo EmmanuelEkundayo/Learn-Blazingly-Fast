@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["toMatchSnapshot", "toMatchInlineSnapshot"]],
+    "check": "blanks",
     "prompt": "Identify the Jest function used for snapshot matching.",
-    "starter_code": "expect(rendered_ui).to______(__________);",
-    "solution": "Match Snapshot",
+    "starter_code": "expect(renderedUi).______();",
+    "solution": "toMatchSnapshot",
     "hints": [
       "It 'matches' the 'snapshot'"
     ],
-    "test_code": "def check(ans): return \"match\" in ans.lower() and \"snap\" in ans.lower()\nassert check(\"MatchSnapshot\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "visual-regression-testing",

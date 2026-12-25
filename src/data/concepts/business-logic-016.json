@@ -1,51 +1,79 @@
 {
   "id": "bl-42327352",
   "slug": "business-logic-016",
-  "title": "Reactive Streams",
+  "title": "Reactive Streams with Backpressure",
   "domain": "Business Logic",
   "category": "Security Best Practices",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "A subscriber has a bounded buffer and pulls items only when ready. When the buffer is full it signals backpressure and drops new items, protecting a slow consumer from being overwhelmed.",
+    "analogy": "A funnel with a cup under it: pour too fast and the cup overflows, so you pour only as fast as it drains.",
+    "time_complexity": "O(1) on_next, O(n) per pull",
+    "space_complexity": "O(capacity) buffered items",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A fast producer can outrun a slow consumer",
+      "You must bound memory under bursty load",
+      "Protecting a service from overload (a DoS-style flood)"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Dropping silently loses data — track or signal the drops",
+      "An unbounded buffer just moves the overload into memory",
+      "Backpressure must be checked before appending, not after"
     ]
   },
   "visualization": {
-    "type": "architecture-diagram",
+    "type": "timeline-step",
     "config": {
-      "layers": 5,
-      "services": "db"
+      "steps": [
+        {
+          "label": "on_next a",
+          "sub": "buffer=1/2",
+          "annotation": "Item 'a' arrives. Buffer has room (capacity 2), so it is accepted."
+        },
+        {
+          "label": "on_next b",
+          "sub": "buffer=2/2",
+          "annotation": "Item 'b' arrives and fills the buffer to capacity."
+        },
+        {
+          "label": "on_next c",
+          "sub": "dropped",
+          "annotation": "Item 'c' arrives but the buffer is full. Backpressure: it is dropped, dropped=1."
+        },
+        {
+          "label": "request 2",
+          "sub": "pull a,b",
+          "annotation": "The consumer pulls 2 items when ready. a and b are processed; buffer empties."
+        },
+        {
+          "label": "on_next d",
+          "sub": "accepted",
+          "annotation": "With space freed, 'd' is now accepted again."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the backpressured subscriber. on_next() rejects items once the buffer hits capacity; request() lets the consumer pull up to n buffered items.",
+    "starter_code": "class Subscriber:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.buffer = []\n        self.dropped = 0\n        self.processed = 0\n\n    def on_next(self, item):\n        if len(self.buffer) >= ___________:\n            self.dropped += 1\n            return False\n        self.buffer.append(item)\n        return True\n\n    def request(self, n):\n        taken = self.buffer[:n]\n        self.buffer = self.buffer[n:]\n        self.processed += ___________\n        return taken",
+    "solution": "self.capacity\nlen(taken)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The buffer is full when its length reaches capacity",
+      "Processed grows by how many items were actually taken"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "sub = Subscriber(capacity=2)\nassert sub.on_next('a') is True\nassert sub.on_next('b') is True\nassert sub.on_next('c') is False\nassert sub.dropped == 1\ngot = sub.request(2)\nassert got == ['a', 'b'] and sub.processed == 2\nassert sub.on_next('d') is True\nprint('PASS')"
   },
   "related": [
-    "business-logic-029"
+    "rate-limiting",
+    "message-queue-concepts",
+    "event-driven-architecture"
   ],
   "tags": [
-    "reactive",
-    "intermediate",
-    "business"
+    "reactive-streams",
+    "backpressure",
+    "buffer",
+    "rate-limiting",
+    "security"
   ]
 }

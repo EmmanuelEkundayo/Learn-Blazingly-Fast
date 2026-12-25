@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["await"], ["await"]],
+    "check": "blanks",
     "prompt": "Complete the try/catch logic for an async function.",
     "starter_code": "async function fetchData() {\n    try {\n        const response = ______ fetch('/api/data');\n        const data = ______ response.json();\n        return data;\n    } catch (error) {\n        console.error('Failed:', error);\n    }\n}",
     "solution": "await\nawait",
     "hints": [
       "You must 'wait' for the response"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"await\"\nassert check(\"await\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "promises-internals",

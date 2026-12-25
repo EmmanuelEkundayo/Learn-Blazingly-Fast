@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Event"]],
+    "check": "blanks",
     "prompt": "Identify the main difference between a Request/Response and an Event.",
     "starter_code": "patterns = {\n    \"Direct call expecting a return value now\": \"Req/Res\",\n    \"Broadcast saying 'X happened' with no expected return\": \"______\"\n}",
     "solution": "Event",
     "hints": [
       "It 'happened' and people 'happily listen' to it"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"event\"\nassert check(\"Event\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "message-queue-concepts",

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "network-flow-ford-fulkerson",
       "mode": "max-flow",
       "show_residual": true,
       "show_flow": true,
@@ -38,7 +39,7 @@
     "hints": [
       "The reverse edge goes from v back to u — graph[v][u] is the reverse capacity. Increase it by path_flow to allow future 'undo' of this flow."
     ],
-    "test_code": "def make_graph(n, edges):\n    g = defaultdict(lambda: defaultdict(int))\n    for u,v,c in edges:\n        g[u][v] += c\n        g[v][u] += 0  # ensure reverse edge exists\n    return g\n\ng = make_graph(6, [\n    (0,1,16),(0,2,13),(1,2,10),(1,3,12),\n    (2,1,4),(2,4,14),(3,2,9),(3,5,20),(4,3,7),(4,5,4)\n])\nassert max_flow(g, 0, 5) == 23\n\n# Simple path\ng2 = make_graph(2, [(0,1,5)])\nassert max_flow(g2, 0, 1) == 5\nprint('PASS')"
+    "test_code": "def make_graph(n, edges):\n    g = defaultdict(lambda: defaultdict(int))\n    for u,v,c in edges:\n        g[u][v] += c\n        g[v][u] += 0  # ensure reverse edge exists\n    return g\n\ng = make_graph(6, [\n    (0,1,16),(0,2,13),(1,2,10),(1,3,12),\n    (2,1,4),(2,4,14),(3,2,9),(3,5,20),(4,3,7),(4,5,4)\n])\nassert max_flow(g, 0, 5) == 23\n\n# Simple path\ng2 = make_graph(2, [(0,1,5)])\nassert max_flow(g2, 0, 1) == 5\nassert g2[0][1] == 0 and g2[1][0] == 5, 'Pushing 5 units must open 5 units of reverse capacity'\nprint('PASS')"
   },
   "related": ["bipartite-matching", "dijkstra", "breadth-first-search", "bridges-articulation-points"],
   "tags": ["max-flow", "ford-fulkerson", "edmonds-karp", "BFS", "residual-graph", "min-cut"]

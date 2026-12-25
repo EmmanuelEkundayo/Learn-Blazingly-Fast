@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "monotonic-stack",
       "mode": "monotonic-stack",
       "show_stack": true,
       "step_annotations": true

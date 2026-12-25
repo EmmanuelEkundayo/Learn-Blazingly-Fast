@@ -31,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Route"]],
+    "check": "blanks",
     "prompt": "Identify the common practice of splitting code based on the current URL path.",
     "starter_code": "def identify_strategy():\n    # Splitting so that /login and /dashboard load separate files\n    strategy = \"_____ Based Splitting\"\n    return strategy",
     "solution": "Route",
     "hints": [
       "It depends on the page 'Route'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"route\"\nassert check(\"Route\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "code-splitting-react",

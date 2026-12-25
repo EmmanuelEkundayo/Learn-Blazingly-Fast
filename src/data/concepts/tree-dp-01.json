@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "tree-dp",
       "mode": "tree-dp",
       "show_states": true,
       "highlight_path": true,

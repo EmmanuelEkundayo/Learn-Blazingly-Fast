@@ -57,7 +57,8 @@ export default function Review() {
     return { failed, notPracticed, stale }
   }, [concepts, progress])
 
-  const total = failed.length + notPracticed.length + stale.length
+  // A concept can be in two sections (e.g. failed and not seen for a week); count it once
+  const total = new Set([...failed, ...notPracticed, ...stale].map(c => c.slug)).size
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-10">

@@ -1,51 +1,121 @@
 {
   "id": "bl-c8544464",
   "slug": "business-logic-036",
-  "title": "CAP Theorem",
+  "title": "CAP Theorem: Consistency vs Availability on Partition",
   "domain": "Business Logic",
   "category": "Database Design",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "When the network partitions you must choose: a CP store refuses reads and writes rather than risk stale data, while an AP store stays available by serving the last-known value. You cannot have both under a partition.",
+    "analogy": "Two shop tills lose their link. One till closes to avoid selling the same seat twice (consistency); the other keeps selling from its own list and reconciles later (availability).",
+    "time_complexity": "O(1) per op",
+    "space_complexity": "O(1)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Designing a replicated store that must survive partitions",
+      "Deciding whether stale reads or refusals are the lesser evil",
+      "Explaining why a system cannot be both CP and AP at once"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "There is no 'CA' system once real partitions are possible",
+      "AP reads can be stale; the app must tolerate that",
+      "CP availability drops during a partition by design"
     ]
   },
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "states": [
+        {
+          "id": "healthy",
+          "label": "Healthy",
+          "sub": "replicas sync"
+        },
+        {
+          "id": "cp",
+          "label": "CP Mode",
+          "sub": "refuse if split"
+        },
+        {
+          "id": "ap",
+          "label": "AP Mode",
+          "sub": "serve stale"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "healthy",
+          "to": "cp",
+          "label": "split + CP"
+        },
+        {
+          "from": "healthy",
+          "to": "ap",
+          "label": "split + AP"
+        },
+        {
+          "from": "cp",
+          "to": "healthy",
+          "label": "heals"
+        },
+        {
+          "from": "ap",
+          "to": "healthy",
+          "label": "heals"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "healthy",
+          "annotation": "No partition: reads and writes replicate to all nodes consistently."
+        },
+        {
+          "active_state": "cp",
+          "active_transition": {
+            "from": "healthy",
+            "to": "cp"
+          },
+          "annotation": "The network splits; a CP store refuses reads to avoid stale data."
+        },
+        {
+          "active_state": "ap",
+          "active_transition": {
+            "from": "healthy",
+            "to": "ap"
+          },
+          "annotation": "An AP store instead stays available, returning the last-known value."
+        },
+        {
+          "active_state": "healthy",
+          "active_transition": {
+            "from": "ap",
+            "to": "healthy"
+          },
+          "annotation": "The partition heals; the store re-syncs and is consistent again."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Implement a replicated store that makes the CAP choice. During a partition, writes are unsafe for both modes; a CP store refuses reads while an AP store serves the last value.",
+    "starter_code": "class ReplicatedStore:\n    def __init__(self, mode):\n        self.mode = mode          # 'CP' or 'AP'\n        self.value = None\n        self.partitioned = False\n    def write(self, v):\n        # cannot safely replicate during a partition\n        if ___________:\n            return False\n        self.value = v\n        return True\n    def read(self):\n        if self.partitioned and self.mode == 'CP':\n            return None            # consistency over availability\n        return ___________",
+    "solution": "self.partitioned\nself.value",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "A write is refused whenever the store is partitioned",
+      "Outside the CP-refusal case, read returns the stored value (possibly stale under AP)"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "cp = ReplicatedStore('CP')\nassert cp.write('v1') is True\nassert cp.read() == 'v1'\ncp.partitioned = True\nassert cp.read() is None, 'CP refuses reads during a partition'\nassert cp.write('v2') is False, 'CP refuses writes during a partition'\nap = ReplicatedStore('AP')\nap.write('v1')\nap.partitioned = True\nassert ap.read() == 'v1', 'AP stays available with the last-known value'\nassert ap.write('v3') is False, 'writes are unsafe during a partition'\nprint('PASS')"
   },
   "related": [
-    "business-logic-014"
+    "cap-theorem",
+    "eventual-consistency",
+    "database-replication"
   ],
   "tags": [
-    "cap",
-    "advanced",
-    "business"
+    "cap-theorem",
+    "consistency",
+    "availability",
+    "partition-tolerance",
+    "business-logic"
   ]
 }

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "tree-diameter",
       "mode": "diameter",
       "show_depths": true,
       "highlight_path": true,
@@ -34,7 +35,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Find the diameter of a binary tree (number of edges in the longest path between any two nodes).",
     "starter_code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val=val; self.left=left; self.right=right\n\ndef diameter(root):\n    best = [0]  # use list to allow mutation inside nested function\n\n    def depth(node):\n        if not node:\n            return 0\n        l = depth(node.left)\n        r = depth(node.right)\n        # Update global diameter at this node\n        best[0] = max(best[0], ___________)\n        # Return depth of this subtree\n        return ___________\n\n    depth(root)\n    return best[0]",
-    "solution": "best[0] = max(best[0], l + r)\nreturn 1 + max(l, r)",
+    "solution": "l + r\n1 + max(l, r)",
     "hints": [
       "At each node, the path through it has l + r edges — update best[0] with this value",
       "Return the depth of the current subtree: 1 + max(l, r) — the 1 counts the edge from this node to its taller child"

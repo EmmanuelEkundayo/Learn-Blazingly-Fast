@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "monte-carlo-tree-search",
       "mode": "mcts",
       "show_ucb": true,
       "step_annotations": true

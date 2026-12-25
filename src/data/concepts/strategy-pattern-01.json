@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -67,13 +67,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Open"], ["Closed", "Close"]],
+    "check": "blanks",
     "prompt": "Identify which SOLID principle the Strategy pattern primarily supports by allowing behaviors to be added without modifying the context class.",
     "starter_code": "principle = \"____-______ Principle (OCP)\"",
-    "solution": "Open-Closed",
+    "solution": "Open\nClosed",
     "hints": [
       "Open for extension, ______ for modification"
     ],
-    "test_code": "def check(ans): return \"open\" in ans.lower() and \"close\" in ans.lower()\nassert check(\"Open-Closed\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "observer-pattern",

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "max-min-heap",
       "mode": "heap",
       "show_tree_view": true,
       "step_annotations": true

@@ -36,7 +36,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Model the dictionary's era table: a function that maps a decade to what 'AI' meant at the time, falling back to 'unresolved' for unknown decades.",
     "starter_code": "def ai_meaning(era):\n    meanings = {\n        \"1950s\": \"symbolic reasoning\",\n        \"1980s\": \"expert systems\",\n        \"2020s\": \"large language models\",\n    }\n    return meanings.___________(era, \"unresolved\")\n",
-    "solution": "get(era, \"unresolved\")",
+    "solution": "get",
     "hints": [
       "dict.get accepts a default value returned when the key is missing",
       "The fallback string must exactly match the test's expectation"

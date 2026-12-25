@@ -37,7 +37,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Model the self-correction loop: a deterministic check lets an agent fix and retry until it passes or attempts run out.",
     "starter_code": "def self_correcting_loop(code, check, fix, attempts):\n    \"\"\"A deterministic check lets an agent fix and retry without a human.\"\"\"\n    for _ in range(attempts):\n        if check(code):\n            return code\n        code = ____________\n    return ____________",
-    "solution": "fix(code)\nunverifiable",
+    "solution": "fix(code)\n'unverifiable'",
     "hints": [
       "A failing check is feedback the agent can act on mechanically.",
       "When attempts run out, mark the result as unverifiable instead of guessing."

@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "manachers",
       "mode": "manachers",
       "show_center": true,
       "show_radius": true,

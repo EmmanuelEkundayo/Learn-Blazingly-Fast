@@ -1,6 +1,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { useParams, Link } from 'react-router'
 import { motion } from 'framer-motion'
+import toast from 'react-hot-toast'
 import { Download } from 'lucide-react'
 import cheatsheets from '../data/cheatsheets/index.js'
 import { highlight } from '../utils/codeHighlight.js'
@@ -39,7 +40,7 @@ function CodeBlock({ item, badge }) {
   const html = useMemo(() => highlight(item.code, item.language || 'text'), [item.code, item.language])
 
   return (
-    <div className="rounded-xl border border-gray-700/60 bg-gray-900 overflow-hidden mb-3">
+    <div data-pdf-block className="rounded-xl border border-gray-700/60 bg-gray-900 overflow-hidden mb-3">
       {/* Top bar */}
       <div className="flex items-center justify-between px-3 py-1.5 border-b border-gray-700/40">
         <span className="text-sm font-medium text-gray-300">{item.label}</span>
@@ -50,6 +51,7 @@ function CodeBlock({ item, badge }) {
             </span>
           )}
           <button
+            data-html2canvas-ignore
             onClick={copy}
             className="text-xs text-gray-400 hover:text-white transition-colors px-2 py-0.5 rounded hover:bg-gray-700"
           >
@@ -121,6 +123,9 @@ export default function CheatSheet() {
     setExporting(true)
     try {
       await generateCheatsheetPdf(contentRef.current, sheet.title)
+    } catch (err) {
+      console.error('PDF export failed:', err)
+      toast.error("Couldn't create the PDF. Please try again.")
     } finally {
       setExporting(false)
     }
@@ -248,11 +253,6 @@ export default function CheatSheet() {
           </nav>
         </aside>
 
-        {/* ── Mobile section dropdown ── */}
-        <div className="lg:hidden w-full mb-4 absolute" style={{ display: 'contents' }}>
-          {/* rendered inline above main via a portal-like trick — keep it simple: rendered before sections below */}
-        </div>
-
         {/* ── Main content ── */}
         <main ref={contentRef} className="flex-1 min-w-0">
           {/* Mobile dropdown */}
@@ -281,6 +281,7 @@ export default function CheatSheet() {
             return (
               <motion.section
                 key={sec.title}
+                data-pdf-section
                 ref={el => { if (!query) sectionRefs.current[realIdx] = el }}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}

@@ -29,13 +29,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Red"], ["Green"], ["Refactor"]],
+    "check": "blanks",
     "prompt": "Identify the three steps of the TDD cycle in order.",
     "starter_code": "cycle = [\"___ (Write failing test)\", \"_____ (Make it pass)\", \"________ (Clean up code)\"]",
     "solution": "Red\nGreen\nRefactor",
     "hints": [
       "Stop light colors, then spruce up"
     ],
-    "test_code": "assert \"red\" in solution.lower()\nassert \"green\" in solution.lower()\nassert \"refactor\" in solution.lower()\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "bdd-basics",

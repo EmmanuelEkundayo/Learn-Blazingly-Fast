@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["unchanged", "the same"]],
+    "check": "blanks",
     "prompt": "Identify the primary rule of refactoring regarding external behavior.",
     "starter_code": "rule = \"External behavior must remain ____________.\"",
     "solution": "unchanged",
     "hints": [
       "Doesn't change"
     ],
-    "test_code": "def check(ans): return \"unchange\" in ans.lower()\nassert check(\"unchanged\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "technical-debt",

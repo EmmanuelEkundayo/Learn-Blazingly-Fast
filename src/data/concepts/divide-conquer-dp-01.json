@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "divide-conquer-dp",
       "mode": "dp-table",
       "show_opt_monotone": true,
       "step_annotations": true
@@ -31,14 +32,26 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement the divide-and-conquer DP optimisation for a 1D DP with monotone opt.",
-    "starter_code": "def dc_dp(n, cost):\n    \"\"\"\n    Computes dp[i] = min over j in [0, i) of (dp[j] + cost(j, i))\n    using divide-and-conquer on the assumption that opt is monotone.\n    cost: callable cost(j, i)\n    \"\"\"\n    INF = float('inf')\n    dp  = [INF] * (n + 1)\n    dp[0] = 0\n\n    def solve(lo, hi, opt_lo, opt_hi):\n        if lo > hi:\n            return\n        mid = (lo + hi) // 2\n        best_cost = INF\n        best_opt  = opt_lo\n        for j in range(opt_lo, min(opt_hi, mid - 1) + 1):\n            c = dp[j] + cost(j, mid)\n            if c < best_cost:\n                best_cost = c\n                best_opt  = j\n        dp[mid] = best_cost\n        solve(lo,      mid - 1, opt_lo,   best_opt)  # left half: opt in [opt_lo, best_opt]\n        solve(mid + 1, hi,      ___________,  opt_hi)  # right half: opt in [best_opt, opt_hi]\n\n    solve(1, n, 0, n - 1)\n    return dp[n]",
-    "solution": "best_opt",
+    "prompt": "Split items 1..n into exactly k contiguous groups at minimum total cost. Each DP layer depends only on the previous one and opt is monotone, so a layer can be filled by divide and conquer.",
+    "starter_code": "def dc_dp(n, k, cost):\n    \"\"\"\n    dp[g][i] = min over j < i of dp[g-1][j] + cost(j, i)\n    cost(j, i) is the cost of one group holding items j+1..i.\n    Fills each layer in O(n log n) instead of O(n^2).\n    \"\"\"\n    INF  = float('inf')\n    prev = [0] + [INF] * n          # zero groups cover zero items\n\n    for _ in range(k):\n        cur = [INF] * (n + 1)\n\n        def solve(lo, hi, opt_lo, opt_hi):\n            if lo > hi:\n                return\n            mid = (lo + hi) // 2\n            best_opt = opt_lo\n            for j in range(opt_lo, min(opt_hi, mid - 1) + 1):\n                c = prev[j] + cost(j, mid)\n                if c < cur[mid]:\n                    cur[mid] = c\n                    best_opt = j\n            solve(lo, mid - 1, opt_lo, ___________)   # left half: opt can only be smaller\n            solve(mid + 1, hi, ___________, opt_hi)   # right half: opt can only be larger\n\n        solve(1, n, 0, n - 1)\n        prev = cur\n    return prev[n]",
+    "solution": "best_opt\nbest_opt",
     "hints": [
-      "For the right half (indices > mid), the optimal split point is at least best_opt — pass best_opt as the lower bound of the opt range"
+      "Monotone opt means opt(i) <= opt(i+1)",
+      "The best split found for mid bounds both halves"
     ],
-    "test_code": "# dp[i] = min over j<i of (dp[j] + (i-j)^2)  (convex cost => monotone opt)\ndef cost(j, i): return (i - j) ** 2\nresult = dc_dp(5, cost)\n# Brute force for verification\nINF = float('inf')\ndp_bf = [INF] * 6; dp_bf[0] = 0\nfor i in range(1, 6):\n    for j in range(i):\n        dp_bf[i] = min(dp_bf[i], dp_bf[j] + cost(j, i))\nassert result == dp_bf[5], f'Got {result}, expected {dp_bf[5]}'\nprint('PASS')"
+    "test_code": "vals = [3, 1, 4, 1, 5, 9, 2, 6]\npre = [0]\nfor v in vals: pre.append(pre[-1] + v)\ndef cost(j, i): return (pre[i] - pre[j]) ** 2\n\ndef brute(n, k):\n    INF = float('inf')\n    dp = [0] + [INF] * n\n    for _ in range(k):\n        dp = [INF] + [min(dp[j] + cost(j, i) for j in range(i)) for i in range(1, n + 1)]\n    return dp[n]\n\nfor k in range(1, 6):\n    got = dc_dp(len(vals), k, cost)\n    assert got == brute(len(vals), k), f'k={k}: got {got}, expected {brute(len(vals), k)}'\nprint('PASS')"
   },
-  "related": ["matrix-chain-multiplication", "interval-dp", "convex-hull-trick", "memoization-vs-tabulation"],
-  "tags": ["divide-conquer-dp", "DP-optimisation", "monotone-opt", "O(n-log-n)", "advanced-dp"]
+  "related": [
+    "matrix-chain-multiplication",
+    "interval-dp",
+    "convex-hull-trick",
+    "memoization-vs-tabulation"
+  ],
+  "tags": [
+    "divide-conquer-dp",
+    "DP-optimisation",
+    "monotone-opt",
+    "O(n-log-n)",
+    "advanced-dp"
+  ]
 }

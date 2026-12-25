@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "square-root-decomposition",
       "mode": "sqrt-decomp",
       "show_blocks": true,
       "step_annotations": true

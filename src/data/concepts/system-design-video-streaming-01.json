@@ -77,13 +77,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["CDN", "Edge server", "Content Delivery Network"]],
+    "check": "blanks",
     "prompt": "Identify the primary network component used to deliver large video 'chunks' from a server geographically closest to the user.",
     "starter_code": "component = \"___\"",
     "solution": "CDN",
     "hints": [
       "Content Delivery Network"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"CDN\"\nassert check(\"CDN\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "cdn-basics",

@@ -23,22 +23,63 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "diffing-algorithm-flow",
-      "show_old_vs_new_tree": true,
-      "show_patch_operations": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Render new VDOM",
+          "sub": "state changed",
+          "annotation": "A setState produces a new virtual DOM tree in memory — cheap JS objects, not real nodes."
+        },
+        {
+          "label": "Diff by type",
+          "sub": "old vs new",
+          "annotation": "React compares old and new trees node by node; a different element type means replace the subtree."
+        },
+        {
+          "label": "Same type → patch",
+          "sub": "update props",
+          "annotation": "<div class='a'> vs <div class='b'>: same type, so only the class attribute is patched."
+        },
+        {
+          "label": "Keys for lists",
+          "sub": "match by key",
+          "annotation": "List children are matched by key, so inserting at the top moves nodes instead of re-creating them."
+        },
+        {
+          "label": "Commit to DOM",
+          "sub": "minimal mutations",
+          "annotation": "Only the computed minimal set of real-DOM mutations is applied — O(n) heuristic diffing."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "key"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the standard React property used to help the reconciliation algorithm identify which items in a list have changed, been added, or been removed.",
     "starter_code": "def render_list(items):\n    return [\n        # Each item needs a unique identifier\n        f\"<li ______='{item.id}'>{item.text}</li>\"\n        for item in items\n    ]",
     "solution": "key",
     "hints": [
-      "It's a 'key' part of list rendering"
+      "It's a 'key' part of list rendering",
+      "Stable list keys let React match old and new children, moving nodes instead of destroying and recreating them."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"key\"\nassert check(\"key\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["react-fiber", "dom-internals", "component-lifecycle"],
-  "tags": ["react", "vdom", "reconciliation", "diffing", "performance", "frontend"]
+  "related": [
+    "react-fiber",
+    "dom-internals",
+    "component-lifecycle"
+  ],
+  "tags": [
+    "react",
+    "vdom",
+    "reconciliation",
+    "diffing",
+    "performance",
+    "frontend"
+  ]
 }

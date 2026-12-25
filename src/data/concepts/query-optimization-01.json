@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "sql",
+    "answers": [["EXPLAIN"]],
+    "check": "blanks",
     "prompt": "Identify the SQL keyword used to see the execution plan of a query without actually running the full execution.",
     "starter_code": "________ SELECT * FROM orders WHERE total > 100;",
     "solution": "EXPLAIN",
     "hints": [
       "This keyword tells the database to 'explain' how it will run the query"
     ],
-    "test_code": "def check(ans): return ans.upper() == \"EXPLAIN\"\nassert check(\"EXPLAIN\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "database-indexing",

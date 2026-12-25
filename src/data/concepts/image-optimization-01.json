@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["WebP"]],
+    "check": "blanks",
     "prompt": "Identify the modern image format that provides better compression than JPEG while maintaining high quality.",
     "starter_code": "def get_best_format():\n    # It's an open-source format developed by Google\n    format_name = \"____\"\n    return format_name",
     "solution": "WebP",
     "hints": [
       "It starts with 'Web' and ends with 'P'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"webp\"\nassert check(\"WebP\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "lazy-loading-frontend",

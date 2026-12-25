@@ -24,6 +24,8 @@ import NeuralNetDiagram  from '../components/visualizations/NeuralNetDiagram.jsx
 import VectorSpace       from '../components/visualizations/VectorSpace.jsx'
 import ArchDiagram       from '../components/visualizations/ArchDiagram.jsx'
 import StateDiagram      from '../components/visualizations/StateDiagram.jsx'
+import FrameViz          from '../components/visualizations/FrameViz.jsx'
+import { hasFrames }     from '../utils/frames/index.js'
 import {
   FillInBlank,
   SpotTheBug,
@@ -165,7 +167,7 @@ export default function Concept() {
 
   const { id, title, domain, category, difficulty, card, visualization, exercise, related, tags, prerequisites } = concept
   const accent       = domainAccent(domain)
-  const VizComp      = VIZ_MAP[visualization?.type]
+  const VizComp      = hasFrames(visualization?.config) ? FrameViz : VIZ_MAP[visualization?.type]
   const ExComp       = EXERCISE_MAP[exercise?.type]
 
   function handlePass() {
@@ -355,7 +357,7 @@ export default function Concept() {
           </SectionLabel>
 
           {VizComp ? (
-            <VizComp config={visualization?.config ?? {}} />
+            <VizComp key={id} config={visualization?.config ?? {}} />
           ) : (
             <VizPlaceholder type={visualization?.type} />
           )}
@@ -909,7 +911,7 @@ function ComplexityBadge({ label, value }) {
   return (
     <div className="px-3 py-2.5 rounded-lg bg-surface-700 border border-surface-600">
       <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-1">{label}</p>
-      <p className={`font-mono font-semibold text-sm leading-none ${complexityColor(value)}`}>
+      <p className={`font-mono font-semibold text-sm leading-tight break-words ${complexityColor(value)}`}>
         {value}
       </p>
     </div>

@@ -8,8 +8,8 @@
   "card": {
     "intuition": "A styling approach where CSS is written using JavaScript (using libraries like Styled-components or Emotion). This tightly couples styles with logic and components.",
     "analogy": "Internal organs: instead of putting your skin (CSS) in a separate bag (CSS file), you grow it directly on your muscles (JavaScript components). It's incredibly convenient, but it makes the body heavier to move (runtime performance cost).",
-    "time_complexity": "Runtime cost for style injection",
-    "space_complexity": "Increases JS bundle size",
+    "time_complexity": "O(1) cached per unique style, but O(R) style injections across R renders — a real runtime cost.",
+    "space_complexity": "O(S) for S generated style rules held in memory, plus the library's own JS bundle weight.",
     "when_to_use": [
       "React/Next.js projects where styles depend heavily on dynamic props",
       "Building UI libraries where styles should be self-contained in the component",
@@ -23,22 +23,85 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "runtime-injection-pipeline",
-      "show_props_to_css_mapping": true,
-      "show_bundle_size_impact": true,
-      "step_annotations": true
+      "layers": [
+        {
+          "label": "Component",
+          "items": [
+            "styled.button`...`",
+            "dynamic props"
+          ]
+        },
+        {
+          "label": "Runtime Engine",
+          "items": [
+            "Serialize CSS",
+            "Hash → class"
+          ]
+        },
+        {
+          "label": "Style Injection",
+          "items": [
+            "Insert <style>",
+            "into <head>"
+          ]
+        },
+        {
+          "label": "Browser Paint",
+          "items": [
+            "Parse new CSS",
+            "Reflow / repaint"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Author styles: styled.button`color:${p=>p.color}` colocates CSS with the component and its props."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "On render the runtime serialises the template to a CSS string and hashes it to a class like 'css-1a2b3c'."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "The engine injects a <style> rule into <head> at runtime — the cost paid on every new style combination."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "The browser parses the injected rule and repaints; large lists re-injecting styles cause runtime overhead and flicker."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "execution",
+        "runtime"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the main performance disadvantage of using 'Runtime' CSS-in-JS libraries compared to plain CSS.",
     "starter_code": "tradeoff = \"Main thread _______ overhead for style calculation.\"",
     "solution": "execution",
     "hints": [
-      "JS has to 'run' or 'execute' to generate the CSS"
+      "JS has to 'run' or 'execute' to generate the CSS",
+      "The styles are generated when the JS executes at runtime, which adds a per-render cost compared with a static .css file."
     ],
-    "test_code": "def check(ans): return \"exec\" in ans.lower()\nassert check(\"execution\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["tailwind-internals", "css-custom-properties", "render-pipeline"],
-  "tags": ["css", "javascript", "styling", "performance", "architecture", "frontend"]
+  "related": [
+    "tailwind-internals",
+    "css-custom-properties",
+    "render-pipeline"
+  ],
+  "tags": [
+    "css",
+    "javascript",
+    "styling",
+    "performance",
+    "architecture",
+    "frontend"
+  ]
 }

@@ -23,6 +23,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "database-normalization",
       "mode": "normalization-levels",
       "levels": [
         "1NF",

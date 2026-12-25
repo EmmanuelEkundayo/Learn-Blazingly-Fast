@@ -1,51 +1,79 @@
 {
   "id": "bl-d03690e1",
   "slug": "business-logic-033",
-  "title": "Idempotency",
+  "title": "Idempotent Updates with a Dedup Store",
   "domain": "Business Logic",
   "category": "Testing Strategies",
   "difficulty": "intermediate",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "With at-least-once delivery the same message can arrive more than once. Track processed request ids in a set and skip duplicates, so each effect is applied exactly once.",
+    "analogy": "A bouncer with a guest list checks off each name. If someone who already entered tries again, they are waved off; no one is counted twice.",
+    "time_complexity": "O(1) per request",
+    "space_complexity": "O(n) ids",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A queue or network may redeliver the same message",
+      "The effect (increment, insert) must happen once",
+      "Consumers must be safe to replay"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Forgetting to record the id lets duplicates reapply",
+      "The processed set grows forever without an eviction policy",
+      "Checking after applying the effect is already too late"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "intermediate",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "Apply r1",
+          "sub": "delta +5",
+          "annotation": "apply('r1',5): id is unseen, so value goes 0 -> 5 and r1 is marked."
+        },
+        {
+          "label": "Duplicate r1",
+          "sub": "at-least-once",
+          "annotation": "The network re-delivers r1; the id is seen, so value stays 5."
+        },
+        {
+          "label": "Apply r2",
+          "sub": "delta +3",
+          "annotation": "apply('r2',3): a new id, so value goes 5 -> 8 and r2 is marked."
+        },
+        {
+          "label": "Duplicate r2",
+          "sub": "no-op",
+          "annotation": "r2 arrives again; already processed, so the value stays 8."
+        },
+        {
+          "label": "Old dup",
+          "sub": "still deduped",
+          "annotation": "apply('r1',100) much later is ignored; the value is unchanged."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: intermediate",
-    "solution": "// solution for business logic & diff: intermediate",
+    "prompt": "Implement an idempotent counter. A duplicate request id must be a no-op; a new id applies its delta once and is recorded.",
+    "starter_code": "class Counter:\n    def __init__(self):\n        self.value = 0\n        self.processed = set()\n    def apply(self, request_id, delta):\n        # at-least-once delivery: duplicates may arrive\n        if ___________:\n            return self.value          # duplicate: no-op\n        self.value += delta\n        ___________\n        return self.value",
+    "solution": "request_id in self.processed\nself.processed.add(request_id)",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "If the id is already in the processed set, skip and return the current value",
+      "After applying the delta, add the id to the processed set"
     ],
-    "test_code": "// test case for business logic & diff: intermediate\nassert true; // placeholder test"
+    "test_code": "c = Counter()\nassert c.apply('r1', 5) == 5\nassert c.apply('r1', 5) == 5, 'duplicate delivery applied once'\nassert c.apply('r2', 3) == 8, 'new request applies'\nassert c.apply('r2', 3) == 8, 'second duplicate ignored'\nassert c.value == 8\nassert c.apply('r3', -2) == 6, 'handles negative deltas'\nassert c.apply('r1', 100) == 6, 'old id still deduped'\nprint('PASS')"
   },
   "related": [
-    "business-logic-031"
+    "idempotency",
+    "dead-letter-queues",
+    "eventual-consistency"
   ],
   "tags": [
     "idempotency",
-    "intermediate",
-    "business"
+    "deduplication",
+    "exactly-once",
+    "message-processing",
+    "business-logic"
   ]
 }

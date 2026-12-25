@@ -1,51 +1,79 @@
 {
   "id": "bl-d701ad64",
   "slug": "business-logic-026",
-  "title": "Byzantine Fault Tolerance",
+  "title": "Byzantine Fault Tolerance via Quorum Reads",
   "domain": "Business Logic",
   "category": "Cache Strategies",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Read the same key from several replicas and trust the value a strict majority agrees on. A few faulty or stale replicas are outvoted, so the client still gets the correct answer.",
+    "analogy": "Ask five witnesses what color the car was. If four say blue and one says green, you believe blue; the odd answer is outvoted.",
+    "time_complexity": "O(r) over r replies",
+    "space_complexity": "O(r)",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Some replicas may return wrong or stale values",
+      "You can query several copies and compare answers",
+      "Correctness matters more than a single fast read"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Without a strict majority there is no trustworthy answer",
+      "A tie is not a majority and must be rejected",
+      "You need at least 2f+1 replicas to tolerate f faulty ones"
     ]
   },
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "events": 5,
-      "timeframe": "release"
+      "steps": [
+        {
+          "label": "Send read",
+          "sub": "to 5 replicas",
+          "annotation": "The client reads the same key from all 5 replicas at once."
+        },
+        {
+          "label": "Collect",
+          "sub": "gather replies",
+          "annotation": "Replies arrive: v2, v2, v2, v1, v2 -- one replica is stale."
+        },
+        {
+          "label": "Tally votes",
+          "sub": "count values",
+          "annotation": "Counts come out as v2 -> 4 and v1 -> 1."
+        },
+        {
+          "label": "Check majority",
+          "sub": "the > n/2 rule",
+          "annotation": "4 is greater than 5//2 = 2, so v2 has a strict majority."
+        },
+        {
+          "label": "Return",
+          "sub": "trusted value",
+          "annotation": "Return v2; the single faulty reply is safely outvoted."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Identify the business rule violation: missing validation.",
-    "starter_code": "// business logic implementation starter & diff: beginner",
-    "solution": "// solution for business logic & diff: beginner",
+    "type": "fill-in-the-blank",
+    "prompt": "Implement a quorum read. Count how often each value appears, then return it only if it has a strict majority.",
+    "starter_code": "def quorum_read(responses):\n    # responses: values from replicas; some may be faulty or stale\n    counts = {}\n    for v in responses:\n        counts[v] = ___________\n    best = max(counts, key=counts.get)\n    # accept only on a strict majority\n    if ___________:\n        return best\n    return None",
+    "solution": "counts.get(v, 0) + 1\ncounts[best] > len(responses) // 2",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Increment the running count for each value, starting from 0",
+      "A strict majority means the top count exceeds len(responses) // 2"
     ],
-    "test_code": "// test case for business logic & diff: beginner\nassert true; // placeholder test"
+    "test_code": "assert quorum_read(['v2','v2','v2','v1','v2']) == 'v2', 'majority wins'\nassert quorum_read(['ok','ok','bad']) == 'ok', 'tolerates 1 faulty of 3'\nassert quorum_read(['a','b','c']) is None, 'no majority -> reject'\nassert quorum_read(['a','a','b','b']) is None, 'a tie is not a majority'\nassert quorum_read(['solo']) == 'solo', 'single replica'\nprint('PASS')"
   },
   "related": [
-    "business-logic-018"
+    "consistent-hashing",
+    "database-replication",
+    "eventual-consistency"
   ],
   "tags": [
-    "byzantine",
-    "beginner",
-    "business"
+    "byzantine-fault-tolerance",
+    "quorum",
+    "majority-vote",
+    "replication",
+    "business-logic"
   ]
 }

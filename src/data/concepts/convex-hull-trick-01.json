@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "convex-hull-trick",
       "mode": "dp-table",
       "show_envelope": true,
       "step_annotations": true

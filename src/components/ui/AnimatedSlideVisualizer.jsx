@@ -13,6 +13,8 @@ import NeuralNetDiagram  from '../visualizations/NeuralNetDiagram.jsx'
 import VectorSpace       from '../visualizations/VectorSpace.jsx'
 import ArchDiagram       from '../visualizations/ArchDiagram.jsx'
 import StateDiagram      from '../visualizations/StateDiagram.jsx'
+import FrameViz          from '../visualizations/FrameViz.jsx'
+import { hasFrames }     from '../../utils/frames/index.js'
 
 const VIZ_MAP = {
   'array-bars':           ArrayBars,
@@ -69,7 +71,8 @@ export default function AnimatedSlideVisualizer({
   theme,
 }) {
   const type = concept?.visualization?.type || 'array-bars'
-  const VizComp = useMemo(() => VIZ_MAP[type] || ArrayBars, [type])
+  const config = concept?.visualization?.config
+  const VizComp = useMemo(() => (hasFrames(config) ? FrameViz : VIZ_MAP[type] || ArrayBars), [type, config])
 
   // If user has a captured snapshot and is in static carousel mode, use captured image
   if (capturedVisualUrl && progress === 1.0 && !isVideoMode) {

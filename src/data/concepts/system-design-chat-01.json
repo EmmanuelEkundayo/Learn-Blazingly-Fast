@@ -40,13 +40,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["WebSocket", "WebSockets", "WSS"]],
+    "check": "blanks",
     "prompt": "Identify the protocol used for full-duplex, persistent communication between the client and chat server.",
     "starter_code": "protocol = \"__________\"",
-    "solution": "WebSockets",
+    "solution": "WebSocket",
     "hints": [
       "It's not HTTP, it's Web______"
     ],
-    "test_code": "def check(ans): return \"socket\" in ans.lower()\nassert check(\"WebSockets\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["websockets", "system-design-notifications", "system-design-distributed-cache"],
   "tags": ["system-design", "chat", "real-time", "websockets", "scaling", "software-engineering"]

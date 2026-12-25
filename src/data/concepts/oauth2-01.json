@@ -21,7 +21,7 @@
     ]
   },
   "visualization": {
-    "type": "timeline-step",
+    "type": "architecture-diagram",
     "config": {
       "layers": [
         {
@@ -77,6 +77,8 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Client"], ["Authorization"]],
+    "check": "blanks",
     "prompt": "Identify the four main roles in an OAuth 2.0 flow.",
     "starter_code": "roles = [\n    \"Resource Owner (The User)\",\n    \"______ (The App wanting access)\",\n    \"______ Server (Handles login/consent)\",\n    \"Resource Server (The API with data)\"\n]",
     "solution": "Client\nAuthorization",
@@ -84,7 +86,7 @@
       "The app that wants the token is the 'Client'",
       "The server that gives the token is the 'Authorization Server'"
     ],
-    "test_code": "assert \"Client\" in roles\nassert \"Authorization\" in roles\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "jwt-authentication",

@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "suffix-array",
       "mode": "suffix-array",
       "show_sorted_suffixes": true,
       "step_annotations": true
@@ -34,7 +35,7 @@
     "type": "fill-in-the-blank",
     "prompt": "Build a suffix array by sorting all suffix start indices lexicographically by their suffix strings.",
     "starter_code": "def build_suffix_array(s):\n    n = len(s)\n    # Create suffix array: list of start indices sorted by suffix\n    sa = sorted(range(n), key=lambda i: ___________)\n    return sa\n\ndef longest_common_prefix(s, sa):\n    \"\"\"Build LCP array: lcp[i] = length of common prefix of sa[i] and sa[i-1].\"\"\"\n    n = len(s)\n    rank = [0] * n\n    for i, idx in enumerate(sa):\n        rank[idx] = i\n    lcp = [0] * n\n    k = 0\n    for i in range(n):\n        if rank[i] == 0:\n            k = 0\n            continue\n        j = sa[rank[i] - 1]\n        while i + k < n and j + k < n and s[i + k] == s[j + k]:\n            k += 1\n        lcp[rank[i]] = k\n        if k: k -= 1\n    return lcp",
-    "solution": "sa = sorted(range(n), key=lambda i: s[i:])",
+    "solution": "s[i:]",
     "hints": [
       "Each element of the suffix array is a start index i; sort these indices using s[i:] (the suffix starting at i) as the sort key",
       "Python's sort is lexicographic on strings by default, so key=lambda i: s[i:] gives correct alphabetical ordering"

@@ -23,22 +23,63 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "kafka-log-structure",
-      "show_topics_and_partitions": true,
-      "show_consumer_offsets": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Producer sends",
+          "sub": "topic 'orders'",
+          "annotation": "A producer appends an 'order-paid' event to the topic 'orders'."
+        },
+        {
+          "label": "Partition by key",
+          "sub": "key→partition 2",
+          "annotation": "The record key (customer id) hashes to partition 2, so that customer's events stay ordered."
+        },
+        {
+          "label": "Append to log",
+          "sub": "offset 57",
+          "annotation": "The broker appends the record immutably at offset 57; nothing is ever overwritten."
+        },
+        {
+          "label": "Replicate",
+          "sub": "leader→followers",
+          "annotation": "Partition 2's leader copies the record to 2 follower brokers for fault tolerance."
+        },
+        {
+          "label": "Consumer reads",
+          "sub": "from offset 57",
+          "annotation": "A consumer group reads sequentially from its committed offset; one consumer per partition in the group."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [
+      [
+        "partition",
+        "partitions"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the Kafka component that allows for horizontal scaling of a single Topic.",
     "starter_code": "def identify_kafka_scaling():\n    # Dividing a topic into multiple pieces across brokers\n    component = \"__________\"\n    return component",
     "solution": "partition",
     "hints": [
-      "It starts with 'P' and means a part of a whole"
+      "It starts with 'P' and means a part of a whole",
+      "A topic is split into partitions; the record key chooses the partition, and ordering is only guaranteed within a partition."
     ],
-    "test_code": "def check(ans): return ans.lower().startswith(\"partition\")\nassert check(\"partition\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["event-sourcing", "message-queue-concepts", "pubsub-pattern"],
-  "tags": ["kafka", "distributed-systems", "streaming", "big-data", "backend"]
+  "related": [
+    "event-sourcing",
+    "message-queue-concepts",
+    "pubsub-pattern"
+  ],
+  "tags": [
+    "kafka",
+    "distributed-systems",
+    "streaming",
+    "big-data",
+    "backend"
+  ]
 }

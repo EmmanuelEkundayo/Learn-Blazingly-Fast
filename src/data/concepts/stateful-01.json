@@ -6,25 +6,120 @@
   "category": "Context & Sessions",
   "difficulty": "beginner",
   "card": {
-    "intuition": "Carries information forward. A session is stateful across turns \u2014 context accumulates as it runs, which is why long sessions drift into the dumb zone. An agent can be made stateful across sessions by adding a memory system that persists information into the environment and reloads it at the start of future sessions. The model itself is never stateful; any apparent continuity is the harness re-feeding context.",
+    "intuition": "Carries information forward. A session is stateful across turns — context accumulates as it runs, which is why long sessions drift into the dumb zone. An agent can be made stateful across sessions by adding a memory system that persists information into the environment and reloads it at the start of future sessions. The model itself is never stateful; any apparent continuity is the harness re-feeding context.",
     "analogy": "A project notebook your assistant reloads every morning: yesterday's decisions get written down and re-read, so it picks up where it left off even though its recollection is just re-reading the notebook, not memory.",
-    "time_complexity": "The model re-reads the entire context on every turn, so cost and latency grow with context size per request.",
-    "space_complexity": "State is stored by re-reading something at a lower layer: files and transcripts consume context-window budget or disk, and each reload re-competes for window space.",
+    "time_complexity": "O(n) per turn — the model re-reads the entire n-token context on every request, so cost and latency grow with context size.",
+    "space_complexity": "O(n) for the context held in the window, plus O(m) persisted state on disk that is re-loaded each session.",
     "when_to_use": [
       "Adding a memory system so an agent remembers preferences or decisions across sessions",
       "Relying on handoff artifacts and AGENTS.md to carry state between sessions",
       "Accepting that within a session, accumulated context is what keeps the agent coherent"
     ],
     "gotchas": [
-      "A wrong assumption made early is carried forward and influences every later turn \u2014 clearing is the deliberate reset",
+      "A wrong assumption made early is carried forward and influences every later turn — clearing is the deliberate reset",
       "The model saw nothing of yesterday; apparent continuity is the harness reloading storage, never the model remembering"
     ]
   },
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "state-machine",
-      "show_transitions": true
+      "states": [
+        {
+          "id": "fresh",
+          "label": "Fresh Session",
+          "sub": "empty context"
+        },
+        {
+          "id": "accumulating",
+          "label": "Accumulating",
+          "sub": "context grows"
+        },
+        {
+          "id": "drift",
+          "label": "Dumb Zone",
+          "sub": "context bloated"
+        },
+        {
+          "id": "persisted",
+          "label": "Persisted",
+          "sub": "written to disk"
+        },
+        {
+          "id": "reloaded",
+          "label": "Reloaded",
+          "sub": "state re-fed"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "fresh",
+          "to": "accumulating",
+          "label": "first turns"
+        },
+        {
+          "from": "accumulating",
+          "to": "drift",
+          "label": "context fills"
+        },
+        {
+          "from": "accumulating",
+          "to": "persisted",
+          "label": "save memory"
+        },
+        {
+          "from": "persisted",
+          "to": "reloaded",
+          "label": "next session"
+        },
+        {
+          "from": "reloaded",
+          "to": "accumulating",
+          "label": "re-fed context"
+        },
+        {
+          "from": "drift",
+          "to": "fresh",
+          "label": "clear / reset"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "fresh",
+          "annotation": "A new session starts with an empty context window — the model knows nothing yet."
+        },
+        {
+          "active_state": "accumulating",
+          "active_transition": {
+            "from": "fresh",
+            "to": "accumulating"
+          },
+          "annotation": "As turns run, context accumulates: each request re-feeds the whole transcript, so the model appears to remember."
+        },
+        {
+          "active_state": "drift",
+          "active_transition": {
+            "from": "accumulating",
+            "to": "drift"
+          },
+          "annotation": "Context grows large; cost and latency rise and the session drifts into the dumb zone as signal is diluted."
+        },
+        {
+          "active_state": "persisted",
+          "active_transition": {
+            "from": "accumulating",
+            "to": "persisted"
+          },
+          "annotation": "A memory system writes key facts to disk (files, AGENTS.md) so they survive beyond this session."
+        },
+        {
+          "active_state": "reloaded",
+          "active_transition": {
+            "from": "persisted",
+            "to": "reloaded"
+          },
+          "annotation": "Next session, the harness reloads that stored state into fresh context — apparent continuity, not model memory."
+        }
+      ]
     }
   },
   "exercise": {

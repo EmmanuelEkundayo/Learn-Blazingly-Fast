@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "markov-decision-process",
       "mode": "mdp-value-grid",
       "show_policy_arrows": true,
       "step_annotations": true

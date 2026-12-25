@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "heap-operations",
       "mode": "heap-ops",
       "show_index_map": true,
       "step_annotations": true

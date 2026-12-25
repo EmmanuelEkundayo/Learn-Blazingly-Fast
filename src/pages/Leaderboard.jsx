@@ -1,5 +1,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { useProgressStore } from '../store/progressStore.js'
+import toast from 'react-hot-toast'
+import { currentStreak } from '../utils/streak.js'
 import { getLearnerName } from '../utils/learnerName.js'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FlameIcon, TrophyIcon } from '../components/ui/Icons.jsx'
@@ -15,8 +17,11 @@ export default function Leaderboard() {
 
   const optedIn = useProgressStore(s => s.leaderboard_opted_in)
   const progress = useProgressStore(s => s.progress)
-  const streak = useProgressStore(s => s.streak)
-  const setOptIn = useProgressStore(s => s.setLeaderboardOptIn)
+  const streak = currentStreak(useProgressStore(s => s.streak))
+  const profile = useProgressStore(s => s.leaderboard_profile)
+  const joinLeaderboard = useProgressStore(s => s.joinLeaderboard)
+  const leaveLeaderboard = useProgressStore(s => s.leaveLeaderboard)
+  const [saving, setSaving] = useState(false)
   const [email, setEmail] = useState(() => {
     try { return localStorage.getItem('lbf_leaderboard_email') || '' } catch { return '' }
   })
@@ -24,7 +29,6 @@ export default function Leaderboard() {
   const [occupation, setOccupation] = useState('')
 
   const conceptsPassed = useMemo(() => Object.values(progress).filter(p => p.exercise_passed).length, [progress])
-  const domainsCompleted = 0 // simplified for now
 
   useEffect(() => {
     fetchLeaderboard()
@@ -46,41 +50,42 @@ export default function Leaderboard() {
   }
 
   const handleJoin = async () => {
-    const nameToUse = firstName || defaultName.split(' ')[0] || 'Learner'
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      window.alert('Please enter a valid email so we can link your leaderboard entry.')
+    const trimmedEmail = email.trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      toast.error('Please enter a valid email so we can link your leaderboard entry.')
       return
     }
-    try { localStorage.setItem('lbf_leaderboard_email', email.trim()) } catch {}
-    setOptIn(true, { 
-      name: nameToUse, 
-      email: email.trim(), 
-      occupation: occupation.trim() || 'Learner',
-      concepts_passed: conceptsPassed,
-      domains_completed: domainsCompleted,
-      streak: streak.count
-    })
-    setShowOptInModal(false)
-    // Refresh list
-    setTimeout(fetchLeaderboard, 500)
+    setSaving(true)
+    try {
+      await joinLeaderboard({
+        name: firstName.trim().split(' ')[0] || defaultName.split(' ')[0] || 'Learner',
+        email: trimmedEmail,
+        occupation: occupation.trim() || 'Learner',
+      })
+      try { localStorage.setItem('lbf_leaderboard_email', trimmedEmail) } catch { /* storage unavailable */ }
+      setShowOptInModal(false)
+      toast.success("You're on the leaderboard!")
+      fetchLeaderboard()
+    } catch {
+      toast.error("We couldn't add you right now. Please try again.")
+    } finally {
+      setSaving(false)
+    }
   }
 
   const handleOptOut = async () => {
     if (!window.confirm('Are you sure you want to remove yourself from the leaderboard?')) return
     try {
-      await fetch('/api/v1/leaderboard/opt-out', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      })
+      await leaveLeaderboard()
+      toast.success('You have been removed from the leaderboard.')
     } catch {
-      // silent — list will still refresh
+      toast.error("We couldn't remove you right now, so your entry is still public. Please try again.")
     }
-    setOptIn(false)
     fetchLeaderboard()
   }
 
-  const myEntry = entries.find(e => e.name === defaultName.split(' ')[0] && e.concepts_passed === conceptsPassed)
+  const myName = profile?.name ?? defaultName.split(' ')[0]
+  const myEntry = optedIn ? entries.find(e => e.name === myName && e.concepts_passed === conceptsPassed) : undefined
   const myRank = myEntry?.rank
 
   return (
@@ -118,7 +123,7 @@ export default function Leaderboard() {
               <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Concepts</div>
             </div>
             <div>
-              <div className="text-2xl font-black text-orange-400">{streak.count}</div>
+              <div className="text-2xl font-black text-orange-400">{streak}</div>
               <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Streak</div>
             </div>
           </div>
@@ -197,7 +202,6 @@ export default function Leaderboard() {
 <button 
               onClick={() => {
                 setFirstName(defaultName.split(' ')[0])
-                setEmail(email)
                 setShowOptInModal(true)
               }}
               className="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold shadow-lg shadow-blue-900/20 transition-all active:scale-95"
@@ -261,7 +265,7 @@ export default function Leaderboard() {
               </div>
               <div className="flex gap-3 pt-2">
                 <button onClick={() => setShowOptInModal(false)} className="flex-1 py-3 text-sm text-gray-400 font-bold hover:text-gray-300">Cancel</button>
-                <button onClick={handleJoin} className="flex-1 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-500 shadow-xl shadow-blue-900/40">Join Now</button>
+                <button onClick={handleJoin} disabled={saving} className="disabled:opacity-50 flex-1 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-500 shadow-xl shadow-blue-900/40">{saving ? 'Joining…' : 'Join Now'}</button>
               </div>
             </motion.div>
           </div>

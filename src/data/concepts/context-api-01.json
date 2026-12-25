@@ -23,6 +23,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "context-api",
       "mode": "context",
       "show_connections": true
     }

@@ -70,13 +70,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Round"], ["Robin"]],
+    "check": "blanks",
     "prompt": "Identify the basic load balancing algorithm that cycles through servers in order (1, 2, 3, 1, 2, 3...).",
-    "starter_code": "def identify_algorithm(behavior):\n    if behavior == \"Fairly distribute requests by rotating through the list\":\n        return \"_____ ______\"\n    return \"Unknown\"",
-    "solution": "Round Robin",
+    "starter_code": "def identify_algorithm(behavior):\n    if behavior == \"Fairly distribute requests by rotating through the list\":\n        return \"_____ _____\"\n    return \"Unknown\"",
+    "solution": "Round\nRobin",
     "hints": [
       "It's a common name for a circular rotation"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"round robin\"\nassert check(\"Round Robin\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "api-gateway",

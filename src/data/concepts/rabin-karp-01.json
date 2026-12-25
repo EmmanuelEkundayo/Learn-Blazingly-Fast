@@ -24,10 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "rabin-karp",
-      "show_hash_values": true,
-      "show_window": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Hash pattern",
+          "sub": "'ab' → 33",
+          "annotation": "Search 'ab' in 'zabc'. With a=1…z=26 and base 31: h('ab') = 1·31 + 2 = 33."
+        },
+        {
+          "label": "Hash first window",
+          "sub": "'za' → 807",
+          "annotation": "h('za') = 26·31 + 1 = 807. 807 ≠ 33, so skip it without comparing characters."
+        },
+        {
+          "label": "Roll the window",
+          "sub": "drop z, add b",
+          "annotation": "Slide right in O(1): (807 − 26·31)·31 + 2 = 33."
+        },
+        {
+          "label": "Hash hit → verify",
+          "sub": "'ab'=='ab' ✓",
+          "annotation": "33 == 33 is a possible match. Compare the characters to rule out a collision: a true match at index 1."
+        },
+        {
+          "label": "Continue",
+          "sub": "next window 'bc'",
+          "annotation": "Roll on: (33 − 1·31)·31 + 3 = 65 ≠ 33, no compare. Average O(n+m); characters are compared only on hash hits."
+        }
+      ]
     }
   },
   "exercise": {
@@ -41,6 +64,17 @@
     ],
     "test_code": "assert rabin_karp('abcdefg', 'cde')        == 2,  'Pattern at index 2'\nassert rabin_karp('hello world', 'world')  == 6,  'Pattern at index 6'\nassert rabin_karp('aaaa', 'aa')            == 0,  'Overlapping: first occurrence'\nassert rabin_karp('abc', 'xyz')            == -1, 'Pattern not found'\nassert rabin_karp('abc', 'abcd')           == -1, 'Pattern longer than text'\nassert rabin_karp('a', 'a')               == 0,  'Single char match'\nprint('PASS')"
   },
-  "related": ["kmp", "z-algorithm", "rolling-hash", "string-hashing"],
-  "tags": ["rabin-karp", "rolling-hash", "string-search", "hashing", "pattern-matching"]
+  "related": [
+    "kmp",
+    "z-algorithm",
+    "rolling-hash",
+    "string-hashing"
+  ],
+  "tags": [
+    "rabin-karp",
+    "rolling-hash",
+    "string-search",
+    "hashing",
+    "pattern-matching"
+  ]
 }

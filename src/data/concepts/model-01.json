@@ -38,7 +38,7 @@
     "type": "fill-in-the-blank",
     "prompt": "A model is stateless — a pure function from context to next token. Implement next_token so it consults only the vocabulary and ignores any 'memory' the caller passes.",
     "starter_code": "vocab = {\"fix\": \"the test\", \"run\": \"the build\"}\n\ndef next_token(memory, context):\n    # stateless: memory is ignored, context alone decides\n    return vocab.___________(context, \"unknown\")\n",
-    "solution": "get(context, \"unknown\")",
+    "solution": "get",
     "hints": [
       "The model should mirror vocab[context] with a safe default",
       "Use a dictionary method that supplies a fallback when the key is missing"

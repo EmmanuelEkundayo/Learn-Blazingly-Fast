@@ -23,19 +23,23 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "flexbox-algorithm",
       "mode": "flexbox-algorithm",
       "columns": 3
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "css",
+    "answers": [["align"]],
+    "check": "blanks",
     "prompt": "Identify the CSS property used to align flex items along the CROSS axis (perpendicular to the main axis).",
-    "starter_code": ".container {\n    display: flex;\n    flex-direction: row;\n    # Align items vertically (cross axis)\n    ______-items: center;\n}",
+    "starter_code": ".container {\n    display: flex;\n    flex-direction: row;\n    /* Align items vertically (cross axis) */\n    ______-items: center;\n}",
     "solution": "align",
     "hints": [
       "It starts with 'a' and rhymes with 'assign'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"align\"\nassert check(\"align\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "css-grid",

@@ -77,13 +77,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Sharding", "Horizontal partitioning"]],
+    "check": "blanks",
     "prompt": "Identify the scaling pattern that involves splitting a single large dataset into smaller pieces across multiple servers.",
     "starter_code": "pattern = \"________\"",
     "solution": "Sharding",
     "hints": [
       "Breaking into 'shards' of glass"
     ],
-    "test_code": "def check(ans): return \"shard\" in ans.lower()\nassert check(\"Sharding\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "database-sharding",

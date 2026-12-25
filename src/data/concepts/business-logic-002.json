@@ -1,51 +1,99 @@
 {
   "id": "bl-2146e382",
   "slug": "business-logic-002",
-  "title": "CQRS",
+  "title": "CQRS Command and Query Separation",
   "domain": "Business Logic",
   "category": "Design Patterns",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "CQRS splits writes from reads: commands change state and record events, while queries only read a projection. The two sides can use different models and scale independently.",
+    "analogy": "A restaurant: waiters take orders (commands) to the kitchen, while a menu board (query side) just shows what is available — two separate flows.",
+    "time_complexity": "O(1) command, O(1) query read",
+    "space_complexity": "O(n) events + O(1) projection",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "Read and write workloads scale very differently",
+      "Reads need a shape that differs from how writes are stored",
+      "You already keep an event log and want fast read views"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "The read model is eventually consistent — it can lag the write side",
+      "A rejected command must leave both state and the event log unchanged",
+      "Letting a query mutate state defeats the whole separation"
     ]
   },
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "layers": 5,
-      "services": "db"
+      "layers": [
+        {
+          "label": "Commands",
+          "items": [
+            "Deposit 100",
+            "Withdraw 30"
+          ]
+        },
+        {
+          "label": "Write Model",
+          "items": [
+            "validate",
+            "append event"
+          ]
+        },
+        {
+          "label": "Event Store",
+          "items": [
+            "Deposited 100",
+            "Withdrawn 30"
+          ]
+        },
+        {
+          "label": "Read Model",
+          "items": [
+            "balance = 70"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "active_layer": 0,
+          "annotation": "Deposit 100 arrives as a command — an intent to change state, not a question."
+        },
+        {
+          "active_layer": 1,
+          "annotation": "Write model checks funds, then records an event. Commands return no data."
+        },
+        {
+          "active_layer": 2,
+          "annotation": "Event store appends Deposited 100 then Withdrawn 30 as the source of truth."
+        },
+        {
+          "active_layer": 3,
+          "annotation": "Read model projects the events into balance=70. Queries touch only this side."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "Complete the CQRS account. handle() records a command as an event and updates the projection; balance() is a read-only query. Withdrawals beyond the balance are rejected.",
+    "starter_code": "class AccountCQRS:\n    def __init__(self):\n        self._events = []\n        self._balance = 0\n\n    def handle(self, command):\n        kind, amount = command\n        if kind == 'withdraw' and amount > self._balance:\n            raise ValueError('insufficient funds')\n        self._events.append(___________)\n        self._project(command)\n\n    def _project(self, command):\n        kind, amount = command\n        self._balance += amount if kind == 'deposit' else ___________\n\n    def balance(self):\n        return self._balance",
+    "solution": "command\n-amount",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The event stored is the command itself (kind and amount)",
+      "A withdrawal reduces the balance, so project the negative amount"
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "acc = AccountCQRS()\nacc.handle(('deposit', 100))\nacc.handle(('withdraw', 30))\nassert acc.balance() == 70, acc.balance()\nassert acc._events == [('deposit', 100), ('withdraw', 30)], acc._events\nb1 = acc.balance(); b2 = acc.balance()\nassert b1 == b2 == 70\ntry:\n    acc.handle(('withdraw', 999))\n    assert False, 'should reject overdraft'\nexcept ValueError:\n    pass\nassert acc.balance() == 70 and len(acc._events) == 2, 'rejected command must not change state'\nprint('PASS')"
   },
   "related": [
-    "business-logic-045"
+    "cqrs",
+    "event-sourcing",
+    "event-driven-architecture"
   ],
   "tags": [
     "cqrs",
-    "advanced",
-    "business"
+    "commands",
+    "queries",
+    "projection",
+    "design-patterns"
   ]
 }

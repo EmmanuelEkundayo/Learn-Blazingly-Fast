@@ -23,22 +23,65 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "screenshot-diffing-preview",
-      "show_pixel_mismatch_overlay": true,
-      "show_ghost_comparison": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Capture baseline",
+          "sub": "approved screenshot",
+          "annotation": "On the known-good build, snapshot the UI (e.g. button.png) and store it as the baseline."
+        },
+        {
+          "label": "Change code",
+          "sub": "new build",
+          "annotation": "A developer edits the CSS and a new build is produced."
+        },
+        {
+          "label": "Capture current",
+          "sub": "new screenshot",
+          "annotation": "The test renders the same component and takes a fresh screenshot under identical viewport settings."
+        },
+        {
+          "label": "Diff pixels",
+          "sub": "baseline vs current",
+          "annotation": "Compare pixel by pixel; 1.8% of pixels differ around the button, above the 0.1% threshold."
+        },
+        {
+          "label": "Flag or approve",
+          "sub": "fail → review",
+          "annotation": "The test fails and shows a diff overlay; a human approves the new baseline or fixes the regression."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [
+      [
+        "Screenshot"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the popular Playwright tool used for visual comparisons.",
     "starter_code": "await expect(page).toHave_________();",
     "solution": "Screenshot",
     "hints": [
-      "It takes a 'photo' or a 'scre______'"
+      "It takes a 'photo' or a 'scre______'",
+      "Compare the current screenshot against the stored baseline; differences above the threshold fail the test for human review."
     ],
-    "test_code": "def check(ans): return \"screen\" in ans.lower()\nassert check(\"Screenshot\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["snapshot-testing", "unit-vs-integration-e2e", "react-testing-library"],
-  "tags": ["testing", "visual", "regression", "design", "playwright", "percy", "frontend"]
+  "related": [
+    "snapshot-testing",
+    "unit-vs-integration-e2e",
+    "react-testing-library"
+  ],
+  "tags": [
+    "testing",
+    "visual",
+    "regression",
+    "design",
+    "playwright",
+    "percy",
+    "frontend"
+  ]
 }

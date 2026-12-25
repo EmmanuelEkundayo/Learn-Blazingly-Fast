@@ -23,22 +23,65 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "nginx-request-lifecycle",
-      "show_config_block_inheritance": true,
-      "show_worker_process_utilization": true,
-      "step_annotations": true
+      "steps": [
+        {
+          "label": "Client request",
+          "sub": "GET /api/users",
+          "annotation": "A browser sends GET /api/users for example.com to Nginx listening on port 80."
+        },
+        {
+          "label": "Match server block",
+          "sub": "server_name",
+          "annotation": "Nginx picks the server{} block whose server_name matches 'example.com'."
+        },
+        {
+          "label": "Match location",
+          "sub": "location /api/",
+          "annotation": "Within that block, the longest-matching location (e.g. /api/) decides how to handle the path."
+        },
+        {
+          "label": "Proxy upstream",
+          "sub": "proxy_pass :3000",
+          "annotation": "location /api/ does proxy_pass to the backend at 127.0.0.1:3000."
+        },
+        {
+          "label": "Return response",
+          "sub": "gzip + cache",
+          "annotation": "Nginx streams the backend response back, applying gzip and cache headers."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "plaintext",
+    "answers": [
+      [
+        "server"
+      ]
+    ],
+    "check": "blanks",
     "prompt": "Identify the Nginx block used to define a virtual host (e.g., example.com).",
     "starter_code": "______ {\n    listen 80;\n    server_name example.com;\n    location / {\n        proxy_pass http://localhost:3000;\n    }\n}",
     "solution": "server",
     "hints": [
-      "It represents a virtual web 's_____'"
+      "It represents a virtual web 's_____'",
+      "A `server` block is a virtual host; inside it `location` blocks route paths and `proxy_pass` forwards to a backend."
     ],
-    "test_code": "def check(ans): return ans.lower() == \"server\"\nassert check(\"server\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
-  "related": ["reverse-proxy", "load-balancer-internals", "ssl-termination"],
-  "tags": ["nginx", "web-server", "proxy", "devops", "performance", "networking", "software-engineering"]
+  "related": [
+    "reverse-proxy",
+    "load-balancer-internals",
+    "ssl-termination"
+  ],
+  "tags": [
+    "nginx",
+    "web-server",
+    "proxy",
+    "devops",
+    "performance",
+    "networking",
+    "software-engineering"
+  ]
 }

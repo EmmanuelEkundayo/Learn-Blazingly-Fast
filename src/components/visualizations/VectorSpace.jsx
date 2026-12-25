@@ -285,7 +285,7 @@ export default function VectorSpace({ config = {}, progress, compact = false, re
                       <line x1={6}  y1={-6} x2={-6} y2={6} stroke={w.color} strokeWidth={2.5} strokeLinecap="round" opacity={isHighlighted ? 1 : 0.2} />
                     </g>
                   ) : (
-                    <motion.circle
+                    <motion.circle initial={false}
                       cx={cx} cy={cy}
                       animate={{ r: isHighlighted ? 5 : 3.5, fill: w.color, fillOpacity: isHighlighted ? 0.9 : 0.2, stroke: w.color, strokeOpacity: isHighlighted ? 0.5 : 0.1 }}
                       transition={{ duration: 0.25 }}

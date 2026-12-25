@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "deque",
       "mode": "deque",
       "show_front_back": true,
       "step_annotations": true

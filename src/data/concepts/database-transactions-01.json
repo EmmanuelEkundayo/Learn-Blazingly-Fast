@@ -31,14 +31,17 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "sql",
+    "answers": [["BEGIN", "START"], ["COMMIT", "COMMIT TRANSACTION"]],
+    "check": "blanks",
     "prompt": "Complete the pseudocode for a safe bank transfer using SQL transaction keywords.",
-    "starter_code": "____ TRANSACTION;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\n# If any error occurred, we would ROLLBACK\n____;",
+    "starter_code": "____ TRANSACTION;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\n-- If any error occurred, we would ROLLBACK\n____;",
     "solution": "BEGIN\nCOMMIT",
     "hints": [
       "A transaction starts with 'BEGIN'",
       "A transaction is finalized with 'COMMIT'"
     ],
-    "test_code": "def check(start, end): return start.upper() == \"BEGIN\" and end.upper() == \"COMMIT\"\nassert check(\"BEGIN\", \"COMMIT\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "acid-properties",

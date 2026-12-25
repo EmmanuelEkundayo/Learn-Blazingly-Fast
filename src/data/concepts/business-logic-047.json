@@ -1,51 +1,125 @@
 {
   "id": "bl-5c18c9eb",
   "slug": "business-logic-047",
-  "title": "State Pattern",
+  "title": "Testing a State Pattern Workflow",
   "domain": "Business Logic",
   "category": "Testing Strategies",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Each state owns the set of actions that are legal from it. Transitions are data, which makes every allowed and forbidden move easy to assert in a test.",
+    "analogy": "A traffic light: green only goes to amber, amber only to red. The current colour decides the next one.",
+    "time_complexity": "O(1) per transition",
+    "space_complexity": "O(s * a) for states and actions",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "An object behaves differently depending on its mode",
+      "You want to forbid illegal transitions in one place",
+      "You need thorough tests of a workflow lifecycle"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Scattering the rules in if/else makes illegal moves slip through",
+      "Forgetting to test the forbidden transitions, not just the happy path",
+      "A missing state key raises instead of returning a clear error"
     ]
   },
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "states": [
+        {
+          "id": "draft",
+          "label": "Draft",
+          "sub": "being written"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "sub": "awaiting approval"
+        },
+        {
+          "id": "published",
+          "label": "Published",
+          "sub": "live"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "review",
+          "label": "submit"
+        },
+        {
+          "from": "review",
+          "to": "published",
+          "label": "approve"
+        },
+        {
+          "from": "review",
+          "to": "draft",
+          "label": "reject"
+        }
+      ],
+      "steps": [
+        {
+          "active_state": "draft",
+          "annotation": "A new post starts in Draft. Only the submit action is legal here."
+        },
+        {
+          "active_state": "review",
+          "active_transition": {
+            "from": "draft",
+            "to": "review"
+          },
+          "annotation": "submit moves Draft -> Review. The post now awaits approval."
+        },
+        {
+          "active_state": "draft",
+          "active_transition": {
+            "from": "review",
+            "to": "draft"
+          },
+          "annotation": "reject sends Review -> Draft so the author can edit and resubmit."
+        },
+        {
+          "active_state": "review",
+          "active_transition": {
+            "from": "draft",
+            "to": "review"
+          },
+          "annotation": "submit again moves Draft -> Review for a second look."
+        },
+        {
+          "active_state": "published",
+          "active_transition": {
+            "from": "review",
+            "to": "published"
+          },
+          "annotation": "approve moves Review -> Published. Published allows no further actions."
+        }
+      ]
     }
   },
   "exercise": {
-    "type": "code-completion",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "type": "fill-in-the-blank",
+    "prompt": "The transition table encodes which actions each state allows. Complete the lookup that returns the next state for a legal action.",
+    "starter_code": "TRANSITIONS = {\n    'draft':     {'submit': 'review'},\n    'review':    {'approve': 'published', 'reject': 'draft'},\n    'published': {},\n}\n\ndef next_state(state, action):\n    allowed = TRANSITIONS[state]\n    if action not in allowed:\n        raise ValueError(f'{action} not allowed in {state}')\n    return ___________",
+    "solution": "allowed[action]",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "The current state decides which actions are legal.",
+      "Look the action up in the allowed map for this state.",
+      "Illegal actions already raise above, so you only handle the legal case."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "assert next_state('draft', 'submit') == 'review'\nassert next_state('review', 'approve') == 'published'\nassert next_state('review', 'reject') == 'draft'\ntry:\n    next_state('published', 'submit')\n    assert False, 'published allows no actions'\nexcept ValueError:\n    pass\nprint('PASS')"
   },
   "related": [
-    "business-logic-031"
+    "strategy-pattern",
+    "observer-pattern",
+    "tdd-cycle"
   ],
   "tags": [
-    "state",
-    "advanced",
-    "business"
+    "state-pattern",
+    "state-machine",
+    "testing",
+    "transitions",
+    "workflow"
   ]
 }

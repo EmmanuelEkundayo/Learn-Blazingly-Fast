@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "css",
+    "answers": [["media"]],
+    "check": "blanks",
     "prompt": "Identify the CSS rule used to apply styles only when the screen is wider than 768px.",
     "starter_code": "@_____ screen and (min-width: 768px) {\n    .sidebar { display: block; }\n}",
     "solution": "media",
     "hints": [
       "It queries the 'media'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"media\"\nassert check(\"media\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "container-queries",

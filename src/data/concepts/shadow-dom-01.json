@@ -54,13 +54,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["attachShadow"]],
+    "check": "blanks",
     "prompt": "Identify the method used to attach a shadow root to an element.",
-    "starter_code": "const host = document.querySelector('#my-element');\n# mode can be 'open' or 'closed'\nconst shadow = host.______( { mode: 'open' } );",
+    "starter_code": "const host = document.querySelector('#my-element');\n// mode can be 'open' or 'closed'\nconst shadow = host.______( { mode: 'open' } );",
     "solution": "attachShadow",
     "hints": [
       "You 'attach' a 'Shadow'"
     ],
-    "test_code": "def check(ans): return \"attach\" in ans.lower() and \"shadow\" in ans.lower()\nassert check(\"attachShadow\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "web-components",

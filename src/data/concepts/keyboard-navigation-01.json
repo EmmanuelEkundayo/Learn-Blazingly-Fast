@@ -55,13 +55,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "html",
+    "answers": [["tabindex"]],
+    "check": "blanks",
     "prompt": "Identify the HTML attribute used to determine the order in which elements are focused when pressing the 'Tab' key.",
     "starter_code": "<div _________=\"0\">I am now focusable!</div>",
     "solution": "tabindex",
     "hints": [
       "The 'index' of the 'tab'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"tabindex\"\nassert check(\"tabindex\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "aria-roles",

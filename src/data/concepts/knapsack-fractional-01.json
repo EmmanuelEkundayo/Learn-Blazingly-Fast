@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "knapsack-fractional",
       "mode": "greedy-sort",
       "show_ratios": true,
       "step_annotations": true

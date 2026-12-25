@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["map"]],
+    "check": "blanks",
     "prompt": "Identify the file extension typically used for source map files.",
     "starter_code": "filename = \"app.js.___\"",
     "solution": "map",
     "hints": [
       "It's a 'map' of the source"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"map\"\nassert check(\"map\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "transpilation-babel",

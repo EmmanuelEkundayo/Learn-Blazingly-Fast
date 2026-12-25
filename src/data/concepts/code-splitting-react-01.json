@@ -31,6 +31,9 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "javascript",
+    "answers": [["lazy", "React.lazy"], ["import"]],
+    "check": "blanks",
     "prompt": "Identify the two React utilities used together for code splitting.",
     "starter_code": "const HeavyComp = ______ ( () => ____('./HeavyComp') );",
     "solution": "lazy\nimport",
@@ -38,7 +41,7 @@
       "It's 'lazy'",
       "You 'import' the file"
     ],
-    "test_code": "def check(l, i): return l.lower() == \"lazy\" and i.lower() == \"import\"\nassert check(\"lazy\", \"import\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "suspense-react",

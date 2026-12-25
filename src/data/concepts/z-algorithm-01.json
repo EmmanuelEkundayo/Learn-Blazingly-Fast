@@ -25,6 +25,7 @@
   "visualization": {
     "type": "array-pointers",
     "config": {
+      "frames": "z-algorithm",
       "mode": "z-algorithm",
       "show_z_values": true,
       "show_window": true,

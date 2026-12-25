@@ -1,7 +1,7 @@
 {
   "id": "consistent-hashing-system-01",
   "slug": "consistent-hashing-system",
-  "title": "Consistent Hashing",
+  "title": "Consistent Hashing with Virtual Nodes",
   "domain": "Software Engineering",
   "category": "System Design",
   "difficulty": "advanced",
@@ -23,6 +23,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "consistent-hashing-system",
       "mode": "consistent-hashing-system",
       "show_queue": true,
       "show_visited": true
@@ -30,13 +31,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["Virtual"]],
+    "check": "blanks",
     "prompt": "Identify the technique where each physical server is mapped to multiple points on the hash ring to ensure even data distribution.",
     "starter_code": "technique = \"_______ Nodes\"",
     "solution": "Virtual",
     "hints": [
       "Not 'Physical', but _______"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"virtual\"\nassert check(\"Virtual\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": ["system-design-distributed-cache", "load-balancer-internals", "database-sharding"],
   "tags": ["system-design", "hashing", "consistent-hashing", "distributed-systems", "algorithms", "software-engineering"]

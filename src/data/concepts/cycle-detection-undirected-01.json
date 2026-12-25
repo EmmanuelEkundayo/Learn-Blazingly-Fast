@@ -24,6 +24,7 @@
   "visualization": {
     "type": "graph-traversal",
     "config": {
+      "frames": "cycle-detection-undirected",
       "mode": "cycle-undirected",
       "show_visited": true,
       "step_annotations": true

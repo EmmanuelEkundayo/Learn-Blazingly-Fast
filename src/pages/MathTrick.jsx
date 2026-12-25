@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router'
 import Editor from '@monaco-editor/react'
 import { runPython, getPyodideStatus, subscribePyodideStatus } from '../utils/pyodide.js'
 import mathTricks from '../data/mathTricks/index.js'
+import { getMathTrickMeta } from '../utils/seo'
 import SEO from '../components/ui/SEO.jsx'
 
 // ─── Category colours ─────────────────────────────────────────────────────────
@@ -81,18 +82,9 @@ export default function MathTrick() {
     )
   }
 
-  const metaDesc = trick.tagline
-    ? `${trick.tagline} — ${trick.category} concept on Learn Blazingly Fast.`
-    : `Explore ${trick.title} interactively on Learn Blazingly Fast.`
-
   return (
     <>
-    <SEO
-      title={`${trick.title} — Learn Blazingly Fast`}
-      description={metaDesc}
-      url={`https://learnblazinglyfast.tech/math/${slug}`}
-      type="article"
-    />
+    <SEO {...getMathTrickMeta(trick)} />
     <div className="min-h-screen bg-[#0d0d0f] flex flex-col lg:flex-row">
       <LeftPanel trick={trick} />
       <RightPanel trick={trick} navigate={navigate} />
@@ -263,14 +255,16 @@ function RightPanel({ trick, navigate }) {
 
   // ── Copy code ──
   const copyCode = () => {
-    navigator.clipboard.writeText(trick.python_code)
+    navigator.clipboard.writeText(buildCode(trick, sliderValues))
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
 
   // ── Run in Playground ──
   const openPlayground = () => {
-    localStorage.setItem('pg_code_python', trick.python_code)
+    // Interactive tricks read their slider values from variables, so those have to come along
+    localStorage.setItem('pg_code_python', buildCode(trick, sliderValues))
+    localStorage.setItem('pg_mode', 'free')
     localStorage.setItem('pg_lang', 'python')
     navigate('/playground')
   }
@@ -412,7 +406,7 @@ function RightPanel({ trick, navigate }) {
         <Editor
           height="320px"
           defaultLanguage="python"
-          value={trick.python_code}
+          value={buildCode(trick, sliderValues)}
           options={{
             readOnly: true,
             minimap: { enabled: false },

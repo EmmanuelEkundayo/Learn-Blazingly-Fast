@@ -31,13 +31,16 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "language": "html",
+    "answers": [["live"]],
+    "check": "blanks",
     "prompt": "Identify the attribute used to tell a screen reader that a section was updated dynamically.",
     "starter_code": "<div aria-____=\"polite\">\n    The score is now 10-5!\n</div>",
     "solution": "live",
     "hints": [
       "It's happening 'live' right now"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"live\"\nassert check(\"live\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "screen-reader-compatibility",

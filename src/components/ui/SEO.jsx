@@ -1,8 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router'
-import { BASE_URL } from '../../utils/seo'
-
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`
+import { BASE_URL, DEFAULT_IMAGE } from '../../utils/seo'
 
 /** Page metadata. The canonical URL defaults to the current path, without query or trailing slash. */
 export default function SEO({ title, description, url, image = DEFAULT_IMAGE, type = 'website' }) {

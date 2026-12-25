@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "sparse-table",
       "mode": "sparse-table",
       "show_levels": true,
       "step_annotations": true

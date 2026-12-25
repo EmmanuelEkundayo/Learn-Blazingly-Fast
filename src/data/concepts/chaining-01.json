@@ -24,6 +24,7 @@
   "visualization": {
     "type": "array-bars",
     "config": {
+      "frames": "chaining",
       "mode": "chaining",
       "show_chains": true,
       "step_annotations": true

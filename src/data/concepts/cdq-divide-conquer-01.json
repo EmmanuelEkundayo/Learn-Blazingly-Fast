@@ -24,6 +24,7 @@
   "visualization": {
     "type": "matrix-grid",
     "config": {
+      "frames": "cdq-divide-conquer",
       "mode": "cdq-dc",
       "show_cross_contributions": true,
       "step_annotations": true

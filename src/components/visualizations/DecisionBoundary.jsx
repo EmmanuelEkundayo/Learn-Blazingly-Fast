@@ -278,7 +278,7 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
 
               return (
                 <g key={p.id}>
-                  <motion.circle
+                  <motion.circle initial={false}
                     cx={xScale(p.x)} cy={yScale(p.y)}
                     animate={{ fill: color }}
                     r={5} fillOpacity={0.8}
@@ -307,7 +307,7 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
 
             {/* Regression / decision boundary line */}
             {rLine && (
-              <motion.line
+              <motion.line initial={false}
                 animate={{ x1: rLine.x1, y1: rLine.y1, x2: rLine.x2, y2: rLine.y2 }}
                 transition={{ duration: 0.4, ease: 'easeInOut' }}
                 stroke="#22c55e" strokeWidth={2.5} strokeOpacity={0.9}
@@ -316,7 +316,7 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
 
             {/* Logistic / SVM / VC boundary */}
             {bLine && mode !== 'regression' && (
-              <motion.line
+              <motion.line initial={false}
                 animate={{ x1: bLine.x1, y1: bLine.y1, x2: bLine.x2, y2: bLine.y2 }}
                 transition={{ duration: 0.4, ease: 'easeInOut' }}
                 stroke="#22c55e" strokeWidth={2.5} strokeDasharray={step < steps.length - 1 ? '5 3' : 'none'}
@@ -326,7 +326,7 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
 
             {/* SVM margin lines */}
             {marginLines && marginLines.map((ml, i) => (
-              <motion.line key={i}
+              <motion.line key={i} initial={false}
                 animate={{ x1: ml.x1, y1: ml.y1, x2: ml.x2, y2: ml.y2 }}
                 transition={{ duration: 0.4 }}
                 stroke="#22c55e" strokeWidth={1.2} strokeDasharray="6 3" strokeOpacity={0.5}
@@ -335,7 +335,7 @@ export default function DecisionBoundary({ config = {}, progress, compact = fals
 
             {/* One-Class SVM ellipse */}
             {ellipse && (
-              <motion.ellipse
+              <motion.ellipse initial={false}
                 animate={{ cx: ellipse.cx, cy: ellipse.cy, rx: ellipse.rx, ry: Math.abs(ellipse.ry) }}
                 transition={{ duration: 0.4 }}
                 fill="none" stroke="#22c55e" strokeWidth={2} strokeDasharray="6 3" strokeOpacity={0.8}

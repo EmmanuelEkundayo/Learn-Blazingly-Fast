@@ -1,51 +1,80 @@
 {
   "id": "bl-310fb268",
   "slug": "business-logic-059",
-  "title": "Reactive Streams",
+  "title": "Reactive Log Pipeline with Drop Metrics",
   "domain": "Business Logic",
   "category": "Logging & Monitoring",
   "difficulty": "advanced",
   "card": {
-    "intuition": "Business logic focuses on core rules driving application behavior, separate from infrastructure concerns.",
-    "analogy": "Business logic is the engine of your application \u2014 like a car transmission, it takes input and delivers output without the driver needing internal details.",
-    "time_complexity": "O",
-    "space_complexity": "(",
+    "intuition": "Logs flow through a filter then into a bounded buffer. When the buffer is full, overflow is dropped and counted, so monitoring sees exactly how much was shed.",
+    "analogy": "A bouncer logging only VIPs into a room with a fixed capacity, keeping a tally of how many were turned away.",
+    "time_complexity": "O(n) over n log lines",
+    "space_complexity": "O(c) for a buffer of capacity c",
     "when_to_use": [
-      "When implementing business rules in a new feature",
-      "During code reviews to ensure separation of concerns",
-      "When designing new modules to avoid circular dependencies"
+      "A burst of logs could overwhelm a slow downstream sink",
+      "You must bound memory and prefer dropping to crashing",
+      "You need metrics on kept versus dropped events"
     ],
     "gotchas": [
-      "Mixing business logic with database queries makes testing difficult",
-      "Over-engineering simple rules prematurely",
-      "Changing business rules often requires cascading updates across the codebase"
+      "Silently dropping without a counter hides data loss",
+      "Filtering after buffering wastes buffer space on noise",
+      "An unbounded buffer just delays the overload instead of shedding it"
     ]
   },
   "visualization": {
-    "type": "state-diagram",
+    "type": "timeline-step",
     "config": {
-      "mode": "advanced",
-      "show_transitions": true
+      "steps": [
+        {
+          "label": "INFO a",
+          "sub": "filtered",
+          "annotation": "Line \"INFO a\" has no ERROR, so the filter drops it before the buffer. Nothing counted."
+        },
+        {
+          "label": "ERROR x",
+          "sub": "buffer 1/2",
+          "annotation": "\"ERROR x\" passes the filter; buffer has room (0<2), so it is kept."
+        },
+        {
+          "label": "ERROR y",
+          "sub": "buffer 2/2",
+          "annotation": "\"ERROR y\" is kept; buffer now holds [x,y] and is at capacity 2."
+        },
+        {
+          "label": "ERROR z",
+          "sub": "dropped",
+          "annotation": "\"ERROR z\" passes the filter but the buffer is full, so dropped is bumped to 1."
+        },
+        {
+          "label": "Metrics",
+          "sub": "kept 2 drop 1",
+          "annotation": "Final metrics: kept=2, dropped=1. Monitoring now knows one error was shed."
+        }
+      ]
     }
   },
   "exercise": {
     "type": "fill-in-the-blank",
-    "prompt": "Implement a business rule validator that checks input format.",
-    "starter_code": "// business logic implementation starter & diff: advanced",
-    "solution": "// solution for business logic & diff: advanced",
+    "prompt": "Error logs flow into a bounded buffer. Complete the condition that keeps a line while there is room and otherwise counts a drop.",
+    "starter_code": "def process_logs(logs, capacity, metrics):\n    buffer = []\n    for line in logs:\n        if 'ERROR' not in line:\n            continue                  # filter operator\n        if ___________:\n            buffer.append(line)\n        else:\n            metrics['dropped'] += 1   # backpressure: buffer full\n    metrics['kept'] = len(buffer)\n    return buffer",
+    "solution": "len(buffer) < capacity",
     "hints": [
-      "Consider edge cases, boundary values, input validation",
-      "Apply SOLID principles, design patterns, clean code",
-      "Write unit tests, integration tests to verify correctness"
+      "Only non-filtered error lines reach this point.",
+      "Keep a line while the buffer still has room below capacity.",
+      "Once full, the else branch records a dropped event."
     ],
-    "test_code": "// test case for business logic & diff: advanced\nassert true; // placeholder test"
+    "test_code": "metrics = {'dropped': 0, 'kept': 0}\nlogs = ['INFO a', 'ERROR x', 'ERROR y', 'INFO b', 'ERROR z']\nout = process_logs(logs, 2, metrics)\nassert out == ['ERROR x', 'ERROR y'], out\nassert metrics['dropped'] == 1, metrics\nassert metrics['kept'] == 2, metrics\nprint('PASS')"
   },
   "related": [
-    "business-logic-043"
+    "message-queue-concepts",
+    "observability-logs-metrics-traces",
+    "event-driven-architecture"
   ],
   "tags": [
-    "reactive",
-    "advanced",
-    "business"
+    "reactive-streams",
+    "backpressure",
+    "logging",
+    "monitoring",
+    "buffer"
   ]
 }

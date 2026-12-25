@@ -238,6 +238,18 @@ Audit of code originally written by another agent that invented references. Foun
 
 ---
 
+## Concept audit (2026-12-25)
+
+All 556 concepts were checked for content, exercise and visual.
+
+- **Business Logic (58):** were placeholders with unpassable exercises; rewritten with real, distinct content. Slugs and ids unchanged, titles are new.
+- **Exercises:** ~230 were broken or accepted any answer. 376 run Python against a real test. 180 (vocabulary, JS, CSS, SQL, HTML) use `exercise.check: "blanks"` with `answers: [[accepted, ...], ...]`, one list per blank, graded by `src/utils/blanks.js` without loading Python.
+- **Visuals:** ~150 showed another concept's animation or a generic pipeline. 114 now set `visualization.config.frames: "<slug>"`; `src/utils/frames/*` runs the algorithm and emits frames, `FrameViz.jsx` draws them, and `visualizerPlayback.js` draws the same frames in video export. Others got concrete `config.steps`.
+- **Guard:** `src/data/concepts/concepts.test.js` fails on placeholders, unsolvable blanks, unknown types, duplicate titles, and visuals that are static, contain NaN, or are identical to another concept's. It does not execute the Python tests.
+- `dependency-injection` accepts any class names on purpose.
+
+---
+
 ## How to run / verify
 
 ```bash
@@ -282,4 +294,4 @@ npm run test:e2e                     # Playwright E2E tests (16 tests)
 - [ ] **TypeScript migration** — infra set up, only 3 example files converted. Continue converting `src/utils/*`, `src/store/*`, `src/components/ui/*` next.
 
 ### Medium Priority (UX)
-- [ ] **Social sharing images** — OG meta tags exist but no dynamic OG image generation per concept.
+- [x] **Social sharing** — `scripts/prerender_meta.js` (last step of `npm run build`) writes `dist/<route>/index.html` with each page's own title, description, canonical and share image, because preview bots don't run JS. Images are one PNG per topic in `public/og/` (`npm run og:render` after editing `SHARE_CARDS` in `src/utils/seo.ts`). `api/og.js` returns SVG, which social sites don't show; nothing uses it any more.

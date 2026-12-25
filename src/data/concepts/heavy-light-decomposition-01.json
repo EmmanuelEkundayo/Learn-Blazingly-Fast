@@ -24,6 +24,7 @@
   "visualization": {
     "type": "tree-canvas",
     "config": {
+      "frames": "heavy-light-decomposition",
       "mode": "heavy-light",
       "show_chain_ids": true,
       "highlight_path": true,

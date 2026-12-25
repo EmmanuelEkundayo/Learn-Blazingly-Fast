@@ -54,13 +54,15 @@
   },
   "exercise": {
     "type": "fill-in-the-blank",
+    "answers": [["rebase"]],
+    "check": "blanks",
     "prompt": "Identify the Git command that creates a 'clean, linear history' by moving your commits to the end of the target branch.",
     "starter_code": "command = \"git ______\"",
     "solution": "rebase",
     "hints": [
       "Relocating the 'base'"
     ],
-    "test_code": "def check(ans): return ans.lower() == \"rebase\"\nassert check(\"rebase\")\nprint(\"PASS\")"
+    "test_code": "# Graded by comparing each blank with exercise.answers"
   },
   "related": [
     "git-internals-dag",
