@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "GET /api/users\nHost: shop.com",
+        "icons": [
+          "globe",
+          "server",
+          "map-pin",
+          "arrow-right",
+          "send"
+        ],
+        "play": [
+          "GET /api/users\nHost: shop.com",
+          "server {\n server_name\n  shop.com; ✓",
+          "location /      \nlocation /api/ ✓\n(longest match)",
+          "proxy_pass\n http://app:3000\n→ GET /users",
+          "200 OK\ngzip: 48 → 9 KB\ncache: 60 s"
+        ]
+      },
       "steps": [
         {
           "label": "Client request",

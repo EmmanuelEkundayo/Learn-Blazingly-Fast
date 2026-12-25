@@ -25,6 +25,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: How do I parse a date in dayjs v2? | a: Let me check the docs in the repo.",
+          "t: read node_modules/dayjs/README.md",
+          "a: Use dayjs(str, { format }). README line 88.",
+          "a: My training says parseFormat(), but the README wins.",
+          "s: +6,200 tokens in the window"
+        ]
+      },
       "steps": [
         {
           "label": "Read from the window",

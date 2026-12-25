@@ -23,10 +23,36 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "split-chunking-optimization",
-      "show_vendor_vs_app_chunks": true,
-      "show_code_sharing_overlap": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "main.js",
+          "Route chunks",
+          "Lazy chunks",
+          "vendor.js"
+        ],
+        "span": 8,
+        "unit": "s",
+        "bars": [
+          "0,0,0.8,35 KB,0",
+          "1,2,2.7,dashboard,1",
+          "2,4.5,5.6,chart,2",
+          "3,0,1.4,react,3",
+          "3,6.5,6.7,cached,3,ok"
+        ],
+        "play": [
+          "0.8 ; first visit: just enough",
+          "2.7 ; you open /dashboard",
+          "5.6 ; you click \"View analytics\"",
+          "6.7 ; next visit: vendor comes from cache"
+        ]
+      },
+      "steps": [
+        {"label": "First visit", "sub": "main + vendor", "annotation": "Send only what the first page needs."},
+        {"label": "By route", "sub": "/dashboard", "annotation": "The dashboard's code is fetched when someone goes there."},
+        {"label": "By click", "sub": "View analytics", "annotation": "The heavy chart library waits until somebody clicks for it."},
+        {"label": "Next visit", "sub": "from the cache", "annotation": "Libraries rarely change, so their file keeps its name and comes from the browser cache."}
+      ]
     }
   },
   "exercise": {

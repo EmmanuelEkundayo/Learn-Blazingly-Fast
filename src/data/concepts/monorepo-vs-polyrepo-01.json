@@ -23,6 +23,25 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "folder-tree:Monorepo|one repo",
+          "folder:Polyrepo|many repos"
+        ],
+        "rows": [
+          "Change across apps: 2 1 pull request+ | 8 4 pull requests",
+          "Shared code: 9 import it+ | 4 publish a version",
+          "Build time: 7 needs smart tools | 3 small and fast+",
+          "Who can see it: 9 everyone | 4 set per team"
+        ],
+        "play": [
+          "0,1 ; 0",
+          "0 ; 2",
+          "0 ; 3 ; the tool builds only what changed",
+          "1 ; 4"
+        ]
+      },
       "layers": [
         {
           "label": "Monorepo",

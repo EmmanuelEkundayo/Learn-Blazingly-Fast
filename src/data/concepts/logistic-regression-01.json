@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "decision-boundary",
-    "config": {
-      "mode": "logistic-regression",
-      "show_probabilities": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "logistic-regression" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

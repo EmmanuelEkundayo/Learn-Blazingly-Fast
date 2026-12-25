@@ -23,6 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "test('adds a todo', async () => {",
+          "  render(<Todos />)",
+          "  const box = screen.getByRole('textbox')",
+          "  await userEvent.type(box, 'milk{Enter}')",
+          "  expect(screen.getByText('milk'))",
+          "    .toBeInTheDocument()",
+          "})",
+          "afterEach(cleanup)"
+        ],
+        "play": [
+          "2 ; page=<Todos/>, items=0",
+          "3 ; page=<Todos/>, items=0, box=textbox",
+          "4 ; page=<Todos/>, items=1, box=\"milk\"",
+          "5-6 ; page=<Todos/>, items=1 ; ✓ adds a todo (38 ms)",
+          "8 ; page=empty, items=0"
+        ]
+      },
       "steps": [
         {
           "label": "Render",

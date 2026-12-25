@@ -25,6 +25,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "a three-week\nproject",
+        "icons": [
+          "mountain",
+          "pencil",
+          "ticket",
+          "sprout",
+          "refresh-cw"
+        ],
+        "play": [
+          "1 project\n≈ 9 context\nwindows",
+          "# Spec\ngoal: SSO login\nlimit: no new DB\ndecided: SAML",
+          "#1 SAML route\n#2 user mapping\n#3 login button",
+          "session 2\nreads: spec\ndoes: #2",
+          "#1 ✓ done\n#2 ✓ done\n#3 next"
+        ]
+      },
       "steps": [
         {
           "label": "Big work",

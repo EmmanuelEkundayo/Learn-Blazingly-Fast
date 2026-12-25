@@ -23,6 +23,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "pyramid",
+        "levels": [
+          "box:Unit|one function, 3 ms|8",
+          "puzzle:Integration|a few parts together, 200 ms|35",
+          "app-window:End to end|a real browser, 12 s|96"
+        ],
+        "play": [
+          "0",
+          "1",
+          "2",
+          "-1 ; the bar is the time one test takes",
+          "-1 ; out of 100 tests: 70, 20 and 10"
+        ]
+      },
       "steps": [
         {
           "label": "Unit",

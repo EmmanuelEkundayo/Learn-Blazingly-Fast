@@ -24,11 +24,7 @@
   },
   "visualization": {
     "type": "neural-net-diagram",
-    "config": {
-      "mode": "activation-functions",
-      "show_curves": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "activation-functions" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

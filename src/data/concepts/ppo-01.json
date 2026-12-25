@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "ppo",
-      "show_clip": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "ppo" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

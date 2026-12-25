@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "search",
+          "clipboard-check",
+          "footprints",
+          "play",
+          "repeat"
+        ],
+        "play": [
+          "a 90-line\nfunction",
+          "✓ 12 tests\npass first",
+          "extract\ncalcTax()",
+          "✓ 12 tests\nstill pass",
+          "90 lines\n→ 6 small ones"
+        ]
+      },
       "steps": [
         {
           "label": "Identify",

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "shopping-cart:Orders@0,1",
+          "radio:Event bus@1,1",
+          "mail:Email@2,0",
+          "package:Stock@2,1",
+          "chart-column:Reports@2,2"
+        ],
+        "play": [
+          "0=order_#42_placed *0",
+          "0>1=OrderPlaced",
+          "1>2 1>3 1>4",
+          "2=sent +2 3=−1 +3 4=+$30 +4",
+          "1>4=replay_from_Monday 1=keeps_history #2 #3"
+        ]
+      },
       "steps": [
         {
           "label": "Event",

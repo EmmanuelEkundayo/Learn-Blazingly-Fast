@@ -24,11 +24,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "dfs-inorder",
-      "highlight_path": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "dfs-inorder" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

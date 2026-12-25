@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "laptop:You@0,1",
+          "server:API@1.2,0",
+          "table:Metadata|key → where@2.4,0",
+          "hard-drive:Node A@1.4,2",
+          "hard-drive:Node B@2.4,2",
+          "hard-drive:Node C@3.4,2"
+        ],
+        "play": [
+          "0>1=PUT_cat.mp4",
+          "1~0=signed_link,_15_min 0>3=2_GB,_straight_in",
+          "3>2 2=cat.mp4_→_A,_B,_C *2",
+          "3>4=copy 4>5=copy 3=parts_1–8 +3 +4 +5",
+          "0>1=GET_cat.mp4 1>2=where? 3~0=parts_1–8 +0"
+        ]
+      },
       "layers": [
         {
           "label": "Clients",

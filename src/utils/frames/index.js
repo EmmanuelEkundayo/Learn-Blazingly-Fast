@@ -2,9 +2,14 @@ import arrays from './arrays.js'
 import tables from './tables.js'
 import graphs from './graphs.js'
 import trees from './trees.js'
+import classics from './classics.js'
+import forests from './forests.js'
+import optimize from './optimize.js'
+import nets from './nets.js'
+import points from './points.js'
 
 /** Dedicated step-by-step visuals, keyed by the concept's `visualization.config.frames`. */
-export const FRAMES = { ...arrays, ...tables, ...graphs, ...trees }
+export const FRAMES = { ...arrays, ...tables, ...graphs, ...trees, ...classics, ...forests, ...optimize, ...nets, ...points }
 
 const cache = new Map()
 

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "1,000,000 items",
+        "icons": [
+          "app-window",
+          "key",
+          "database",
+          "send"
+        ],
+        "play": [
+          "GET /items\n(20 at a time)",
+          "GET /items?\ncursor=eyJpZCI6\nNDB9",
+          "cursor → id 40\nlimit 20",
+          "WHERE id > 40\nORDER BY id\nLIMIT 20\n→ 0.4 ms",
+          "{ items: [41…60],\n  next: \"eyJpZCI6\n  NjB9\" }"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

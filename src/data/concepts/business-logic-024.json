@@ -24,6 +24,22 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 1,
+        "names": [
+          "Mailbox",
+          "Actor (one at a time)",
+          "Applied",
+          "Rejected"
+        ],
+        "play": [
+          "/",
+          "+50 −30 −500 /",
+          "−500 / −30 / +50",
+          "/ / +50 −30 / −500"
+        ]
+      },
       "states": [
         {
           "id": "idle",

@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "centroid",
-      "show_centroid_tree": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "centroid-decomposition" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

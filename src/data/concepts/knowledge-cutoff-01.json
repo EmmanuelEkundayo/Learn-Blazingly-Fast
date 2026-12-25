@@ -25,6 +25,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "plot",
+        "x": "time",
+        "y": "library version",
+        "ymax": 8,
+        "series": [
+          "Real library: 3 4 5 5 6 7 7",
+          "What the model knows: 3 4 5 5 5 5 5"
+        ],
+        "play": [
+          "3 ; training ends at v5",
+          "4 ; v6 is released",
+          "5 ; it guesses from v5",
+          "6 ; looks right, breaks when run",
+          "6 ; put the v7 docs in the window"
+        ]
+      },
       "steps": [
         { "label": "Training freezes a snapshot", "sub": "parameters stop changing", "annotation": "Training bakes a snapshot of text into the parameters, and after the cutoff date they are frozen." },
         { "label": "Library v6 ships", "sub": "post-cutoff release", "annotation": "A version released after the cutoff does not exist in the parameters at all." },

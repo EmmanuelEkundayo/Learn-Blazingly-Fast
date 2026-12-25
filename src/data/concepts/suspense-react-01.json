@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "<Suspense fallback={…}>",
+        "play": [
+          "nav / side cardx2 ; <Reviews/> starts to render",
+          "nav / side card!x2:throws_a_promise ; its data is not here yet",
+          "nav / side box*x2:nearest_<Suspense> ; React walks up to the boundary",
+          "nav / side spinx2:Loading… ; the fallback, only in this spot",
+          "nav / side card+x2 ; data arrived: render again"
+        ]
+      },
       "steps": [
         {
           "label": "Render",

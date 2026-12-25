@@ -23,6 +23,30 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "git",
+        "lanes": [
+          "main",
+          "feature"
+        ],
+        "commits": [
+          "A@0,0",
+          "B@1,0<A",
+          "C@2,1<B",
+          "D@3,1<C",
+          "E@2.4,0<B",
+          "M:merge@4,0<E+D",
+          "C'@4,1<E",
+          "D'@5,1<C'"
+        ],
+        "play": [
+          "A B C D E ; main=E feature=D",
+          "A B C D E ; main=E feature=D ; git merge feature",
+          "A B C D E *M ; main=M feature=D ; two parents: history keeps the fork",
+          "A B ~C ~D E *C' ; main=E feature=C' ; git rebase main",
+          "A B ~C ~D E C' *D' ; main=E feature=D' ; a straight line, but new ids"
+        ]
+      },
       "steps": [
         {
           "label": "Feature branch",

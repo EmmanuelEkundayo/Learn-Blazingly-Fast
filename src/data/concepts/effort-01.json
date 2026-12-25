@@ -25,6 +25,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "stairs",
+        "low": "less thinking",
+        "high": "more thinking",
+        "icons": [
+          "zap",
+          "gauge",
+          "brain",
+          "mountain",
+          "receipt"
+        ],
+        "play": [
+          "rename a variable",
+          "write a small feature",
+          "debug a race condition",
+          "design a migration",
+          "9 of 10 billed tokens were thinking"
+        ]
+      },
       "steps": [
         { "label": "Low", "sub": "mechanical", "annotation": "Mechanical edits and lookups get a one-clear-path answer." },
         { "label": "Medium", "sub": "everyday", "annotation": "Everyday coding is the usual default." },

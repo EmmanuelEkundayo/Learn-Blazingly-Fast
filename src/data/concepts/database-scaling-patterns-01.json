@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "server:App@0,1",
+          "zap:Cache@1,0",
+          "database:Primary@1.2,1",
+          "database:Replica@2.4,0.4",
+          "database:Shard A–M@2.4,1.4",
+          "database:Shard N–Z@2.4,2.2"
+        ],
+        "play": [
+          "0>1 0>2 2>3 2>4 2>5",
+          "0=read_or_write? *0",
+          "0>3=9_of_10_queries +3",
+          "2>4=Ada 2>5=Zoe 2=too_big_for_one ?2",
+          "0>1=hot_rows 1~0=0.3_ms +1 #2 #3 #4 #5"
+        ]
+      },
       "layers": [
         {
           "label": "App",

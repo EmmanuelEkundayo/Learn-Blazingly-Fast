@@ -25,6 +25,20 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Agent",
+          "scroll-text:AGENTS.md",
+          "file-text:docs/deploy.md"
+        ],
+        "play": [
+          "1>0 \"for deploys, read docs/deploy.md\"",
+          "0>0 task: \"ship v2.1\" → match",
+          "0>2 read docs/deploy.md",
+          "2~0 340 lines, only now"
+        ]
+      },
       "steps": [
         {
           "label": "Describe",

@@ -24,6 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Attempts",
+          "Waiting"
+        ],
+        "span": 12,
+        "unit": "s",
+        "bars": [
+          "0,0,0.6,#0,0,bad",
+          "1,0.6,1.6,1 s,0,dim",
+          "0,1.6,2.2,#1,1,bad",
+          "1,2.2,4.2,2 s,1,dim",
+          "0,4.2,4.8,#2,2,bad",
+          "1,4.8,7.8,3 s cap,2,warn",
+          "0,7.8,8.4,#3,3,bad",
+          "1,8.4,11.4,3 s cap,3,warn",
+          "0,11.4,12,#4,4,bad"
+        ],
+        "play": [
+          "1.6 ; 1 × 2⁰ = 1 s",
+          "4.2 ; 1 × 2¹ = 2 s, plus a random bit",
+          "7.8 ; 1 × 2² = 4, but the cap is 3",
+          "11.4 ; 8 → 3 as well",
+          "12 ; out of tries: raise the last error"
+        ]
+      },
       "steps": [
         {
           "label": "attempt 0",

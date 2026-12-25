@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "vector-space",
-    "config": {
-      "mode": "word2vec",
-      "show_analogies": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "word2vec-cbow" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

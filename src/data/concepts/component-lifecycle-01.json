@@ -23,8 +23,31 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "lifecycle",
-      "show_transitions": true
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function Clock() {",
+          "  const [now, setNow] = useState(\"10:00\")",
+          "  useEffect(() => {",
+          "    const id = setInterval(tick, 1000)",
+          "    return () => clearInterval(id)",
+          "  }, [])",
+          "  return <p>{now}</p>",
+          "}"
+        ],
+        "play": [
+          "2 ; now=\"10:00\", in the page=no, timer=none ; <p>10:00</p> is prepared",
+          "3-4 ; now=\"10:00\", in the page=yes, timer=running ; mounted, effect runs",
+          "7 ; now=\"10:01\", in the page=yes, timer=running ; setNow → render again",
+          "5 ; now=gone, in the page=no, timer=stopped ; cleanup: clearInterval(id)"
+        ]
+      },
+      "steps": [
+        {"label": "Render", "sub": "build the JSX", "annotation": "React calls the function. useState hands out its first value and the JSX describes the page."},
+        {"label": "Mount", "sub": "effect runs", "annotation": "The clock is now on the page, so useEffect runs and starts the timer."},
+        {"label": "Update", "sub": "state changed", "annotation": "The timer calls setNow. React calls the function again and changes only the text that differs."},
+        {"label": "Unmount", "sub": "clean up", "annotation": "The component leaves the page. React runs the function the effect returned, which stops the timer."}
+      ]
     }
   },
   "exercise": {

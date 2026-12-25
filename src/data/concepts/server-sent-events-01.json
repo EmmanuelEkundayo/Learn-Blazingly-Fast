@@ -23,6 +23,20 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "server:Server"
+        ],
+        "play": [
+          "0>1 new EventSource(\"/prices\")",
+          "1~0 200 text/event-stream",
+          "1>0 data: 101 | 1>0 data: 104 | 1>0 data: 99",
+          "0!1 wifi drops | 0>1 Last-Event-ID: 3",
+          "0!1 cannot send on this line, only listen"
+        ]
+      },
       "steps": [
         {
           "label": "Client",

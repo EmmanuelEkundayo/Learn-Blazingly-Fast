@@ -23,6 +23,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "class Thermometer:",
+          "    def __init__(self): self.observers = []",
+          "    def attach(self, o): self.observers.append(o)",
+          "    def detach(self, o): self.observers.remove(o)",
+          "    def set(self, t):",
+          "        for o in self.observers:",
+          "            o.update(t)"
+        ],
+        "play": [
+          "2 ; observers=[]",
+          "3 ; observers=[screen,log]",
+          "5 ; observers=[screen,log], temp=25",
+          "6-7 ; observers=[screen,log], temp=25 ; screen: 25°C   log: 25°C",
+          "4 ; observers=[log], temp=25"
+        ]
+      },
       "steps": [
         {
           "label": "Subject holds list",

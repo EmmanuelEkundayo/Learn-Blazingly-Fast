@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "recipes.example",
+        "play": [
+          "@100 nav* / side mainx3 ; <meta name=\"viewport\">",
+          "@80 nav / side*:25% boxx3*:75% ; percentages, not pixels",
+          "@38 nav / img* / txt ; @media (max-width: 600px)",
+          "@38 nav / img+:480w.avif / txt ; srcset: the phone gets the small file",
+          "@62 nav / card card / card card ; check the sizes in between"
+        ]
+      },
       "steps": [
         {
           "label": "Viewport",

@@ -84,26 +84,61 @@ Catalogs auto-load: `src/data/concepts/index.js` globs every `*.json` — **no m
 }
 ```
 
-**Supported `type` values** (map to components in `src/components/visualizations/`):
+`type` is a label from the list in `src/data/concepts/concepts.test.js` (`timeline-step`, `array-bars`, `tree-canvas`, …). What is drawn depends on `config`, which has one of two forms.
 
-| `type` | Component | Typical `config` shape |
+**1. A real run of an algorithm: `config.frames`**
+
+```json
+"config": { "frames": "knn" }
+```
+
+`frames` names a function in `src/utils/frames/`. It runs the algorithm and returns one frame per step: `{ note, … }` plus any of these parts, which can be combined:
+
+| Part | Shape |
+| :--- | :--- |
+| `vars` | `[[name, value], …]`, chips above the picture |
+| `rows` | `[{ label, cells, hl, ptr }]`, arrays, queues, stacks |
+| `bars` | `{ vals, labels, hl, ptr, text, goal }` |
+| `table` | `{ cols, rows, data, hl, corner, heat }` |
+| `graph` | `{ nodes, edges, directed, round, h }`, also trees and networks |
+| `plot` | `{ x, y, xl, yl, areas, mesh, rings, curves, segs, dots, texts, … }` |
+
+Highlights (`hl`, `c`, `cls`): `a` happening now, `s` being looked at, `d` settled, `x` rejected, `m` muted, or a number for a category colour. Plot items that keep their `id` slide from one step to the next.
+
+**2. A process, system or idea: `config.scene` + `config.steps`**
+
+```json
+"config": {
+  "steps": [
+    { "label": "Ask", "sub": "GET /me", "annotation": "The browser sends its cookie with the request." },
+    { "label": "Answer", "annotation": "The server knows who is asking and replies." }
+  ],
+  "scene": {
+    "kind": "sequence",
+    "actors": ["user:You", "server:API"],
+    "play": ["0>1 GET /me", "1~0 200 OK"]
+  }
+}
+```
+
+`play` has exactly one entry per step, in the shorthand of its kind. `icon:` names come from `src/utils/scenes/icons.js`. The full notation is in the comment above each kind in `src/utils/scenes/`.
+
+| `kind` | Shows | `play` entry |
 | :--- | :--- | :--- |
-| `timeline-step` | `TimelineStep` | `steps: [{ label, sub, annotation }]` |
-| `architecture-diagram` | `ArchDiagram` | tiered nodes/edges |
-| `array-bars` | `ArrayBars` | array + highlight phases |
-| `state-diagram` | `StateDiagram` | states + transitions |
-| `matrix-grid` | `MatrixGrid` | 2D grid + fill order |
-| `tree-canvas` | `TreeCanvas` | tree ops sequence |
-| `heatmap-grid` | `HeatmapGrid` | matrix values + labels |
-| `graph-traversal` | `GraphCanvas` | nodes + edges + algo steps |
-| `loss-landscape` | `LossLandscape` | descent trace |
-| `decision-boundary` | `DecisionBoundary` | points + boundary |
-| `array-pointers` | `ArrayPointers` | pointer positions per step |
-| `neural-net-diagram` | `NeuralNetDiagram` | layer sizes |
-| `cluster-plot` | `ClusterPlot` | points + centroids |
-| `vector-space` | `VectorSpace` | vectors + projections |
+| `sequence` | messages between `actors` over time | `0>1 text \| 1~0 reply \| 2!0 blocked` |
+| `net` | `nodes` on a map, with `zones` | `0>1 1~0=reply 1!2 *3 +4 -5 ?6 #7 2=badge` |
+| `loop`, `road` | stages in a circle, or along a path | example text / none |
+| `racks`, `fsm` | `layers` or `states` + `transitions`; used when there is no `scene` | none |
+| `belt` | something being worked on, machine by machine | the product after the step |
+| `code` | code with its variables and console | `lines ; name=value ; output` |
+| `tape`, `links` | text cells with a window; linked nodes and pointers | `win=2-4 ok=0-1 ; caption` · `0>1 *2 ; cur=1` |
+| `log`, `slots`, `tank` | event log and state; limited places; a budget filling up | `count ; state` · `waiting / inside / out / dropped` · `10,30 ; status` |
+| `chat`, `dist` | a conversation; chances of the next word | `u: … \| a: … \| t: …` · `text ; word 62, word 20 ; *word` |
+| `git`, `onion`, `slabs`, `pyramid`, `stairs` | commits; rings; stacked layers; levels; growing steps | see source |
+| `gantt`, `plot`, `versus`, `quorum` | timing; curves; two sides compared; votes | see source |
+| `page`, `ring`, `conv`, `noise` | a browser window; hash ring; image filter; image noise | see source |
 
-> Match an existing concept of the same type and copy its `config` shape — the engines are config-driven. Playback (play/pause/speed/annotations) is provided automatically via `StepControls`.
+Playback, captions, the phone layout, slides, video and zines come for free. Check a new one with `npx vitest run src/utils/scenes`.
 
 ### `exercise`
 

@@ -23,10 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "html-to-dom-parsing",
-      "show_tokenization": true,
-      "show_tree_construction": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "belt",
+        "input": "3c 68 31 3e 48 69",
+        "icons": [
+          "download",
+          "type",
+          "box",
+          "list-tree"
+        ],
+        "play": [
+          "3c 68 31 3e\n48 69 3c 2f…",
+          "<h1>  start tag\nHi    text\n</h1> end tag",
+          "HTMLHeading\n  tagName: H1\nText\n  data: \"Hi\"",
+          "document\n └ body\n    └ h1\n       └ \"Hi\""
+        ]
+      },
+      "steps": [
+        {"label": "Bytes", "sub": "from the network", "annotation": "HTML arrives as plain bytes. 3c is \"<\" and 68 is \"h\"."},
+        {"label": "Tokens", "sub": "tags and text", "annotation": "The parser reads character by character and cuts out start tags, text and end tags."},
+        {"label": "Nodes", "sub": "objects", "annotation": "Each token becomes an object with properties you can read from JavaScript."},
+        {"label": "Tree", "sub": "parents and children", "annotation": "Nodes are linked by nesting. This tree is what querySelector searches and CSS styles."}
+      ]
     }
   },
   "exercise": {

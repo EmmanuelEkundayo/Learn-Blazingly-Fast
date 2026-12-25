@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "cart",
+        "events": [
+          "shopping-cart:CartCreated",
+          "arrow-up:Added book|$12",
+          "arrow-up:Added pen|$3",
+          "arrow-down:Removed pen|$3"
+        ],
+        "play": [
+          "0 ; ",
+          "2 ; 1 book, $12",
+          "4 ; 1 book, $12",
+          "4 ; 1 book, $12 ; 0-3",
+          "4 ; GET /cart → $12"
+        ]
+      },
       "steps": [
         {
           "label": "Command",

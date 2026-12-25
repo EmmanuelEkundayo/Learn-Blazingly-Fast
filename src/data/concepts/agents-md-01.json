@@ -24,6 +24,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "what everyone\nkeeps repeating",
+        "icons": [
+          "pencil",
+          "download",
+          "hammer",
+          "scissors"
+        ],
+        "play": [
+          "# AGENTS.md\n- use pnpm\n- tests: pnpm test\n- never edit /gen",
+          "context window\n\n[AGENTS.md]\n[your task]",
+          "$ pnpm test\n✓ 44 passed\n\n(not npm test)",
+          "# AGENTS.md\n- use pnpm\n- tests: pnpm test"
+        ]
+      },
       "steps": [
         {
           "label": "Write",

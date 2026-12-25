@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "smartphone:App",
+          "server:Replica",
+          "database:Primary"
+        ],
+        "play": [
+          "0>1 read x | 1>2 latest? | 2~1 7 | 1~0 7, fresh",
+          "1!2 cable cut",
+          "0>1 read x (AP) | 1~0 6, maybe old, but now",
+          "0>1 read x (CP) | 1!0 Unavailable, ask later",
+          "2>1 catch up: x = 7 | 0>1 read x | 1~0 7, fresh"
+        ]
+      },
       "steps": [
         {
           "label": "No partition",

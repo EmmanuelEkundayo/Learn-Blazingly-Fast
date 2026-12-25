@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "git-pull-request",
+          "server",
+          "download",
+          "play",
+          "archive"
+        ],
+        "play": [
+          "on: [push,\npull_request]",
+          "runs-on:\nubuntu-latest\n(clean machine)",
+          "uses: actions/\ncheckout@v4",
+          "$ npm ci\n$ npm test\n✓ 165 passed",
+          "dist.zip saved\nfor 90 days"
+        ]
+      },
       "steps": [
         {
           "label": "Push / PR",

@@ -23,6 +23,32 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Call stack",
+          "Microtasks",
+          "Render",
+          "Macrotasks"
+        ],
+        "span": 60,
+        "unit": "ms",
+        "bars": [
+          "0,0,12,script,0",
+          "1,12,14,check,1",
+          "1,14,20,then A,2",
+          "1,20,26,then B,2",
+          "2,28,38,paint,3",
+          "3,40,52,setTimeout,4"
+        ],
+        "play": [
+          "12 ; log(\"start\"), log(\"end\")",
+          "14 ; stack is empty, look here first",
+          "26 ; empty the whole queue",
+          "38 ; the browser may paint now",
+          "52 ; then one task, and round again"
+        ]
+      },
       "steps": [
         {
           "label": "Sync code",

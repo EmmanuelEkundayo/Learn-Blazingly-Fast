@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import AnimatedSlideVisualizer from '../../components/ui/AnimatedSlideVisualizer.jsx'
+import { resolveViz } from '../../components/visualizations/registry.js'
 import { hasFrames } from '../../utils/frames/index.js'
 import { countBlanks, checkBlanks } from '../../utils/blanks.js'
 
@@ -21,7 +21,7 @@ const films = new Map()
 const film = (concept) => {
   if (!films.has(concept)) {
     films.set(concept, [0, 0.25, 0.5, 0.75, 1].map((progress) =>
-      renderToStaticMarkup(createElement(AnimatedSlideVisualizer, { concept, progress, isVideoMode: true }))))
+      renderToStaticMarkup(createElement(resolveViz(concept.visualization), { ...concept.visualization, progress }))))
   }
   return films.get(concept)
 }
@@ -63,7 +63,9 @@ describe('every concept', () => {
     expect(VISUALS).toContain(type)
     if (config.frames) expect(hasFrames(config)).toBe(true)
     const shots = film(c)
-    shots.forEach((html) => expect(html).not.toMatch(/NaN|>undefined<|"undefined"|\[object/))
+    // In JavaScript lessons "undefined" can be a real value on the picture
+    const broken = JSON.stringify(config).includes('undefined') ? /NaN|\[object/ : /NaN|>undefined<|"undefined"|\[object/
+    shots.forEach((html) => expect(html).not.toMatch(broken))
     expect(new Set(shots).size).toBeGreaterThan(1)
   })
 

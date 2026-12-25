@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "<button class=\"flex\npt-4\">",
+        "icons": [
+          "search",
+          "puzzle",
+          "code",
+          "scissors"
+        ],
+        "play": [
+          "found:\n\"flex\"\n\"pt-4\"",
+          "flex → display\npt-4 → padding-top\n       4 = 1rem",
+          ".flex{\n display:flex}\n.pt-4{padding-\n top:1rem}",
+          "style.css\n2 rules used\n18,000 never made\n8 KB"
+        ]
+      },
       "layers": [
         {
           "label": "Source Scan",

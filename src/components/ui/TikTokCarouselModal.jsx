@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { toast } from 'react-hot-toast'
-import html2canvas from 'html2canvas'
 import {
   downloadSlidePNG,
   copySlideImageToClipboard,
@@ -20,7 +19,6 @@ import {
 import { trackShare } from '../../services/analytics.js'
 import LBFLogo from './LBFLogo.jsx'
 import AnimatedSlideVisualizer from './AnimatedSlideVisualizer.jsx'
-import { getSteps, getDefaultSortArray } from '../../utils/algorithms/registry.js'
 import { EXPORT_THEMES, getInitialThemeForConcept } from '../../utils/themePalettes.js'
 
 const SLIDE_NAMES = [
@@ -48,7 +46,6 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
   const [isPlayingPreview, setIsPlayingPreview] = useState(true)
   const [previewTimer, setPreviewTimer] = useState(0)
   const [copiedCaption, setCopiedCaption] = useState(false)
-  const [capturedVisualUrl, setCapturedVisualUrl] = useState(null)
 
   useEffect(() => {
     if (isOpen && concept) {
@@ -71,55 +68,6 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
     useRef(null), useRef(null), useRef(null),
     useRef(null)
   ]
-
-  // Capture canvas or SVG/DOM visualizer if present on the page
-  useEffect(() => {
-    if (!isOpen) return
-    let active = true
-
-    const captureViz = async () => {
-      try {
-        const el = document.getElementById('concept-visualization-section') || document.querySelector('[data-visualization-container]')
-        if (el) {
-          const canvasEl = el.querySelector('canvas')
-          if (canvasEl) {
-            try {
-              const dataUrl = canvasEl.toDataURL('image/png')
-              if (dataUrl && dataUrl.length > 100) {
-                if (active) setCapturedVisualUrl(dataUrl)
-                return
-              }
-            } catch (e) {
-              // canvas might be tainted
-            }
-          }
-
-          // Target inner HTML stage container (avoid passing bare SVGElement to html2canvas)
-          const stageEl = el.querySelector('[class*="overflow-x-auto"], [class*="aspect-"], [class*="grid"]') || el
-
-          if (stageEl && typeof html2canvas === 'function') {
-            const renderedCanvas = await html2canvas(stageEl, {
-              backgroundColor: '#0b0e14',
-              scale: 1.5,
-              logging: false,
-              useCORS: true,
-            }).catch((e) => {
-              console.debug('html2canvas snapshot failed:', e)
-              return null
-            })
-            if (active && renderedCanvas) {
-              setCapturedVisualUrl(renderedCanvas.toDataURL('image/png'))
-            }
-          }
-        }
-      } catch (err) {
-        console.debug('Failed to capture visualization element:', err)
-      }
-    }
-
-    captureViz()
-    return () => { active = false }
-  }, [isOpen])
 
   // Slideshow preview playback (17.0s total: 5.0s for visualization)
   useEffect(() => {
@@ -659,7 +607,7 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
         <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 flex flex-col lg:flex-row gap-4 sm:gap-6 items-center lg:items-start justify-center">
 
           {/* Left: 4:5 Carousel & Video Preview */}
-          <div className="flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3 min-w-0">
             {/* Slide Navigation Buttons */}
             <div className="flex items-center gap-1 p-1 bg-[#111622] border border-[#1e2638] rounded-xl overflow-x-auto max-w-full scrollbar-none w-full sm:w-auto">
               {SLIDE_NAMES.map((name, i) => (
@@ -726,7 +674,6 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
                   card={card}
                   exercise={exercise}
                   domain={domain}
-                  capturedVisualUrl={capturedVisualUrl}
                   totalSlides={totalSlides}
                   progress={vizProgress}
                   isVideoMode={exportMode === 'video'}
@@ -1618,7 +1565,6 @@ export default function TikTokCarouselModal({ isOpen, onClose, concept, accent, 
               card={card}
               exercise={exercise}
               domain={domain}
-              capturedVisualUrl={capturedVisualUrl}
               totalSlides={totalSlides}
               isExportResolution={true}
               progress={1.0}
@@ -1641,7 +1587,6 @@ function SlideContent({
   card,
   exercise,
   domain,
-  capturedVisualUrl,
   totalSlides,
   isExportResolution = false,
   progress = 1.0,
@@ -1675,16 +1620,13 @@ function SlideContent({
       {/* Main Body */}
       <div className="flex-1 flex flex-col justify-center py-2 overflow-visible">
         {index === 0 && (
-          <Slide1Cover concept={concept} domain={domain} capturedVisualUrl={capturedVisualUrl} theme={currentTheme} isVideoMode={isVideoMode} />
+          <Slide1Cover concept={concept} theme={currentTheme} />
         )}
         {index === 1 && (
           <Slide2Visualization
             concept={concept}
-            card={card}
-            capturedVisualUrl={capturedVisualUrl}
             progress={progress}
             isVideoMode={isVideoMode}
-            isExportResolution={isExportResolution}
             isExportVideoBase={isExportVideoBase}
             theme={currentTheme}
           />
@@ -1720,24 +1662,9 @@ function SlideContent({
   )
 }
 
-// ─── Visual Graphic Frame Component ───────────────────────────────────────────
-
-function SlideVisualFrame({ concept, capturedVisualUrl, theme, isVideoMode }) {
-  if (capturedVisualUrl && !isVideoMode) {
-    return (
-      <img
-        src={capturedVisualUrl}
-        alt={concept?.title}
-        className="max-h-full max-w-full object-contain filter drop-shadow-sm"
-      />
-    )
-  }
-  return <ConceptGraphicIllustration concept={concept} theme={theme} />
-}
-
 // ─── 01. Hook / Cover ─────────────────────────────────────────────────────────
 
-function Slide1Cover({ concept, domain, capturedVisualUrl, theme, isVideoMode }) {
+function Slide1Cover({ concept, theme }) {
   return (
     <div className="flex flex-col gap-3 text-left justify-center flex-1">
       <div className="flex items-center gap-2">
@@ -1769,8 +1696,8 @@ function Slide1Cover({ concept, domain, capturedVisualUrl, theme, isVideoMode })
       </div>
 
       {/* Graphic Image Frame Container */}
-      <div className="w-full aspect-[16/9] max-h-[190px] sm:max-h-[210px] rounded-xl bg-[#111622] border border-[#1e2638] flex items-center justify-center p-2.5 relative overflow-hidden">
-        <SlideVisualFrame concept={concept} capturedVisualUrl={capturedVisualUrl} theme={theme} isVideoMode={isVideoMode} />
+      <div className="w-full flex-1 min-h-0 rounded-xl bg-[#0d0d11] border border-[#1e2638] flex items-center justify-center relative overflow-hidden">
+        <AnimatedSlideVisualizer concept={concept} theme={theme} cover />
       </div>
     </div>
   )
@@ -1780,11 +1707,8 @@ function Slide1Cover({ concept, domain, capturedVisualUrl, theme, isVideoMode })
 
 function Slide2Visualization({
   concept,
-  card,
-  capturedVisualUrl,
   progress = 1.0,
   isVideoMode = false,
-  isExportResolution = false,
   isExportVideoBase = false,
   theme,
 }) {
@@ -1802,32 +1726,13 @@ function Slide2Visualization({
       {/* Visualization Image Frame */}
       <div
         data-viz-frame="true"
-        className="w-full aspect-[16/10] max-h-[230px] sm:max-h-[250px] rounded-xl bg-[#0b0e14] border border-[#1e2638] flex items-center justify-center relative overflow-hidden"
+        className="w-full flex-1 min-h-0 rounded-xl bg-[#0b0e14] border border-[#1e2638] flex items-center justify-center relative overflow-hidden"
       >
         {isExportVideoBase ? (
           <div className="w-full h-full bg-[#0b0e14]" />
-        ) : capturedVisualUrl && !isVideoMode ? (
-          <img
-            src={capturedVisualUrl}
-            alt={concept?.title}
-            className="max-h-full max-w-full object-contain filter drop-shadow-sm"
-          />
         ) : (
-          <AnimatedSlideVisualizer
-            concept={concept}
-            progress={progress}
-            isExportResolution={isExportResolution}
-            isVideoMode={isVideoMode}
-            theme={theme}
-            fallback={<ConceptGraphicIllustration concept={concept} theme={theme} />}
-          />
+          <AnimatedSlideVisualizer concept={concept} progress={progress} theme={theme} />
         )}
-      </div>
-
-      {/* Core Flow Annotation */}
-      <div className="p-2.5 rounded-xl bg-[#111622] border border-[#1e2638] text-xs text-slate-300 leading-relaxed">
-        <span className="font-bold text-white">What's happening: </span>
-        {card?.intuition?.slice(0, 150) || 'Data transitions through states step-by-step to optimize execution path and memory boundaries.'}...
       </div>
     </div>
   )
@@ -2105,539 +2010,6 @@ function Slide7PlatformAndCTA({ concept, theme }) {
         </div>
       </div>
     </div>
-  )
-}
-
-// ─── High-Detail Algorithmic Illustrations (Image Fallbacks) ──────────────────
-
-function ConceptGraphicIllustration({ concept, theme }) {
-  const type = concept.visualization?.type || ''
-  const slug = (concept.slug || '').toLowerCase()
-  const cat = (concept.category || '').toLowerCase()
-  const domain = (concept.domain || '').toLowerCase()
-  const mode = (concept.visualization?.config?.mode || '').toLowerCase()
-
-  if (slug.includes('lifecycle') || mode === 'lifecycle' || (domain.includes('react') && type.includes('state'))) {
-    return <LifecycleIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'array-pointers' || slug.includes('search') || slug.includes('pointer')) {
-    return <ArraySearchIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'array-bars' || slug.includes('sort')) {
-    return <SortingBarsIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'tree-canvas' || cat.includes('tree') || slug.includes('tree') || slug.includes('bst') || slug.includes('heap')) {
-    return <BinaryTreeIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'graph-traversal' || cat.includes('graph') || slug.includes('dijkstra') || slug.includes('bfs') || slug.includes('dfs')) {
-    return <NetworkGraphIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'matrix-grid' || cat.includes('dynamic') || slug.includes('matrix') || slug.includes('dp')) {
-    return <MatrixDPIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'heatmap-grid') {
-    return <HeatmapIllustration concept={concept} theme={theme} />
-  }
-  if (type.includes('neural') || type.includes('loss') || domain.includes('ml') || domain.includes('ai') || slug.includes('transformer') || slug.includes('attention')) {
-    return <NeuralNetworkIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'timeline-step') {
-    return <TimelineStepIllustration concept={concept} theme={theme} />
-  }
-  if (type === 'state-diagram') {
-    return <StateDiagramIllustration concept={concept} theme={theme} />
-  }
-  if (type.includes('architecture') || slug.includes('cache') || slug.includes('lru') || domain.includes('system')) {
-    return <SystemArchitectureIllustration concept={concept} theme={theme} />
-  }
-  return <DefaultFlowIllustration concept={concept} theme={theme} />
-}
-
-function ArraySearchIllustration({ concept, theme }) {
-  const primary = theme?.primary || '#38bdf8'
-  const mode = concept?.visualization?.config?.mode || concept?.slug || 'binary-search'
-  const rawArr = concept?.visualization?.config?.array || [2, 5, 8, 12, 16, 23, 38, 56]
-  const arr = rawArr.length > 8 ? rawArr.slice(0, 8) : rawArr
-  const target = concept?.visualization?.config?.target ?? (mode === 'binary-search' ? (arr[3] || 12) : 16)
-  let steps = getSteps('search', mode, arr, target)
-  if (!steps || steps.length === 0) steps = getSteps('search', 'binary-search', arr, target)
-  const matchStep = steps.find((s) => s.found) || steps[Math.floor(steps.length / 2)] || steps[0]
-  const curStep = matchStep || {}
-
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-2">
-      <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2 px-1">
-        <span className="font-bold" style={{ color: primary }}>TARGET = {target}</span>
-        <span className="text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded text-[9px]">
-          {curStep.found ? `Found at idx ${curStep.mid ?? curStep.i}` : (curStep.annotation || 'Active Step')}
-        </span>
-      </div>
-      <div className="grid grid-cols-8 gap-1.5 w-full">
-        {arr.map((val, i) => {
-          const isMid = curStep.mid === i || curStep.i === i
-          const isMatch = curStep.found && isMid
-          const inRange = curStep.lo != null && curStep.hi != null && i >= curStep.lo && i <= curStep.hi
-
-          return (
-            <div key={i} className="flex flex-col items-center gap-1">
-              <div
-                className={`w-full aspect-square rounded-lg flex items-center justify-center font-mono font-bold text-xs ${
-                  isMatch
-                    ? 'bg-emerald-500/30 border-2 border-emerald-400 text-white shadow-lg shadow-emerald-500/30'
-                    : isMid
-                    ? 'bg-blue-500/30 border-2 text-white shadow-md'
-                    : inRange
-                    ? 'bg-[#161d2d] border border-blue-500/40 text-slate-200'
-                    : 'bg-[#0e131d] border border-[#1e2638] text-slate-500 opacity-60'
-                }`}
-                style={isMid ? { borderColor: primary } : {}}
-              >
-                {val}
-              </div>
-              <span
-                className={`text-[9px] font-mono ${isMid ? 'font-bold' : 'text-slate-500'}`}
-                style={isMid ? { color: primary } : {}}
-              >
-                [{i}]
-              </span>
-            </div>
-          )
-        })}
-      </div>
-      <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 mt-2.5 px-2">
-        <span className="text-slate-400">↑ Low: [{curStep.lo ?? 0}]</span>
-        <span className="font-bold" style={{ color: primary }}>↑ Mid: [{curStep.mid ?? Math.floor(arr.length / 2)}]</span>
-        <span className="text-slate-400">↑ High: [{curStep.hi ?? arr.length - 1}]</span>
-      </div>
-    </div>
-  )
-}
-
-function SortingBarsIllustration({ concept }) {
-  const mode = concept?.visualization?.config?.mode || concept?.slug || 'quicksort'
-  const defaultArr = getDefaultSortArray(mode) || [9, 3, 7, 4, 6, 2, 8, 5]
-  const rawArray = concept?.visualization?.config?.array || defaultArr
-  const arr = rawArray.length > 8 ? rawArray.slice(0, 8) : rawArray
-  let steps = getSteps('sorting', mode, arr)
-  if (!steps || steps.length === 0) steps = getSteps('sorting', 'quicksort', arr)
-  const activeStep = steps[Math.min(steps.length - 1, Math.max(1, Math.floor(steps.length * 0.55)))] || steps[0]
-  const curArr = activeStep.array || arr
-  const maxVal = Math.max(...curArr, 1)
-
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-end p-2">
-      <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2 px-1">
-        <span className="text-emerald-400 font-semibold">● Sorted</span>
-        <span className="text-amber-400 font-semibold">● Compare</span>
-        <span className="text-red-400 font-semibold">● Swap</span>
-        <span className="text-blue-400 font-semibold">● Pivot</span>
-      </div>
-      <div className="flex items-end justify-between gap-1.5 w-full h-24 border-b border-[#1e2638] pb-1">
-        {curArr.map((val, i) => {
-          const isSorted = activeStep.sorted && activeStep.sorted[i]
-          const isSwapping = activeStep.swapping && activeStep.swapping.includes(i)
-          const isPivot = activeStep.pivot === i
-          const isCompare =
-            activeStep.j === i ||
-            activeStep.i === i ||
-            (activeStep.type === 'compare' && (activeStep.j === i || activeStep.j + 1 === i))
-          const isOut = activeStep.lo != null && activeStep.hi != null && (i < activeStep.lo || i > activeStep.hi)
-
-          let bg = 'bg-blue-600 border-blue-400'
-          if (isSorted) bg = 'bg-emerald-500/80 border-emerald-400'
-          else if (isSwapping) bg = 'bg-red-500 border-red-400'
-          else if (isPivot) bg = 'bg-amber-500 border-amber-400'
-          else if (isCompare) bg = 'bg-amber-200 border-amber-100 text-black'
-          else if (isOut) bg = 'bg-[#1e2638] border-slate-700 opacity-40'
-
-          const hPct = Math.max(18, Math.round((val / maxVal) * 100))
-
-          return (
-            <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-              <div style={{ height: `${hPct}%` }} className={`w-full rounded-t-md border-t border-x ${bg}`} />
-              <span className="text-[8px] font-mono text-slate-400">{val}</span>
-            </div>
-          )
-        })}
-      </div>
-      <div className="w-full flex items-center justify-between text-[9px] font-mono text-slate-400 mt-1.5 px-1 truncate">
-        <span className="text-blue-400 font-bold mr-1">›</span>
-        <span className="truncate">{activeStep.annotation || 'Executing partition step...'}</span>
-      </div>
-    </div>
-  )
-}
-
-function BinaryTreeIllustration({ concept, theme }) {
-  const primary = theme?.primary || '#38bdf8'
-  return (
-    <svg className="w-full h-full max-h-36" viewBox="0 0 280 130" fill="none">
-      <line x1="140" y1="24" x2="80" y2="65" stroke="#1e2638" strokeWidth="2" />
-      <line x1="140" y1="24" x2="200" y2="65" stroke={primary} strokeWidth="2.5" />
-      <line x1="80" y1="65" x2="50" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="80" y1="65" x2="110" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="200" y1="65" x2="170" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="200" y1="65" x2="230" y2="105" stroke={primary} strokeWidth="2.5" />
-
-      <circle cx="140" cy="24" r="14" fill="#161d2d" stroke={primary} strokeWidth="2" />
-      <text x="140" y="28" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="monospace" fontWeight="bold">50</text>
-
-      <circle cx="80" cy="65" r="12" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-      <text x="80" y="69" textAnchor="middle" fill="#94a3b8" fontSize="9" fontFamily="monospace">25</text>
-
-      <circle cx="200" cy="65" r="13" fill="#161d2d" stroke={primary} strokeWidth="2" />
-      <text x="200" y="69" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace" fontWeight="bold">75</text>
-
-      <circle cx="50" cy="105" r="10" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-      <text x="50" y="108" textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="monospace">15</text>
-
-      <circle cx="110" cy="105" r="10" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-      <text x="110" y="108" textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="monospace">35</text>
-
-      <circle cx="170" cy="105" r="10" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-      <text x="170" y="108" textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="monospace">65</text>
-
-      <circle cx="230" cy="105" r="11" fill="#161d2d" stroke="#10b981" strokeWidth="2" />
-      <text x="230" y="108" textAnchor="middle" fill="#10b981" fontSize="8" fontFamily="monospace" fontWeight="bold">90</text>
-
-      <rect x="175" y="4" width="95" height="16" rx="8" fill="#161d2d" stroke="#1e2638" />
-      <text x="222" y="15" textAnchor="middle" fill={primary} fontSize="8" fontFamily="monospace">Path: 50 ➔ 75 ➔ 90</text>
-    </svg>
-  )
-}
-
-function NetworkGraphIllustration({ concept, theme }) {
-  const primary = theme?.primary || '#38bdf8'
-  return (
-    <svg className="w-full h-full max-h-36" viewBox="0 0 280 120" fill="none">
-      <line x1="50" y1="60" x2="110" y2="25" stroke={primary} strokeWidth="2" />
-      <line x1="50" y1="60" x2="110" y2="95" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="110" y1="25" x2="170" y2="25" stroke={primary} strokeWidth="2.5" />
-      <line x1="110" y1="95" x2="170" y2="95" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="170" y1="25" x2="230" y2="60" stroke="#10b981" strokeWidth="2.5" />
-      <line x1="170" y1="95" x2="230" y2="60" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="110" y1="25" x2="170" y2="95" stroke="#1e2638" strokeWidth="1.5" />
-
-      <text x="75" y="38" fill={primary} fontSize="8" fontFamily="monospace" fontWeight="bold">w=2</text>
-      <text x="140" y="18" fill={primary} fontSize="8" fontFamily="monospace" fontWeight="bold">w=3</text>
-      <text x="205" y="38" fill="#10b981" fontSize="8" fontFamily="monospace" fontWeight="bold">w=1</text>
-      <text x="75" y="85" fill="#64748b" fontSize="8" fontFamily="monospace">w=7</text>
-      <text x="140" y="108" fill="#64748b" fontSize="8" fontFamily="monospace">w=4</text>
-
-      <circle cx="50" cy="60" r="14" fill="#161d2d" stroke={primary} strokeWidth="2" />
-      <text x="50" y="64" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="monospace" fontWeight="bold">A</text>
-
-      <circle cx="110" cy="25" r="13" fill="#161d2d" stroke={primary} strokeWidth="2" />
-      <text x="110" y="29" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace" fontWeight="bold">B</text>
-
-      <circle cx="110" cy="95" r="12" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-      <text x="110" y="99" textAnchor="middle" fill="#94a3b8" fontSize="9" fontFamily="monospace">C</text>
-
-      <circle cx="170" cy="25" r="13" fill="#161d2d" stroke="#38bdf8" strokeWidth="2" />
-      <text x="170" y="29" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace" fontWeight="bold">D</text>
-
-      <circle cx="170" cy="95" r="12" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-      <text x="170" y="99" textAnchor="middle" fill="#94a3b8" fontSize="9" fontFamily="monospace">E</text>
-
-      <circle cx="230" cy="60" r="14" fill="#161d2d" stroke="#10b981" strokeWidth="2.5" />
-      <text x="230" y="64" textAnchor="middle" fill="#10b981" fontSize="10" fontFamily="monospace" fontWeight="bold">F</text>
-    </svg>
-  )
-}
-
-function MatrixDPIllustration({ concept, theme }) {
-  const primary = theme?.primary || '#38bdf8'
-  const rows = [
-    ['0', '0', '0', '0', '0'],
-    ['0', '1', '1', '1', '1'],
-    ['0', '1', '2', '3', '4'],
-    ['0', '1', '3', '6', '10'],
-  ]
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-2">
-      <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5 px-2">
-        <span className="font-bold" style={{ color: primary }}>dp[i][j] = dp[i-1][j] + dp[i][j-1]</span>
-      </div>
-      <div className="grid grid-cols-5 gap-1.5 w-full max-w-xs">
-        {rows.flat().map((val, idx) => {
-          const isOptimal = idx === 19 || idx === 18 || idx === 12 || idx === 6 || idx === 0
-          return (
-            <div
-              key={idx}
-              className={`h-7 rounded flex items-center justify-center font-mono text-xs font-bold ${
-                isOptimal
-                  ? 'border shadow-sm'
-                  : 'bg-[#161d2d] border border-[#1e2638] text-slate-400'
-              }`}
-              style={
-                isOptimal
-                  ? {
-                      color: primary,
-                      borderColor: primary,
-                      backgroundColor: `${primary}25`,
-                    }
-                  : {}
-              }
-            >
-              {val}
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-function NeuralNetworkIllustration({ concept, theme }) {
-  const primary = theme?.primary || '#38bdf8'
-  return (
-    <svg className="w-full h-full max-h-36" viewBox="0 0 280 120" fill="none">
-      {[30, 60, 90].map((y1, i) =>
-        [20, 46, 74, 100].map((y2, j) => (
-          <line key={`l1-${i}-${j}`} x1="60" y1={y1} x2="140" y2={y2} stroke="#1e2638" strokeWidth="1" />
-        ))
-      )}
-      <line x1="60" y1="60" x2="140" y2="46" stroke={primary} strokeWidth="2" />
-      <line x1="60" y1="60" x2="140" y2="74" stroke={primary} strokeWidth="2" />
-
-      {[20, 46, 74, 100].map((y1, i) =>
-        [45, 75].map((y2, j) => (
-          <line key={`l2-${i}-${j}`} x1="140" y1={y1} x2="220" y2={y2} stroke="#1e2638" strokeWidth="1" />
-        ))
-      )}
-      <line x1="140" y1="46" x2="220" y2="45" stroke="#10b981" strokeWidth="2.5" />
-      <line x1="140" y1="74" x2="220" y2="45" stroke="#10b981" strokeWidth="2.5" />
-
-      {[30, 60, 90].map((y, i) => (
-        <circle key={`in-${i}`} cx="60" cy={y} r="8" fill="#161d2d" stroke={primary} strokeWidth="1.5" />
-      ))}
-
-      {[20, 46, 74, 100].map((y, i) => (
-        <circle key={`hid-${i}`} cx="140" cy={y} r="9" fill="#161d2d" stroke={primary} strokeWidth="1.5" />
-      ))}
-
-      <circle cx="220" cy="45" r="10" fill="#161d2d" stroke="#10b981" strokeWidth="2" />
-      <circle cx="220" cy="75" r="8" fill="#111622" stroke="#1e2638" strokeWidth="1.5" />
-
-      <text x="60" y="115" textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="monospace">Input</text>
-      <text x="140" y="115" textAnchor="middle" fill={primary} fontSize="8" fontFamily="monospace">Dense</text>
-      <text x="220" y="115" textAnchor="middle" fill="#10b981" fontSize="8" fontFamily="monospace">Softmax</text>
-    </svg>
-  )
-}
-
-function SystemArchitectureIllustration({ concept }) {
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-2">
-      <div className="flex items-center gap-1.5 w-full justify-between">
-        <div className="p-2 rounded-lg bg-[#161d2d] border border-[#1e2638] text-center">
-          <span className="text-[8px] font-mono text-slate-400 block">CLIENT</span>
-          <span className="text-[10px] font-bold text-white">Requests</span>
-        </div>
-        <span className="text-slate-500 font-mono text-xs">➔</span>
-        <div className="p-2 rounded-lg bg-[#161d2d] border border-blue-500/40 text-center">
-          <span className="text-[8px] font-mono text-blue-400 block">GATEWAY</span>
-          <span className="text-[10px] font-bold text-blue-300">Balancer</span>
-        </div>
-        <span className="text-slate-500 font-mono text-xs">➔</span>
-        <div className="p-2 rounded-lg bg-[#161d2d] border border-emerald-500/40 text-center">
-          <span className="text-[8px] font-mono text-emerald-400 block">CACHE</span>
-          <span className="text-[10px] font-bold text-emerald-300">O(1) LRU</span>
-        </div>
-        <span className="text-slate-500 font-mono text-xs">➔</span>
-        <div className="p-2 rounded-lg bg-[#161d2d] border border-[#1e2638] text-center">
-          <span className="text-[8px] font-mono text-slate-400 block">DB</span>
-          <span className="text-[10px] font-bold text-slate-300">Storage</span>
-        </div>
-      </div>
-      <div className="mt-2.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[9px] font-mono text-blue-400">
-        High Availability • Low Latency • Horizontal Scalability
-      </div>
-    </div>
-  )
-}
-
-function LifecycleIllustration({ concept }) {
-  return (
-    <div className="w-full h-full flex flex-col justify-center p-2 text-left">
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2 px-1">
-        <span className="text-blue-400 font-bold">React Lifecycle Pipeline</span>
-        <span className="text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded text-[9px]">
-          Mount ➔ Update ➔ Unmount
-        </span>
-      </div>
-      <div className="grid grid-cols-3 gap-2 w-full">
-        {/* Phase 1: Mount */}
-        <div className="p-2.5 rounded-lg bg-[#161d2d] border border-blue-500/40 flex flex-col gap-1 relative">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-blue-400 font-mono">01. MOUNT</span>
-            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-          </div>
-          <span className="text-xs font-bold text-white">Initial Render</span>
-          <span className="text-[9px] text-slate-400 font-mono">useEffect(fn, [])</span>
-          <span className="text-[8px] text-blue-300">DOM insertion</span>
-        </div>
-
-        {/* Phase 2: Update */}
-        <div className="p-2.5 rounded-lg bg-[#161d2d] border border-amber-500/40 flex flex-col gap-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-amber-400 font-mono">02. UPDATE</span>
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-          </div>
-          <span className="text-xs font-bold text-white">State / Props</span>
-          <span className="text-[9px] text-slate-400 font-mono">useEffect(fn, [id])</span>
-          <span className="text-[8px] text-amber-300">Re-render / Diff</span>
-        </div>
-
-        {/* Phase 3: Unmount */}
-        <div className="p-2.5 rounded-lg bg-[#161d2d] border border-rose-500/40 flex flex-col gap-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-rose-400 font-mono">03. UNMOUNT</span>
-            <span className="w-2 h-2 rounded-full bg-rose-400" />
-          </div>
-          <span className="text-xs font-bold text-white">Cleanup</span>
-          <span className="text-[9px] text-slate-400 font-mono">return () =&gt; cleanup</span>
-          <span className="text-[8px] text-rose-300">Memory freed</span>
-        </div>
-      </div>
-      <div className="w-full flex items-center justify-between text-[9px] font-mono text-slate-400 mt-2 px-1">
-        <span>Trigger: setState() / deps change</span>
-        <span className="text-blue-400">Fiber Reconciliation</span>
-      </div>
-    </div>
-  )
-}
-
-function TimelineStepIllustration({ concept }) {
-  const steps = [
-    { num: '01', title: 'Dispatch', sub: 'Event / Trigger', active: false },
-    { num: '02', title: 'Validate', sub: 'Schema & Auth', active: false },
-    { num: '03', title: 'Execute', sub: 'State Mutation', active: true },
-    { num: '04', title: 'Commit', sub: 'Persistence', active: false },
-  ]
-  return (
-    <div className="w-full h-full flex flex-col justify-center p-2 text-left">
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2 px-1">
-        <span className="text-blue-400 font-bold">Execution Timeline</span>
-        <span className="text-slate-400 font-mono text-[9px]">Sequential State Flow</span>
-      </div>
-      <div className="grid grid-cols-4 gap-1.5 w-full">
-        {steps.map((st) => (
-          <div
-            key={st.num}
-            className={`p-2 rounded-lg border flex flex-col gap-0.5 ${
-              st.active
-                ? 'bg-blue-500/20 border-blue-400 text-white shadow-lg shadow-blue-500/20'
-                : 'bg-[#161d2d] border-[#1e2638] text-slate-300'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className={`text-[9px] font-mono font-bold ${st.active ? 'text-blue-400' : 'text-slate-500'}`}>
-                {st.num}
-              </span>
-              {st.active && <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />}
-            </div>
-            <span className="text-[11px] font-bold leading-tight">{st.title}</span>
-            <span className="text-[8px] text-slate-400 leading-tight">{st.sub}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2.5 px-2.5 py-1 rounded-lg bg-[#0d121c] border border-[#1e2638] flex items-center justify-between text-[9px] font-mono text-slate-400">
-        <span className="text-blue-400">▶ Active Phase: 03. Execute</span>
-        <span>Deterministic Pipeline</span>
-      </div>
-    </div>
-  )
-}
-
-function StateDiagramIllustration({ concept }) {
-  return (
-    <div className="w-full h-full flex flex-col justify-center p-2 text-left">
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2 px-1">
-        <span className="text-blue-400 font-bold">Finite State Machine (FSM)</span>
-        <span className="text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded text-[9px]">
-          Deterministic Transitions
-        </span>
-      </div>
-      <div className="flex items-center justify-between gap-1.5 w-full">
-        <div className="p-2.5 rounded-lg bg-[#161d2d] border border-blue-500/40 text-center flex-1">
-          <span className="text-[8px] font-mono text-blue-400 block">INIT</span>
-          <span className="text-xs font-bold text-white">Closed</span>
-        </div>
-        <span className="text-slate-500 text-xs">➔</span>
-        <div className="p-2.5 rounded-lg bg-[#161d2d] border border-amber-500/40 text-center flex-1">
-          <span className="text-[8px] font-mono text-amber-400 block">TRIPPED</span>
-          <span className="text-xs font-bold text-white">Open</span>
-        </div>
-        <span className="text-slate-500 text-xs">➔</span>
-        <div className="p-2.5 rounded-lg bg-[#161d2d] border border-emerald-500/40 text-center flex-1">
-          <span className="text-[8px] font-mono text-emerald-400 block">PROBE</span>
-          <span className="text-xs font-bold text-white">Half-Open</span>
-        </div>
-      </div>
-      <div className="mt-2 text-[9px] font-mono text-slate-400 text-center">
-        State invariants maintained across all concurrent transitions
-      </div>
-    </div>
-  )
-}
-
-function HeatmapIllustration({ concept }) {
-  const cells = [
-    [0.1, 0.85, 0.3, 0.15],
-    [0.9, 0.2, 0.45, 0.1],
-    [0.05, 0.4, 0.95, 0.6],
-    [0.3, 0.1, 0.7, 0.8],
-  ]
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-2">
-      <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5 px-2">
-        <span className="text-blue-400 font-bold">Attention & Heatmap Matrix</span>
-        <span className="text-slate-400 font-mono text-[9px]">Normalized Activation</span>
-      </div>
-      <div className="grid grid-cols-4 gap-1.5 w-full max-w-[240px]">
-        {cells.flat().map((val, idx) => {
-          const opacity = Math.max(0.15, val)
-          const isHot = val > 0.7
-          return (
-            <div
-              key={idx}
-              style={{ backgroundColor: `rgba(56, 189, 248, ${opacity})` }}
-              className={`h-7 rounded flex items-center justify-center font-mono text-[10px] font-bold ${
-                isHot ? 'text-black font-extrabold border border-white/60' : 'text-slate-200 border border-blue-500/20'
-              }`}
-            >
-              {val.toFixed(2)}
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-function DefaultFlowIllustration({ concept, theme }) {
-  const primary = theme?.primary || '#38bdf8'
-  return (
-    <svg className="w-48 h-32" viewBox="0 0 200 120" fill="none">
-      <line x1="100" y1="20" x2="60" y2="70" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="100" y1="20" x2="140" y2="70" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="100" y1="20" x2="100" y2="70" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="60" y1="70" x2="40" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="60" y1="70" x2="80" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="140" y1="70" x2="120" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-      <line x1="140" y1="70" x2="160" y2="105" stroke="#1e2638" strokeWidth="1.5" />
-
-      <circle cx="100" cy="20" r="7" fill={primary} />
-      <circle cx="100" cy="70" r="6" fill={primary} />
-      <circle cx="60" cy="70" r="6" fill={primary} />
-      <circle cx="140" cy="70" r="6" fill={primary} />
-
-      <circle cx="40" cy="105" r="4.5" fill="#475569" />
-      <circle cx="80" cy="105" r="4.5" fill="#475569" />
-      <circle cx="120" cy="105" r="4.5" fill="#475569" />
-      <circle cx="160" cy="105" r="4.5" fill="#475569" />
-    </svg>
   )
 }
 

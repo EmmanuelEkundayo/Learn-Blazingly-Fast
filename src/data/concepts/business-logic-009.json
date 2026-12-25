@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "balance",
+        "events": [
+          "play:opened|0",
+          "arrow-up:deposited|+100",
+          "arrow-down:withdrawn|−40",
+          "lock:closed|final",
+          "ban:deposited|+999"
+        ],
+        "play": [
+          "1 ; 0",
+          "2 ; 100",
+          "3 ; 60",
+          "4 ; 60, closed",
+          "5 ; 60, closed ; 4-4"
+        ]
+      },
       "steps": [
         {
           "label": "opened",

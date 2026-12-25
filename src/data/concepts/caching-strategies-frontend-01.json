@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "news.example",
+        "play": [
+          "nav / img?:app.css txt / card? card? ; GET app.css",
+          "nav / img*:app.css txt / card? card? ; Cache-Control: max-age=3600",
+          "nav / img+:from_disk,_0_ms txt / card card ; fresh: no network at all",
+          "nav / img*:304,_0_KB txt / card card ; stale: \"has ETag abc changed?\" No",
+          "nav / img+:200,_48_KB txt / card card ; missing: download and keep"
+        ]
+      },
       "steps": [
         {
           "label": "Request",

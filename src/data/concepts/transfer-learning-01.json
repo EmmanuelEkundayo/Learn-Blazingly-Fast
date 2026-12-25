@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "neural-net-diagram",
-    "config": {
-      "mode": "transfer-learning",
-      "show_frozen_layers": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "transfer-learning" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

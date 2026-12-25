@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "adagrad",
-      "show_trajectory": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "adagrad" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

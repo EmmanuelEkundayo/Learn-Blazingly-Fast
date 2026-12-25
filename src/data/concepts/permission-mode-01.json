@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "stairs",
+        "low": "you decide",
+        "high": "agent decides",
+        "icons": [
+          "footprints",
+          "eye",
+          "book-open",
+          "hand",
+          "zap"
+        ],
+        "play": [
+          "pick a rung",
+          "reading is always fine",
+          "plan: no edits at all",
+          "default: asks before edits",
+          "auto: for sandboxes"
+        ]
+      },
       "steps": [
         { "label": "Ladder", "sub": "rungs of autonomy", "annotation": "The ladder runs from read-only, through default and auto-edit, to full-auto." },
         { "label": "Reads", "sub": "auto at every rung", "annotation": "Reads are auto-approved in every mode; writes and shell are the variable part." },

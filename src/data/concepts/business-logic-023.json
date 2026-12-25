@@ -24,6 +24,19 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "user:Subscriber",
+          "radio:Publisher"
+        ],
+        "play": [
+          "1>1 holds 0 1 2 3 4, sends nothing",
+          "0>1 request(3) | 1>0 0 | 1>0 1 | 1>0 2",
+          "1>1 owed: 0, so it waits",
+          "0>1 request(5) | 1>0 3 | 1>0 4 | 1>0 done"
+        ]
+      },
       "states": [
         {
           "id": "idle",

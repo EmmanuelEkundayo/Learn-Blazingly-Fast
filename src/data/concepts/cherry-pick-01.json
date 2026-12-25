@@ -23,6 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "git",
+        "lanes": [
+          "main",
+          "hotfix"
+        ],
+        "commits": [
+          "A@0,0",
+          "B@1,0<A",
+          "C:fix login@2,0<B",
+          "D@3,0<C",
+          "E@1.6,1<A",
+          "C':fix login@3.6,1<E"
+        ],
+        "play": [
+          "A B *C D E ; main=D hotfix=E ; git log --oneline",
+          "A B C D E ; main=D hotfix=E HEAD=E ; git checkout hotfix",
+          "A B C D E *C' ; main=D hotfix=C' HEAD=C' ; git cherry-pick C",
+          "A B C D E *C' ; main=D hotfix=E HEAD=E ; git add . && git cherry-pick --continue",
+          "A B C D E C' ; main=D hotfix=C' HEAD=C' ; same change, new id: C ≠ C'"
+        ]
+      },
       "steps": [
         {
           "label": "Find Commit",

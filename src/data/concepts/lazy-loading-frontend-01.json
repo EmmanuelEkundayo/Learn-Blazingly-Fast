@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "photos.example",
+        "play": [
+          "nav / img img / img? img? ; only what is on screen loads",
+          "nav / img img / box*:observer box*:observer ; watch the empty boxes",
+          "nav / img~ img~ / box*:visible! box*:visible! ; you scroll, they enter the view",
+          "nav / img~ img~ / spin:photo_3 spin:photo_4 ; now fetch them",
+          "nav / img~ img~ / img+ img+ ; 38 photos never downloaded"
+        ]
+      },
       "steps": [
         {
           "label": "Page Load",

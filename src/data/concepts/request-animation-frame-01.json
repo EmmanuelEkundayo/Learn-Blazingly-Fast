@@ -23,6 +23,31 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Your callback",
+          "Browser paint",
+          "Screen refresh"
+        ],
+        "span": 50,
+        "unit": "ms",
+        "bars": [
+          "0,1,3,rAF(),0",
+          "2,16,17.2,refresh,1,warn",
+          "0,17,23,move box,2",
+          "1,23,29,paint,3",
+          "2,33,34.2,refresh,4,warn",
+          "0,34,40,move box,4"
+        ],
+        "play": [
+          "3 ; \"call me before the next paint\"",
+          "17 ; the screen refreshes every 16.7 ms",
+          "23 ; runs once, just in time",
+          "29 ; the new position is drawn",
+          "40 ; ask again for the next frame"
+        ]
+      },
       "steps": [
         {
           "label": "Schedule",

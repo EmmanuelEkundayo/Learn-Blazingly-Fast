@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "system",
+          "history",
+          "tool results"
+        ],
+        "play": [
+          "12,0,0 ; sent again on every request",
+          "12,40,0 ; so is every old message",
+          "12,40,72 ; one log file: 72K",
+          "12,40,72 ; 124K in, 1K out",
+          "12,40,72 ; same start as last time → 90% off"
+        ]
+      },
       "steps": [
         { "label": "System prompt", "sub": "every request", "annotation": "The system prompt is part of the input on every request." },
         { "label": "History", "sub": "re-sent", "annotation": "The full conversation is re-sent as input each turn." },

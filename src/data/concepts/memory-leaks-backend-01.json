@@ -23,6 +23,23 @@
   "visualization": {
     "type": "loss-landscape",
     "config": {
+      "scene": {
+        "kind": "plot",
+        "x": "hours",
+        "y": "heap (MB)",
+        "ymax": 600,
+        "series": [
+          "Leaky: 90 130 190 270 360 460 560 95 98 96"
+        ],
+        "line": "out of memory@550",
+        "play": [
+          "1 ; cache[id] = user",
+          "3 ; nothing ever deletes it",
+          "6 ; restarts before the limit, for now",
+          "6 ; snapshot: 1.2 M User objects",
+          "9 ; add a size limit: flat again"
+        ]
+      },
       "mode": "memory-leaks-backend",
       "steps": [
         {

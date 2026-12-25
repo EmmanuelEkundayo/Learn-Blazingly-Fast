@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "user:You",
+          "app-window:Notes app",
+          "key:Google login",
+          "database:Google Drive"
+        ],
+        "play": [
+          "0>1 connect Drive | 1>2 token | 1>3 read files",
+          "0>1 \"Log in with Google\" | 1~0 go to Google",
+          "0>2 password + \"Allow Notes?\" | 2~0 code=x7f",
+          "0>1 code=x7f | 1>2 code + app secret | 2~1 access token",
+          "1>3 Bearer ya29… | 3~1 your files"
+        ]
+      },
       "layers": [
         {
           "label": "User",

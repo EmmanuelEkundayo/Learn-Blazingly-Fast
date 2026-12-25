@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 2,
+        "names": [
+          "Jobs",
+          "Workers",
+          "Finished",
+          "Failed"
+        ],
+        "play": [
+          "j1 j2 j3 j4 /",
+          "j1 j2 j3 j4 j5 /",
+          "j3 j4 j5 / j1 j2",
+          "j3 j4 j5 / j1 j2",
+          "j5 / j3 j4 / j1 j2"
+        ]
+      },
       "steps": [
         {
           "label": "Enqueue",

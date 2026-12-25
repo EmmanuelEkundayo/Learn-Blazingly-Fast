@@ -24,6 +24,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "ring",
+        "max": 100,
+        "play": [
+          "A@10 B@20 C@30",
+          "A@10 B@20 C@30 ; k1@5>A",
+          "A@10 B@20 C@30 ; k1@5>A k3@25>C",
+          "A@10 B@20 C@30 ; k1@5>A k3@25>C k4@99>A ; past the end: wrap around",
+          "A@10 *D@15 B@20 C@30 ; k1@5>A k3@25>C k4@99>A ; D takes only 11 to 15"
+        ]
+      },
       "steps": [
         {
           "label": "place nodes",

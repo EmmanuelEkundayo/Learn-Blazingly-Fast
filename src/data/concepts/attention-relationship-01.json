@@ -25,6 +25,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "Sarah gave Tom her keys.",
+          "#     ^ who is \"her\"?",
+          "",
+          "const user = getUser(id)",
+          "const u = user.manager",
+          "const data = u.report"
+        ],
+        "play": [
+          "1 ; tokens read=6, pairs=36",
+          "1-2 ; tokens read=6, pairs=36, her→Sarah=0.81",
+          "1-2 ; tokens read=6, her→Sarah=0.81, her→Tom=0.07",
+          "4-6 ; tokens read=100K, pairs=10 billion, u→user=0.02",
+          "4-6 ; tokens read=100K, fix=u → manager, manager→user=0.64"
+        ]
+      },
       "steps": [
         { "label": "Token-by-token prediction", "sub": "attend to the whole window", "annotation": "For every predicted token the model factors in every other token in the context, not just the nearby ones." },
         { "label": "Pairings computed fresh", "sub": "N squared relationships", "annotation": "A context of N tokens has on the order of N squared pairings, recomputed on every request." },

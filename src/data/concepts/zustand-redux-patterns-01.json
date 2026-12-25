@@ -23,8 +23,27 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "state-management",
-      "show_transitions": true
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "database",
+          "send",
+          "settings",
+          "bell"
+        ],
+        "play": [
+          "{ cart: 1 }",
+          "{ type: \"add\",\n  id: 7 }",
+          "(state, action) =>\n({ cart: 2 })",
+          "CartBadge: 1 → 2\nFooter: no change,\nno render"
+        ]
+      },
+      "steps": [
+        {"label": "Store", "sub": "one object", "annotation": "All shared state lives in one place. Components read from it."},
+        {"label": "Action", "sub": "what happened", "annotation": "A click does not change the state. It sends a small message that says what happened."},
+        {"label": "Reducer", "sub": "old + action → new", "annotation": "A plain function works out the next state and returns a new object."},
+        {"label": "Notify", "sub": "only who cares", "annotation": "Components that use the changed part render again. The others are left alone."}
+      ]
     }
   },
   "exercise": {

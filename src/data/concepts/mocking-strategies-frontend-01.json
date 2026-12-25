@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "component:<Cart>@0,1",
+          "code:api.getCart()@1,1",
+          "globe:Real API@2,1",
+          "eye:Spy@1,0",
+          "router:MSW@2,2"
+        ],
+        "play": [
+          "0>1 1>2 2=slow,_flaky",
+          "0>1 1~0=[2_items] #2",
+          "0>3 3=called_once,_id_7 *3 #2",
+          "0>1 1>4 4~1=200_[2_items] #2",
+          "+0 +1 +2 0=mocks_restored"
+        ]
+      },
       "steps": [
         {
           "label": "Identify dep",

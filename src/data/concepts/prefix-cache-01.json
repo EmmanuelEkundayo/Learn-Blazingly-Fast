@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 100,
+        "segs": [
+          "cached",
+          "new"
+        ],
+        "play": [
+          "0,60 ; request A: full price",
+          "60,12 ; request B: 60K reused",
+          "72,14 ; only the tail is new",
+          "10,76 ; one edit near the top breaks it",
+          "0,86 ; five quiet minutes: gone"
+        ]
+      },
       "steps": [
         { "label": "Request A", "sub": "no match", "annotation": "The first request processes everything at full rate." },
         { "label": "Request B", "sub": "prefix reused", "annotation": "The matching prefix reuses stored work; only the tail is processed fresh." },

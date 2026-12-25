@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "STRATEGIES = {\"rle\": run_length}",
+          "",
+          "def compress(data, name):",
+          "    algo = STRATEGIES.get(name)",
+          "    if algo is None:",
+          "        algo = no_compression",
+          "    return algo(data)"
+        ],
+        "play": [
+          "3 ; data=\"aaaa\", name=\"rle\"",
+          "4 ; data=\"aaaa\", name=\"rle\", algo=run_length",
+          "7 ; data=\"aaaa\", name=\"rle\", algo=run_length ; \"a4\"  size 2",
+          "4 ; data=\"aaaa\", name=\"gzip\", algo=None",
+          "5-7 ; data=\"aaaa\", name=\"gzip\", algo=no_compression ; \"aaaa\"  size 4"
+        ]
+      },
       "steps": [
         {
           "label": "input",

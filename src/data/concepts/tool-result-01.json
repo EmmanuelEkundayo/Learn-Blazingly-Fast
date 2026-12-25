@@ -25,6 +25,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "settings:Harness",
+          "terminal:Shell",
+          "message-square:Context",
+          "brain:Model"
+        ],
+        "play": [
+          "0>1 npm test",
+          "1~0 exit 1, 40 lines",
+          "0>2 append as a message",
+          "2>3 next request",
+          "3>3 read it → edit file"
+        ]
+      },
       "steps": [
         { "label": "Execute", "sub": "harness runs call", "annotation": "The harness runs the command or reads the file named by the tool call." },
         { "label": "Capture", "sub": "output, contents, error", "annotation": "The harness captures the outcome: output, file contents, or an error." },

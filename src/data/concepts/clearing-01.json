@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "a: Try 4: still failing. Maybe it is the cache? | t: 2,300 lines of old test output",
+          "u: /clear",
+          "=s: New session. 0 messages.",
+          "u: Read plan.md and auth.test.ts, then fix the failing case. | a: Read both. The clock is mocked too late.",
+          "t: ~/.agent/transcripts/a41.jsonl\\n(old session, still on disk)"
+        ]
+      },
       "steps": [
         {
           "label": "Bad context",

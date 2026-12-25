@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "stages = [lint, test]\nlog = []",
+        "icons": [
+          "sparkles",
+          "clipboard-check",
+          "plus",
+          "rocket",
+          "lock"
+        ],
+        "play": [
+          "log = [\"lint\"]",
+          "log = [\"lint\",\n       \"test\"]",
+          "stages = [lint,\n  test, deploy]\n(one new function)",
+          "log = [\"lint\",\n  \"test\", \"deploy\"]",
+          "for stage in stages:\n    stage(ctx)\n(never edited)"
+        ]
+      },
       "steps": [
         {
           "label": "lint",

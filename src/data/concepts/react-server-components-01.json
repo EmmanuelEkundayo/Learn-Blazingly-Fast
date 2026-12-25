@@ -23,6 +23,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "server:Server",
+          "database:Database"
+        ],
+        "play": [
+          "0>1 GET /products",
+          "1>2 await db.query() | 2~1 12 rows",
+          "1~0 row 1: <ul>…, row 2: …",
+          "0>0 merge into the page",
+          "0>0 0 KB of JavaScript for it"
+        ]
+      },
       "steps": [
         {
           "label": "Request",

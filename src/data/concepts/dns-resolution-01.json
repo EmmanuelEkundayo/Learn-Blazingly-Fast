@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "monitor:Your OS",
+          "search:Resolver",
+          "globe:Root / .com",
+          "server:example.com NS"
+        ],
+        "play": [
+          "0>1 where is example.com? | 1>2 ask | 2~0 93.184.216.34",
+          "0>1 example.com?",
+          "1>1 not in cache or hosts | 1>2 example.com?",
+          "2>2 not cached either",
+          "2>3 who runs .com? | 2>4 example.com? | 4~2 93.184.216.34 | 2~0 connect here"
+        ]
+      },
       "layers": [
         {
           "label": "Browser",

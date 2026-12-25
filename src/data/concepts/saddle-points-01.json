@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "saddle-points",
-      "show_hessian": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "saddle-points" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

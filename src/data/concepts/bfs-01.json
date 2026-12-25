@@ -23,15 +23,7 @@
   },
   "visualization": {
     "type": "graph-traversal",
-    "config": {
-      "mode": "bfs",
-      "nodes": 8,
-      "directed": false,
-      "weighted": false,
-      "step_annotations": true,
-      "show_queue": true,
-      "show_visited": true
-    }
+    "config": { "frames": "breadth-first-search" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

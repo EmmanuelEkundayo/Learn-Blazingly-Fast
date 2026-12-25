@@ -24,6 +24,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "LOGGERS = {\"json\": JsonLogger,",
+          "           \"text\": TextLogger}",
+          "",
+          "def make_logger(kind):",
+          "    if kind not in LOGGERS:",
+          "        raise ValueError(kind)",
+          "    return LOGGERS[kind]()",
+          "",
+          "log = make_logger(\"json\")",
+          "print(log.format(\"hi\"))"
+        ],
+        "play": [
+          "9 ; kind=\"json\"",
+          "5 ; kind=\"json\", known=yes",
+          "7 ; kind=\"json\", known=yes, returns=JsonLogger()",
+          "10 ; log=JsonLogger() ; {\"msg\": \"hi\"}",
+          "5-6 ; kind=\"xml\", known=no ; ValueError: xml"
+        ]
+      },
       "steps": [
         {
           "label": "ask 'json'",

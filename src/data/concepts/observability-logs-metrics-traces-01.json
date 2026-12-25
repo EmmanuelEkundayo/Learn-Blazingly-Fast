@@ -23,6 +23,32 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Logs",
+          "Metrics",
+          "Trace"
+        ],
+        "span": 60,
+        "unit": "s",
+        "bars": [
+          "0,8,9,GET /pay,1",
+          "0,24,25,ERROR card timeout,1,bad",
+          "1,0,24,errors 0.1%,2,ok",
+          "1,24,50,errors 9%,2,bad",
+          "2,24,44,pay span 20 s,3,warn",
+          "0,44,45,trace 9f2,4",
+          "2,46,54,trace 9f2,4"
+        ],
+        "play": [
+          "4 ; a request comes in",
+          "26 ; logs: what happened",
+          "40 ; metrics: how often",
+          "44 ; traces: where the time went",
+          "56 ; one id joins all three"
+        ]
+      },
       "steps": [
         {
           "label": "Request",

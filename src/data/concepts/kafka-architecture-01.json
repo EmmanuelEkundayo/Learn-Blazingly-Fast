@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "partition 2",
+        "events": [
+          "shopping-cart:order 41|offset 55",
+          "shopping-cart:order 42|offset 56",
+          "shopping-cart:order 43|offset 57"
+        ],
+        "play": [
+          "2 ; order 43 on its way",
+          "2 ; hash(ada) % 3 = 2",
+          "3 ; written at offset 57",
+          "3 ; leader + 2 copies",
+          "3 ; group A read up to 57 ; 2-2"
+        ]
+      },
       "steps": [
         {
           "label": "Producer sends",

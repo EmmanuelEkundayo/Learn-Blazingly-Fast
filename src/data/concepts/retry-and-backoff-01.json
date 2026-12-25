@@ -23,6 +23,32 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Client",
+          "Server"
+        ],
+        "span": 9,
+        "unit": "s",
+        "bars": [
+          "0,0,0.4,try 1,0",
+          "1,0.4,0.8,503,1,bad",
+          "0,0.8,2,wait 1.2 s,2,dim",
+          "0,2,2.4,try 2,3",
+          "1,2.4,2.8,503,3,bad",
+          "0,2.8,5.1,wait 2.3 s,4,dim",
+          "0,5.1,5.5,try 3,4",
+          "1,5.5,5.9,200,4,ok"
+        ],
+        "play": [
+          "0.4 ; ask once",
+          "0.8 ; busy, not broken",
+          "2 ; 1 s, plus a random bit",
+          "2.8 ; still busy: wait twice as long",
+          "5.9 ; got through; after 5 tries, stop"
+        ]
+      },
       "steps": [
         {
           "label": "Request",

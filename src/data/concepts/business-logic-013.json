@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "stock",
+        "events": [
+          "arrow-up:received|+100",
+          "arrow-down:shipped|−30",
+          "triangle-alert:shipped|−500",
+          "rotate-ccw:reversed|+500"
+        ],
+        "play": [
+          "1 ; 100",
+          "2 ; 70",
+          "3 ; −430",
+          "4 ; 70 ; 3-3",
+          "4 ; 100 − 30 − 500 + 500 = 70 ; 0-3"
+        ]
+      },
       "steps": [
         {
           "label": "received 100",

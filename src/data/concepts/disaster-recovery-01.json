@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "users:Users@0,1",
+          "globe:DNS@1,1",
+          "server:Lagos|live@2,0",
+          "server:Paris|standby@2,2"
+        ],
+        "play": [
+          "0>1 1>2 2>3",
+          "0>1 1>2=100% +2 #3",
+          "2>3=copy,_5_s_behind 0>1 1>2",
+          "3=on,_waiting 1>2 ?3",
+          "0>1 1!2 1>3=100% -2 +3 2=flooded"
+        ]
+      },
       "layers": [
         {
           "label": "Primary Region",

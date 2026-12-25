@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "name:  ' OR 1=1 --",
+        "icons": [
+          "skull",
+          "link",
+          "flame",
+          "shield-check",
+          "component"
+        ],
+        "play": [
+          "' OR 1=1 --",
+          "SELECT * FROM users\nWHERE name=''\nOR 1=1 --'",
+          "ada   ada@…\nbo    bo@…\n… 48,210 rows",
+          "SELECT * FROM users\nWHERE name = $1\n\n$1 = ' OR 1=1 --\n→ 0 rows",
+          "User.find({\n  name: input })\n→ always $1"
+        ]
+      },
       "steps": [
         {
           "label": "Input",

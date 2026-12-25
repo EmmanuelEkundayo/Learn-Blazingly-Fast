@@ -23,6 +23,20 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "server:Server"
+        ],
+        "play": [
+          "0>1 hello | 1~0 hello + certificate | 0>1 key half | 1>0 encrypted",
+          "0>1 TLS 1.3, ciphers, random",
+          "1~0 cipher, certificate | 0>0 signed by a CA I trust ✓",
+          "0>1 my key half | 1>0 my key half | 0>0 both compute the same key",
+          "0>1 🔒 GET / | 1>0 🔒 200 OK"
+        ]
+      },
       "layers": [
         {
           "label": "Client Hello",

@@ -23,6 +23,25 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "app-window:Web@0,0",
+          "timer:Cron@0,2",
+          "inbox:Queue@1.2,1",
+          "settings:Worker A@2.4,0",
+          "settings:Worker B@2.4,1",
+          "trash-2:Dead letters@2.4,2.2",
+          "sparkles:Worker C@3.4,0.5"
+        ],
+        "play": [
+          "0>2=resize_photo 1>2=send_report #5 #6",
+          "2=4,000_waiting,_all_on_disk *2 #5 #6",
+          "2>3 3~2=ack 2>4 4~2=ack #5 #6",
+          "4!2=failed_5_times 2>5 -5 #6",
+          "2>3 2>4 2>6 +6 2=empties_faster #5"
+        ]
+      },
       "layers": [
         { "label": "Producers", "items": ["web server", "cron job"] },
         { "label": "Queue", "items": ["topic 1", "topic 2", "backlog"] },

@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "system",
+          "messages",
+          "tools"
+        ],
+        "play": [
+          "12,0,0 ; blank page",
+          "12,24,40 ; every turn is kept",
+          "12,60,120 ; 96%",
+          "12,8,0 ; compacted to 8K",
+          "12,0,0 ; notes.md goes to the next one"
+        ]
+      },
       "steps": [
         { "label": "Open", "sub": "empty history", "annotation": "A session starts empty, with no trace of prior sessions." },
         { "label": "Accumulate", "sub": "messages + tools", "annotation": "User messages, tool results, and files read are appended turn by turn." },

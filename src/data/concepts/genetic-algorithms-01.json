@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "dices",
+          "gauge",
+          "trophy",
+          "dna",
+          "zap"
+        ],
+        "play": [
+          "10110  01001\n11100  00011",
+          "10110 → 3\n01001 → 2\n11100 → 3",
+          "keep 10110\nkeep 11100",
+          "101|10 + 111|00\n→ 10100",
+          "10100\n→ 10101"
+        ]
+      },
       "steps": [
         {"label": "Initialize", "sub": "Random states", "annotation": "A population of potential random solutions is generated."},
         {"label": "Evaluate", "sub": "Fitness score", "annotation": "A fitness function scores each individual on how well it solves the problem."},

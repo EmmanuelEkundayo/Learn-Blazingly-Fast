@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "container-type: inline-size",
+        "play": [
+          "gapx1 box*x2:container_420px gapx1 / card card ; mark the card slot as a container",
+          "gapx1 box*x2:how_wide_am_I? gapx1 / card card ; the child asks its parent, not the window",
+          "gapx1 box*x2:@container_(min-width:_400px) gapx1 / card card ; 420px ≥ 400px → true",
+          "gapx1 img+x1 txtx1 gapx1 / card card ; wide layout: picture beside text",
+          "gapx1.6 img* gapx1.6 / gapx1.6 txt gapx1.6 / card card ; slot shrinks to 260px: stacked again"
+        ]
+      },
       "steps": [
         {
           "label": "Container",

@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "package:Container@1,0",
+          "server:OrderService|(repo, mail)@1,2",
+          "database:PostgresRepo@0,1",
+          "flask-conical:FakeRepo@2,1"
+        ],
+        "play": [
+          "2>1 0>1 #3",
+          "0=Repo_→_PostgresRepo 0>2 #3",
+          "0>1=here_is_your_repo 2>1 #3",
+          "3>1=in_tests 0=Repo_→_FakeRepo #2 +1"
+        ]
+      },
       "layers": [
         {
           "label": "DI Container",

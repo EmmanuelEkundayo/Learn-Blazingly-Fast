@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "heatmap-grid",
-    "config": {
-      "mode": "rlhf",
-      "show_pipeline": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "rlhf" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

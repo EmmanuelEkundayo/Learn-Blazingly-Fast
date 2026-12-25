@@ -23,6 +23,32 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "HTTP/1.1",
+          "HTTP/2",
+          "HTTP/3"
+        ],
+        "span": 100,
+        "unit": "ms",
+        "bars": [
+          "0,0,18,setup,0,dim",
+          "0,18,40,a.css,1",
+          "0,40,62,b.js,1",
+          "0,62,90,c.png,1",
+          "1,0,18,setup,0,dim",
+          "1,18,48,a + b + c together,2",
+          "2,0,9,setup,0,dim",
+          "2,9,36,a + b + c,3,ok"
+        ],
+        "play": [
+          "18 ; first, a connection",
+          "90 ; one at a time, each waits its turn",
+          "48 ; all at once on one connection",
+          "36 ; shorter setup, one loss blocks no one"
+        ]
+      },
       "layers": [
         {
           "label": "HTTP/1.1",

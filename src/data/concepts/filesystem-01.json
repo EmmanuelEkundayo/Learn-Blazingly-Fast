@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "bot:Agent@0,1",
+          "folder:src/@1,1",
+          "file-code:auth.ts@2,0",
+          "file-code:db.ts@2,1",
+          "file-text:plan.md@2,2",
+          "bot:Other agent@0,2"
+        ],
+        "play": [
+          "0>1 *1",
+          "1~0=3_names *2 *3 *4",
+          "0>1 1>2 2=214_lines",
+          "0>1 1>2=edit 2=+6_−2",
+          "0>1 5>1 1>4 4=both_read_this"
+        ]
+      },
       "steps": [
         { "label": "Start", "sub": "harness points at tree", "annotation": "The harness starts in your project, pointing the agent at a filesystem." },
         { "label": "List", "sub": "filenames as pointers", "annotation": "Some harnesses load the current directory's filenames into context as pointers, not contents." },

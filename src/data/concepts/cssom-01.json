@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "styles.css\n(render waits)",
+        "icons": [
+          "download",
+          "scissors",
+          "list-tree",
+          "scale",
+          "git-merge"
+        ],
+        "play": [
+          "p {color:gray}\n.lead {\n color: white\n}",
+          "p | { | color\n: | gray | }\n.lead | { …",
+          "stylesheet\n ├ p → gray\n └ .lead → white",
+          "<p class=\"lead\">\np      0,0,1\n.lead  0,1,0 ✓",
+          "p.lead\ncolor: white\nready for layout"
+        ]
+      },
       "steps": [
         {
           "label": "Fetch CSS",

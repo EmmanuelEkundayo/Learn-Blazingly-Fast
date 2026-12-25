@@ -23,6 +23,28 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "x:Before",
+          "check:After"
+        ],
+        "rows": [
+          "S one job: 8 User saves, mails, logs! | 2 User, Mailer, Logger+",
+          "O add, not edit: 8 another if in pay()! | 2 class ApplePay+",
+          "L swappable: 7 Penguin.fly() throws! | 2 Bird, FlyingBird+",
+          "I small interfaces: 8 24 methods, uses 2! | 2 Printer, Scanner+",
+          "D depend on roles: 8 new MySql() inside! | 2 takes a Database+"
+        ],
+        "play": [
+          "0,1 ; 0",
+          "1 ; 1",
+          "1 ; 2",
+          "1 ; 3",
+          "1 ; 4",
+          "1 ; 5"
+        ]
+      },
       "layers": [
         {
           "label": "SRP",

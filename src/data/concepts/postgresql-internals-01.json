@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "SELECT * FROM orders\nWHERE id = 7",
+        "icons": [
+          "terminal",
+          "scissors",
+          "map-pin",
+          "play",
+          "hard-drive"
+        ],
+        "play": [
+          "SELECT * FROM orders\nWHERE id = 7",
+          "Select\n ├ from: orders\n └ where: id = 7",
+          "seq scan   18,334\nindex scan   8.4 ✓",
+          "open index\n→ page 212, row 3\n→ keep id = 7",
+          "page 212 already\nin memory\n0 disk reads"
+        ]
+      },
       "layers": [
         {
           "label": "Query",

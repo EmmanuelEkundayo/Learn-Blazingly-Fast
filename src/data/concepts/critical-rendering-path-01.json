@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "<h1>Hi</h1>\n<p hidden>…</p>\n\nh1 {color:red}",
+        "icons": [
+          "file-code",
+          "palette",
+          "git-merge",
+          "layout-dashboard",
+          "image"
+        ],
+        "play": [
+          "document\n ├ h1 \"Hi\"\n └ p hidden",
+          "h1\n └ color: red\np\n └ display: none",
+          "h1 \"Hi\" red\n\n(p is hidden,\n so left out)",
+          "h1\nx: 8   y: 21\nw: 584 h: 37",
+          "█ █ █\n███ █\n█ █ █\nred pixels"
+        ]
+      },
       "steps": [
         {
           "label": "HTML",

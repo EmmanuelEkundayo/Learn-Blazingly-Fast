@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Agent",
+          "plug:MCP client",
+          "server:GitHub server",
+          "cloud:GitHub API"
+        ],
+        "play": [
+          "2>2 offers 3 tools",
+          "1>2 initialize | 2~1 ok, v1",
+          "1>2 tools/list | 1>0 create_issue, search…",
+          "0>1 create_issue(\"Bug\") | 1>2 tools/call | 2>3 POST /issues"
+        ]
+      },
       "steps": [
         { "label": "Expose", "sub": "server advertises tools", "annotation": "An MCP server advertises the tools it offers, following the standard protocol." },
         { "label": "Connect", "sub": "harness plugs in", "annotation": "The harness connects to the server and its tools become available to the agent." },

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "Ada + Bo",
+        "events": [
+          "play:BEGIN",
+          "arrow-down:Ada −50",
+          "arrow-up:Bo +50",
+          "check:COMMIT"
+        ],
+        "play": [
+          "1 ; 100 + 100 = 200",
+          "3 ; 50 + 150 = 200",
+          "3 ; still 200 ✓ ; 1-2",
+          "4 ; 50 + 150, on disk",
+          "1 ; 100 + 100, as before"
+        ]
+      },
       "steps": [
         {
           "label": "Begin Txn",

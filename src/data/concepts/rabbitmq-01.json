@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "send:Producer@0,1",
+          "router:Exchange|topic@1,1",
+          "inbox:invoices@2,0",
+          "inbox:eu.orders@2,2",
+          "settings:Worker@3,2"
+        ],
+        "play": [
+          "0>1 1>2 1>3 3>4",
+          "0>1=eu.order.new",
+          "1!2 1>3=matches_eu.*.new",
+          "3=3_waiting_on_disk *3",
+          "3>4 4~3=ack 3=2_waiting"
+        ]
+      },
       "layers": [
         {
           "label": "Producer",

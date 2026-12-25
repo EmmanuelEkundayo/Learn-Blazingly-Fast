@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "trillions of\nwords",
+        "icons": [
+          "cpu",
+          "snowflake",
+          "server",
+          "search",
+          "refresh-cw"
+        ],
+        "play": [
+          "w = 0.113…\nw = -0.482…\n× billions",
+          "weights.bin\nread only",
+          "loaded on\nGPUs",
+          "your prompt\ngoes through\nweights: same",
+          "model v2\nnew weights"
+        ]
+      },
       "steps": [
         { "label": "Train", "sub": "corpus in", "annotation": "Training exposes the model to vast text and tunes the parameters." },
         { "label": "Freeze", "sub": "weights fixed", "annotation": "After training the parameters are locked in." },

@@ -23,6 +23,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Your app",
+          "cloud:Provider",
+          "cpu:GPUs"
+        ],
+        "play": [
+          "0>1 POST /messages",
+          "1>2 run the model",
+          "2~1 token, token, token | 1~0 \"Sure! Here…\"",
+          "1>0 usage: 812 in, 96 out",
+          "1!0 529 overloaded"
+        ]
+      },
       "steps": [
         { "label": "Harness asks", "sub": "request sent", "annotation": "The harness sends tokens over the network to the provider." },
         { "label": "Provider runs", "sub": "frozen params", "annotation": "The provider runs the model on its own hardware." },

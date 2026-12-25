@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:You, Lagos@0,1",
+          "cloud:Lagos edge@1,1",
+          "server:Origin@2.1,1",
+          "database:App + DB@3.1,1",
+          "users:Neighbours@0,2.3"
+        ],
+        "play": [
+          "0>1=/logo.png 1=8_ms_away #4",
+          "1~0=logo.png +1 #2 #3 #4",
+          "1!0 1>2=not_here 2~1=logo.png #3 #4",
+          "3>2=new_logo 2>1=drop_the_old_one #4 #0",
+          "4>1=/logo.png 1~4=8_ms 1=kept_24_h +1 #2 #3"
+        ]
+      },
       "layers": [
         { "label": "User", "items": ["client", "browser"] },
         { "label": "Edge POP", "items": ["cached asset?", "nearest node"] },

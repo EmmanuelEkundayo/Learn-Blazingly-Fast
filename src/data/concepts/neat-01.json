@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "=x1:in@0,0",
+          "=x2:in@0,2",
+          "=h:new node@1,1",
+          "=y:out@2,1"
+        ],
+        "play": [
+          "0>3 1>3 #2",
+          "0>3=0.7→0.9 1>3 #2",
+          "0>2 2>3=split_in_two 1>3",
+          "0>2 2>3 1>2=new_link 1>3",
+          "*0 *1 *2 *3 2=young_species,_protected"
+        ]
+      },
       "steps": [
         {"label": "Minimal Start", "sub": "Few connections", "annotation": "Start by connecting inputs directly to outputs with no hidden layers."},
         {"label": "Weight Mutation", "sub": "Adjust strength", "annotation": "Slightly change the weight of an existing connection."},

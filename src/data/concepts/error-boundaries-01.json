@@ -23,8 +23,22 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "error-states",
-      "show_transitions": true
+      "scene": {
+        "kind": "page",
+        "url": "shop.example",
+        "play": [
+          "nav:Shop / cardx2:Reviews side:Cart / btn:Buy ; everything renders",
+          "nav:Shop / card!x2:throw_TypeError side:Cart / btn:Buy ; one component breaks",
+          "nav:Shop / box*x2:Reviews_did_not_load\\n[_Try_again_] side:Cart / btn:Buy ; the boundary swaps in a message, the rest lives",
+          "nav:Shop / card+x2:Reviews side:Cart / btn:Buy ; reset: the part mounts fresh"
+        ]
+      },
+      "steps": [
+        {"label": "Healthy", "sub": "all parts render", "annotation": "Reviews, cart and button each render without trouble."},
+        {"label": "Something throws", "sub": "in one component", "annotation": "Reviews throws while rendering. Without a boundary React would remove the whole page."},
+        {"label": "Fallback", "sub": "only this part", "annotation": "The boundary around Reviews catches the error and shows a message. You can still buy."},
+        {"label": "Try again", "sub": "state reset", "annotation": "The user clicks. The boundary clears its error and renders Reviews from scratch."}
+      ]
     }
   },
   "exercise": {

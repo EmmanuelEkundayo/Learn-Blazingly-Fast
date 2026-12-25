@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: Add sharing to notes.",
+          "s: Not said: who can share? links or people? can they edit?",
+          "a: I will assume public links with edit rights.",
+          "a: Done! | !: Anyone with the link can now delete notes.",
+          "u: Stop. View-only, people in the team, by email. | a: Clear. Writing that down as the spec."
+        ]
+      },
       "steps": [
         { "label": "Unformed", "sub": "concept unfinished in your head", "annotation": "You have not fully worked out what you want." },
         { "label": "Silences", "sub": "prompt omits the gaps", "annotation": "The prompt captures the worked-out parts and nothing else." },

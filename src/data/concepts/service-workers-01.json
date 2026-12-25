@@ -24,8 +24,27 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "service-worker-lifecycle",
-      "show_transitions": true
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Page",
+          "settings:Worker",
+          "zap:Cache",
+          "globe:Network"
+        ],
+        "play": [
+          "0>1 register(\"sw.js\") | 1>3 app.js, app.css | 1>2 save both",
+          "1>1 v2 waits: a tab still uses v1",
+          "1>2 delete cache v1 | 1>0 I am in charge",
+          "0>1 GET /app.js | 1>2 have it? | 2~1 yes | 1~0 200, no network"
+        ]
+      },
+      "steps": [
+        {"label": "Install", "sub": "save the files", "annotation": "The page registers a script that runs apart from it. First it downloads the files the app needs."},
+        {"label": "Wait", "sub": "old tabs first", "annotation": "A newer version waits until no tab uses the old one, so a page never mixes the two."},
+        {"label": "Activate", "sub": "clear the old cache", "annotation": "Now it takes over and deletes what the previous version had saved."},
+        {"label": "Fetch", "sub": "answer requests", "annotation": "Every request from the page passes through the worker. It can answer from the cache, even offline."}
+      ]
     }
   },
   "exercise": {

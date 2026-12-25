@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: Migrate the billing tests to Vitest. I am off to lunch. | a: On it.",
+          "a: The brief does not say what to do with snapshots. I will keep them as they are.",
+          "t: npm test\\n✗ 3 failed, 41 passed | a: Fixing the three date mocks. | t: npm test\\n✓ 44 passed",
+          "a: Opened PR #212. Nothing is merged.",
+          "u: Back. The snapshot choice is wrong, change that. The rest is good."
+        ]
+      },
       "steps": [
         { "label": "Kick off", "sub": "session started, user leaves", "annotation": "The user starts the session and walks away." },
         { "label": "Defaults", "sub": "ambiguity picked silently", "annotation": "Unanswered decisions turn into defaults the agent keeps building on." },

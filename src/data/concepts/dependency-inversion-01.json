@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "shopping-cart:OrderService@1,0",
+          "file-code:Repository|interface@1,1",
+          "database:PostgresRepo@0,2",
+          "database:MongoRepo@2,2"
+        ],
+        "play": [
+          "0>1 2>1 3>1",
+          "0>1=needs_save() ?1",
+          "0>1 2>1=implements",
+          "3>1=swap_in #2 +0 0=no_change"
+        ]
+      },
       "layers": [
         {
           "label": "High-level",

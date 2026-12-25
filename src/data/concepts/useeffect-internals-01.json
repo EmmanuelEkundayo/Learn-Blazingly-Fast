@@ -23,6 +23,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function Chat({ room }) {",
+          "  useEffect(() => {",
+          "    const c = connect(room)",
+          "    return () => c.close()",
+          "  }, [room])",
+          "  return <h1>{room}</h1>",
+          "}"
+        ],
+        "play": [
+          "1-6 ; room=general, screen=old",
+          "6 ; room=general, screen=<h1>general",
+          "2-3 ; room=general, screen=<h1>general, open=general ; connected to general",
+          "5 ; room=travel, deps=changed, open=general",
+          "4 ; room=travel, deps=changed, open=travel ; closed general, connected to travel"
+        ]
+      },
       "steps": [
         {
           "label": "Render",

@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "{ \"age\": \"42<b>\",\n  \"role\": \"root\" }",
+        "icons": [
+          "download",
+          "type",
+          "list-checks",
+          "scissors",
+          "ban"
+        ],
+        "play": [
+          "age:  \"42<b>\"\nrole: \"root\"\n(from outside)",
+          "age  number? ✗\nrole string? ✓",
+          "role in\n[user, admin]?\n\"root\" ✗",
+          "bio: \"<b>hi\"\n→ \"&lt;b&gt;hi\"",
+          "400 Bad Request\nage: not a number\nrole: not allowed"
+        ]
+      },
       "steps": [
         {
           "label": "Input arrives",

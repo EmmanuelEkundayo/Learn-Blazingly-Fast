@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "click, click,\nclick in a\nweb console",
+        "icons": [
+          "file-code",
+          "search",
+          "map-pin",
+          "cloud"
+        ],
+        "play": [
+          "aws_instance web\n type: t2.micro\n(in git)",
+          "+ aws_instance.web\n\n1 to add\n0 to destroy",
+          "web → (nothing\n        yet)",
+          "web → i-0abc123\n✓ running"
+        ]
+      },
       "layers": [
         {
           "label": "Code",

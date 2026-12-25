@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "slabs",
+        "slabs": [
+          "box:FROM node:22|190 MB",
+          "folder:COPY package.json|2 KB",
+          "download:RUN npm ci|120 MB",
+          "file-code:COPY . .|1 MB",
+          "pencil:Writable layer|this container only",
+          "cpu:Running process|own PIDs, network, limits"
+        ],
+        "play": [
+          "",
+          "0 1 2 3",
+          "0 1 2",
+          "4",
+          "5"
+        ]
+      },
       "layers": [
         {
           "label": "Dockerfile",

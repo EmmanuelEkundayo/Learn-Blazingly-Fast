@@ -24,6 +24,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "pencil:POST /follow@0,0",
+          "radio:Event bus@1.2,0",
+          "settings:Projector@2.4,1",
+          "table:Followers view@1.2,2",
+          "eye:GET /followers@0,2"
+        ],
+        "play": [
+          "0=follow_bob:_valid *0 #3 #4",
+          "0>1=followed,_bob #3 #4",
+          "1>2 2>3=add_bob 3={bob} #0 #4",
+          "4>3 3~4={bob} #0 #1 #2"
+        ]
+      },
       "layers": [
         {
           "label": "Command API",

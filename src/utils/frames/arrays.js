@@ -1,4 +1,4 @@
-import { f, row, mark, span, inf } from './helpers.js'
+import { f, row, mark, span, inf, graph } from './helpers.js'
 
 function coinChange() {
   const coins = [1, 3, 4], N = 6, dp = [0, ...Array(N).fill(Infinity)]
@@ -69,56 +69,64 @@ function hashTable() {
 }
 
 const heapRows = (h, hl) => [row('heap', h, hl)]
+/** Both views of a heap: the array, and the tree it stands for. */
+const heap = (h, hl) => ({ graph: heapTree(h, hl), rows: heapRows(h, hl) })
+/** The same heap as a tree: the children of index i sit at 2i+1 and 2i+2. Nodes are keyed by value, so a swap is seen as one. */
+const heapTree = (h, hl = {}) => {
+  const depth = (i) => Math.floor(Math.log2(i + 1)), deepest = Math.max(1, depth(Math.max(0, h.length - 1)))
+  const spot = (i) => { const d = depth(i); return [((i + 1 - 2 ** d + 0.5) / 2 ** d) * 88 + 6, 8 + (d / deepest) * 42] }
+  return graph(Object.fromEntries(h.map((v, i) => [`n${v}`, [...spot(i), v]])), h.slice(1).map((v, i) => [`n${h[Math.floor(i / 2)]}`, `n${v}`]))(Object.fromEntries(Object.entries(hl).map(([i, c]) => [`n${h[i]}`, c])))
+}
 function siftDown(h, i, n, cmp, out, label) {
   for (;;) {
     let b = i; const l = 2 * i + 1, r = l + 1
     if (l < n && cmp(h[l], h[b])) b = l
     if (r < n && cmp(h[r], h[b])) b = r
-    if (b === i) { out.push(f(`${h[i]} at index ${i} beats its children, so it stays.`, { rows: heapRows(h, { [i]: 'd' }), ...label() })); return }
-    out.push(f(`Compare ${h[i]} (index ${i}) with its children. ${h[b]} wins → swap.`, { rows: heapRows(h, { [i]: 'a', [b]: 'x' }), ...label() }))
+    if (b === i) { out.push(f(`${h[i]} at index ${i} beats its children, so it stays.`, { ...heap(h, { [i]: 'd' }), ...label() })); return }
+    out.push(f(`Compare ${h[i]} (index ${i}) with its children. ${h[b]} wins → swap.`, { ...heap(h, { [i]: 'a', [b]: 'x' }), ...label() }))
     ;[h[i], h[b]] = [h[b], h[i]]; i = b
   }
 }
 function siftUp(h, out, cmp) {
   let i = h.length - 1
-  out.push(f(`Push ${h[i]} at the end (index ${i}).`, { rows: heapRows(h, { [i]: 'a' }) }))
+  out.push(f(`Push ${h[i]} at the end (index ${i}).`, { ...heap(h, { [i]: 'a' }) }))
   while (i > 0) {
     const p = (i - 1) >> 1
-    if (!cmp(h[i], h[p])) { out.push(f(`Parent ${h[p]} already wins. Heap property holds.`, { rows: heapRows(h, { [i]: 'd', [p]: 's' }) })); return }
-    out.push(f(`${h[i]} beats its parent ${h[p]} at index ${p} → swap up.`, { rows: heapRows(h, { [i]: 'a', [p]: 'x' }) }))
+    if (!cmp(h[i], h[p])) { out.push(f(`Parent ${h[p]} already wins. Heap property holds.`, { ...heap(h, { [i]: 'd', [p]: 's' }) })); return }
+    out.push(f(`${h[i]} beats its parent ${h[p]} at index ${p} → swap up.`, { ...heap(h, { [i]: 'a', [p]: 'x' }) }))
     ;[h[i], h[p]] = [h[p], h[i]]; i = p
   }
-  out.push(f(`${h[0]} is the new root.`, { rows: heapRows(h, { 0: 'd' }) }))
+  out.push(f(`${h[0]} is the new root.`, { ...heap(h, { 0: 'd' }) }))
 }
 function heapify() {
-  const h = [4, 10, 3, 5, 1, 8, 7], out = [f('Turn an arbitrary array into a max-heap. Children of i live at 2i+1 and 2i+2.', { rows: heapRows(h, {}) })]
+  const h = [4, 10, 3, 5, 1, 8, 7], out = [f('Turn an arbitrary array into a max-heap. Children of i live at 2i+1 and 2i+2.', { ...heap(h, {}) })]
   for (let i = 2; i >= 0; i--) {
-    out.push(f(`Sift down index ${i} (last non-leaf first, moving towards the root).`, { rows: heapRows(h, { [i]: 'a' }) }))
+    out.push(f(`Sift down index ${i} (last non-leaf first, moving towards the root).`, { ...heap(h, { [i]: 'a' }) }))
     siftDown(h, i, h.length, (a, b) => a > b, out, () => ({}))
   }
-  out.push(f('Max-heap built in O(n), not O(n log n), because most nodes are near the bottom and sift only a little.', { rows: heapRows(h, mark(span(0, 6), 'd')) }))
+  out.push(f('Max-heap built in O(n), not O(n log n), because most nodes are near the bottom and sift only a little.', { ...heap(h, mark(span(0, 6), 'd')) }))
   return out
 }
 function heapOps() {
-  const h = [2, 5, 3, 9, 6], cmp = (a, b) => a < b, out = [f('Min-heap in an array: every parent ≤ its children. Parent of i is ⌊(i−1)/2⌋.', { rows: heapRows(h, { 0: 'd' }) })]
+  const h = [2, 5, 3, 9, 6], cmp = (a, b) => a < b, out = [f('Min-heap in an array: every parent ≤ its children. Parent of i is ⌊(i−1)/2⌋.', { ...heap(h, { 0: 'd' }) })]
   h.push(1); siftUp(h, out, cmp)
   const top = h[0]; h[0] = h.pop()
-  out.push(f(`Pop returns the root ${top}. The last element ${h[0]} moves to the root.`, { rows: heapRows(h, { 0: 'a' }), vars: [['popped', top]] }))
+  out.push(f(`Pop returns the root ${top}. The last element ${h[0]} moves to the root.`, { ...heap(h, { 0: 'a' }), vars: [['popped', top]] }))
   siftDown(h, 0, h.length, cmp, out, () => ({ vars: [['popped', top]] }))
   return out
 }
 function decreaseKey() {
-  const h = [1, 4, 3, 9, 7, 8], cmp = (a, b) => a < b, out = [f('Beyond push and pop: change a priority in place, or delete any element. A side map gives each key its index.', { rows: heapRows(h, {}) })]
+  const h = [1, 4, 3, 9, 7, 8], cmp = (a, b) => a < b, out = [f('Beyond push and pop: change a priority in place, or delete any element. A side map gives each key its index.', { ...heap(h, {}) })]
   h[3] = 2; let i = 3
-  out.push(f('decrease-key: the 9 at index 3 becomes 2. It may now be smaller than its parent.', { rows: heapRows(h, { 3: 'a' }) }))
+  out.push(f('decrease-key: the 9 at index 3 becomes 2. It may now be smaller than its parent.', { ...heap(h, { 3: 'a' }) }))
   while (i && cmp(h[i], h[(i - 1) >> 1])) {
-    const p = (i - 1) >> 1; out.push(f(`${h[i]} < parent ${h[p]} → swap up.`, { rows: heapRows(h, { [i]: 'a', [p]: 'x' }) }));[h[i], h[p]] = [h[p], h[i]]; i = p
+    const p = (i - 1) >> 1; out.push(f(`${h[i]} < parent ${h[p]} → swap up.`, { ...heap(h, { [i]: 'a', [p]: 'x' }) }));[h[i], h[p]] = [h[p], h[i]]; i = p
   }
-  out.push(f('2 is not smaller than the root 1, so it stops. This is how Dijkstra improves a distance.', { rows: heapRows(h, { [i]: 'd' }) }))
+  out.push(f('2 is not smaller than the root 1, so it stops. This is how Dijkstra improves a distance.', { ...heap(h, { [i]: 'd' }) }))
   const last = h.pop(); h[1] = last
-  out.push(f(`delete(index 1): overwrite it with the last element, ${last}, and shrink the heap.`, { rows: heapRows(h, { 1: 'a' }) }))
+  out.push(f(`delete(index 1): overwrite it with the last element, ${last}, and shrink the heap.`, { ...heap(h, { 1: 'a' }) }))
   siftDown(h, 1, h.length, cmp, out, () => ({}))
-  out.push(f('Both operations touch one root-to-leaf path: O(log n).', { rows: heapRows(h, mark(span(0, h.length - 1), 'd')) }))
+  out.push(f('Both operations touch one root-to-leaf path: O(log n).', { ...heap(h, mark(span(0, h.length - 1), 'd')) }))
   return out
 }
 function priorityQueue() {

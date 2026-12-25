@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "user:Victim",
+          "skull:evil.com",
+          "landmark:bank.com API"
+        ],
+        "play": [
+          "0>1 opens a link | 1>2 fetch /balance | 2~1 { balance }",
+          "1>0 page runs fetch(\"bank.com\")",
+          "0>2 GET /balance + your cookies",
+          "2>2 Origin: evil.com, on the list?",
+          "2!1 no Allow-Origin: browser hides it"
+        ]
+      },
       "layers": [
         {
           "label": "Attacker Site",

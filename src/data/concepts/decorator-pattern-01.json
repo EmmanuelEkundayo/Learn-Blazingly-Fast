@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "onion",
+        "rings": [
+          "send:Core|send(\"hi\")",
+          "key:Auth|allowed? then pass on",
+          "scroll-text:Logging|note the time, pass on",
+          "code:Client|send(\"hi\")"
+        ],
+        "play": [
+          "-1",
+          "3 stay",
+          "2 in",
+          "1 in",
+          "0 in"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

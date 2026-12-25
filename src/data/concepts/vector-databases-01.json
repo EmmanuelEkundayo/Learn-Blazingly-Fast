@@ -23,12 +23,7 @@
   },
   "visualization": {
     "type": "vector-space",
-    "config": {
-      "mode": "semantic-clusters",
-      "show_cosine_similarity": true,
-      "show_nearest_neighbors": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "vector-databases" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "cpu,host=a 71 12:00:01",
+        "icons": [
+          "activity",
+          "calendar",
+          "minimize-2",
+          "search",
+          "funnel"
+        ],
+        "play": [
+          "12:00:01  71\n12:00:02  72\n12:00:03  72",
+          "[ Mon ][ Tue ]\n[ Wed ← here ]",
+          "71 +1 +0\n16 bytes → 1.4",
+          "last 5 min\n→ opens Wed\nskips Mon, Tue",
+          "3,600 rows/hour\n→ 60 averages"
+        ]
+      },
       "steps": [
         {
           "label": "Ingest points",

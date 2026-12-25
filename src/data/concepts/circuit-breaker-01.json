@@ -23,8 +23,24 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "circuit-breaker",
-      "show_transitions": true
+      "states": [
+        {"id": "closed", "label": "Closed", "sub": "Normal traffic"},
+        {"id": "open", "label": "Open", "sub": "Fail fast (tripped)"},
+        {"id": "half_open", "label": "Half-Open", "sub": "Canary probe"}
+      ],
+      "transitions": [
+        {"from": "closed", "to": "open", "label": "Errors > threshold"},
+        {"from": "open", "to": "half_open", "label": "Cooldown expires"},
+        {"from": "half_open", "to": "closed", "label": "Canary succeeds"},
+        {"from": "half_open", "to": "open", "label": "Canary fails"}
+      ],
+      "steps": [
+        {"active_state": "closed", "annotation": "Circuit CLOSED: All traffic routed downstream. Latency and error rates normal."},
+        {"active_state": "closed", "active_transition": {"from": "closed", "to": "open"},"annotation": "Error Surge: Consecutive 500 responses breach threshold; circuit trips OPEN."},
+        {"active_state": "open", "annotation": "Circuit OPEN: Inbound requests fail fast immediately without loading downstream services."},
+        {"active_state": "open", "active_transition": {"from": "open", "to": "half_open"},"annotation": "Reset Timeout: Cooldown period ends; circuit transitions to HALF-OPEN to test recovery."},
+        {"active_state": "half_open", "active_transition": {"from": "half_open", "to": "closed"},"annotation": "Recovery Confirmed: Canary requests succeed; circuit resets to CLOSED."}
+      ]
     }
   },
   "exercise": {

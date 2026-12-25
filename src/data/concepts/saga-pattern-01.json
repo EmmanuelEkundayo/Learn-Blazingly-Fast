@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "workflow:Saga",
+          "package:Stock",
+          "credit-card:Payment",
+          "truck:Delivery"
+        ],
+        "play": [
+          "0>0 order #42",
+          "0>1 reserve | 1~0 ok",
+          "0>2 charge $30 | 2~0 ok",
+          "0>3 book a van | 3!0 no vans left",
+          "0>2 refund $30 | 0>1 put it back"
+        ]
+      },
       "steps": [
         {
           "label": "Start saga",

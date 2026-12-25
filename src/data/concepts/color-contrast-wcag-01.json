@@ -23,6 +23,17 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "contrast checker",
+        "play": [
+          "h1:Read_me / box*:text_#767676 ; how bright is the text?",
+          "h1:Read_me / box*:text_#767676 box*:page_#FFFFFF ; and the page behind it?",
+          "h1:4.54_:_1 / code:(1.00+0.05)_/_(0.18+0.05) ; brightest over darkest",
+          "h1+:AA_passes / box+:normal_text_≥_4.5 box+:large_text_≥_3 ; 4.54 just makes it",
+          "h1!:AAA_fails / box!:needs_7_:_1 box+:try_#595959_→_7.0 ; two shades darker fixes it"
+        ]
+      },
       "mode": "color-contrast-wcag",
       "steps": [
         {

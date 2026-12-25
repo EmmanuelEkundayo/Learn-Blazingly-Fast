@@ -23,15 +23,7 @@
   },
   "visualization": {
     "type": "heatmap-grid",
-    "config": {
-      "mode": "attention-weights",
-      "show_qkv_matrices": true,
-      "show_softmax_step": true,
-      "show_output_combination": true,
-      "sequence_length": 6,
-      "step_annotations": true,
-      "allow_custom_input": true
-    }
+    "config": { "frames": "transformer-attention" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "smartphone:Client@0,1",
+          "shield-check:API layer@1,1",
+          "settings:Business logic@2,1",
+          "database:Data@3,1",
+          "ban:400 error@1,0"
+        ],
+        "play": [
+          "0>1 1>2 2>3",
+          "0>1=POST_/v1/orders",
+          "1!4 1=qty_is_missing ?1",
+          "0>1 1>2 2=total_=_$30 *2",
+          "2>3 3~2 2~1 1~0=201_Created +0"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

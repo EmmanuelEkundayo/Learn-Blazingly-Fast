@@ -23,6 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "x:Hard to guess",
+          "check:REST"
+        ],
+        "rows": [
+          "Address: 7 /getUserOrders?u=7! | 3 /users/7/orders+",
+          "Verb: 7 POST for all! | 3 GET POST PUT DELETE+",
+          "Errors: 8 200 {\"error\"}! | 2 404, 422, 409+",
+          "Next page: 6 read the docs! | 2 \"next\": \"/orders?p=2\"+",
+          "Changes: 8 breaks apps! | 2 /v1 stays, /v2 added+"
+        ],
+        "play": [
+          "1 ; 1",
+          "1 ; 2",
+          "1 ; 3",
+          "1 ; 4",
+          "1 ; 5"
+        ]
+      },
       "steps": [
         {
           "label": "Resources",

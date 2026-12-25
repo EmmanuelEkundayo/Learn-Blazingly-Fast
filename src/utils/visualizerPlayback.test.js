@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'fs'
 import path from 'path'
-import { getConceptVizCategory, drawCanvasVizFrame } from './visualizerPlayback.js'
+import { drawCanvasVizFrame } from './visualizerPlayback.js'
 
 function createMockCtx() {
   const calls = []
@@ -18,13 +18,6 @@ function createMockCtx() {
 }
 
 describe('visualizerPlayback', () => {
-  it('correctly maps component-lifecycle-01 to state-diagram category', () => {
-    const filePath = path.resolve(process.cwd(), 'src/data/concepts/component-lifecycle-01.json')
-    const concept = JSON.parse(fs.readFileSync(filePath, 'utf8'))
-    const category = getConceptVizCategory(concept)
-    expect(category).toBe('state-diagram')
-  })
-
   it('draws state-diagram frames across progress 0.0, 0.5, 1.0 without crashing', () => {
     const filePath = path.resolve(process.cwd(), 'src/data/concepts/component-lifecycle-01.json')
     const concept = JSON.parse(fs.readFileSync(filePath, 'utf8'))
@@ -124,10 +117,8 @@ describe('visualizerPlayback', () => {
     drawCanvasVizFrame(ctx, concept, box, 0.3, theme)
 
     const textCalls = ctx.calls.filter(c => c.method === 'fillText').map(c => c.args[0])
-    // Should render actual RSC steps
-    expect(textCalls.some(t => String(t).includes('Request'))).toBe(true)
+    // Should render the actual step
     expect(textCalls.some(t => String(t).includes('RSC render'))).toBe(true)
-    expect(textCalls.some(t => String(t).includes('Serialise'))).toBe(true)
     // Should render header and stage
     expect(textCalls.some(t => String(t).includes('STAGE 02 / 05'))).toBe(true)
     // Should render real annotation

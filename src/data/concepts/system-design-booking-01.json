@@ -24,6 +24,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:Ada@0,0",
+          "user:Bo@0,2",
+          "server:Booking API@1.1,1",
+          "calendar:Tue 10:00|free@2.2,0.4",
+          "settings:Workers@2.2,2",
+          "bell:Reminder@3.2,2"
+        ],
+        "play": [
+          "0>2=free_slots? 1>2 2~0=Tue_10:00 2~1",
+          "0>2=book_it 1>2=book_it 2>3=claim",
+          "2>3=Ada_first 3=locked:_Ada +3",
+          "2>4 4>5=1_h_before *4",
+          "2~0=booked 2!1=taken +0 -1 3=Ada"
+        ]
+      },
       "layers": [
         { "label": "Users", "items": ["browse", "book"] },
         { "label": "API", "items": ["lookup avail", "atomic claim"] },

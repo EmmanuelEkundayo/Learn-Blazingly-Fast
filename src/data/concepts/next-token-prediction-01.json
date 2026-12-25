@@ -23,6 +23,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "dist",
+        "play": [
+          "The cat sat on the ; ; five words in",
+          "The cat sat on the ; mat 62, floor 18, roof 9, moon 1 ; a score for every word it knows",
+          "The cat sat on the ; *mat 62, floor 18, roof 9, moon 1 ; pick one",
+          "The cat sat on the mat ; *. 71, and 14, with 8 ; the pick joins the text",
+          "The cat sat on the mat. ; ; you see it stream out"
+        ]
+      },
       "steps": [
         { "label": "Context", "sub": "tokens in window", "annotation": "The tokens in the context window run through the parameters." },
         { "label": "Score", "sub": "probabilities", "annotation": "The model assigns a probability to every token in the vocabulary." },

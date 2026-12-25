@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 3,
+        "names": [
+          "Requests",
+          "Allowed this second",
+          "Reached the API",
+          "429 Too Many"
+        ],
+        "play": [
+          "r1 r2 r3 r4 r5 /",
+          "r1 r2 r3 r4 r5 /",
+          "r4 r5 / r1 r2 r3",
+          "/ r1 r2 r3 / / r4 r5",
+          "r6 / / r1 r2 r3 / r4 r5"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

@@ -24,6 +24,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "onion",
+        "rings": [
+          "server:Handler|GET /me → user",
+          "timer:Rate limit|over quota: 429",
+          "key:Auth|no token: 401",
+          "scroll-text:Logger|GET /me"
+        ],
+        "play": [
+          "-1",
+          "3 stay",
+          "3 in",
+          "2 in",
+          "1 in",
+          "0 in",
+          "3 out"
+        ]
+      },
       "layers": [
         {
           "label": "Request",

@@ -23,10 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "code-simplification-diff",
-      "show_abstraction_overhead": true,
-      "show_feature_removal_impact": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "belt",
+        "input": "tax = p*0.2\n…\ntax = q*0.2\n…\nTaxEngineFactory",
+        "icons": [
+          "repeat",
+          "puzzle",
+          "trash-2",
+          "sparkles"
+        ],
+        "play": [
+          "tax = p*0.2   ×2\n→ one place\n(DRY)",
+          "TaxEngineFactory\n→ a function\n(KISS)",
+          "multi-planet mode?\nnobody asked\n(YAGNI)",
+          "def tax(x):\n  return x * 0.2"
+        ]
+      },
+      "steps": [
+        {"label": "Say it once", "sub": "DRY", "annotation": "The same rule is written in two places. Change one and forget the other and you have a bug. Keep one copy."},
+        {"label": "Keep it simple", "sub": "KISS", "annotation": "A factory that builds a tax engine is a lot of code for one multiplication. A function will do."},
+        {"label": "Not yet", "sub": "YAGNI", "annotation": "Nobody asked for tax on other planets. Delete it. Add it if someone ever does."},
+        {"label": "What is left", "sub": "one line", "annotation": "Two lines anyone can read, test and change."}
+      ]
     }
   },
   "exercise": {

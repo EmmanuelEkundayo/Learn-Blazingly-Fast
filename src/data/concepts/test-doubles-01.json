@@ -23,6 +23,27 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "ghost:Dummy",
+          "tag:Stub",
+          "eye:Mock",
+          "memory-stick:Fake"
+        ],
+        "rows": [
+          "Does: 1 fills a gap | 3 fixed answer | 6 records calls | 9 really works",
+          "Example: 1 null logger | 3 rate() → 1.2 | 6 mail sent once? | 9 in-memory DB",
+          "Fails test if: 0 never | 0 never | 9 not called right! | 2 it has bugs"
+        ],
+        "play": [
+          "0,1,2,3 ; 0 ; what does this test really need?",
+          "0 ; 2",
+          "1 ; 2",
+          "2 ; 3",
+          "3 ; 3"
+        ]
+      },
       "steps": [
         {
           "label": "Identify",

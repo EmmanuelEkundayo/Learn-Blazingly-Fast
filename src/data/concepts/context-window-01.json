@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "system prompt",
+          "your messages",
+          "tool results"
+        ],
+        "play": [
+          "0,0,0 ; 200K tokens to spend",
+          "14,0,0 ; paid on every single request",
+          "14,38,70 ; every file read stays",
+          "14,62,124 ; something has to go",
+          "14,6,0 ; /clear"
+        ]
+      },
       "steps": [
         { "label": "Open window", "sub": "empty budget", "annotation": "A request begins with its finite token budget for this turn." },
         { "label": "System prompt", "sub": "standing brief", "annotation": "The system prompt is prepended and consumes tokens on every request." },

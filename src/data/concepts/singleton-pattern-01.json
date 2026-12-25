@@ -23,6 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "class Config:",
+          "    _it = None",
+          "    @classmethod",
+          "    def get(cls):",
+          "        if cls._it is None:",
+          "            cls._it = Config()",
+          "        return cls._it",
+          "a = Config.get()",
+          "b = Config.get()"
+        ],
+        "play": [
+          "8 ; _it=None",
+          "5-6 ; _it=obj @0x1A",
+          "7 ; _it=obj @0x1A, a=obj @0x1A",
+          "9 ; _it=obj @0x1A, a=obj @0x1A, b=…",
+          "7 ; _it=obj @0x1A, a=obj @0x1A, b=obj @0x1A ; a is b → True"
+        ]
+      },
       "steps": [
         {
           "label": "getInstance() #1",

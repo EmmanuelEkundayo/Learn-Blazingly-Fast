@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "container:app|172.18.0.2@0.4,1",
+          "network:bridge|docker0@1.5,1",
+          "container:db|172.18.0.3@2.6,1",
+          "globe:You|localhost:3000@0.4,0",
+          "dices:other|not on it@2.6,0"
+        ],
+        "play": [
+          "3>0 0>1 1>2",
+          "0>1=joins",
+          "0>1=who_is_\"db\"? 1~0=172.18.0.3",
+          "0>1 1>2=:5432 +2 -4",
+          "3>0=-p_3000:3000 +0"
+        ]
+      },
       "layers": [
         {
           "label": "Container A",

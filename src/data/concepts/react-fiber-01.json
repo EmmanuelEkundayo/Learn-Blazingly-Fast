@@ -23,6 +23,29 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "component:App@1,0",
+          "component:Header@0,1",
+          "component:List@2,1",
+          "component:Item 1@1.4,2",
+          "component:Item 2@2.6,2"
+        ],
+        "links": [
+          "0-1",
+          "0-2",
+          "2-3",
+          "2-4"
+        ],
+        "play": [
+          "*2 2=setState()",
+          "0>1 1>2 0=one_unit_at_a_time",
+          "2>3 3=can_pause_here ?3",
+          "0=typing:_urgent 2=list:_can_wait *0 ?2",
+          "+0 +1 +2 +3 +4 0=DOM_updated_in_one_go"
+        ]
+      },
       "steps": [
         {
           "label": "Update",

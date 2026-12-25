@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "a: Renamed getUser to fetchUser in api.ts.",
+          "t: tsc --noEmit",
+          "t: ✗ profile.ts:14:9\\nCannot find name \"getUser\"",
+          "a: One caller left. Updating profile.ts:14.",
+          "t: tsc --noEmit\\n✓ no errors"
+        ]
+      },
       "steps": [
         { "label": "Change", "sub": "agent edits code", "annotation": "The agent makes a change it wants to verify." },
         { "label": "Run", "sub": "check as a tool call", "annotation": "The agent runs the test, typecheck, or lint in the environment." },

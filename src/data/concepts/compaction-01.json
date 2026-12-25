@@ -25,6 +25,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "system",
+          "history",
+          "summary"
+        ],
+        "play": [
+          "12,176,0 ; 94% full",
+          "12,176,0 ; 176K of history → 9K of notes",
+          "12,0,9 ; the originals leave the window",
+          "12,20,9 ; working from the notes",
+          "12,20,9 ; \"full log: transcripts/a41.jsonl\""
+        ]
+      },
       "steps": [
         {
           "label": "Window near full",

@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "smartphone:Ada@0,1",
+          "router:Gateway@1,1",
+          "server:Messages|orders them@2,0",
+          "database:History@3,0",
+          "smartphone:Bo@2,2",
+          "inbox:Bo’s queue@3,2"
+        ],
+        "play": [
+          "0>1=open_socket 1~0=stays_open #2 #3 #4 #5",
+          "1=10M_sockets,_Bo:_online *1",
+          "0>1=\"hi\" 1>2 2>3=#4182 2=gives_it_4182",
+          "2>1 1>4=\"hi\" +4",
+          "1!4 2>5=#4183_waits 4=offline -4"
+        ]
+      },
       "layers": [
         { "label": "Client A", "items": ["websocket", "send/recv"] },
         { "label": "Gateway", "items": ["conn mgmt", "presence"] },

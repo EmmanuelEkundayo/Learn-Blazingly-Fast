@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "task",
+          "files",
+          "noise",
+          "work"
+        ],
+        "play": [
+          "4,0,0,0 ; \"add rate limiting to /login\"",
+          "4,46,60,0 ; opened 14 files",
+          "4,46,0,0 ; kept the 3 that matter",
+          "4,46,0,28 ; edits based on real code",
+          "4,54,0,28 ; opened the one it missed"
+        ]
+      },
       "steps": [
         { "label": "Task starts", "sub": "narrow scope", "annotation": "A new task begins; only known facts are in context." },
         { "label": "Load files", "sub": "tool calls", "annotation": "The agent reads the definitions and files the task actually turns on." },

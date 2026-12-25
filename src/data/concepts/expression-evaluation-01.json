@@ -25,6 +25,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tape",
+        "text": "3+4*2",
+        "play": [
+          "win=0 ok=0 ; numbers: 3\noperators: (empty)",
+          "win=1 ok=0-1 ; numbers: 3\noperators: +",
+          "win=2 ok=0-2 ; numbers: 3 4\noperators: +",
+          "win=3 ok=0-3 ; numbers: 3 4\noperators: + *   (* binds tighter)",
+          "win=2-4 ok=0-4 ; 4 * 2 = 8, then 3 + 8 = 11\nnumbers: 11"
+        ]
+      },
       "steps": [
         {
           "label": "Read 3",

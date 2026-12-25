@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "plot",
+        "x": "days in the month",
+        "y": "error budget left (min)",
+        "ymax": 45,
+        "series": [
+          "Budget: 43 43 42 40 39 22 14 12 11 10"
+        ],
+        "line": "freeze releases@10",
+        "play": [
+          "0 ; 99.9% allows 43 min down",
+          "2 ; every failure spends a little",
+          "4 ; measured on real requests",
+          "6 ; a bad deploy burned 25 min: page someone",
+          "9 ; 10 left: slow down risky changes"
+        ]
+      },
       "steps": [
         {
           "label": "Define",

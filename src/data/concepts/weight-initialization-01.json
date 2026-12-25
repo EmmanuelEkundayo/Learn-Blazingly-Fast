@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "neural-net-diagram",
-    "config": {
-      "mode": "weight-initialization",
-      "show_distributions": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "weight-initialization" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "const f = a => a ?? 1",
+        "icons": [
+          "file-code",
+          "list-tree",
+          "sparkles",
+          "hammer",
+          "package"
+        ],
+        "play": [
+          "const f =\n a => a ?? 1",
+          "Variable f\n └ Arrow (a)\n    └ ?? (a, 1)",
+          "Variable f\n └ Function (a)\n    └ a != null\n      ? a : 1",
+          "var f = function(a){\n return a != null\n  ? a : 1 }",
+          "bundle.js\nruns in old\nbrowsers too"
+        ]
+      },
       "steps": [
         {
           "label": "Source",

@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "book-open",
+          "dices",
+          "settings",
+          "repeat",
+          "snowflake",
+          "graduation-cap"
+        ],
+        "play": [
+          "\"The sky is …\"",
+          "guess: \"green\"\ntruth: \"blue\"",
+          "nudge weights\ntowards \"blue\"",
+          "trillions of\ntimes",
+          "weights frozen",
+          "taught to help\nand to refuse"
+        ]
+      },
       "steps": [
         { "label": "Corpus", "sub": "trillions of tokens", "annotation": "Vast amounts of text are exposed to the model." },
         { "label": "Predict", "sub": "next token", "annotation": "The model predicts the next token for each stretch of text." },

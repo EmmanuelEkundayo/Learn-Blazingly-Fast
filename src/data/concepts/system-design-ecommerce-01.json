@@ -24,6 +24,25 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:Shopper@0,1",
+          "search:Catalog@1,0",
+          "shopping-cart:Cart@1,2",
+          "credit-card:Checkout@2,1",
+          "package:Stock@3,0",
+          "inbox:Orders queue@3,2",
+          "truck:Shipping@4,2"
+        ],
+        "play": [
+          "0>1=shoes 0>2=add",
+          "1~0=24_results,_12_ms +1 1=from_cache",
+          "0>2=2_items 2=shoes_×1,_socks_×2 4=not_touched_yet #4",
+          "2>3 3>4=−1 4=1_left_→_0 3=key_abc:_once",
+          "3>5=#42 5>6 +6 6=pick,_pack,_ship"
+        ]
+      },
       "layers": [
         { "label": "Shoppers", "items": ["browse", "add to cart"] },
         { "label": "Catalog", "items": ["search", "cache"] },

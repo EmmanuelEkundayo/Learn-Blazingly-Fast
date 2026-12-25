@@ -23,8 +23,26 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "session-lifecycle",
-      "show_transitions": true
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "server:Server",
+          "database:Session store"
+        ],
+        "play": [
+          "0>1 GET /home | 1~0 200, who are you?",
+          "0>1 POST /login ada + password | 1>1 hash matches ✓",
+          "1>2 s:9f3c = { user: 7 } | 1~0 Set-Cookie: sid=9f3c | 0>1 GET /me + sid=9f3c",
+          "1>2 delete s:9f3c | 0!1 sid=9f3c: 401, log in again"
+        ]
+      },
+      "steps": [
+        {"label": "Nobody yet", "sub": "no cookie", "annotation": "The server does not know who is asking."},
+        {"label": "Log in", "sub": "check the password", "annotation": "The browser sends name and password once. The server compares the hash."},
+        {"label": "Logged in", "sub": "cookie sid=9f3c", "annotation": "The server remembers \"9f3c is user 7\" and gives the browser only that number. The browser sends it with every request."},
+        {"label": "Logged out", "sub": "session deleted", "annotation": "The server forgets 9f3c, so the cookie is worthless at once. A JWT cannot be cancelled that easily."}
+      ]
     }
   },
   "exercise": {

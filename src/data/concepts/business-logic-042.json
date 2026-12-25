@@ -24,6 +24,30 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Requests",
+          "Window"
+        ],
+        "span": 20,
+        "unit": "s",
+        "bars": [
+          "1,0,10,limit 2,0",
+          "0,0,0.9,#1,0,ok",
+          "0,3,3.9,#2,1,ok",
+          "0,5,5.9,#3 no,2,bad",
+          "1,10,20,limit 2,3",
+          "0,11,11.9,#4,4,ok"
+        ],
+        "play": [
+          "0.9 ; 1 of 2 used",
+          "3.9 ; 2 of 2 used",
+          "5.9 ; full: refuse, rejected = 1",
+          "10 ; new window, count = 0",
+          "12 ; 1 of 2 used"
+        ]
+      },
       "steps": [
         {
           "label": "Request 1",

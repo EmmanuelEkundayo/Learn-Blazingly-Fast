@@ -23,6 +23,31 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Gateway",
+          "Cart",
+          "Prices",
+          "Database"
+        ],
+        "span": 320,
+        "unit": "ms",
+        "bars": [
+          "0,0,320,trace 9f2: GET /cart,0",
+          "0,0,16,route,1",
+          "1,16,300,cart span,2",
+          "2,30,70,price span,3",
+          "3,76,288,slow query,4,bad"
+        ],
+        "play": [
+          "4 ; one id follows the request",
+          "16 ; the first span opens",
+          "30 ; each service times itself",
+          "70 ; calls inside calls: child spans",
+          "320 ; found it: 212 of 320 ms"
+        ]
+      },
       "layers": [
         { "label": "Client", "items": ["request", "trace id"] },
         { "label": "Gateway", "items": ["propagate id", "start root"] },

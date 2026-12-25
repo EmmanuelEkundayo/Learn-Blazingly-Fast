@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "user:Your browser",
+          "skull:evil.com",
+          "landmark:bank.com"
+        ],
+        "play": [
+          "0>2 log in | 2~0 session cookie",
+          "0>1 visit | 1~0 hidden form → bank.com",
+          "0>2 POST /transfer + cookie, added for you",
+          "2>2 cookie ✓ but no secret token",
+          "2!0 403 blocked, SameSite=Strict"
+        ]
+      },
       "layers": [
         {
           "label": "Attacker",

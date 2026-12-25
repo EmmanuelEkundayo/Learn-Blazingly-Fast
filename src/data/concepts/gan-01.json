@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "dices:Noise z@0,0",
+          "palette:Generator@1,0",
+          "image:Real photo@0,2",
+          "search:Discriminator@2,1",
+          "=?:Verdict@3,1"
+        ],
+        "play": [
+          "0=0.2,_−1.1 *0 #1 #2 #3 #4",
+          "0>1 1=paints_a_fake #2 #3 #4",
+          "1>3=fake 2>3=real 3>4 4=real_0.9,_fake_0.3",
+          "4~3=spot_fakes_better *3 #0 #1 #2",
+          "4~3 3~1=fool_it_better *1 #0 #2",
+          "1>3 2>3 3>4 4=0.5_and_0.5:_cannot_tell +4"
+        ]
+      },
       "steps": [
         {
           "label": "Sample noise z",

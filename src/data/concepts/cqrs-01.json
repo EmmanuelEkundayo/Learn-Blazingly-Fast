@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "pencil:Command@0,0",
+          "server:Handler@1,0",
+          "scroll-text:Events@2,1",
+          "table:Read model@1,2",
+          "eye:Query@0,2"
+        ],
+        "play": [
+          "0>1=place_order #3 #4",
+          "1=in_stock?_ok *1 #3 #4",
+          "1>2=OrderCreated",
+          "4>3=my_orders? #0 #1",
+          "2>3 3~4=ready-made_list +4"
+        ]
+      },
       "steps": [
         {
           "label": "Command",

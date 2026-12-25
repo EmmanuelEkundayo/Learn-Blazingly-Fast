@@ -23,10 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "traffic-switch-flip",
-      "show_load_balancer_reconfiguration": true,
-      "show_rollback_trigger": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "users:Users@0,1",
+          "router:Router@1,1",
+          "server:Blue|v1@2,0",
+          "server:Green|v2@2,2"
+        ],
+        "play": [
+          "0>1 1>2=100% 3=v2_warming_up #3",
+          "1>3=test_requests 0>1 1>2 3=/health_ok +3",
+          "0>1 1>3=100% #2 +3",
+          "0>1 1>3 2=ready_if_we_need_to_go_back ?2 +3"
+        ]
+      },
+      "steps": [
+        {"label": "Two copies", "sub": "blue is live", "annotation": "Blue runs version 1 and serves everybody. Green gets version 2, with no users yet."},
+        {"label": "Test green", "sub": "no users harmed", "annotation": "Send test requests to green and check its health page. Real users still go to blue."},
+        {"label": "Flip the router", "sub": "0 s of downtime", "annotation": "One change in the router sends everyone to green."},
+        {"label": "Keep blue", "sub": "instant way back", "annotation": "Blue stays ready. If version 2 misbehaves, flip the router back. Turn blue off when you are sure."}
+      ]
     }
   },
   "exercise": {

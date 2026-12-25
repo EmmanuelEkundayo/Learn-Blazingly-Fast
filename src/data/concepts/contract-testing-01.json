@@ -23,6 +23,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "smartphone:Web app",
+          "file-text:Contract",
+          "server:Orders API"
+        ],
+        "play": [
+          "0>0 \"I read id and total\"",
+          "0>1 publish the expectation",
+          "1>2 replay it against the real API",
+          "2~1 id ✓ total ✓",
+          "1>0 can I deploy? yes"
+        ]
+      },
       "steps": [
         {
           "label": "Consumer",

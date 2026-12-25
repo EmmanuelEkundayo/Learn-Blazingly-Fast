@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:You type \"al\"@0,1",
+          "server:API@1.1,1",
+          "zap:Hot prefixes@2.2,0",
+          "list-tree:Trie|a → l → …@2.2,2",
+          "scroll-text:Search log@3.3,1"
+        ],
+        "play": [
+          "0>1=al #2 #3 #4",
+          "1>3 3=al_→_alarm,_alexa,_alps 3~1 1~0=top_3 #2 #4",
+          "1>2=al 2~1=already_known 1~0=2_ms +2 #3 #4",
+          "4>3=rebuilt_every_night *4 #0 #1 #2",
+          "0>4=what_people_searched 3=yesterday’s_counts"
+        ]
+      },
       "layers": [
         { "label": "Users", "items": ["type prefix", "suggestions"] },
         { "label": "API", "items": ["trie lookup", "top-k"] },

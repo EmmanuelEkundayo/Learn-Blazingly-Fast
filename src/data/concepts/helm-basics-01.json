@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "values.yaml\nreplicas: 3\nimage: shop:42",
+        "icons": [
+          "package",
+          "file-code",
+          "terminal",
+          "container",
+          "archive"
+        ],
+        "play": [
+          "replicas: 3\nimage: shop:42",
+          "spec:\n replicas:\n  {{ .replicas }}",
+          "spec:\n replicas: 3\n image: shop:42",
+          "Deployment ✓\nService ✓\npods 3/3",
+          "shop\nrevision 4 ← now\nrevision 3\nhelm rollback 3"
+        ]
+      },
       "layers": [
         {
           "label": "Chart",

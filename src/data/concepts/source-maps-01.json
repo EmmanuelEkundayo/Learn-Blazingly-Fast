@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "cart.ts line 14\ntotal = sum(items)",
+        "icons": [
+          "file-code",
+          "hammer",
+          "map-pin",
+          "app-window",
+          "bug"
+        ],
+        "play": [
+          "cart.ts\n14: total =\n  sum(items)",
+          "app.min.js\nlet t=s(i);…",
+          "app.min.js.map\n1:204 → cart.ts\n        14:3",
+          "DevTools shows\ncart.ts, not\napp.min.js",
+          "TypeError\nat cart.ts:14:3"
+        ]
+      },
       "steps": [
         {
           "label": "Source",

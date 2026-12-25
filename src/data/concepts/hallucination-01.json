@@ -25,6 +25,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "dist",
+        "play": [
+          "const d = date. ; format 41, parse 30, toISO 18, add 11 ; likely words, not checked facts",
+          "const d = date. ; *parseAsync 38, parse 33, format 29 ; parseAsync() does not exist",
+          "const d = date.parseAsync() ; *; 97 ; it sounds just as sure as a true answer",
+          "const d = date.parseAsync() ; made up 72, misread 28 ; missing facts, or ignored the ones given?",
+          "[docs] const d = date. ; *parse 88, format 9, parseAsync 3 ; with the docs in the window",
+          "[docs] const d = date.parse() ; ; ran it: ✓ works"
+        ]
+      },
       "steps": [
         { "label": "Next-token prediction", "sub": "fluent by design", "annotation": "The generator produces fluent output whether or not the underlying fact is real." },
         { "label": "Invented method", "sub": "parseAsync", "annotation": "The model emits what the API would look like if it existed — plausible by construction." },

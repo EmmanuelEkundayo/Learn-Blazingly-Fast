@@ -23,6 +23,29 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Rules by hand",
+          "Learned from data"
+        ],
+        "span": 80,
+        "unit": "yrs",
+        "bars": [
+          "0,0,10,Logic,0",
+          "0,10,30,If-then programs,1",
+          "0,30,46,Expert systems,2",
+          "1,48,68,Statistical ML,3",
+          "1,69,80,LLMs,4"
+        ],
+        "play": [
+          "6 ; 1950s: logic and symbols",
+          "20 ; 1960s-70s: if this, then that",
+          "38 ; 1980s: experts typed in as rules",
+          "58 ; 2000s: patterns found in data",
+          "78 ; 2020s: one model, many tasks"
+        ]
+      },
       "steps": [
         { "label": "1950s", "sub": "symbolic reasoning", "annotation": "The label pointed at theorem provers and checkers programs." },
         { "label": "1960s-70s", "sub": "rule-based programs", "annotation": "ELIZA and SHRDLU typed the era of hand-written rules." },

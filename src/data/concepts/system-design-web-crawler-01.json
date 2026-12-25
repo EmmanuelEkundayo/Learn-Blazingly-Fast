@@ -24,6 +24,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "sprout:Seeds@0,0",
+          "inbox:Frontier|to visit@1,0",
+          "download:Fetchers@2,0",
+          "code:Parser@3,0",
+          "funnel:Seen before?@2.2,2",
+          "archive:Pages@3.4,2"
+        ],
+        "play": [
+          "0>1=wikipedia.org 1=what_next? *1",
+          "1>2 2=1_page/s_per_site *2",
+          "2>3 3=42_links_found",
+          "3>4 4>1=9_new_ones 4=33_already_seen",
+          "3>5 +5 5=1M_pages 1=saved:_can_resume +1"
+        ]
+      },
       "layers": [
         { "label": "Seed URLS", "items": ["seed set", "frontier"] },
         { "label": "Fetcher", "items": ["HTTP fetch", "politeness"] },

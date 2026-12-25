@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "map-pin:Navigator@0,1",
+          "file-code:Route|plan(a, b)@1,1",
+          "car:Drive@2.2,0",
+          "footprints:Walk@2.2,1",
+          "truck:Bus@2.2,2"
+        ],
+        "play": [
+          "0>1 1>2 1>3 1>4",
+          "0=strategy_=_Drive *0 0>1",
+          "0>1=plan(home,_work) 1>2 #3 #4",
+          "0=strategy_=_Walk 0>1 1>3=same_call +3 #2 #4"
+        ]
+      },
       "layers": [
         {
           "label": "Context",

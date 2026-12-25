@@ -22,12 +22,7 @@
   },
   "visualization": {
     "type": "heatmap-grid",
-    "config": {
-      "mode": "aria-attribute-matrix",
-      "show_role_vs_state_mapping": true,
-      "show_screen_reader_interpretation": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "aria-roles" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

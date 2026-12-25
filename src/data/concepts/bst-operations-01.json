@@ -24,11 +24,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "bst",
-      "show_comparison": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "bst-operations" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "construction:MAJOR|2.0.0",
+          "sparkles:MINOR|1.5.0",
+          "bug:PATCH|1.4.3"
+        ],
+        "rows": [
+          "What changed: 9 something broke! | 5 something new | 2 a fix+",
+          "Safe to update: 2 read the notes | 8 yes+ | 10 yes+",
+          "^1.4.2 allows: 0 no | 9 yes+ | 9 yes+",
+          "~1.4.2 allows: 0 no | 0 no | 9 yes+"
+        ],
+        "play": [
+          "0 ; 2",
+          "1 ; 2",
+          "2 ; 2",
+          "0 ; 2 ; 2.0.0-beta.1 comes before 2.0.0",
+          "0,1,2 ; 4 ; installed 1.4.2"
+        ]
+      },
       "steps": [
         {
           "label": "MAJOR",

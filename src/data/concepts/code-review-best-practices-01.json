@@ -23,10 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "review-cycle-feedback-loop",
-      "show_automated_check_blocking": true,
-      "show_constructive_comment_mapping": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "user:Author",
+          "git-pull-request:Pull request",
+          "settings:CI",
+          "user:Reviewer"
+        ],
+        "play": [
+          "0>1 +84 −12, one idea",
+          "1>2 test, lint, types | 2~1 ✓ all green",
+          "1>3 please look | 3~1 \"what if the list is empty?\"",
+          "0>1 guard + test added | 3>1 approve → merge"
+        ]
+      },
+      "steps": [
+        {"label": "Open a pull request", "sub": "small, one idea", "annotation": "A small change with a clear description gets a better review than a huge one."},
+        {"label": "Let machines go first", "sub": "tests, lint, types", "annotation": "The boring checks run by themselves, so people do not spend time on them."},
+        {"label": "Read and ask", "sub": "about the code, not the person", "annotation": "A reviewer looks for wrong results, missed cases and unclear names, and asks questions."},
+        {"label": "Fix and merge", "sub": "approved", "annotation": "The author answers with a change and a test. The reviewer approves and it is merged."}
+      ]
     }
   },
   "exercise": {

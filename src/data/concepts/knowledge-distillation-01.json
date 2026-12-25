@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "heatmap-grid",
-    "config": {
-      "mode": "knowledge-distillation",
-      "show_soft_targets": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "knowledge-distillation" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "app-window:app.com page@0,0",
+          "globe:Browser@1,1",
+          "server:api.com@2.4,1"
+        ],
+        "play": [
+          "0>1 1>2 2~1",
+          "0>1=fetch(api.com) *1",
+          "1>2=OPTIONS:_may_app.com_PUT?",
+          "2~1=Allow-Origin:_app.com +2",
+          "1>2=PUT_/items 2~1=200 1~0 +0"
+        ]
+      },
       "layers": [
         {
           "label": "Browser",

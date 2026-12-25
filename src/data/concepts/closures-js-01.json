@@ -23,6 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function counter() {",
+          "  let count = 0",
+          "  return () => {",
+          "    count = count + 1",
+          "    return count",
+          "  }",
+          "}",
+          "const next = counter()",
+          "next()",
+          "next()"
+        ],
+        "play": [
+          "1-2 ; count=0",
+          "3-6 ; count=0, captured by=arrow fn",
+          "8 ; count=0, next=arrow fn, counter()=finished",
+          "9 ; count=1, next=arrow fn, counter()=finished ; 1",
+          "10 ; count=2, next=arrow fn, counter()=finished ; 1 2"
+        ]
+      },
       "steps": [
         {
           "label": "Define fn",

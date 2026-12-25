@@ -23,6 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function hi() { return this.name }",
+          "const cat = { name: 'Tom', hi }",
+          "",
+          "hi()",
+          "cat.hi()",
+          "hi.call({ name: 'Ada' })",
+          "new hi()",
+          "const f = () => this.name"
+        ],
+        "play": [
+          "4 ; called as=hi(), this=undefined ; ✗ error: name of undefined",
+          "5 ; called as=cat.hi(), this=cat ; Tom",
+          "6 ; called as=hi.call(x), this=x ; Ada",
+          "7 ; called as=new hi(), this=a new object ; {}",
+          "8 ; called as=arrow, this=from outside ; same as the line above it"
+        ]
+      },
       "steps": [
         {
           "label": "Default",

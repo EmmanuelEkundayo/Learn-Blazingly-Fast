@@ -1,6 +1,8 @@
-import { Component } from 'react'
-import ArrayBars from '../visualizations/ArrayBars.jsx'
-import { resolveViz } from '../visualizations/registry.js'
+import { Component, useEffect, useRef } from 'react'
+import { drawCanvasVizFrame } from '../../utils/visualizerPlayback.js'
+import { getScene } from '../../utils/scenes/index.js'
+
+const SHARP = 3 // canvas pixels per CSS pixel, so exported slides stay crisp
 
 export class VizErrorBoundary extends Component {
   state = { hasError: false }
@@ -22,58 +24,31 @@ export class VizErrorBoundary extends Component {
 }
 
 /**
- * Slide 2 Concept Visualizer for TikTok & Shorts Exporter.
- * Renders the exact same visualization component as on the site,
- * scaled to fit the slide frame, with compressed playback time.
+ * The concept's picture on a slide, painted by the same code as the video, filling its (positioned) parent.
+ * `cover` shows the picture alone, at a step in the middle of the action.
  */
-export default function AnimatedSlideVisualizer({
-  concept,
-  progress = 1.0,
-  capturedVisualUrl,
-  isExportResolution = false,
-  isVideoMode = false,
-  fallback,
-  theme,
-}) {
-  const VizComp = resolveViz(concept?.visualization) ?? ArrayBars
+export default function AnimatedSlideVisualizer({ concept, progress = 1, theme, cover = false }) {
+  const ref = useRef(null)
+  const steps = getScene(concept?.visualization)?.steps ?? []
+  const at = cover ? 0.7 : progress
 
-  // If user has a captured snapshot and is in static carousel mode, use captured image
-  if (capturedVisualUrl && progress === 1.0 && !isVideoMode) {
-    return (
-      <img
-        src={capturedVisualUrl}
-        alt={concept?.title || 'Concept Visualization'}
-        className="max-h-full max-w-full object-contain filter drop-shadow-sm"
-      />
-    )
-  }
+  useEffect(() => {
+    const canvas = ref.current
+    const paint = () => {
+      const { clientWidth: width, clientHeight: height } = canvas
+      const ctx = width && height && canvas.getContext('2d')
+      if (!ctx) return
+      canvas.width = width * SHARP
+      canvas.height = height * SHARP
+      drawCanvasVizFrame(ctx, concept, { x: 0, y: 0, width: canvas.width, height: canvas.height }, at, theme, { bare: cover })
+    }
+    paint()
+    document.fonts?.ready.then(() => { if (ref.current) paint() })
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(paint)
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [concept, at, theme, cover])
 
-  // Scale to fit Slide 2 frame
-  // - In export resolution (540x675 card), scale is 0.85 to fit container perfectly
-  // - In preview mode (320-360px card), scale is 0.58
-  const scale = isExportResolution ? 0.85 : 0.58
-
-  return (
-    <div className="w-full h-full flex items-center justify-center p-2 relative overflow-hidden bg-[#0b0e14] select-none pointer-events-none">
-      <div
-        className="shrink-0 transition-transform duration-75 origin-center pointer-events-none"
-        style={{
-          width: '520px',
-          transform: `scale(${scale})`,
-        }}
-      >
-        <VizErrorBoundary fallback={fallback} title={concept?.title}>
-          <VizComp
-            config={concept?.visualization?.config ?? {}}
-            data={concept?.visualization?.data}
-            progress={progress}
-            compact={true}
-            readOnly={true}
-            theme={theme}
-            primaryColor={theme?.primary}
-          />
-        </VizErrorBoundary>
-      </div>
-    </div>
-  )
+  return <canvas ref={ref} className="absolute inset-0 w-full h-full pointer-events-none" role="img" aria-label={steps.at(-1)?.note ?? concept?.title} />
 }

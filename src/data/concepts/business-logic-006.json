@@ -24,6 +24,33 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Calls",
+          "Breaker"
+        ],
+        "span": 14,
+        "unit": "s",
+        "bars": [
+          "1,0,1.8,closed 0/2,0",
+          "0,0.2,1,timeout,0,bad",
+          "0,1.2,2,timeout,1,bad",
+          "1,2,10,open,1,bad",
+          "0,3,3.3,refused at once,2,warn",
+          "1,10,11,half-open,3,warn",
+          "0,10.1,10.8,one try,3",
+          "1,11,14,closed,4,ok",
+          "0,11.2,13.8,calls flow,4,ok"
+        ],
+        "play": [
+          "1 ; 1 of 2 failures",
+          "2.1 ; 2 of 2: stop calling the database",
+          "3.5 ; no waiting, no extra load",
+          "10.8 ; cooldown over: let one through",
+          "13.8 ; it worked: back to normal"
+        ]
+      },
       "steps": [
         {
           "label": "call #1",

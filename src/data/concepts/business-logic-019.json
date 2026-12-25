@@ -24,6 +24,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "app-window:Your app@0,1",
+          "plug:AwsAdapter@1.2,0",
+          "plug:GcpAdapter@1.2,2",
+          "cloud:AWS@2.4,0",
+          "cloud:GCP@2.4,2"
+        ],
+        "play": [
+          "0=deploy(\"web\") *0 #3 #4",
+          "0>1=deploy(\"web\") 1>3=create__stack(\"web\") #2 #4",
+          "0>2=deploy(\"web\") 2>4=launch(\"web\") #1 #3",
+          "3~1 4~2 1~0={ok:_true} 2~0={ok:_true} +0"
+        ]
+      },
       "layers": [
         {
           "label": "App",

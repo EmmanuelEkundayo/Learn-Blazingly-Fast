@@ -24,6 +24,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "links",
+        "nodes": [
+          "A@0,0",
+          "B@1,0",
+          "C@2,0",
+          "D@3,0"
+        ],
+        "play": [
+          "0>1 1>2 2>3 ; ; each box holds one number: prev ⊕ next",
+          "0>1 1>2 2>3 *0 ; cur=0 ; A holds 0 ⊕ B = B",
+          "0>1 1>2 2>3 *1 ; prev=0 cur=1 ; A ⊕ (A ⊕ C) = C",
+          "0>1 1>2 2>3 *2 ; prev=1 cur=2 ; B ⊕ (B ⊕ D) = D",
+          "1>0 2>1 3>2 *3 ; cur=3 ; start at D and the same trick walks back"
+        ]
+      },
       "steps": [
         {
           "label": "Store XOR link",
