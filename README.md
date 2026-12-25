@@ -166,10 +166,27 @@ We welcome contributions of all kinds! Whether you want to add new concept visua
 
 ### Good First Issues
 Check out beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/labels/good%20first%20issue)**:
-- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/1)
-- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/2)
+
+**Content, little or no React**
+
+- [#14: Add a PHP cheat sheet](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/14)
+- [#15: Add a Kotlin cheat sheet](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/15)
+- [#16: Add a Swift cheat sheet](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/16)
+- [#17: Link graph concepts to what learners should know first](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/17)
+- [#23: Add a "Monte Carlo pi" math trick](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/23)
+
+**Code**
+
+- [#18: Turn five fill-in-the-blank exercises into "spot the bug"](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/18)
+- [#19: Let learners download their notes as Markdown](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/19)
+- [#22: Convert three small utilities to TypeScript](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/22)
 - [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/3)
 - [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/4)
+
+**Project setup**
+
+- [#20: Run tests, lint and type checks on every pull request](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/20)
+- [#21: Add issue templates and a pull request template](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/21)
 
 Please read our **[CONTRIBUTING.md](CONTRIBUTING.md)** guide for instructions on local setup, schema specifications, and pull request guidelines — and see the **[docs/](docs/)** folder for deep-dive guides on [architecture](docs/ARCHITECTURE.md), [content schema](docs/CONCEPT_SCHEMA.md), and [testing](docs/TESTING.md).
 

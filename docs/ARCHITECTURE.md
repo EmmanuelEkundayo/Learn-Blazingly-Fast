@@ -83,9 +83,9 @@ React Router v7 (library mode). All routes are lazy-loaded and wrapped in `Layou
 ```text
 data/
 ├── concepts/          # 556 JSON files + index.js (eager glob → single chunk)
-├── projects/          # 27 JSON files + index.js
+├── projects/          # 77 JSON files + index.js
 ├── cheatsheets/       # 51 JS modules (const sheet = {...}) + index.js
-├── roadmaps/index.js  # 4 roadmap objects with phases[]
+├── roadmaps/index.js  # 8 roadmap objects with phases[]
 └── mathTricks/index.js
 ```
 
