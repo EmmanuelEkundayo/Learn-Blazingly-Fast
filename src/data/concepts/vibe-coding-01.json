@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: Make me a habit tracker with streaks.",
+          "a: +1,140 lines in 9 files | u: Accept all.",
+          "u: It runs! The streak looks right.",
+          "t: ✓ lint ✓ types ✓ 12 tests",
+          "!: Three weeks later: streaks reset at midnight UTC. Nobody has read streak.ts."
+        ]
+      },
       "steps": [
         { "label": "Describe", "sub": "say what you want", "annotation": "The user describes the desired behavior in plain terms." },
         { "label": "Accept", "sub": "diff treated as opaque", "annotation": "The code is accepted without reading the diff." },

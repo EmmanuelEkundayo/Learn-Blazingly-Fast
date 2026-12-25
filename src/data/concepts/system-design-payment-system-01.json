@@ -24,6 +24,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "smartphone:App@0,1",
+          "server:Payments API@1.1,1",
+          "landmark:Card network@2.2,0",
+          "scroll-text:Ledger|only adds@2.2,2",
+          "scale:Reconciler@3.3,1"
+        ],
+        "play": [
+          "0>1=$30,_key_abc",
+          "1=abc_is_new:_go_on *1",
+          "1>2=authorize_$30 2~1=approved +2",
+          "1>3=ada_−$30,_shop_+$30 3=sums_to_0 1~0=paid",
+          "2>4=their_list 3>4=our_list 4=1,204_=_1,204 +4"
+        ]
+      },
       "layers": [
         { "label": "Client", "items": ["mobile app", "web"] },
         { "label": "API", "items": ["idempotency", "validate"] },

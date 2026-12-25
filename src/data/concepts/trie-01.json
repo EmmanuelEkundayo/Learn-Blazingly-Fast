@@ -24,12 +24,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "trie",
-      "show_is_end": true,
-      "show_edge_labels": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "trie" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

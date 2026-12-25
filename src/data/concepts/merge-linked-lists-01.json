@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "links",
+        "nodes": [
+          "1@0,0",
+          "3@2,0",
+          "5@4,0",
+          "2@1,1",
+          "4@3,1"
+        ],
+        "play": [
+          "0>1 1>2 2>null 3>4 4>null ; a=0 b=3",
+          "1>2 2>null 3>4 4>null *0 ; a=1 b=3 ; 1 < 2: take 1",
+          "0>3 1>2 2>null 4>null *3 ; a=1 b=4 ; 2 < 3: take 2",
+          "0>3 3>1 2>null 4>null *1 ; a=2 b=4 ; 3 < 4: take 3",
+          "0>3 3>1 1>4 2>null *4 ; a=2 ; 4 < 5: take 4, b is empty",
+          "0>3 3>1 1>4 4>2 2>null *0 *1 *2 *3 *4 ; ; hook on whatever is left"
+        ]
+      },
       "steps": [
         {
           "label": "Two sorted lists",

@@ -25,6 +25,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 100,
+        "segs": [
+          "your instruction",
+          "everything else"
+        ],
+        "play": [
+          "8,12 ; each token takes a little attention",
+          "8,12 ; \"never touch /gen\" is 8% of the window",
+          "8,52 ; now it is 13% of what is read",
+          "8,86 ; the model edits /gen anyway",
+          "8,10 ; restated in a fresh window"
+        ]
+      },
       "steps": [
         { "label": "Per-token fixed influence", "sub": "finite budget", "annotation": "Each token has a finite amount of influence to distribute, and it does not grow when the context does." },
         { "label": "Signal at fixed volume", "sub": "instruction unchanged", "annotation": "Your instruction stays exactly as strong, character for character, no matter how large the context gets." },

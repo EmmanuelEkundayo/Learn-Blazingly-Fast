@@ -21,6 +21,7 @@ import {
 import { complexityColor } from '../utils/complexity.js'
 import { useNotesStore } from '../store/notesStore.js'
 import { BookIcon, ImageIcon, LinkIcon } from '../components/ui/Icons.jsx'
+import { getInitialThemeForConcept } from '../utils/themePalettes.js'
 
 
 // ─── exercise registry ─────────────────────────────────────────────────────────
@@ -322,15 +323,10 @@ export default function Concept() {
 
         {/* ── VISUALIZATION ────────────────────── */}
         <section id="concept-visualization-section" data-visualization-container>
-          <SectionLabel className="mb-3">
-            Visualization
-            <span className="ml-2 text-gray-400 font-normal normal-case tracking-normal font-mono text-xs">
-              {visualization?.type}
-            </span>
-          </SectionLabel>
+          <SectionLabel className="mb-3">Visualization</SectionLabel>
 
           {VizComp ? (
-            <VizComp key={id} config={visualization?.config ?? {}} />
+            <VizComp key={id} type={visualization.type} config={visualization.config ?? {}} primaryColor={getInitialThemeForConcept(concept).primary} />
           ) : (
             <VizPlaceholder type={visualization?.type} />
           )}

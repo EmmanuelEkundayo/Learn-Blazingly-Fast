@@ -23,6 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function List({ rows, q }) {",
+          "  const hits = useMemo(",
+          "    () => rows.filter(match(q)),",
+          "    [rows, q]",
+          "  )",
+          "  const pick = useCallback(",
+          "    id => open(id), []",
+          "  )",
+          "  return <Table hits={hits} pick={pick} />",
+          "}"
+        ],
+        "play": [
+          "3 ; cost=12 ms every render",
+          "2-5 ; q=\"a\", hits=842 rows, filter=ran",
+          "4 ; q=\"a\", hits=same 842, filter=skipped ; saved 12 ms",
+          "6-8 ; q=\"a\", hits=same 842, pick=same function ; <Table> skips its render",
+          "2-5 ; q=\"ab\", hits=97 rows, filter=ran again"
+        ]
+      },
       "steps": [
         {
           "label": "Expensive calc",

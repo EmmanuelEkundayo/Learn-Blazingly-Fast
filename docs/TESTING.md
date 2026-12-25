@@ -66,7 +66,7 @@ npm run test:ui       # interactive UI
 | Area | Tests |
 | :--- | :--- |
 | Stores | `conceptStore.test.js` (slug/id resolution) |
-| Utils | `complexity`, `dailyConcept`, `shareCard`, `tiktokExport`, `visualizerPlayback` |
+| Utils | `complexity`, `dailyConcept`, `shareCard`, `tiktokExport`, `visualizerPlayback`, `scenes`, `frames` |
 | Algorithms | `sorting`, `searchAlgorithms`, `graphAlgorithms` |
 | Services | `analytics` |
 | UI components | `AdminReviewShortcut`, `TikTokCarouselModal` |

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 10,
+        "segs": [
+          "prose",
+          "code",
+          "tool calls",
+          "reasoning"
+        ],
+        "play": [
+          "1,0,0,0 ; what you read",
+          "1,2.4,0,0 ; every edited line is written out",
+          "1,2.4,0.8,0 ; {\"name\":\"edit\",\"path\":…}",
+          "1,2.4,0.8,4.6 ; thinking is billed too",
+          "1,2.4,0.8,4.6 ; written one by one, so the slow part"
+        ]
+      },
       "steps": [
         { "label": "Prose", "sub": "visible text", "annotation": "The answer text you read is output tokens." },
         { "label": "Code", "sub": "emitted edits", "annotation": "Generated code and file edits count as output." },

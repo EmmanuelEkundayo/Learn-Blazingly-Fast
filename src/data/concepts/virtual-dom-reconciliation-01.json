@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "component:<ul>@1,0",
+          "component:<li> A@0,1",
+          "component:<li> B@1,1",
+          "component:<li> C@2,1",
+          "app-window:Real DOM@1,2.2"
+        ],
+        "play": [
+          "0>1 0>2 0>3 0=new_tree",
+          "?1 ?2 ?3 1=same? 2=same? 3=new?",
+          "+1 2=text:_B→B! ?2",
+          "1=key=a 2=key=b 3=key=c +1 ?2 *3",
+          "2>4=set_text 3>4=add_<li> #0 #1"
+        ]
+      },
       "steps": [
         {
           "label": "Render new VDOM",

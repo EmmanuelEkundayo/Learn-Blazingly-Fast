@@ -23,6 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function* gen() {",
+          "  yield 1",
+          "  yield 2",
+          "  yield 3",
+          "}",
+          "const it = gen()",
+          "it.next()",
+          "it.next()",
+          "it.next()",
+          "it.next()"
+        ],
+        "play": [
+          "1-6 ; it=paused at start",
+          "2 ; it=paused at yield 1 ; { value: 1, done: false }",
+          "3 ; it=paused at yield 2 ; { value: 2, done: false }",
+          "4 ; it=paused at yield 3 ; { value: 3, done: false }",
+          "5 ; it=finished ; { value: undefined, done: true }"
+        ]
+      },
       "steps": [
         {
           "label": "Define generator",

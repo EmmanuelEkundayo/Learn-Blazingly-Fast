@@ -1,6 +1,6 @@
 /**
  * Pre-computes all BFS traversal steps for a given adjacency list.
- * Each step is a snapshot used by GraphCanvas to drive the visualization.
+ * Each step is a snapshot used by utils/frames/classics.js.
  */
 export function generateBfsSteps(adjacency, startNode) {
   const steps = []

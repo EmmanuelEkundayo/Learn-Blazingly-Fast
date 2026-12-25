@@ -24,12 +24,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "bfs",
-      "show_level": true,
-      "show_queue": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "bfs-tree" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

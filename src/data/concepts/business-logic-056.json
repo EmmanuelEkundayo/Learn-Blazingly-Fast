@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "code:Caller a@0,0",
+          "code:Caller b@0,2",
+          "package:_instance@1.4,1"
+        ],
+        "play": [
+          "0>2=get_config() 2=None_→_{} #1",
+          "2=stored_for_later *2 #1",
+          "1>2=get_config() 2~1=same_one #0",
+          "0>2=extra_=_1 2~1=extra_=_1 2={extra:_1}",
+          "0>2 1>2 2=one_object +2"
+        ]
+      },
       "steps": [
         {
           "label": "First call",

@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 2,
+        "names": [
+          "Idle in the pool",
+          "In use",
+          "",
+          "Closed"
+        ],
+        "play": [
+          "/ c0",
+          "/ c0 c1",
+          "c0 c1 /",
+          "c0 / c1",
+          "c0 c1 / / / c2"
+        ]
+      },
       "steps": [
         {
           "label": "acquire #1",

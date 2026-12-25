@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "cluster-plot",
-    "config": {
-      "mode": "gmm-em",
-      "show_gaussians": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "gmm-em" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

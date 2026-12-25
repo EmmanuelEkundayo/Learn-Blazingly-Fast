@@ -25,6 +25,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "system",
+          "conversation",
+          "summary"
+        ],
+        "marks": [
+          "compacts at 80%@0.8"
+        ],
+        "play": [
+          "12,150,0 ; 81% full",
+          "12,150,0 ; writing a summary…",
+          "12,0,14 ; carry on as if nothing happened",
+          "12,6,14 ; \"never rename columns\" was not in it",
+          "12,6,14 ; plan.md still has the rule"
+        ]
+      },
       "steps": [
         {
           "label": "Window approaches full",

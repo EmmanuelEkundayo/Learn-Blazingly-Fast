@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 2,
+        "names": [
+          "Coming in",
+          "Buffer",
+          "Handled",
+          "Dropped"
+        ],
+        "play": [
+          "b c d / a",
+          "c d / a b",
+          "d / a b / / c",
+          "d / / a b / c",
+          "/ d / a b / c"
+        ]
+      },
       "steps": [
         {
           "label": "on_next a",

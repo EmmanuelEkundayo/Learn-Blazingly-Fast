@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "smartphone:Request",
+          "shield:Auth service",
+          "ban:Revoked list"
+        ],
+        "play": [
+          "0>1 token t1 | 1>2 t1 revoked? | 2~1 no | 1~0 allowed",
+          "0>1 token t2 | 1>2 t2 revoked? | 2~1 yes | 1!0 denied",
+          "1!2 no answer: is the list up to date?",
+          "0>1 token t1 | 1!0 denied: cannot be sure",
+          "1>2 back online | 0>1 token t1 | 1~0 allowed"
+        ]
+      },
       "steps": [
         {
           "label": "Healthy",

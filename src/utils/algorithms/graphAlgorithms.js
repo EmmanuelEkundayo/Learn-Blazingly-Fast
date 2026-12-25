@@ -1,6 +1,6 @@
 /**
  * Pre-computes steps for various graph algorithms.
- * Each step is a snapshot used by GraphCanvas.
+ * Each step is a snapshot used by utils/frames/classics.js.
  */
 
 // ─── DFS ─────────────────────────────────────────────────────────────────────
@@ -139,7 +139,7 @@ export function generateDijkstraSteps(adjacency, startNode) {
     })
 
     for (const v of (adjacency[u] ?? [])) {
-      // Assuming uniform weights of 1 for now since GraphCanvas doesn't show them
+      // Assuming uniform weights of 1 for now since the picture doesn't show them
       const weight = 1 
       const newDist = d + weight
       

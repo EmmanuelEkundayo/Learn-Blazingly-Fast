@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "if (age >= 18)\n  allow()",
+        "icons": [
+          "clipboard-check",
+          "bug",
+          "play",
+          "skull",
+          "ghost"
+        ],
+        "play": [
+          "3 tests\n✓ ✓ ✓",
+          "#1  age >  18\n#2  age <= 18\n#3  age >= 17",
+          "#1  ✓ ✓ ✓\n#2  ✗ ✓ ✗\n#3  ✓ ✗ ✓",
+          "#2 killed\n#3 killed\ntests noticed",
+          "#1 survived\nno test for\nage = 18"
+        ]
+      },
       "steps": [
         {
           "label": "Original tests",

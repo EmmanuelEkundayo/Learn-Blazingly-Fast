@@ -23,6 +23,30 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Primary",
+          "Replica",
+          "You"
+        ],
+        "span": 500,
+        "unit": "ms",
+        "bars": [
+          "0,0,60,likes = 11,0",
+          "1,60,240,copying…,1,dim",
+          "2,130,190,see 10,2,warn",
+          "1,240,300,likes = 11,3,ok",
+          "2,360,430,see 11,4,ok"
+        ],
+        "play": [
+          "60 ; your like is saved",
+          "110 ; the copy takes a moment",
+          "190 ; reading the copy too soon",
+          "300 ; now every copy agrees",
+          "430 ; or read your own writes from the primary"
+        ]
+      },
       "steps": [
         {
           "label": "Write",

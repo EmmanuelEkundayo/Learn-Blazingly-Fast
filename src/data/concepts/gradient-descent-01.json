@@ -23,15 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "gradient-descent",
-      "dimensions": "2d",
-      "show_trajectory": true,
-      "show_gradient_arrow": true,
-      "show_loss_curve": true,
-      "step_annotations": true,
-      "learning_rate_slider": true
-    }
+    "config": { "frames": "gradient-descent" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

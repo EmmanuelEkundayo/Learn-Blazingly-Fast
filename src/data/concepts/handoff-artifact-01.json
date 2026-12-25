@@ -25,6 +25,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Session 1",
+          "file-text:handoff.md",
+          "bot:Session 2",
+          "bot:Session 3"
+        ],
+        "play": [
+          "0>0 knows it all, then forgets",
+          "0>1 paths, decisions, limits",
+          "1>2 starts knowing the plan",
+          "2>1 fixes a wrong path",
+          "1>3 same brief again"
+        ]
+      },
       "steps": [
         {
           "label": "Stateless model",

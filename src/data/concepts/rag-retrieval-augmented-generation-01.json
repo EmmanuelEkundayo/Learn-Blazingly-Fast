@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "vector-space",
-    "config": {
-      "mode": "rag",
-      "show_retrieval": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "rag-retrieval-augmented-generation" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

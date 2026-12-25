@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "<Button color=\"red\">",
+        "icons": [
+          "component",
+          "hash",
+          "code",
+          "palette"
+        ],
+        "play": [
+          "styled.button`\n color: ${p =>\n  p.color}\n`",
+          "color: red\n→ hash\n→ css-1a2b3c",
+          "<style>\n.css-1a2b3c\n {color:red}\n</style>",
+          "parse + restyle\non every new\ncombination"
+        ]
+      },
       "layers": [
         {
           "label": "Component",

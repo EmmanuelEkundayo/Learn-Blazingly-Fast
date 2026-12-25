@@ -24,6 +24,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tape",
+        "text": "zabc",
+        "play": [
+          "at=1:ab ; looking for \"ab\"\n1·31 + 2 = 33",
+          "win=0-1 bad=0-1 ; \"za\" → 26·31 + 1 = 807\n807 ≠ 33, skip",
+          "win=1-2 ; (807 − 26·31)·31 + 2 = 33\ndrop z, add b",
+          "win=1-2 ok=1-2 at=1:ab ; 33 = 33, so check the letters\na = a, b = b: found at 1",
+          "win=2-3 bad=2-3 ; \"bc\" → (33 − 1·31)·31 + 3 = 65\n65 ≠ 33, skip"
+        ]
+      },
       "steps": [
         {
           "label": "Hash pattern",

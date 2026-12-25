@@ -23,6 +23,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "dist",
+        "play": [
+          "Name a colour: ; ; the same prompt, twice",
+          "Name a colour: ; blue 40, red 34, teal 14, puce 2 ; same scores both times",
+          "Name a colour: ; blue 40, *red 34, teal 14, puce 2 ; the dice pick red this time",
+          "Name a colour: red like ; *wine 44, blood 30, a 12 ; one different word changes all the rest",
+          "Name a colour: ; *blue 40, red 34, teal 14, puce 2 ; ask again, get blue"
+        ]
+      },
       "steps": [
         { "label": "Context", "sub": "identical input", "annotation": "The same context is fed to the model twice." },
         { "label": "Score", "sub": "probabilities", "annotation": "The model produces a distribution over next tokens." },

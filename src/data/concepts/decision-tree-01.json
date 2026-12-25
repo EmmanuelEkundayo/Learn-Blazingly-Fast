@@ -23,14 +23,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "decision-tree",
-      "show_gini_impurity": true,
-      "show_sample_counts": true,
-      "highlight_split": true,
-      "step_annotations": true,
-      "allow_depth_control": true
-    }
+    "config": { "frames": "decision-tree" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

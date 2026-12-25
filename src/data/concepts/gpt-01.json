@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "dist",
+        "play": [
+          "The cat ; ; \"The cat\" → 464, 3797",
+          "The cat ; ; each id → a list of numbers + its place in line",
+          "The cat ; ; \"cat\" may look back at \"The\", never ahead",
+          "The cat ; *sat 40, is 22, ran 10, was 8 ; how likely is each next word?",
+          "The cat sat ; *on 58, down 17, in 9, and 6 ; \"sat\" joins the text, then again"
+        ]
+      },
       "steps": [
         {
           "label": "Tokenize prompt",

@@ -24,6 +24,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "pencil:Command|deposit 100@0,0",
+          "server:Write model@1,0",
+          "scroll-text:Event store@2,0",
+          "table:Read model@2,2",
+          "eye:Query|balance?@0,2"
+        ],
+        "play": [
+          "0=deposit_100 *0 #3 #4",
+          "0>1 1=enough_money?_ok 1~0=no_data_back #3 #4",
+          "1>2=Deposited_100 2=+100,_−30 #3 #4",
+          "2>3 4>3 3~4=70 3=balance_=_70 #0 #1"
+        ]
+      },
       "layers": [
         {
           "label": "Commands",

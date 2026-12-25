@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "mini-batch-gd",
-      "show_batch_variance": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "mini-batch-gradient-descent" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

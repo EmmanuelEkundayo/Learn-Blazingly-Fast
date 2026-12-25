@@ -23,6 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "function Form() {",
+          "  const [n, setN] = useState(0)",
+          "  const [s, setS] = useState('')",
+          "  return <b onClick={() => setN(1)}>{n}</b>",
+          "}",
+          "",
+          "// never do this:",
+          "if (ready) useState(0)"
+        ],
+        "play": [
+          "1 ; slot 0=empty, slot 1=empty",
+          "2-3 ; slot 0=0, slot 1=''",
+          "4 ; slot 0=0 → 1, slot 1=''",
+          "2-3 ; slot 0=1, slot 1='' ; matched by order, not by name",
+          "7-8 ; slot 0=shifted!, slot 1=shifted! ; ✗ error: hooks ran in a different order"
+        ]
+      },
       "steps": [
         {
           "label": "Fiber hook list",

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "monitor:Dev|.env.local@0,1",
+          "hammer:CI|masked vars@1,1",
+          "flask-conical:Staging|staging keys@2,1",
+          "rocket:Production|secret manager@3,1",
+          "key:DB_PASS@1.5,0"
+        ],
+        "play": [
+          "*0 0=DB__PASS=dev",
+          "0>1 4>1 1=DB__PASS=***",
+          "1>2 4>2 2=DB__PASS=stg-…",
+          "2>3 4>3 3=DB__PASS=prd-…",
+          "4>3=v2 3=v1_and_v2_both_work +3"
+        ]
+      },
       "steps": [
         {
           "label": "Dev",

@@ -13,9 +13,6 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  optimizeDeps: {
-    include: ['d3'],
-  },
   test: {
     environment: 'jsdom',
     globals: true,
@@ -40,7 +37,6 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('d3')) return 'vendor-d3'
             if (id.includes('framer-motion')) return 'vendor-framer'
             if (id.includes('html2canvas') || id.includes('jspdf')) return 'vendor-export'
             if (id.includes('@monaco-editor') || id.includes('monaco-editor')) return 'vendor-monaco'

@@ -23,8 +23,24 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "tdd-cycle",
-      "show_transitions": true
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "x",
+          "check",
+          "sparkles"
+        ],
+        "play": [
+          "expect(tax(100))\n  .toBe(20)\n✗ tax is not defined",
+          "tax = (x) => 20\n✓ 1 passed",
+          "tax = (x) => x * RATE\n✓ still passes"
+        ]
+      },
+      "steps": [
+        {"label": "Red", "sub": "a failing test", "annotation": "Write a test for what you want. It has to fail first, or it proves nothing."},
+        {"label": "Green", "sub": "the least that passes", "annotation": "Make it pass in the simplest way, even if it is ugly."},
+        {"label": "Refactor", "sub": "tidy up", "annotation": "Clean the code while the test guards you. Then write the next test."}
+      ]
     }
   },
   "exercise": {

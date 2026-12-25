@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "server:Orders@0,0",
+          "shield:sidecar@1,0",
+          "shield:sidecar@2,0",
+          "server:Prices@3,0",
+          "settings:Control plane@1.5,1.6"
+        ],
+        "play": [
+          "0>1=GET_prices",
+          "1>2=mTLS 1=encrypted *2",
+          "1!2 1>2=retry 2>3",
+          "4>1=rules 1~4=latency 4>2 2~4",
+          "0>1 1>2 2>3 3~2 2~1 1~0 +0 +3"
+        ]
+      },
       "layers": [
         { "label": "Service A", "items": ["app", "sidecar proxy"] },
         { "label": "Service B", "items": ["app", "sidecar proxy"] },

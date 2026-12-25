@@ -24,9 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "bert-pretraining",
-      "show_masking": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "dist",
+        "play": [
+          "[CLS] the cat sat on the mat [SEP] ; ; every word becomes a token",
+          "[CLS] the cat [MASK] on the mat [SEP] ; ; hide \"sat\" and ask for it back",
+          "[CLS] the cat [MASK] on the mat [SEP] ; ; clues from both sides: \"the cat\" and \"on the mat\"",
+          "[CLS] the cat [MASK] on the mat [SEP] ; *sat 71, slept 12, lay 9, jumped 4 ; right answer: small loss"
+        ]
+      },
+      "steps": [
+        {"label": "Tokenize", "sub": "words → tokens", "annotation": "The sentence is split into tokens. [CLS] marks the start and [SEP] the end."},
+        {"label": "Hide a word", "sub": "15% are hidden", "annotation": "\"sat\" is replaced by [MASK]. In training about 15% of tokens are hidden like this."},
+        {"label": "Look both ways", "sub": "left and right", "annotation": "Every token attends to all the others, before and after it. GPT may only look back."},
+        {"label": "Guess the word", "sub": "loss on the hidden one", "annotation": "BERT gives \"sat\" 71%. The further that is from 100%, the more the weights change."}
+      ]
     }
   },
   "exercise": {

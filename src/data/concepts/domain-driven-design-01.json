@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "onion",
+        "rings": [
+          "landmark:Domain|Order, Money, \"ship\"",
+          "workflow:Application|PlaceOrder use case",
+          "app-window:UI / API|HTTP in, JSON out",
+          "database:Infrastructure|SQL, Kafka"
+        ],
+        "play": [
+          "-1",
+          "2 stay",
+          "1 in",
+          "0 in",
+          "3 out"
+        ]
+      },
       "layers": [
         {
           "label": "UI / API",

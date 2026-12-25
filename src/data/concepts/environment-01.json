@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Agent",
+          "file-text:config.ts",
+          "user:You"
+        ],
+        "play": [
+          "0>1 read | 1~0 port = 3000",
+          "0>0 remembers: port = 3000",
+          "2>1 you change it to 8080",
+          "0>1 read again | 1~0 port = 8080",
+          "0>1 write .env | 1>1 still there tomorrow"
+        ]
+      },
       "steps": [
         { "label": "Observe", "sub": "tool call + result", "annotation": "The agent perceives the environment only through tool results, each a snapshot." },
         { "label": "Snapshot", "sub": "captured moment", "annotation": "Everything the agent knows arrived through a tool result, accurate at the moment it was taken." },

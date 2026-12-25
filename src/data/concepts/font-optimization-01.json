@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "blog.example",
+        "play": [
+          "nav / h1?:finding_@font-face… / txt? ; the font is found late, inside the CSS",
+          "nav / h1~:Invisible_or_fallback? / txt ; FOIT hides text, FOUT swaps it",
+          "nav / h1*:Inter.woff2_arrives_early / txt ; <link rel=\"preload\" as=\"font\">",
+          "nav / h1*:310_KB_→_24_KB / txt ; unicode-range: only Latin letters",
+          "nav / h1+:Readable_from_the_start / txt ; font-display: swap"
+        ]
+      },
       "steps": [
         {
           "label": "Discover",

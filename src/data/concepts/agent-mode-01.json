@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "bot:Agent@0,1",
+          "shield:Mode gate|plan mode@1,1",
+          "file-text:Read file@2,0",
+          "pencil:Edit file@2,1",
+          "terminal:Run shell@2,2"
+        ],
+        "play": [
+          "0>1 1=mode:_plan",
+          "0>1 1>2 1!3 1!4",
+          "0>1 1>2 0=write_a_plan,_not_code",
+          "1=mode:_accept_edits *1 1>3",
+          "1>2 1>3 1>4 +2 +3 +4 1=mode:_auto"
+        ]
+      },
       "steps": [
         { "label": "Preset", "sub": "mode + instructions", "annotation": "An agent mode bundles a permission mode with behavioral instructions injected into the system prompt." },
         { "label": "Gate", "sub": "which calls pass", "annotation": "The permission part decides which tool calls are blocked, asked about, or run freely." },

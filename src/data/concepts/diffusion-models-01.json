@@ -24,6 +24,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "noise",
+        "play": [
+          "0 ; a clean picture",
+          "0.5 ; half picture, half static",
+          "1 ; pure noise",
+          "0.85 ; the network guesses which part is noise",
+          "0.1 ; take a little away, 1000 times"
+        ]
+      },
       "steps": [
         {
           "label": "Clean image x₀",

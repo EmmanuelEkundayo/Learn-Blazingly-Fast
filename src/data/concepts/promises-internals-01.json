@@ -23,8 +23,23 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "promise-lifecycle",
-      "show_transitions": true
+      "states": [
+        {"id": "pending", "label": "Pending", "sub": "Initial async state"},
+        {"id": "settling", "label": "Settling", "sub": "Executor running"},
+        {"id": "fulfilled", "label": "Fulfilled", "sub": "resolve(value)"},
+        {"id": "rejected", "label": "Rejected", "sub": "reject(error)"}
+      ],
+      "transitions": [
+        {"from": "pending", "to": "settling", "label": "async work"},
+        {"from": "settling", "to": "fulfilled", "label": "resolve()"},
+        {"from": "settling", "to": "rejected", "label": "reject()"}
+      ],
+      "steps": [
+        {"active_state": "pending", "annotation": "Pending: The initial state of the Promise. Neither fulfilled nor rejected."},
+        {"active_state": "settling", "annotation": "Executor Running: Background task executes; consumer attaches .then() / .catch()."},
+        {"active_state": "fulfilled", "annotation": "Fulfilled: resolve(val) called. State locks permanently; .then() handlers queued."},
+        {"active_state": "rejected", "annotation": "Rejected: reject(err) called or exception thrown. .catch() handlers invoked."}
+      ]
     }
   },
   "exercise": {

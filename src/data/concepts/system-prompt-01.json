@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "vendor brief",
+          "your AGENTS.md",
+          "messages"
+        ],
+        "play": [
+          "14,0,0 ; identity, rules, tools",
+          "14,5,0 ; your part goes after it",
+          "14,5,30 ; sent first, every time",
+          "14,5,30 ; same start, so cached",
+          "14,5,30 ; read before anything you type"
+        ]
+      },
       "steps": [
         { "label": "Prepare", "sub": "vendor brief", "annotation": "The harness composes the standing system prompt describing role, tools, and rules." },
         { "label": "Append yours", "sub": "AGENTS.md", "annotation": "Project instructions are loaded next to it before the user's message arrives." },

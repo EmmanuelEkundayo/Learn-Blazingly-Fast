@@ -23,6 +23,27 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "gauge:Performance",
+          "accessibility:Accessibility",
+          "shield-check:Practices",
+          "search:SEO"
+        ],
+        "rows": [
+          "Score: 6 62! | 9 94+ | 10 100+ | 9 91+",
+          "Biggest loss: 8 slow LCP | 2 one alt text | 0 none | 3 no description",
+          "Fix: 5 smaller hero | 2 add alt | 0 – | 2 add meta"
+        ],
+        "play": [
+          "0,1,2,3 ; 1 ; four audits, one page load",
+          "0 ; 2 ; LCP 25%, TBT 30%, CLS 25%",
+          "1 ; 2 ; labels, contrast, roles",
+          "2 ; 2 ; HTTPS, no console errors",
+          "3 ; 3 ; title, description, crawlable"
+        ]
+      },
       "mode": "lighthouse-scoring",
       "steps": [
         {

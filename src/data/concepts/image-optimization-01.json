@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "hero.png\n4000 × 2600\n5.8 MB",
+        "icons": [
+          "image",
+          "recycle",
+          "smartphone",
+          "eye",
+          "cloud"
+        ],
+        "play": [
+          "hero.png\n5.8 MB",
+          "hero.avif\n620 KB",
+          "800w   74 KB\n1600w 210 KB\n→ phone: 800w",
+          "below the fold?\nloading=\"lazy\"\n→ 0 KB for now",
+          "from Lagos edge\n74 KB, 18 ms"
+        ]
+      },
       "steps": [
         {
           "label": "Source",

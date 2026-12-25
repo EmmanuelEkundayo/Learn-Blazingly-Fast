@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "\"unbelievable!\"",
+        "icons": [
+          "type",
+          "scissors",
+          "hash",
+          "brain",
+          "receipt"
+        ],
+        "play": [
+          "\"unbelievable!\"\n13 characters",
+          "un | believ\n| able | !",
+          "[403, 9166,\n 481, 0]",
+          "→ 383\n\" That\"",
+          "4 in + 1 out\n= 5 tokens"
+        ]
+      },
       "steps": [
         { "label": "Text", "sub": "raw input", "annotation": "Raw input text arrives at the tokenizer." },
         { "label": "Split", "sub": "fixed vocabulary", "annotation": "The tokenizer cuts text into fragments from a fixed vocabulary." },

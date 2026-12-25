@@ -23,6 +23,17 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "Tab, Tab, Tab…",
+        "play": [
+          "nav / input*:1_Name / input:2_Email btn:3_Send ; focus follows the order in the HTML",
+          "nav / input:Name / input*:Email btn:Send ; the ring says \"you are here\"",
+          "nav~ / modal*:Delete_this?___[No]__[Yes] / gap ; in a dialog, Tab goes round inside",
+          "nav / box:Mon box*:Tue box:Wed box:Thu / txt ; arrows move inside one widget",
+          "btn+:Skip_to_content / nav~ / txt ; first Tab jumps past 40 links"
+        ]
+      },
       "mode": "keyboard-navigation",
       "steps": [
         {

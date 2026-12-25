@@ -23,10 +23,28 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "docs-pipeline-rendering",
-      "show_git_commit_linkage": true,
-      "show_automated_screenshot_gen": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "belt",
+        "input": "docs/login.md",
+        "icons": [
+          "file-text",
+          "clipboard-check",
+          "hammer",
+          "cloud"
+        ],
+        "play": [
+          "# Log in\nSee [reset](./rst)\nnext to the code",
+          "✗ dead link: ./rst\n→ ./reset ✓",
+          "<h1>Log in</h1>\n+ search index",
+          "docs.site/login\n40 ms from the\nnearest edge"
+        ]
+      },
+      "steps": [
+        {"label": "Write it next to the code", "sub": "Markdown in Git", "annotation": "The page lives in the same repository, so one pull request changes the code and its explanation."},
+        {"label": "Check it", "sub": "in CI", "annotation": "A robot finds dead links and broken examples before readers do."},
+        {"label": "Build it", "sub": "Markdown → HTML", "annotation": "A site generator turns the files into pages and adds a search index."},
+        {"label": "Publish it", "sub": "on every merge", "annotation": "Merging puts the new version online. The docs match the code that is running."}
+      ]
     }
   },
   "exercise": {

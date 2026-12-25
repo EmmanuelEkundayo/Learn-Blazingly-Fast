@@ -23,6 +23,25 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "Instructions",
+          "Transcript",
+          "Loaded notes"
+        ],
+        "marks": [
+          "dumb zone@0.6"
+        ],
+        "play": [
+          "4,0,0 ; the model knows nothing yet",
+          "4,60,0 ; the whole chat is sent again each turn",
+          "4,150,0 ; slow, costly and easily distracted",
+          "4,150,0 ; the facts that matter go into a file",
+          "4,0,3 ; new session: the file is read back in"
+        ]
+      },
       "states": [
         {
           "id": "fresh",

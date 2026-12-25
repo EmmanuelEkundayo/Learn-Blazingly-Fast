@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "@keyframes slide",
+        "play": [
+          "gap / box:from box~:to / code:@keyframes_slide_{_from_→_to_} ; two poses, the browser fills in the rest",
+          "gap / box*:from gap gap / code:animation:_slide_1s_ease_infinite ; attach it to the element",
+          "gap / box?:200ms gap gap / code:animation-delay:_200ms ; waiting",
+          "gap / gap box*:moving gap / code:transform:_translateX(50%) ; runs on the compositor, no layout",
+          "gap / gap gap box+:to / code:animation-fill-mode:_forwards ; stays at the end, or loops"
+        ]
+      },
       "steps": [
         {
           "label": "Keyframes",

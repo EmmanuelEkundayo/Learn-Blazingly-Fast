@@ -24,6 +24,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "how we fill\nin PDF forms",
+        "icons": [
+          "package",
+          "tag",
+          "search",
+          "play"
+        ],
+        "play": [
+          "pdf-forms/\n  SKILL.md\n  fill.py",
+          "name: pdf-forms\nuse when: a PDF\nneeds filling in",
+          "\"fill in this\ntax form\"\n→ match",
+          "$ python fill.py\n✓ 14 fields"
+        ]
+      },
       "steps": [
         {
           "label": "Pack",

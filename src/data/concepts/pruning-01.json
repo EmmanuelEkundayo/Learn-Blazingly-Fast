@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "heatmap-grid",
-    "config": {
-      "mode": "pruning",
-      "show_sparsity": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "pruning" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

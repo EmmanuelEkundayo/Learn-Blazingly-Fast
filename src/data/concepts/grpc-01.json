@@ -23,6 +23,20 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "server:Orders",
+          "puzzle:Generated stub",
+          "server:Prices"
+        ],
+        "play": [
+          "0>1 getPrice({id: 7}) | 1>2 | 2~0 {cents: 1200}",
+          "0>1 getPrice({ id: 7 })",
+          "1>2 08 07 (2 bytes, HTTP/2)",
+          "2>2 run getPrice() | 2~1 08 B0 09 | 1~0 { cents: 1200 }"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

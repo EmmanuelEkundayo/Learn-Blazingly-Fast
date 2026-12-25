@@ -24,6 +24,29 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Agent",
+          "You"
+        ],
+        "span": 100,
+        "unit": "min",
+        "bars": [
+          "0,0,10,Plan,0",
+          "1,10,16,Read plan,1,ok",
+          "0,16,60,Build,2",
+          "1,60,74,Read diff,3",
+          "1,74,100,Dig through the branch,4,bad"
+        ],
+        "play": [
+          "10 ; review here costs minutes",
+          "16 ; wrong approach? fix one paragraph",
+          "60 ; read the diff, not the summary",
+          "74 ; right change? does it fit?",
+          "100 ; review only at the end costs hours"
+        ]
+      },
       "steps": [
         { "label": "Place the gate", "sub": "decide when review happens", "annotation": "Where you review is a human-in-the-loop decision." },
         { "label": "Early and cheap", "sub": "review the plan, not the branch", "annotation": "Reading a plan or a small diff takes minutes." },

@@ -23,6 +23,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "let user = { name: 'Ada' }",
+          "const m = new Map([[user, 'big data']])",
+          "const w = new WeakMap([[user, 'big data']])",
+          "const ref = new WeakRef(user)",
+          "user = null",
+          "// …garbage collection runs…",
+          "ref.deref()"
+        ],
+        "play": [
+          "1-2 ; user=object, Map=holds it tight",
+          "3 ; user=object, WeakMap=holds it loosely",
+          "5 ; user=null, WeakMap=1 entry",
+          "6 ; user=null, WeakMap=empty ; memory freed",
+          "7 ; user=null, ref.deref()=undefined"
+        ]
+      },
       "steps": [
         {
           "label": "Strong ref",

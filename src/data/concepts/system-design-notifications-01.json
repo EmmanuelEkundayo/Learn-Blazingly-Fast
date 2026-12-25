@@ -23,6 +23,25 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "heart:Likes@0,0",
+          "package:Orders@0,2",
+          "inbox:Queue@1.1,1",
+          "settings:Worker@2.2,1",
+          "smartphone:Push@3.3,0",
+          "mail:Email@3.3,1",
+          "message-square:SMS@3.3,2"
+        ],
+        "play": [
+          "0>2=12_likes 1>2=order_shipped",
+          "2=12_likes_→_1_message *2",
+          "2>3 3=order:_push_+_email 3=try_again_in_2_s",
+          "3>4 3>5 3!6 3>2=SMS_back_in_line +4 +5 -6",
+          "0>2 1>2 2=50,000_waiting,_nothing_lost ?2 #3 #4 #5 #6"
+        ]
+      },
       "layers": [
         { "label": "Producers", "items": ["events", "triggers"] },
         { "label": "Queue", "items": ["priority", "debounce"] },

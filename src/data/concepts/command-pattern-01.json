@@ -23,6 +23,20 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "mouse-pointer:Button",
+          "scroll-text:PasteCommand",
+          "file-text:Editor"
+        ],
+        "play": [
+          "0>1 execute() | 1>2 insert(\"hi\") | 1>2 undo()",
+          "0>1 execute()",
+          "1>1 keeps text + how to undo it",
+          "1>2 insert(\"hi\") | 1>2 undo → delete(\"hi\")"
+        ]
+      },
       "layers": [
         {
           "label": "Invoker",

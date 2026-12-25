@@ -23,10 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "bundle-splitting-graph",
-      "show_dynamic_imports": true,
-      "show_chunk_size_reduction": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "page",
+        "url": "app.example",
+        "play": [
+          "nav+ / box?x3 ; App shell: 38 KB",
+          "nav / spinx3:<Suspense>_fallback ; a placeholder while the rest downloads",
+          "nav / box*x3:import(\"./Chart\") ; React.lazy fetches chart.chunk.js",
+          "nav / img+x3:Chart ; swapped in, nothing else moved"
+        ]
+      },
+      "steps": [
+        {"label": "App shell", "sub": "loads first", "annotation": "The header and menu are small and show at once."},
+        {"label": "Suspense", "sub": "a placeholder", "annotation": "The chart is not here yet, so <Suspense> shows its fallback."},
+        {"label": "import()", "sub": "fetch on demand", "annotation": "React.lazy downloads the chart code as a separate file, only for people who open this page."},
+        {"label": "Swapped in", "sub": "chunk ready", "annotation": "The code has arrived and the chart replaces the placeholder."}
+      ]
     }
   },
   "exercise": {

@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:Client@0,1",
+          "server:Node A@1.3,0",
+          "server:Node B@1.3,2"
+        ],
+        "play": [
+          "1=100 2=100 1>2 2~1 +1 +2",
+          "1!2 1=100 2=100 ?1 ?2",
+          "0>1=write_140 1!0=unavailable 1=100 2=100 -1",
+          "0>1=write_140 1~0=ok 1=140 2=100 +1 ?2",
+          "1>2=140 2~1 1=140 2=140 +1 +2"
+        ]
+      },
       "steps": [
         {
           "label": "healthy",

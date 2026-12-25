@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "width vs color vs transform",
+        "play": [
+          "nav / box*:width:_200px box box ; one box changes",
+          "nav / box*:styles? box*:styles? box*:styles? ; which rules apply now?",
+          "nav! / box!x2:200px box! box! ; width: every neighbour moves",
+          "nav / box*:color box box ; colour: same place, new pixels",
+          "nav / box+:transform box box ; transform: the GPU slides a finished layer"
+        ]
+      },
       "steps": [
         {
           "label": "DOM change",

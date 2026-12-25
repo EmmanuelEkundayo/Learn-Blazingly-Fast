@@ -24,12 +24,7 @@
   },
   "visualization": {
     "type": "tree-canvas",
-    "config": {
-      "mode": "lca",
-      "show_path": true,
-      "highlight_lca": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "lowest-common-ancestor" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

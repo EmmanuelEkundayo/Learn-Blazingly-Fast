@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "🙂 a 28×28 face",
+        "icons": [
+          "minimize-2",
+          "dices",
+          "sparkles",
+          "maximize-2",
+          "scale"
+        ],
+        "play": [
+          "μ = 0.5\nσ = 0.37\n(a cloud, not a dot)",
+          "ε = 0.3\nfrom N(0, 1)",
+          "z = μ + σ·ε\n  = 0.5 + 0.37·0.3\n  = 0.61",
+          "x̂ = decode(0.61)\n≈ the same face,\n  a little blurry",
+          "loss =\n  how different x̂ is\n+ how far the cloud\n  is from N(0, 1)"
+        ]
+      },
       "steps": [
         {
           "label": "Encode x",

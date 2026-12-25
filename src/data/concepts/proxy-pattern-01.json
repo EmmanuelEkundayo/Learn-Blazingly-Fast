@@ -23,6 +23,20 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "code:Client@0,1",
+          "shield:Proxy|same interface@1,1",
+          "database:Real object@2,1"
+        ],
+        "play": [
+          "0>1 1>2 2~1 1~0",
+          "0>1=getReport(7)",
+          "1=allowed?_cached? *1",
+          "1>2=only_on_a_miss 2~1 1~0 +0"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

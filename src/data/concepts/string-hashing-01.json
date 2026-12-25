@@ -25,6 +25,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tape",
+        "text": "abcab",
+        "play": [
+          "; base 31, a = 1, b = 2, c = 3\nmod 1 000 000 007",
+          "win=0-2 ; h = 0, 1, 33, 1026, …\neach = last × 31 + next letter",
+          "win=0-4 ; powers: 1, 31, 961, 29791, …",
+          "win=3-4 ; \"ab\" at 3 = h[5] − h[3] · 31²\n986019 − 1026 · 961 = 33",
+          "ok=0-1 ok=3-4 ; \"ab\" at 0 → 33, \"ab\" at 3 → 33\nequal, without reading the letters"
+        ]
+      },
       "steps": [
         {
           "label": "Pick base & mod",

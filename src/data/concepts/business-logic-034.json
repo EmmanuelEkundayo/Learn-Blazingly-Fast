@@ -24,6 +24,16 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "tape",
+        "text": "/payments/9",
+        "play": [
+          "win=0-10 ; GET /payments/9",
+          "; /users  → users\n/orders  → orders\n/payments  → payments",
+          "at=0:/payments ok=0-8 ; /users ✗   /orders ✗   /payments ✓",
+          "ok=0-8 win=10-10 ; payments service gets id 9\nnew service = one more row in the list"
+        ]
+      },
       "layers": [
         {
           "label": "Request",

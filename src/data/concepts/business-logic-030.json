@@ -24,6 +24,21 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "shopping-cart:Checkout",
+          "shield:Breaker",
+          "credit-card:Payment API",
+          "zap:Cache"
+        ],
+        "play": [
+          "0>1 pay | 1>2 pay | 2~1 ok | 1>3 keep the last answer",
+          "1!2 fails twice | 0>1 pay | 3~1 last good answer | 1~0 answer from the cache",
+          "1>2 10 s later: one test call",
+          "2~1 ok | 1~0 fresh answers again"
+        ]
+      },
       "states": [
         {
           "id": "closed",

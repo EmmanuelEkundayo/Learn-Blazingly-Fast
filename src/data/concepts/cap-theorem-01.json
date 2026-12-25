@@ -23,6 +23,31 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Node A",
+          "Link",
+          "Node B"
+        ],
+        "span": 100,
+        "unit": "ms",
+        "bars": [
+          "0,0,12,x = 5,0",
+          "1,12,24,copy x,1",
+          "2,24,34,x = 5,1",
+          "1,36,92,cut,2,bad",
+          "0,48,64,refuse write,3,warn",
+          "2,70,86,still says 5,4,warn"
+        ],
+        "play": [
+          "12 ; a write lands on A",
+          "34 ; B gets a copy: both agree",
+          "44 ; the cable breaks: now choose",
+          "64 ; CP: say no rather than disagree",
+          "86 ; AP: answer, even if it may be old"
+        ]
+      },
       "steps": [
         {
           "label": "Write",

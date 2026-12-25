@@ -25,6 +25,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "every guide,\nloaded up front:\n48K tokens",
+        "icons": [
+          "list-tree",
+          "search",
+          "file-text",
+          "trash-2"
+        ],
+        "play": [
+          "pdf-forms: fill PDFs\ndeploy: ship it\nbrand: colours\n\n120 tokens",
+          "task: \"fill in\nthis tax form\"\n→ pdf-forms",
+          "# pdf-forms\n1. list the fields\n2. ...\n\n2,100 tokens",
+          "pdf-forms: fill PDFs\ndeploy: ship it\nbrand: colours"
+        ]
+      },
       "steps": [
         {
           "label": "Pointer",

@@ -25,6 +25,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "system prompt\n+ your message",
+        "icons": [
+          "arrow-down",
+          "brain",
+          "send",
+          "terminal",
+          "repeat"
+        ],
+        "play": [
+          "1,240 tokens\nin one list",
+          "same weights\nfor everyone",
+          "\"Let\"",
+          "tool call?\nthe harness\nruns it",
+          "\"Let me check\"\none token\nat a time"
+        ]
+      },
       "steps": [
         { "label": "Tokens in", "sub": "context arrives", "annotation": "The harness sends the current context as tokens." },
         { "label": "Predict", "sub": "frozen parameters", "annotation": "The model runs the tokens through its parameters." },

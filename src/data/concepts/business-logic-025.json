@@ -24,6 +24,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "code:log(3, \"disk full\")@0,1",
+          "split:Dispatcher@1.1,1",
+          "terminal:Console|level ≥ 1@2.3,0",
+          "file-text:File|level ≥ 4@2.3,1",
+          "bell:Pager|level ≥ 3@2.3,2"
+        ],
+        "play": [
+          "0=level_3 *0",
+          "0>1 1=for_h_in_handlers *1",
+          "1>2=3_≥_1 1!3 1>4=3_≥_3",
+          "+2 +4 #3 2=disk_full 4=wakes_on-call"
+        ]
+      },
       "layers": [
         {
           "label": "Log Call",

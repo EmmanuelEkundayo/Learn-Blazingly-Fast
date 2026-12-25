@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "balance",
+        "events": [
+          "arrow-up:credit|+100",
+          "arrow-down:debit|−30"
+        ],
+        "play": [
+          "1 ; 100",
+          "1 ; reading 100, nothing logged",
+          "2 ; 70",
+          "2 ; reading 70, nothing logged",
+          "2 ; 2 commands, 2 entries ; 0-1"
+        ]
+      },
       "steps": [
         {
           "label": "credit 100",

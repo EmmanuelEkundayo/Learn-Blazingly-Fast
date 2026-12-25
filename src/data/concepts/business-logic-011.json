@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "value",
+        "events": [
+          "arrow-up:+10",
+          "arrow-up:+20",
+          "arrow-up:+30",
+          "bookmark:snapshot|60 at v3",
+          "arrow-up:+40",
+          "arrow-up:+50"
+        ],
+        "play": [
+          "3 ; 60",
+          "4 ; 60 ; 3-3",
+          "6 ; 150",
+          "6 ; start from 60 ; 3-3",
+          "6 ; 60 + 40 + 50 = 150 ; 4-5"
+        ]
+      },
       "steps": [
         {
           "label": "events 1-3",

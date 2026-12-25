@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "users:Traffic@0,1",
+          "server:One server@1.2,1",
+          "cpu:Huge server|32 CPU@2.6,0",
+          "router:Balancer@1.8,2",
+          "server:Node 1@2.9,1.2",
+          "server:Node 2@2.9,1.9",
+          "server:Node 3@2.9,2.6"
+        ],
+        "play": [
+          "0>1 #2 #3 #4 #5 #6",
+          "0>1=3x_the_load -1 1=100%_CPU #2 #3 #4 #5 #6",
+          "1>2=scale_up 2=stops_at_the_biggest_box ?2 #3 #4 #5 #6",
+          "0>3 3>4 3>5 3>6 3=scale_out:_keep_adding +4 +5 +6 #1 #2"
+        ]
+      },
       "layers": [
         {
           "label": "Traffic",

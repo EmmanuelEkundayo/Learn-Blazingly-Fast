@@ -23,6 +23,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "server:App",
+          "zap:Redis",
+          "database:Postgres"
+        ],
+        "play": [
+          "0>1 GET user:42",
+          "1!0 (nil)",
+          "0>2 SELECT … id = 42 | 2~0 1 row, 24 ms",
+          "0>1 SETEX user:42 300 {…}",
+          "0>1 GET user:42 | 1~0 {…}, 0.3 ms"
+        ]
+      },
       "steps": [
         {
           "label": "App needs data",

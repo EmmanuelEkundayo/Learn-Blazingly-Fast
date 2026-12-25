@@ -23,8 +23,22 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "pwa-lifecycle",
-      "show_transitions": true
+      "scene": {
+        "kind": "page",
+        "url": "notes.app",
+        "play": [
+          "nav:Notes / h1:3_notes / card card ; online: pages are saved as you go",
+          "nav!:No_internet / h1:3_notes / card+:from_the_cache card+:from_the_cache ; offline: still opens",
+          "nav:Notes / h1:4_notes / card*:sending_the_note\\nyou_wrote_offline card ; back online: the queue goes out",
+          "@55 h1:Notes / card / card / btn*:+_New_note ; installed: its own window and icon"
+        ]
+      },
+      "steps": [
+        {"label": "Online", "sub": "pages are saved", "annotation": "You use the site as usual. In the background a service worker keeps copies of what you open."},
+        {"label": "Offline", "sub": "served from the cache", "annotation": "The train enters a tunnel. The app still opens, from the saved copies."},
+        {"label": "Back online", "sub": "sync", "annotation": "The note you wrote in the tunnel was put in a queue. It is sent as soon as there is a connection."},
+        {"label": "Installed", "sub": "its own window", "annotation": "Added to the home screen it opens without a browser bar, like any other app."}
+      ]
     }
   },
   "exercise": {

@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 2,
+        "names": [
+          "Log lines",
+          "Buffer (ERROR only)",
+          "Filtered out",
+          "Dropped"
+        ],
+        "play": [
+          "x y z / / a",
+          "y z / x / a",
+          "z / x y / a",
+          "/ x y / a / z",
+          "/ / a / z"
+        ]
+      },
       "steps": [
         {
           "label": "INFO a",

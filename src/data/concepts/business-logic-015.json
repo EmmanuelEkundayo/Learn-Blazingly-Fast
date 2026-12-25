@@ -24,6 +24,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "2 × $100\n1 × $50",
+        "icons": [
+          "receipt",
+          "percent",
+          "list",
+          "puzzle",
+          "shield"
+        ],
+        "play": [
+          "subtotal\n$250",
+          "$250\n− $25  flat\n= $225",
+          "$225\n− $5 × 3 items\n= $210",
+          "rules = [\n  flat, per_item,\n  student_10 ← new\n]",
+          "max(0, total)\n−$12 → $0"
+        ]
+      },
       "steps": [
         {
           "label": "subtotal",

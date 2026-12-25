@@ -24,6 +24,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "search:Scan|contains the text",
+          "target:Exact|is the text"
+        ],
+        "rows": [
+          "Find 'ali': 6 alice, alicia+ | 0 nothing",
+          "Find 'alice': 3 alice | 3 alice",
+          "Work: 9 reads every row | 1 one lookup+",
+          "find() changed: 0 no | 0 no"
+        ],
+        "play": [
+          "0 ; 0 ; repo = Repo(scan_strategy)",
+          "0 ; 1",
+          "1 ; 1 ; repo.set_strategy(exact_strategy)",
+          "1 ; 2",
+          "0,1 ; 4 ; same question, the plugged-in part decides"
+        ]
+      },
       "steps": [
         {
           "label": "Pick strategy",

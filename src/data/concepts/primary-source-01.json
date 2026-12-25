@@ -24,6 +24,15 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "a: Retries happen 3 times. The design doc says so.",
+          "u: Check the code, not the doc.",
+          "t: read src/retry.ts\\nconst MAX = 5",
+          "a: It is 5. The doc is out of date."
+        ]
+      },
       "steps": [
         {
           "label": "Claim made",

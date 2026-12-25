@@ -24,6 +24,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "INSERT amy 40\nINSERT bob 10\nINSERT amy 60",
+        "icons": [
+          "database",
+          "radio",
+          "settings",
+          "zap"
+        ],
+        "play": [
+          "amy  40\nbob  10\namy  60",
+          "+ amy 40\n+ bob 10\n+ amy 60",
+          "amy: 40 + 60\nbob: 10",
+          "{ amy: 100,\n  bob: 10 }\n1 read, no join"
+        ]
+      },
       "layers": [
         {
           "label": "Write DB",

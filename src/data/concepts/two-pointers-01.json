@@ -24,12 +24,7 @@
   },
   "visualization": {
     "type": "array-pointers",
-    "config": {
-      "mode": "two-pointers",
-      "show_lo_hi": true,
-      "sorted": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "two-pointers" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

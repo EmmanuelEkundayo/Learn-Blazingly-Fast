@@ -25,6 +25,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "plot",
+        "x": "turns",
+        "y": "answer quality",
+        "ymax": 100,
+        "series": [
+          "Quality: 95 93 88 80 69 55 42 90"
+        ],
+        "play": [
+          "1 ; turn 10: sharp",
+          "2 ; type definitions now buried",
+          "3 ; same model, weaker answers",
+          "5 ; no error, no warning",
+          "6 ; pasting again adds more noise",
+          "7 ; /clear and start from the plan"
+        ]
+      },
       "steps": [
         { "label": "Turns accumulate", "sub": "more tokens in the window", "annotation": "Every turn adds tokens to the window, and each token's attention budget is spread across more competitors." },
         { "label": "Signal shrinks", "sub": "buried type definitions", "annotation": "The pairing between a call site and the definition it read earlier loses influence as noise crowds in." },

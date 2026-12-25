@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "def place(order):",
+          "    orders.append(order)      # write side",
+          "    global total",
+          "    total += order            # read model",
+          "",
+          "def revenue():",
+          "    return total"
+        ],
+        "play": [
+          "2-4 ; orders=[10], total=10",
+          "2-4 ; orders=[10 20], total=30",
+          "2-4 ; orders=[10 20 30], total=60",
+          "7 ; orders=[10 20 30], total=60 ; 60   (0 orders scanned)",
+          "7 ; orders=[10 20 30], total=60 ; sum(orders) == total ✓"
+        ]
+      },
       "steps": [
         {
           "label": "Add 10",

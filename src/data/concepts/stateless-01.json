@@ -23,8 +23,27 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "stateless-lifecycle",
-      "show_transitions": true
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "smartphone:Client@0,1",
+          "server:Worker 1@1.5,0",
+          "server:Worker 2@1.5,1",
+          "server:Worker 3@1.5,2"
+        ],
+        "play": [
+          "0>2=20,_0.2 #1 #3",
+          "2=tax(20,_0.2)_=_4 *2 #1 #3",
+          "2~0=4 +0 #1 #3",
+          "0>1 0>2 0>3 2=remembers_nothing"
+        ]
+      },
+      "steps": [
+        {"label": "Any worker will do", "sub": "no memory needed", "annotation": "The request holds everything needed to answer it, so it can go to any worker."},
+        {"label": "Work it out", "sub": "input → output", "annotation": "The worker uses only what is in the request. The same input gives the same answer."},
+        {"label": "Reply", "sub": "4", "annotation": "The answer goes back to the client."},
+        {"label": "Forget", "sub": "ready for anyone", "annotation": "Nothing is kept. If this worker dies, another takes the next request. Add workers to handle more."}
+      ]
     }
   },
   "exercise": {

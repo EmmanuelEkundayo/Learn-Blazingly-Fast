@@ -1,9 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import FrameViz from '../../components/visualizations/FrameViz.jsx'
 import { drawCanvasVizFrame } from '../visualizerPlayback.js'
-import { FRAMES, getFrames, hasFrames, frameIndex } from './index.js'
+import { FRAMES, getFrames, hasFrames } from './index.js'
+import { dist } from './helpers.js'
+import { knnData } from './points.js'
 
 const keys = Object.keys(FRAMES)
 
@@ -26,7 +25,7 @@ describe('concept frames', () => {
     expect(frames.length).toBeGreaterThanOrEqual(3)
     for (const f of frames) {
       expect(f.note?.length).toBeGreaterThan(0)
-      expect(f.rows || f.table || f.bars || f.graph).toBeTruthy()
+      expect(f.rows || f.table || f.bars || f.graph || f.plot).toBeTruthy()
       if (f.table) {
         expect(f.table.data).toHaveLength(f.table.rows.length)
         f.table.data.forEach((r) => expect(r).toHaveLength(f.table.cols.length))
@@ -40,24 +39,28 @@ describe('concept frames', () => {
     expect(new Set(frames.map((f) => JSON.stringify(f))).size).toBeGreaterThan(2)
   })
 
-  it.each(keys)('%s renders on the page and in video export', (key) => {
+  it.each(keys)('%s plays in the video export', (key) => {
     const config = { frames: key }
-    const frames = getFrames(config)
-    frames.forEach((_, i) => {
-      const progress = (i + 0.5) / frames.length
-      const html = renderToStaticMarkup(createElement(FrameViz, { config, progress }))
-      expect(html).not.toMatch(/NaN|undefined|\[object/)
+    ;[0, 0.3, 0.6, 1].forEach((progress) => {
       const ctx = fakeCtx()
       drawCanvasVizFrame(ctx, { title: key, visualization: { type: 'matrix-grid', config } }, { x: 0, y: 0, width: 520, height: 325 }, progress)
       expect(ctx.text.join(' ')).not.toMatch(/NaN|undefined|\[object/)
     })
   })
 
-  it('ignores unknown keys and clamps progress', () => {
+  it('ignores unknown keys', () => {
     expect(hasFrames({ frames: 'nope' })).toBe(false)
     expect(hasFrames({ frames: 'toString' })).toBe(false)
     expect(hasFrames({ mode: 'coin-change' })).toBe(false)
-    expect(frameIndex([1, 2, 3], 1)).toBe(2)
-    expect(frameIndex([1, 2, 3], -1)).toBe(0)
+  })
+
+  it('k-nearest neighbours links the points that are really nearest and follows their vote', () => {
+    const { q, points } = knnData()
+    const nearest = points.map((p, id) => ({ id, d: dist(p.slice(0, 2), q), pink: p[2] })).sort((a, b) => a.d - b.d).slice(0, 5)
+    const frame = getFrames({ frames: 'knn' }).find((f) => f.vars?.some(([k, v]) => k === 'k' && v === 5))
+    expect(points).toHaveLength(36)
+    expect(frame.plot.segs.map((s) => s.id).sort()).toEqual(nearest.map((p) => p.id).sort())
+    expect(nearest.filter((p) => p.pink)).toHaveLength(3)
+    expect(frame.vars).toContainEqual(['answer', 'pink'])
   })
 })

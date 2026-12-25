@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "rmsprop",
-      "show_trajectory": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "rmsprop" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

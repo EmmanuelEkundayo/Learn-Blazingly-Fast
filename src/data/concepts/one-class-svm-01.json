@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "decision-boundary",
-    "config": {
-      "mode": "one-class-svm",
-      "show_support_vectors": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "one-class-svm" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

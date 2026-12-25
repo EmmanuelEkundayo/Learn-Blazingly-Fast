@@ -23,10 +23,37 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "backup-lifecycle-incremental",
-      "show_3-2-1-rule_topology": true,
-      "show_point_in_time_recovery": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Primary disk",
+          "Second disk",
+          "Another city"
+        ],
+        "span": 7,
+        "unit": "days",
+        "bars": [
+          "0,0,0.8,full copy,0",
+          "1,1,1.4,changes,1",
+          "1,2,2.4,changes,1",
+          "1,3,3.4,changes,1",
+          "2,3.6,4.6,encrypted copy,2",
+          "0,5,5.4,disk dies,3,bad",
+          "0,5.4,6.2,restored,3,ok"
+        ],
+        "play": [
+          "0.8 ; everything, once a week",
+          "3.4 ; then only what changed",
+          "4.6 ; 3 copies, 2 kinds, 1 elsewhere",
+          "6.2 ; a backup you never restored is a guess"
+        ]
+      },
+      "steps": [
+        {"label": "Full copy", "sub": "once a week", "annotation": "Copy everything. Slow and large, but it can be restored on its own."},
+        {"label": "Only the changes", "sub": "every night", "annotation": "Each night copy just what changed since the last backup. Small and quick."},
+        {"label": "Somewhere else", "sub": "the 3-2-1 rule", "annotation": "Three copies, on two kinds of storage, with one far away. An encrypted copy goes to another city."},
+        {"label": "Practise the restore", "sub": "time it", "annotation": "The disk dies. Load the full copy, then replay the changes. Rehearse this before you need it."}
+      ]
     }
   },
   "exercise": {

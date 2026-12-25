@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "inbox:Queue",
+          "server:Service",
+          "list-checks:Seen IDs"
+        ],
+        "play": [
+          "0>1 r1: +5 | 1>2 r1 is new, add it | 1>1 value 0 → 5",
+          "0>1 r1: +5 again | 2!1 r1 seen: skip",
+          "0>1 r2: +3 | 1>2 r2 is new, add it | 1>1 value 5 → 8",
+          "0>1 r2: +3 again | 2!1 r2 seen: skip",
+          "0>1 r1: +100, much later | 2!1 r1 seen: still 8"
+        ]
+      },
       "steps": [
         {
           "label": "Apply r1",

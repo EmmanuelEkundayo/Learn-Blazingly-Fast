@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "def test_retry_charges_once(p):",
+          "    first = p.charge(\"k1\", 100)",
+          "    retry = p.charge(\"k1\", 100)",
+          "    assert first == retry",
+          "    assert p.charges == 1",
+          "    p.charge(\"k2\", 50)",
+          "    assert p.charges == 2"
+        ],
+        "play": [
+          "2 ; first=\"ok:k1\", charges=1",
+          "3 ; first=\"ok:k1\", retry=\"ok:k1\", charges=1",
+          "4 ; first=\"ok:k1\", retry=\"ok:k1\", charges=1 ; ✓ same reply",
+          "5 ; first=\"ok:k1\", retry=\"ok:k1\", charges=1 ; ✓ charged once",
+          "6-7 ; first=\"ok:k1\", retry=\"ok:k1\", charges=2 ; ✓ a new key still works"
+        ]
+      },
       "steps": [
         {
           "label": "First call",

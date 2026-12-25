@@ -23,15 +23,7 @@
   },
   "visualization": {
     "type": "matrix-grid",
-    "config": {
-      "mode": "knapsack",
-      "rows_label": "items",
-      "cols_label": "capacity",
-      "show_recurrence": true,
-      "highlight_cell": true,
-      "step_annotations": true,
-      "show_traceback": true
-    }
+    "config": { "frames": "dynamic-programming-knapsack" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "code:Client@0,1",
+          "hammer:Factory|create(type)@1,1",
+          "mail:EmailSender@2.2,0",
+          "smartphone:SmsSender@2.2,1",
+          "bell:PushSender@2.2,2"
+        ],
+        "play": [
+          "0>1 1>2 1>3 1>4",
+          "0>1=create(\"sms\")",
+          "1=\"sms\"_→_SmsSender 1>3 #2 #4",
+          "3~0=send() +3 #2 #4"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

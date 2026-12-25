@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:Ada@0,0",
+          "bot:Script@0,2",
+          "router:Gateway@1.2,1",
+          "zap:Redis|tokens left@1.2,2.4",
+          "server:API@2.4,1"
+        ],
+        "play": [
+          "0>2=2_req 1>2=500_req",
+          "2=bucket_of_10,_+1/s *2",
+          "2>3=−1 3=ada:_8,_script:_0",
+          "0>2 2>4 +4 1>2 2!1=429 -1",
+          "3=refills_1_a_second +3 #1"
+        ]
+      },
       "layers": [
         { "label": "Clients", "items": ["requests", "burst"] },
         { "label": "API Gateway", "items": ["rate limiter", "token bucket"] },

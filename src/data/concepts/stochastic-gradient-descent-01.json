@@ -23,12 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "sgd",
-      "show_trajectory": true,
-      "show_noise": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "stochastic-gradient-descent" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

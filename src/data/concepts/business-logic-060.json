@@ -24,6 +24,20 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "shopping-cart:Orders@0,1",
+          "shield:Breaker@1.2,1",
+          "package:Inventory@2.4,1"
+        ],
+        "play": [
+          "0>1 1>2 2~1 1=closed,_0_of_3",
+          "0>1 1!2 1=open,_3_of_3 -2",
+          "0>1 1>2=one_try 1=half-open ?1 ?2",
+          "0>1 1>2 2~1 1~0 1=closed,_0_of_3 +2"
+        ]
+      },
       "states": [
         {
           "id": "closed",

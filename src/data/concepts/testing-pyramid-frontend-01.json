@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "pyramid",
+        "levels": [
+          "box:Unit|formatPrice(), 2 ms|6",
+          "component:Component|<Cart/> alone, 40 ms|22",
+          "puzzle:Integration|<Cart/> + fake API, 300 ms|48",
+          "app-window:End to end|buy a book, 15 s|97"
+        ],
+        "play": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-1"
+        ]
+      },
       "steps": [
         {
           "label": "Unit tests",

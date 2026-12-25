@@ -24,6 +24,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "def step(x, h, c):",
+          "    f = sigmoid(Wf @ [h, x])     # forget",
+          "    c = f * c",
+          "    i = sigmoid(Wi @ [h, x])     # write",
+          "    new = tanh(Wc @ [h, x])",
+          "    c = c + i * new              # add",
+          "    o = sigmoid(Wo @ [h, x])     # show",
+          "    h = o * tanh(c)",
+          "    return h, c"
+        ],
+        "play": [
+          "1 ; c=1.0, x=input, h=memory",
+          "2-3 ; f=0.9, c=0.9",
+          "4-5 ; f=0.9, c=0.9, i=0.6, new=0.5",
+          "6 ; c=1.2, i=0.6, new=0.5",
+          "7-8 ; c=1.2, o=0.8, h=0.67"
+        ]
+      },
       "steps": [
         {
           "label": "Inputs",

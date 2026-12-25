@@ -24,6 +24,20 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "onion",
+        "rings": [
+          "bot:Agent|npm, git, tests",
+          "container:Sandbox|its own files and network",
+          "monitor:Your machine|keys, photos, email"
+        ],
+        "play": [
+          "1 stay",
+          "1 in",
+          "0 out",
+          "1 out"
+        ]
+      },
       "steps": [
         { "label": "Isolate", "sub": "container, VM, shell", "annotation": "The agent runs inside a container, VM, ephemeral filesystem, or restricted shell." },
         { "label": "Contain", "sub": "limit blast radius", "annotation": "Even destructive commands and malicious fetches are contained by the isolation." },

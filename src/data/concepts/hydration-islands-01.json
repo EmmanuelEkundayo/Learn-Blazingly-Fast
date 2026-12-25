@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "shop.example",
+        "play": [
+          "nav / img txt / btn~:Buy card ; HTML from the server: looks done, is not",
+          "nav / img txt / btn?:Buy card? ; 210 KB of JavaScript arrives",
+          "nav* / img* txt* / btn*:Buy card* ; full hydration: every part is wired up",
+          "nav / img txt / btn*:Buy card ; islands: only Buy needs JavaScript",
+          "nav / img txt / btn+:Added_✓ card ; 9 KB, and clicks work"
+        ]
+      },
       "steps": [
         {
           "label": "Server renders",

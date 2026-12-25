@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "\"Is 7 prime?\"",
+        "icons": [
+          "send",
+          "brain",
+          "arrow-down",
+          "repeat",
+          "receipt"
+        ],
+        "play": [
+          "POST /v1/messages\n3 input tokens",
+          "weights: fixed\nnext token?",
+          "\"Yes\"\n\",\" \" 7\"",
+          "run_tool(...)\n→ ask again",
+          "in    3 tokens\nout   9 tokens\n= $0.0002"
+        ]
+      },
       "steps": [
         { "label": "Request", "sub": "context sent", "annotation": "A model provider request sends the full context." },
         { "label": "Predict", "sub": "frozen params", "annotation": "The model runs next-token prediction over the context." },

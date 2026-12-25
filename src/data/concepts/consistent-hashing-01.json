@@ -24,6 +24,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "ring",
+        "max": 360,
+        "play": [
+          "A@10 B@120 C@240",
+          "A@10 B@120 C@240 ; key42@95>B",
+          "A@10 *B@120 C@240 ; key42@95>B key7@50>B ; first server clockwise from 95 is B",
+          "A@10 *D@80 B@120 C@240 ; key42@95>B key7@50>D ; only keys between 10 and 80 move",
+          "A₀@10 C₀@55 D₀@80 B₀@120 A₁@165 D₁@200 C₁@240 B₁@300 ; key42@95>B₀ key7@50>C₀ ; many small slices share the load evenly"
+        ]
+      },
       "steps": [
         {
           "label": "Hash the nodes",

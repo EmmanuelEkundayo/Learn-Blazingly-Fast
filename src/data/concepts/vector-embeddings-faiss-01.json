@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "vector-space",
-    "config": {
-      "mode": "faiss",
-      "show_clusters": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "vector-embeddings-faiss" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "scroll-text",
+          "layers",
+          "brain",
+          "terminal",
+          "repeat"
+        ],
+        "play": [
+          "\"You are a\ncoding agent\"",
+          "system + files\n+ your message",
+          "call: run_tests",
+          "$ npm test\n✗ 2 failed",
+          "61% of window\nused, go again"
+        ]
+      },
       "steps": [
         { "label": "System prompt", "sub": "identity", "annotation": "The harness installs the system prompt." },
         { "label": "Assemble", "sub": "context", "annotation": "It assembles the context for each model provider request." },

@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "shop.example",
+        "play": [
+          "nav / img?:hero.jpg txt? / btn:Checkout ; what does this page need first?",
+          "nav / img*:hero.jpg txt / btn:Checkout ; preload: needed now, fetch early",
+          "nav / img txt / btn*:Checkout ; prefetch: checkout.js, for the next page",
+          "nav / img txt / box*:cdn.example_→_93.1.2.4 ; dns-prefetch: just look up the address",
+          "nav / img txt / box+:DNS_+_TCP_+_TLS_done ; preconnect: saves 3 round trips"
+        ]
+      },
       "steps": [
         {
           "label": "Analyse",

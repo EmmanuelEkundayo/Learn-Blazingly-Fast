@@ -25,6 +25,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tape",
+        "text": "abcd",
+        "play": [
+          "win=0-2 ; H(\"abc\") = 1·31² + 2·31 + 3 = 1026",
+          "win=1-3 bad=0 ok=3 ; a leaves on the left, d joins on the right",
+          "win=1-3 ; H(\"bcd\") = (1026 − 1·31²)·31 + 4 = 2019\none −, one ×, one +",
+          "win=1-3 ok=1-3 ; 31² = 961 is worked out once, before the first slide",
+          "win=1-3 ; 2019 ≠ 1026: different text for sure\nequal hashes: then compare the letters"
+        ]
+      },
       "steps": [
         {
           "label": "Hash window",

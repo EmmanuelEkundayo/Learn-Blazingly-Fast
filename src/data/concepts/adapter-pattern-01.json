@@ -23,6 +23,20 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "code:Your code|pay(20)@0,1",
+          "plug:Adapter@1,1",
+          "archive:Old library|makePayment(xml)@2,1"
+        ],
+        "play": [
+          "0>1 1>2 2~1 1~0",
+          "0>1=pay(20)",
+          "1=20_→_<amt>2000</amt> 1>2 *1",
+          "2~1=<ok/> 1~0=true +0"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

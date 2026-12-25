@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "links",
+        "nodes": [
+          "1@0,0",
+          "2@1,0",
+          "3@2,0"
+        ],
+        "play": [
+          "0>1 1>2 2>null ; prev=null cur=0",
+          "0>null 1>2 2>null *0 ; prev=0 cur=1",
+          "0>null 1>0 2>null *1 ; prev=1 cur=2",
+          "0>null 1>0 2>1 *2 ; prev=2 cur=null",
+          "0>null 1>0 2>1 *0 *1 *2 ; head=2"
+        ]
+      },
       "steps": [
         {
           "label": "Setup pointers",

@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "=x:x@0,1",
+          "=u:u = 3x + 1@1,1",
+          "=y:y = u²@2,1",
+          "=∂:dy/dx@1,2.4"
+        ],
+        "play": [
+          "0>1=×3,_+1 1>2=square #3",
+          "0=2 0>1 1=7 #2 #3",
+          "1=7 1>2 2=49 #0 #3",
+          "2~1=dy/du_=_14 #0 #3",
+          "1~0=du/dx_=_3 #2 #3",
+          "2~1=14 1~0=3 3=14_·_3_=_42 +3"
+        ]
+      },
       "steps": [{"label": "Function", "sub": "y = (3x + 1)²", "annotation": "Split it into two simple layers: u = 3x + 1, then y = u². We want dy/dx at x = 2."}, {"label": "Forward: u", "sub": "u = 3·2 + 1 = 7", "annotation": "Run the inner layer first and remember its output, because the backward pass needs it."}, {"label": "Forward: y", "sub": "y = 7² = 49", "annotation": "Run the outer layer on u. The forward pass is done."}, {"label": "Backward: dy/du", "sub": "2u = 14", "annotation": "Start at the output: nudging u by a little changes y 14 times as much."}, {"label": "Backward: du/dx", "sub": "3", "annotation": "One layer back: nudging x by a little changes u 3 times as much."}, {"label": "Multiply", "sub": "14 · 3 = 42", "annotation": "Chain rule: dy/dx = dy/du · du/dx = 42. A deep network repeats this multiplication once per layer."}],
       "mode": "backprop",
       "show_forward_backward": true,

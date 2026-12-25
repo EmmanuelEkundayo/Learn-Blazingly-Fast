@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "server:OrderService@0,1",
+          "file-code:OrderRepo|interface@1,1",
+          "database:SqlOrderRepo@2,0",
+          "memory-stick:InMemoryRepo@2,2"
+        ],
+        "play": [
+          "0>1=find(7)",
+          "1=find,_save,_all *1",
+          "1>2=SELECT_…_id_=_7",
+          "2~1=row 1~0=Order_#7",
+          "1>3=in_tests #2 +3"
+        ]
+      },
       "steps": [
         {
           "label": "Service",

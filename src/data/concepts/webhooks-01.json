@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "user:Shopper",
+          "credit-card:Stripe",
+          "server:Your server",
+          "database:Orders"
+        ],
+        "play": [
+          "0>1 pays | 1>2 POST /hooks | 2>3 paid",
+          "0>1 card accepted, evt_42",
+          "1>2 POST /hooks payment.completed",
+          "2>2 HMAC signature matches ✓ | 2~1 200",
+          "2>3 order 7 → paid"
+        ]
+      },
       "layers": [
         {
           "label": "Event",

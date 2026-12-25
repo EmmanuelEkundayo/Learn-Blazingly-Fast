@@ -24,6 +24,29 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "_pool = None",
+          "def instance(size):",
+          "    global _pool",
+          "    if _pool is None:",
+          "        _pool = Pool(size)",
+          "    return _pool",
+          "",
+          "a = instance(2); b = instance(2)",
+          "c1, c0 = a.acquire(), a.acquire()",
+          "a.release(c1)",
+          "c = b.acquire()"
+        ],
+        "play": [
+          "4-5 ; _pool=new, free=[0 1], in use=[]",
+          "6 ; _pool=same one, free=[0 1], in use=[] ; a is b → True",
+          "9 ; _pool=same one, free=[], in use=[1 0]",
+          "10 ; _pool=same one, free=[1], in use=[0]",
+          "11 ; _pool=same one, free=[], in use=[0 1] ; reused 1, built nothing"
+        ]
+      },
       "steps": [
         {
           "label": "First call",

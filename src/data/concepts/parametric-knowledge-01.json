@@ -25,6 +25,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "dist",
+        "play": [
+          "Capital of France: ; ; facts squeezed into weights",
+          "Capital of France: ; *Paris 99, Lyon 1 ; seen millions of times",
+          "Capital of Nauru: ; *Yaren 41, Aiwo 32, Nauru City 27 ; seen rarely, so blurry",
+          "CEO of tiny-corp: ; *John Smith 35, Jane Doe 33, Li Wei 32 ; a guess in the same sure voice",
+          "[team page] CEO of tiny-corp: ; *Ada Obi 97, John Smith 2 ; read it, do not recall it"
+        ]
+      },
       "steps": [
         { "label": "Training squeezes facts", "sub": "billions into fixed weights", "annotation": "Training adjusts parameters until the model predicts text well, and this squeezes billions of facts into a fixed parameter count." },
         { "label": "Common topics reproduce", "sub": "dense in the data", "annotation": "A topic with millions of examples is reproduced accurately because it is densely encoded in the parameters." },

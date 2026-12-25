@@ -23,6 +23,29 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "git",
+        "lanes": [
+          "main",
+          "branch"
+        ],
+        "commits": [
+          "A@0,0",
+          "B@1,0<A",
+          "C@2,0<B",
+          "D:new menu (off)@3,0<C",
+          "E@4,0<D",
+          "x:half a day@4.6,1<D",
+          "F@5.4,0<E+x"
+        ],
+        "play": [
+          "A *B ; main=B ; git push origin main",
+          "A B *C ; main=C ; ✓ build and tests, 4 min",
+          "A B C *D ; main=D ; if (flags.newMenu) showMenu()",
+          "A B C D *E ; main=E ; git tag v41, any commit can ship",
+          "A B C D E *x *F ; main=F ; branch lived for half a day"
+        ]
+      },
       "steps": [
         {
           "label": "Commit",

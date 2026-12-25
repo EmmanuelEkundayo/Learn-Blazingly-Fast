@@ -23,10 +23,27 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "treemap-visualization",
-      "show_parsed_vs_gzipped": true,
-      "show_dependency_bloat": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "slabs",
+        "slabs": [
+          "package:moment locales|290 KB, unused",
+          "package:lodash twice|140 KB",
+          "package:react|44 KB",
+          "file-code:your code|61 KB"
+        ],
+        "play": [
+          "",
+          "0 1 2 3",
+          "0 1",
+          "2 3"
+        ]
+      },
+      "steps": [
+        {"label": "One big file", "sub": "535 KB", "annotation": "Everything the page needs is in one bundle. Nobody knows what makes it so large."},
+        {"label": "Open it up", "sub": "see each part", "annotation": "An analyzer shows each package as a layer, as thick as the bytes it costs."},
+        {"label": "Find the waste", "sub": "unused code", "annotation": "Date locales nobody reads and a whole library for one function take up most of the space."},
+        {"label": "Slim it down", "sub": "keep what is used", "annotation": "Swap the heavy packages for small ones and import only what you call."}
+      ]
     }
   },
   "exercise": {

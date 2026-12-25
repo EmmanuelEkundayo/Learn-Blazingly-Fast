@@ -23,6 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "circle-dot:GC roots@0,1",
+          "box:user@1,0",
+          "box:cart@2,0",
+          "box:oldPage@1,2",
+          "box:oldList@2,2"
+        ],
+        "links": [
+          "3-4"
+        ],
+        "play": [
+          "0>1 1>2 0>3 3>4",
+          "*0 0>1 0!3 0=stack_+_globals",
+          "0>1 1>2 +1 +2 #3 #4",
+          "3=freed 4=freed -3 -4 *1 *2",
+          "+1 +2 #3 #4 1=moved_together"
+        ]
+      },
       "steps": [
         {
           "label": "Allocate",

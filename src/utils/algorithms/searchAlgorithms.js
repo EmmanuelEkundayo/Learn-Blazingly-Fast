@@ -1,6 +1,6 @@
 /**
  * Pre-computes steps for various search algorithms.
- * Each step is a snapshot used by ArrayPointers.
+ * Each step is a snapshot used by utils/frames/classics.js.
  */
 
 // ─── Binary Search ───────────────────────────────────────────────────────────

@@ -24,6 +24,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Author agent",
+          "git-pull-request:Diff",
+          "search:Reviewer agent",
+          "user:You"
+        ],
+        "play": [
+          "0>1 +120 −34 lines",
+          "1>2 no shared history",
+          "2>2 check: auth, SQL, limits",
+          "2>1 \"line 41: no rate limit\"",
+          "1>3 approve or send back"
+        ]
+      },
       "steps": [
         { "label": "Work done", "sub": "agent finishes a diff", "annotation": "The working agent produces a PR or patch." },
         { "label": "Fresh reviewer", "sub": "different model or prompt", "annotation": "A separate agent with a clean context reviews the diff." },

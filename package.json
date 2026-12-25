@@ -24,7 +24,6 @@
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",
     "canvas-confetti": "^1.9.4",
-    "d3": "^7.9.0",
     "express": "^4.19.2",
     "express-rate-limit": "^8.7.0",
     "fix-webm-duration": "^1.0.6",
@@ -48,7 +47,6 @@
     "@playwright/test": "^1.62.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
-    "@types/d3": "^7.4.3",
     "@types/node": "^26.4.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",

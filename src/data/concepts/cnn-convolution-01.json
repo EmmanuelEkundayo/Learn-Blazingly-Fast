@@ -24,9 +24,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "cnn-convolution",
-      "show_filter_slide": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "conv",
+        "mode": "conv",
+        "play": [
+          "0",
+          "1",
+          "16",
+          "17"
+        ]
+      },
+      "steps": [
+        {"label": "The image", "sub": "6×6 pixels", "annotation": "The input is a grid of numbers: 1 is bright, 0 is dark. This one is a small ring."},
+        {"label": "Lay down the filter", "sub": "3×3 window", "annotation": "The filter covers 9 pixels. Multiply each pixel by the small number in its corner, add up, and you get one output."},
+        {"label": "Slide it everywhere", "sub": "same 9 weights", "annotation": "The same filter visits all 16 positions. Large positive or negative numbers mark vertical edges."},
+        {"label": "ReLU", "sub": "negatives → 0", "annotation": "ReLU keeps positive answers and zeroes the rest. What is left is a map of one kind of edge."}
+      ]
     }
   },
   "exercise": {

@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "live version",
+        "events": [
+          "rocket:deploy|v1",
+          "rocket:deploy|v2",
+          "rocket:deploy|v3",
+          "rotate-ccw:rollback|drop v3"
+        ],
+        "play": [
+          "1 ; v1",
+          "2 ; v2",
+          "3 ; v3",
+          "4 ; v2 ; 3-3",
+          "4 ; v1, v2, v3, back → v2 ; 0-3"
+        ]
+      },
       "steps": [
         {
           "label": "Deploy v1",
@@ -48,7 +65,7 @@
         {
           "label": "Replay",
           "sub": "fold events",
-          "annotation": "All 5 events are kept; folding them again always yields v2."
+          "annotation": "All 4 events are kept; folding them again always yields v2."
         }
       ]
     }

@@ -24,6 +24,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "code:Caller@0,1",
+          "router:System|name → actor@1,1",
+          "inbox:upper mailbox@2,0",
+          "bot:upper()@3,0",
+          "inbox:len mailbox@2,2",
+          "bot:len()@3,2"
+        ],
+        "play": [
+          "0>1=upper,_\"hi\" #4 #5",
+          "1=upper_→_first_mailbox *1 #4 #5",
+          "1>2=\"hi\" 2=1_waiting #4 #5",
+          "2>3=\"hi\" 3=[\"HI\"] 2=empty +3 #4 #5"
+        ]
+      },
       "layers": [
         {
           "label": "Caller",

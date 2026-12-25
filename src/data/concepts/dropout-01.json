@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "neural-net-diagram",
-    "config": {
-      "mode": "dropout",
-      "show_masks": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "dropout" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

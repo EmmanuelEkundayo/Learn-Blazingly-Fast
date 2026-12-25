@@ -23,6 +23,31 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Your function",
+          "Microtask queue",
+          "Network"
+        ],
+        "span": 100,
+        "unit": "ms",
+        "bars": [
+          "0,0,10,before await,0",
+          "0,10,14,pause,1,warn",
+          "2,14,70,waiting for data,1",
+          "1,70,76,resume me,2",
+          "0,76,88,after await,3",
+          "0,88,94,return,4,ok"
+        ],
+        "play": [
+          "10 ; runs like normal code",
+          "14 ; steps aside, the thread is free",
+          "76 ; promise done: queue the rest",
+          "88 ; carries on with its variables intact",
+          "94 ; the outer promise resolves"
+        ]
+      },
       "steps": [
         {
           "label": "async fn",

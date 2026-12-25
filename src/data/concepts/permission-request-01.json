@@ -24,6 +24,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Agent",
+          "shield:Harness",
+          "user:You",
+          "terminal:Shell"
+        ],
+        "play": [
+          "0>1 rm -rf build/",
+          "1>1 not on the allow list",
+          "1>2 allow this command?",
+          "2~1 yes, once",
+          "1>3 rm -rf build/ | 3~0 done"
+        ]
+      },
       "steps": [
         { "label": "Produce", "sub": "model emits call", "annotation": "The model produces a tool call that is not pre-approved." },
         { "label": "Check", "sub": "permission mode", "annotation": "The harness checks the call against the permission mode and any saved approvals." },

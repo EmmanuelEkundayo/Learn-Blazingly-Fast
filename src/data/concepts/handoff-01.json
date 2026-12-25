@@ -25,6 +25,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: So: Postgres, soft deletes, no ORM. | a: Agreed, and here is why for each.",
+          "a: Wrote handoff.md: decisions, reasons, next step.",
+          "u: /clear",
+          "=u: Read handoff.md and continue. | a: Next is the soft-delete migration.",
+          "s: The new session cannot ask the old one anything."
+        ]
+      },
       "steps": [
         {
           "label": "Settled session",

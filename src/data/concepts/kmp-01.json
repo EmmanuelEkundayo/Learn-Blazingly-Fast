@@ -25,6 +25,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tape",
+        "text": "abababc",
+        "play": [
+          "at=0:ababc ; pattern a b a b c\nfallback 0 0 1 2 0",
+          "at=0:ababc ok=0-3 ; 4 letters match",
+          "at=0:ababc ok=0-3 bad=4 ; text a ≠ pattern c\nlast 2 matched letters \"ab\" = first 2 of the pattern",
+          "at=2:ababc ok=2-3 win=4 ; slide by 2: \"ab\" still matches\nthe text pointer stays at 4",
+          "at=2:ababc ok=2-6 ; found at 2\nno letter of the text was read again"
+        ]
+      },
       "steps": [
         {
           "label": "Build failure fn",

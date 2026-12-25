@@ -23,10 +23,28 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
-      "mode": "bundler-graph-traversal",
-      "show_dependency_graph": true,
-      "show_code_splitting_points": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "file-code:index.js@0,1",
+          "file-code:cart.js@1,0",
+          "file-code:date.js@1,2",
+          "file-code:money.js@2,0",
+          "package:app.js@3,1"
+        ],
+        "play": [
+          "*0 0=start_here",
+          "0>1=import 0>2=import",
+          "1>3=import +0 +1 +2 +3",
+          "0>4 1>4 3>4 2!4 2=never_used"
+        ]
+      },
+      "steps": [
+        {"label": "Start at the entry", "sub": "main.js", "annotation": "The bundler begins with one file, the entry."},
+        {"label": "Follow imports", "sub": "read the code", "annotation": "It parses the file and finds each import, then opens those files too."},
+        {"label": "Build the graph", "sub": "who needs whom", "annotation": "It repeats until every file is known. Files used by two others are included once."},
+        {"label": "Write the bundle", "sub": "drop the unused", "annotation": "Code that nothing imports is left out. The rest is joined and minified."}
+      ]
     }
   },
   "exercise": {

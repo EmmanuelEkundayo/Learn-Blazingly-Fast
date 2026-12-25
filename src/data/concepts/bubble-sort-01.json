@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "array-bars",
-    "config": {
-      "mode": "bubble-sort",
-      "highlight_swaps": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "bubble-sort" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

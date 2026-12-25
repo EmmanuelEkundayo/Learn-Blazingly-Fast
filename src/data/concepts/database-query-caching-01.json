@@ -23,10 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "db-cache-flow",
-      "show_ttl_expiry": true,
-      "show_cache_invalidation": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "server:App",
+          "zap:Cache",
+          "database:Database"
+        ],
+        "play": [
+          "0>0 top 10 products?",
+          "0>1 GET top10",
+          "1!0 miss | 0>2 SELECT … 90 ms | 0>1 SET top10, 60 s",
+          "0>2 UPDATE price | 0>1 DEL top10"
+        ]
+      },
+      "steps": [
+        {"label": "A slow question", "sub": "asked all day", "annotation": "The app needs the ten best sellers. The answer costs 90 ms and rarely changes."},
+        {"label": "Look in the cache", "sub": "GET top10", "annotation": "Ask the cache first, using a key that names the question."},
+        {"label": "Miss, then keep it", "sub": "60 s to live", "annotation": "Not there, so ask the database once and store the answer for a minute. Later requests take under 1 ms."},
+        {"label": "Throw it away", "sub": "after a write", "annotation": "A price changed, so the saved answer is wrong. Delete the key and the next request rebuilds it."}
+      ]
     }
   },
   "exercise": {

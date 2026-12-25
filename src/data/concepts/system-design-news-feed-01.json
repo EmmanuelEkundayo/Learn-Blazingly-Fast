@@ -23,6 +23,25 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "user:Ada posts@0,1",
+          "split:Fan-out@1.1,1",
+          "zap:Bo’s feed@2.2,0",
+          "zap:Cy’s feed@2.2,1",
+          "zap:Di’s feed@2.2,2",
+          "smartphone:Bo@3.2,0",
+          "megaphone:Celebrity@1.1,2.4"
+        ],
+        "play": [
+          "0>1=new_photo 0=followers:_Bo,_Cy,_Di #6",
+          "1>2 1>3 1>4 +2 +3 +4 #6",
+          "5>2 2~5=ready_list,_4_ms +5 #6",
+          "6=40M_followers 6!1=not_copied 6>2=added_on_read",
+          "0>1 1>2 2~5=within_a_second #6"
+        ]
+      },
       "layers": [
         { "label": "Authors", "items": ["post", "follow graph"] },
         { "label": "Fan-out", "items": ["write-time", "read-time"] },

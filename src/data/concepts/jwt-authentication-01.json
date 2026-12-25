@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "server:Auth server",
+          "database:Users DB",
+          "server:API"
+        ],
+        "play": [
+          "0>1 POST /auth ada + password",
+          "1>2 find ada | 2~1 $2b$12$k9… | 1>1 bcrypt ✓",
+          "1>1 sign {id:7, exp:1h}",
+          "1~0 200 eyJhbG…",
+          "0>3 Bearer eyJhbG…",
+          "3>3 signature ✓ not expired ✓ | 3~0 200, no DB call"
+        ]
+      },
       "steps": [
         {
           "label": "Login",

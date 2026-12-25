@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "HTML + CSS",
+        "icons": [
+          "file-code",
+          "git-merge",
+          "layout-dashboard",
+          "palette",
+          "layers"
+        ],
+        "play": [
+          "DOM tree\nCSSOM tree",
+          "only what is\nvisible, with\nits styles",
+          "header 0,0\n  1200 × 64\nmain 0,64\n  1200 × 900",
+          "fill rect\ndraw text\ndraw border",
+          "layer 1 page\nlayer 2 menu\n→ 1 frame"
+        ]
+      },
       "steps": [
         {
           "label": "Parse",

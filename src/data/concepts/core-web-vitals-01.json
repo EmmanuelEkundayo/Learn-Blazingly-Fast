@@ -23,6 +23,30 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Page",
+          "You",
+          "Layout"
+        ],
+        "span": 5,
+        "unit": "s",
+        "bars": [
+          "0,0,0.6,blank,0,dim",
+          "0,0.6,2.1,hero image,1",
+          "1,2.6,2.74,tap,2,warn",
+          "2,3.2,3.5,jump,3,bad",
+          "0,3.5,4.6,settled,4,ok"
+        ],
+        "play": [
+          "0.6 ; the click that opens the page",
+          "2.1 ; LCP 2.1 s (good: under 2.5 s)",
+          "2.74 ; INP 140 ms (good: under 200 ms)",
+          "3.5 ; CLS 0.18: an ad pushed the text down",
+          "4.6 ; two green, one red"
+        ]
+      },
       "mode": "core-web-vitals",
       "steps": [
         {

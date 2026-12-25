@@ -23,6 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "async function load() {",
+          "  show('spinner')",
+          "  const res = await fetch('/todos')",
+          "  const data = await res.json()",
+          "  render(data)",
+          "}",
+          "load()",
+          "button.onclick = like"
+        ],
+        "play": [
+          "7 ; stack=load, load()=running",
+          "3 ; stack=empty, load()=paused",
+          "8 ; stack=onclick, load()=paused, network=GET /todos ; clicks still work",
+          "3 ; stack=load, load()=resumed, res=200",
+          "4-5 ; stack=load, load()=running, data=3 todos ; 3 todos on screen"
+        ]
+      },
       "steps": [
         {
           "label": "Call async fn",

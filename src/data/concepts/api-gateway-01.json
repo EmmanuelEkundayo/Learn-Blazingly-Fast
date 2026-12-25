@@ -23,6 +23,25 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "smartphone:Mobile@0,0",
+          "app-window:Web@0,2",
+          "router:Gateway|one front door@1,1",
+          "user:Users@2,0",
+          "shopping-cart:Orders@2,1",
+          "credit-card:Payments@2,2",
+          "database:orders DB@3,1"
+        ],
+        "play": [
+          "0>2 1>2 2>3 2>4 2>5 4>6",
+          "0>2=GET_/orders/7 #1",
+          "2=token_ok,_12/100_req *2 2>4",
+          "4=finds_order_7 *4",
+          "4>6 6~4=1_row 4~2 2~0=200"
+        ]
+      },
       "layers": [
         {
           "label": "Clients",

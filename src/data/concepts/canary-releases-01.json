@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "users:All users@0,1",
+          "router:Balancer@1,1",
+          "bird:Canary v2@2,0",
+          "server:Stable v1@2,2",
+          "activity:Metrics@3,1"
+        ],
+        "play": [
+          "0>1 1>2 1>3 2>4 3>4",
+          "0>1=10,000_users",
+          "1>2=5% 1>3=95%",
+          "2>4=errors_0.2% 3>4=errors_0.2% *4",
+          "1>3=95% 4=if_v2_is_worse,_go_back 1!2 -2 +3"
+        ]
+      },
       "layers": [
         {
           "label": "Traffic",

@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "users: id, name",
+        "icons": [
+          "pencil",
+          "list-checks",
+          "database",
+          "rotate-ccw"
+        ],
+        "play": [
+          "users: id, name",
+          "007_add_email\nup:   ADD email\ndown: DROP email",
+          "done:    001–006\npending: 007",
+          "users: id, name,\n       email\ndone: 001–007",
+          "down() of 007\nusers: id, name\ndone: 001–006"
+        ]
+      },
       "layers": [
         {
           "label": "Dev",

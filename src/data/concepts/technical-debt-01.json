@@ -23,6 +23,23 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "scene": {
+        "kind": "plot",
+        "x": "sprints",
+        "y": "features per sprint",
+        "ymax": 12,
+        "series": [
+          "With shortcuts: 10 10 9 7 5 4 3 _ _ _",
+          "After paying down: _ _ _ _ _ _ 3 5 7 8"
+        ],
+        "play": [
+          "1 ; skip the tests, ship today",
+          "4 ; every change takes longer",
+          "5 ; 42% of the time goes on fixes",
+          "6 ; pick the files that hurt most",
+          "9 ; one refactor per sprint"
+        ]
+      },
       "mode": "technical-debt",
       "steps": [
         {

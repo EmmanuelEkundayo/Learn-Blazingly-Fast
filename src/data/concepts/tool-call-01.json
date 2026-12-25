@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "{",
+          "  \"name\": \"read_file\",",
+          "  \"input\": {",
+          "    \"path\": \"src/auth.ts\",",
+          "    \"limit\": 200",
+          "  }",
+          "}"
+        ],
+        "play": [
+          "2 ; knows=12 tools",
+          "1-7 ; wrote=1 call",
+          "2 ; mode=default, read_file=allowed",
+          "4-5 ; mode=default, read_file=running ; reading src/auth.ts …",
+          "1-7 ; result=200 lines ; export function login(user) { …"
+        ]
+      },
       "steps": [
         { "label": "Learn", "sub": "descriptions in prompt", "annotation": "The model learns which tools exist from descriptions in the system prompt." },
         { "label": "Emit", "sub": "name + JSON args", "annotation": "The model emits a call - tool name plus arguments, usually JSON - and stops." },

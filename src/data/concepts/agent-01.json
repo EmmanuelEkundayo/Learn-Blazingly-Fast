@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "settings",
+          "message-square",
+          "terminal",
+          "flag",
+          "repeat"
+        ],
+        "play": [
+          "system prompt\\n+ 12 tools",
+          "\"fix the login bug\"",
+          "read auth.ts\nedit auth.ts\nrun tests",
+          "\"Fixed: the token\nexpired too early\"",
+          "\"now add a test\""
+        ]
+      },
       "steps": [
         { "label": "Configure", "sub": "prompt + tools", "annotation": "A harness binds a system prompt and tools around a model." },
         { "label": "Delegate", "sub": "user message", "annotation": "The user hands the agent one message with a goal." },

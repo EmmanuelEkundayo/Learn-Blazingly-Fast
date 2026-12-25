@@ -24,6 +24,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "signup.example",
+        "play": [
+          "h1:Choose_a_password / input:abcd1234 / box~:no_rules_yet ; rules = []",
+          "h1:Choose_a_password / input:abcd1234 / box*:at_least_8 box*:has_a_digit ; rules = [length, digit]",
+          "h1:Choose_a_password / input+:abcd1234 / box+:at_least_8 box+:has_a_digit / btn+:Create_account ; both pass → True",
+          "h1:Choose_a_password / input!:abcdefgh / box+:at_least_8 box!:has_a_digit / btn~:Create_account ; one fails → False",
+          "h1:Choose_a_password / input!:abcd1234 / box+:at_least_8 box+:has_a_digit box*:has_a_capital / btn~:Create_account ; one new rule, same validate()"
+        ]
+      },
       "steps": [
         {
           "label": "Define policy",

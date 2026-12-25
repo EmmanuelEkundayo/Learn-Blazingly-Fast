@@ -23,6 +23,27 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "class LikeButton extends HTMLElement {",
+          "  connectedCallback() {",
+          "    const r = this.attachShadow({ mode: 'open' })",
+          "    r.append(tpl.content.cloneNode(true))",
+          "  }",
+          "}",
+          "customElements.define('like-button', LikeButton)",
+          "",
+          "<like-button>Love it</like-button>"
+        ],
+        "play": [
+          "7 ; tag=like-button",
+          "3 ; tag=like-button, styles=sealed off",
+          "4 ; tag=like-button, styles=sealed off, template=copied",
+          "9 ; slot=\"Love it\", template=copied",
+          "9 ; works in=React/Vue/HTML ; ♥ Love it"
+        ]
+      },
       "steps": [
         {
           "label": "Define",

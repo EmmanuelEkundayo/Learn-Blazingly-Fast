@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "decision-boundary",
-    "config": {
-      "mode": "linear-regression",
-      "show_residuals": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "linear-regression" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

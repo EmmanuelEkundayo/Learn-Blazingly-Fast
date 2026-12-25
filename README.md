@@ -49,13 +49,11 @@
 ## 🌟 Key Features
 
 - 🧠 **550+ Visual Concepts**: Covering Data Structures & Algorithms, Machine Learning, AI Systems, Frontend Internals, Backend Architecture, System Design, and Business Logic.
-- 🕹️ **14 Specialized Visualization Engines**:
-  - **Architecture Diagrams**: Multi-tier system topologies, module bundler graphs, critical rendering paths.
-  - **State Machines**: Circuit breakers, React lifecycles, Service Workers, event loops, TDD cycles.
-  - **Tree & Graph Canvases**: AVL rebalancing, BST operations, BFS/DFS, LCA, centroid decomposition.
-  - **Machine Learning Visualizers**: Loss landscapes, gradient descent step-downs, cluster plots, vector embeddings.
-  - **Dynamic Matrix Grids**: 2D dynamic programming tables, convolution kernels, attention heatmaps.
-  - **Timeline Steps**: Blue-green rollouts, database cache flows, neural net backpropagation.
+- 🕹️ **A Picture for Every Concept**:
+  - **Real Algorithm Runs**: Sorting, trees, graphs, dynamic programming, optimizers, clustering and neural nets, computed step by step.
+  - **Systems in Motion**: Requests travelling between services, queues filling up, caches, deployments, consensus votes.
+  - **Code & Memory**: Code running line by line with its variables and console output, linked nodes, event logs.
+  - **Ideas Made Visible**: Commit graphs, browser windows, side-by-side comparisons, timelines, token budgets.
 - ⏯️ **Interactive Step-by-Step Playback**: Scrub backward/forward through algorithmic executions, change speeds (0.5× to 3×), and inspect intermediate state annotations.
 - 💻 **In-Browser Code Exercises**: Write and test Python (via WebAssembly Pyodide) and JavaScript directly in Monaco Editor without local environment setup.
 - 🗺️ **Guided Career Roadmaps**: Curated learning paths for Frontend Engineers, Backend Architects, ML Practitioners, and DevOps Specialists.
@@ -125,7 +123,7 @@ npm run build
 Learn-Blazingly-Fast/
 ├── src/
 │   ├── components/
-│   │   ├── visualizations/   # 14 custom visual simulation engines
+│   │   ├── visualizations/   # Player for the pictures drawn in utils/scenes
 │   │   ├── exercises/        # Interactive coding challenges
 │   │   └── ui/               # Reusable UI components & layouts
 │   ├── data/

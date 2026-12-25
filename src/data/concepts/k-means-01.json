@@ -23,16 +23,7 @@
   },
   "visualization": {
     "type": "cluster-plot",
-    "config": {
-      "mode": "kmeans",
-      "n_points": 60,
-      "k": 3,
-      "show_centroids": true,
-      "show_assignment_lines": false,
-      "show_iteration_counter": true,
-      "step_annotations": true,
-      "allow_custom_k": true
-    }
+    "config": { "frames": "k-means" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

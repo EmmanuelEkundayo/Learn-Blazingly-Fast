@@ -24,6 +24,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "def retry(action, policy, sleep):",
+          "    n = 0",
+          "    while not action():",
+          "        wait = policy(n)",
+          "        sleep(wait)",
+          "        n += 1",
+          "    return n",
+          "",
+          "retry(call, lambda n: 2 ** n, sleep)"
+        ],
+        "play": [
+          "3-4 ; n=0, wait=1, waits=[]",
+          "5 ; n=0, wait=1, waits=[1]",
+          "3-5 ; n=1, wait=2, waits=[1 2]",
+          "7 ; n=2, waits=[1 2] ; 2",
+          "9 ; policy=lambda n: 5, waits=[5 5] ; retry() itself did not change"
+        ]
+      },
       "steps": [
         {
           "label": "Attempt 0",

@@ -23,6 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "git",
+        "lanes": [
+          "feature"
+        ],
+        "commits": [
+          "A:base@0,0",
+          "B:add form@1,0<A",
+          "C:typo@2,0<B",
+          "D:oops@3,0<C",
+          "B':add form@4.2,0<A",
+          "M:Add signup form@5.2,0<A"
+        ],
+        "play": [
+          "A B C D ; feature=D ; git rebase -i HEAD~3",
+          "A *B *C *D ; feature=D ; pick B / squash C / squash D",
+          "A ~B ~C ~D *B' ; feature=B' ; three commits become one",
+          "A ~B ~C ~D *M ; feature=M ; reword: \"Add signup form\"",
+          "A M ; feature=M ; git push --force-with-lease"
+        ]
+      },
       "steps": [
         {
           "label": "Choose range",

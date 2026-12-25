@@ -22,6 +22,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "user.name = \"Ada\"\nuser.save()",
+        "icons": [
+          "code",
+          "component",
+          "terminal",
+          "database"
+        ],
+        "play": [
+          "user.name = \"Ada\"\nuser.save()",
+          "User {\n id: 7,\n name: \"Ada\" }",
+          "table: users\nchanged: name\nkey: id = 7",
+          "UPDATE users\nSET name = $1\nWHERE id = $2",
+          "1 row changed\n→ User #7"
+        ]
+      },
       "layers": [
         {
           "label": "App Code",

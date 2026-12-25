@@ -23,10 +23,36 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "transaction-flow",
-      "show_begin_commit_rollback": true,
-      "show_locks": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Transaction A",
+          "Log on disk",
+          "Transaction B"
+        ],
+        "span": 60,
+        "unit": "ms",
+        "bars": [
+          "0,0,6,BEGIN,0",
+          "0,6,28,UPDATE ×2,1",
+          "2,12,46,waits for the lock,1,warn",
+          "1,28,38,log flushed,2",
+          "0,38,46,COMMIT,3,ok",
+          "2,46,56,goes ahead,3"
+        ],
+        "play": [
+          "6 ; pick an isolation level",
+          "28 ; rows locked while it works",
+          "38 ; safe even if the power goes",
+          "56 ; all visible at once, locks released"
+        ]
+      },
+      "steps": [
+        {"label": "BEGIN", "sub": "choose isolation", "annotation": "Everything from here to COMMIT is one unit. The isolation level says how much of other people's work you can see."},
+        {"label": "Change rows", "sub": "rows are locked", "annotation": "Two updates run. Transaction B wants the same rows, so it has to wait."},
+        {"label": "Write the log", "sub": "WAL on disk", "annotation": "The changes go to a log on disk before the tables are touched. After a crash the log is replayed."},
+        {"label": "COMMIT", "sub": "locks released", "annotation": "Both updates become visible at the same moment and B can go on. ROLLBACK would have undone both."}
+      ]
     }
   },
   "exercise": {

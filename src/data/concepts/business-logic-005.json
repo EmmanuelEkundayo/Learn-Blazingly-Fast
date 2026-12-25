@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "smartphone:Client",
+          "server:Payments",
+          "credit-card:Card"
+        ],
+        "play": [
+          "0>1 $100 key abc | 1>2 charge $100",
+          "1!0 200 OK lost on the way",
+          "0>1 $100 key abc | 1>1 seen abc before",
+          "1~0 saved reply: charged $100",
+          "0>1 $50 key xyz | 1>2 charge $50"
+        ]
+      },
       "steps": [
         {
           "label": "charge abc",

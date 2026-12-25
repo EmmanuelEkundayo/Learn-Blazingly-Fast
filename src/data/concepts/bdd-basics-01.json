@@ -23,6 +23,27 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "code",
+        "code": [
+          "Feature: Cart total",
+          "  Given a cart with 2 books at $10",
+          "  When I apply code \"SAVE5\"",
+          "  Then the total is $15",
+          "",
+          "Given('a cart with {int} books at ${int}')",
+          "When('I apply code {string}')",
+          "Then('the total is ${int}')"
+        ],
+        "play": [
+          "1-4 ; spec=written, code=none",
+          "6-8 ; spec=written, steps=bound",
+          "1-8 ; spec=written, steps=bound ; $ cucumber",
+          "4 ; total=$20, wanted=$15 ; ✗ 1 scenario failed",
+          "3-4 ; total=$20 → $15, applyCode=added",
+          "4 ; total=$15, wanted=$15 ; ✓ 1 scenario passed"
+        ]
+      },
       "steps": [
         {
           "label": "Feature File",

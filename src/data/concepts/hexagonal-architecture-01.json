@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "onion",
+        "rings": [
+          "landmark:Domain core|the rules, no imports",
+          "log-in:Input ports|placeOrder()",
+          "log-out:Output ports|saveOrder(), notify()",
+          "terminal:Driving side|HTTP, CLI, tests",
+          "database:Driven side|Postgres, Kafka, email"
+        ],
+        "play": [
+          "-1",
+          "3 stay",
+          "1 in",
+          "0 in",
+          "2 out",
+          "4 out"
+        ]
+      },
       "layers": [
         {
           "label": "Driving Adapters",

@@ -23,6 +23,24 @@
   "visualization": {
     "type": "heatmap-grid",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "if (x = 5)\n  go()",
+        "icons": [
+          "file-code",
+          "list-tree",
+          "search",
+          "map-pin",
+          "wrench"
+        ],
+        "play": [
+          "if (x = 5)\n  go()\n(never run)",
+          "If\n ├ Assign x 5\n └ Call go",
+          "rule: no-cond-\nassign\nIf > Assign ✗",
+          "app.js:12:7\n\"= in a condition\"",
+          "if (x === 5)\n  go()\n✓ may merge"
+        ]
+      },
       "mode": "static-analysis",
       "steps": [
         {

@@ -24,6 +24,20 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "database:DB writer",
+          "radio:Publisher"
+        ],
+        "play": [
+          "0>1 request(2) | 1>1 buffer: 1 2 3 4 5",
+          "1>0 row 1 | 1>0 row 2",
+          "0>0 flushing… | 1>1 holds 3 4 5, sends nothing",
+          "0>1 request(10) | 1>0 rows 3 4 5",
+          "1>1 buffer: empty"
+        ]
+      },
       "steps": [
         {
           "label": "Request 2",
@@ -48,7 +62,7 @@
         {
           "label": "Drained",
           "sub": "buffer=[]",
-          "annotation": "Buffer is empty. Backpressure kept at most 2 rows in flight the whole time."
+          "annotation": "Buffer is empty. The writer never got more rows than it had asked for."
         }
       ]
     }

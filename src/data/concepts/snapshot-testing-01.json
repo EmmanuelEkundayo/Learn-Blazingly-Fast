@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "<Badge n={3}/>",
+        "icons": [
+          "camera",
+          "repeat",
+          "check",
+          "x",
+          "save"
+        ],
+        "play": [
+          "Badge.snap\n<span class=\"b\">\n  3\n</span>",
+          "today\n<span class=\"b\">\n  3\n</span>",
+          "✓ 1 passed\nsame markup",
+          "- class=\"b\"\n+ class=\"badge\"\n✗ 1 failed",
+          "meant it?\n$ jest -u\nBadge.snap\nrewritten"
+        ]
+      },
       "steps": [
         {
           "label": "First run",

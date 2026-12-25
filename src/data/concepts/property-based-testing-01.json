@@ -23,6 +23,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "belt",
+        "input": "sort(list)",
+        "icons": [
+          "pencil",
+          "dices",
+          "play",
+          "minimize-2",
+          "wrench"
+        ],
+        "play": [
+          "for any list:\n same length\n in order",
+          "[]\n[3, 1]\n[-7, 0, 0, 912…]",
+          "✓ ✓ ✓ … 71 ok\n✗ [9, 4, 4, -2, 8]",
+          "[9,4,4,-2,8] ✗\n[4,4] ✗\n[4] ✓\n→ smallest: [4,4]",
+          "bug: duplicates\nwere dropped\n✓ 1,000 lists"
+        ]
+      },
       "steps": [
         {
           "label": "Define",

@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "lr-schedule",
-      "show_lr_curve": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "learning-rate-scheduling" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

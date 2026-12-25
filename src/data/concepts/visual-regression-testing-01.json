@@ -23,6 +23,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "page",
+        "url": "button.stories",
+        "play": [
+          "box+:baseline / btn+:Buy ; the approved picture",
+          "box:css_change / btn*:Buy ; padding: 8px → 6px",
+          "box:baseline box*:today / btn:Buy btn*:Buy ; same page, new picture",
+          "box!:214_pixels_differ / btn!:Buy ; subtract one from the other",
+          "box?:a_person_looks / btn!:Reject btn+:Approve ; approve makes it the new baseline"
+        ]
+      },
       "steps": [
         {
           "label": "Capture baseline",

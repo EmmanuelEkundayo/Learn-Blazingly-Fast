@@ -24,6 +24,20 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "server:Server"
+        ],
+        "play": [
+          "0>1 GET /chat Upgrade: websocket",
+          "1~0 101 Switching Protocols",
+          "0>0 the line stays open",
+          "0>1 \"hi\" | 1>0 \"Bo is typing\" | 1>0 \"hey!\"",
+          "0>1 close 1000 | 1~0 close 1000"
+        ]
+      },
       "steps": [
         {
           "label": "HTTP handshake",

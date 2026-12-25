@@ -23,6 +23,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "app-window:Client@0,1",
+          "code:GraphQL server@1,1",
+          "user:user()@2,0",
+          "file-text:posts()@2,2",
+          "database:Database@3,1"
+        ],
+        "play": [
+          "0>1=user{name_posts{title}} ",
+          "1=checked_against_the_schema *1",
+          "1>2 1>3 2>4 3>4",
+          "3>4=WHERE_id_IN_(1,2,3) 3=1_query,_not_3",
+          "1~0={user:{name,posts}} +0"
+        ]
+      },
       "steps": [
         {
           "label": "Query",

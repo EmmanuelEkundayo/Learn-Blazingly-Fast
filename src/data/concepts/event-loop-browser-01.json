@@ -23,8 +23,27 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "browser-events",
-      "show_transitions": true
+      "scene": {
+        "kind": "code",
+        "code": [
+          "console.log(\"1\")",
+          "setTimeout(() => log(\"4\"), 0)",
+          "fetch(\"/me\").then(() => log(\"3\"))",
+          "console.log(\"2\")"
+        ],
+        "play": [
+          "1 ; call stack=log(\"1\"), web APIs=—, microtasks=—, tasks=— ; 1",
+          "2-3 ; call stack=—, web APIs=timer + fetch, microtasks=—, tasks=— ; 1",
+          "3 ; call stack=log(\"3\"), web APIs=—, microtasks=then → 3, tasks=timer → 4 ; 1 2 3",
+          "2 ; call stack=log(\"4\"), web APIs=—, microtasks=—, tasks=timer → 4 ; 1 2 3 4"
+        ]
+      },
+      "steps": [
+        {"label": "Normal code", "sub": "call stack", "annotation": "JavaScript does one thing at a time. Line 1 runs at once and prints 1."},
+        {"label": "Hand off the waiting", "sub": "Web APIs", "annotation": "The timer and the request are given to the browser. JavaScript does not wait and goes on to print 2."},
+        {"label": "Promises first", "sub": "microtasks", "annotation": "The stack is empty. Finished promises run before anything else, so 3 is printed (say the reply has already arrived)."},
+        {"label": "Then one task", "sub": "setTimeout", "annotation": "Only now does the timer callback run and print 4, although its delay was 0."}
+      ]
     }
   },
   "exercise": {

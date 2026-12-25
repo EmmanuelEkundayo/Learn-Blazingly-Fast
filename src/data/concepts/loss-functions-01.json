@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "loss-comparison",
-      "show_curves": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "loss-functions" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

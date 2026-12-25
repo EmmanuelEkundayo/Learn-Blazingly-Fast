@@ -24,6 +24,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "settings:Harness",
+          "brain:Model",
+          "cloud:Weather API"
+        ],
+        "play": [
+          "0>0 get_weather(city)",
+          "0>1 \"you may call get_weather\"",
+          "1>0 get_weather(\"Lagos\")",
+          "0>2 GET /lagos | 2~0 31°C",
+          "0>1 result: 31°C"
+        ]
+      },
       "steps": [
         { "label": "Define", "sub": "name, description, schema", "annotation": "A tool is defined by a name, a description, and a parameter schema the harness sends to the model." },
         { "label": "Announce", "sub": "tool list in request", "annotation": "Tool definitions are sent with every model request, so the model knows what it may call." },

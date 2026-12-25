@@ -1,6 +1,6 @@
 /**
  * Pre-computes steps for various sorting algorithms.
- * Returns an array of step snapshots used by ArrayBars.
+ * Returns an array of step snapshots used by utils/frames/classics.js.
  */
 
 // ─── Bubble Sort ─────────────────────────────────────────────────────────────

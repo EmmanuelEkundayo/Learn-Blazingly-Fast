@@ -23,6 +23,22 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "slabs",
+        "slabs": [
+          "palette::root|--brand: blue",
+          "app-window:.page|inherits blue",
+          "square-stack:.promo|--brand: red",
+          "mouse-pointer:button|color: var(--brand)"
+        ],
+        "play": [
+          "0",
+          "0 1",
+          "3",
+          "2 3",
+          "0 3"
+        ]
+      },
       "steps": [
         {
           "label": "Define",

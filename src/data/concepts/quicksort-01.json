@@ -23,14 +23,7 @@
   },
   "visualization": {
     "type": "array-bars",
-    "config": {
-      "mode": "sort-visualization",
-      "bar_colors": [
-        "#3b82f6",
-        "#f97316",
-        "#10b981"
-      ]
-    }
+    "config": { "frames": "quicksort" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

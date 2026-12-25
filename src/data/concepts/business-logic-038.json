@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "plot",
+        "x": "failed logins",
+        "y": "wait (s)",
+        "ymax": 70,
+        "series": [
+          "Wait: 1 2 4 8 16 32 60 60 60 60 60"
+        ],
+        "line": "never longer than@60",
+        "play": [
+          "0 ; 1 × 2⁰ = 1 s",
+          "1 ; 1 × 2¹ = 2 s",
+          "3 ; 1 × 2³ = 8 s",
+          "10 ; 2¹⁰ = 1024, held at 60",
+          "10 ; failed at t = 100 on attempt 3 → try again at 108"
+        ]
+      },
       "steps": [
         {
           "label": "Attempt 0",

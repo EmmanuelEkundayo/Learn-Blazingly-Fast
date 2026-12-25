@@ -25,6 +25,24 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "tank",
+        "cap": 200,
+        "segs": [
+          "context"
+        ],
+        "marks": [
+          "smart zone ends@0.65"
+        ],
+        "play": [
+          "18 ; sharp",
+          "84 ; still good",
+          "132 ; starting to slip",
+          "150 ; suggests the fix you rejected",
+          "150 ; 50K free, but the quality is gone",
+          "14 ; a new session at a clean stop"
+        ]
+      },
       "steps": [
         { "label": "Fresh session", "sub": "smart zone", "annotation": "Early in a session recall is good, focus is high, and mistakes are rare." },
         { "label": "Tokens accumulate", "sub": "every task spends budget", "annotation": "Each completed task burns tokens, so starting a second task in the same session starts it closer to the dumb zone." },

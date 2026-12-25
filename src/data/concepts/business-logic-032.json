@@ -24,6 +24,22 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
+      "scene": {
+        "kind": "slots",
+        "cap": 3,
+        "names": [
+          "Offers",
+          "Buffer",
+          "Consumed",
+          "Refused"
+        ],
+        "play": [
+          "a b c d /",
+          "/ a b c / / d",
+          "/ c / a b / d",
+          "/ c d / a b"
+        ]
+      },
       "states": [
         {
           "id": "accepting",

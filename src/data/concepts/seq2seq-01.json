@@ -24,6 +24,25 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "=how:Read 1@0,2",
+          "=are:Read 2@1,2",
+          "=you:Read 3@2,2",
+          "=c:Context|one vector@3,1",
+          "=<s>:Write 0@2,0",
+          "=①:Write 1@1,0",
+          "=②:Write 2@0,0"
+        ],
+        "play": [
+          "0>1 1>2 #3 #4 #5 #6",
+          "2>3 3=whole_sentence_in_one_vector *3 #4 #5 #6",
+          "3>4 4=<sos> #0 #1 #2 #5 #6",
+          "4>5 5=comment_82% +5 #0 #1 #2 #6",
+          "5>6=comment 6=allez #0 #1 #2"
+        ]
+      },
       "steps": [
         {
           "label": "Encode source",

@@ -23,8 +23,27 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "nodejs-events",
-      "show_transitions": true
+      "scene": {
+        "kind": "loop",
+        "icons": [
+          "timer",
+          "circle-alert",
+          "inbox",
+          "check"
+        ],
+        "play": [
+          "setTimeout(fn, 0)\nis due: run fn",
+          "a refused TCP\nconnection reports",
+          "file.txt is read:\nrun its callback,\nor wait here",
+          "setImmediate(fn)\nruns now"
+        ]
+      },
+      "steps": [
+        {"label": "Timers", "sub": "setTimeout, setInterval", "annotation": "Each lap starts with the timers whose time is up."},
+        {"label": "Pending callbacks", "sub": "late system errors", "annotation": "A few system messages that were put off from the last lap, such as a refused connection."},
+        {"label": "Poll", "sub": "files and network", "annotation": "Node picks up finished reads and requests and runs their callbacks. With nothing to do, it waits here."},
+        {"label": "Check", "sub": "setImmediate", "annotation": "Callbacks from setImmediate run right after the poll phase. Then the next lap starts."}
+      ]
     }
   },
   "exercise": {

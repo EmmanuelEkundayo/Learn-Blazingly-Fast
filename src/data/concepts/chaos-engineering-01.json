@@ -23,6 +23,32 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "gantt",
+        "lanes": [
+          "Traffic",
+          "Servers",
+          "Error rate"
+        ],
+        "span": 60,
+        "unit": "min",
+        "bars": [
+          "0,0,60,1000 req/s,0",
+          "1,0,20,3 of 3 up,0,ok",
+          "2,0,20,0.1%,0,ok",
+          "1,20,21.5,kill one,2,bad",
+          "1,21.5,40,2 of 3 up,2,warn",
+          "2,21.5,34,4%,3,bad",
+          "2,34,60,0.1%,4,ok"
+        ],
+        "play": [
+          "12 ; learn what normal looks like",
+          "18 ; \"we survive losing one server\"",
+          "22 ; pull the plug on purpose",
+          "34 ; 12 minutes of errors: not good",
+          "58 ; fix: a 5 s health check, not 60 s"
+        ]
+      },
       "steps": [
         {
           "label": "Baseline",

@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "convex-nonconvex",
-      "show_landscape": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "convex-vs-nonconvex" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

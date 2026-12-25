@@ -23,6 +23,23 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "git-branch:git push@0,1",
+          "hammer:Build@1,0",
+          "clipboard-check:Tests@1,2",
+          "flask-conical:Staging@2,1",
+          "rocket:Production@3,1"
+        ],
+        "play": [
+          "0>1 0>2 1>3 2>3 3>4",
+          "0=commit_4f2a 0>1 0>2",
+          "+1 +2 1=38_s 2=165_passed",
+          "1>3 2>3 3=smoke_test_ok +3",
+          "3>4=approved 4=0_s_downtime +4"
+        ]
+      },
       "layers": [
         {
           "label": "Dev",

@@ -23,12 +23,7 @@
   },
   "visualization": {
     "type": "decision-boundary",
-    "config": {
-      "mode": "svm-linear",
-      "show_margin": true,
-      "show_support_vectors": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "svm-linear" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

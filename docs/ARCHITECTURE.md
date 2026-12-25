@@ -37,7 +37,7 @@ How **Learn Blazingly Fast** is put together — from the browser to the serverl
 | **Dual backend (Express + Vercel functions)** | Express for local dev (`server/index.js`); serverless functions in `api/` for production. Shared logic lives in `api/_lib/`. |
 | **localStorage-only progress** | No accounts/auth. Progress, streaks, notes, and certificates persist client-side (by design — auth was removed 2026-09-09). |
 | **Lazy route code-splitting** | Monaco, D3, framer-motion etc. only load on routes that need them; `Layout` holds the Suspense boundary so nav stays instant. |
-| **Vendor manual chunks** | `vendor-core`, `vendor-d3`, `vendor-framer`, `vendor-monaco`, `vendor-export` — cache-friendly long-lived bundles. |
+| **Vendor manual chunks** | `vendor-core`, `vendor-framer`, `vendor-monaco`, `vendor-export` — cache-friendly long-lived bundles. |
 
 ---
 
@@ -91,28 +91,20 @@ data/
 
 `index.js` files use `import.meta.glob('./*.json', { eager: true })` so Vite bundles the whole catalog into **one lazy chunk** loaded after first paint.
 
-### 2.4 Visualization engines (`src/components/visualizations/`)
+### 2.4 Visualizations (`src/utils/scenes/`, `src/utils/frames/`)
 
-14 self-contained engines + shared playback UI. Each receives `config` from the concept's `visualization` field:
+Every picture is drawn by plain functions that return a list of shapes, so the lesson page, slides, video and zines all show the same thing.
 
-| Engine | Concept `type` | Used for (count) |
-| :--- | :--- | :--- |
-| `TimelineStep` | `timeline-step` | Step sequences — rollouts, transactions, backprop (224) |
-| `ArchDiagram` | `architecture-diagram` | Multi-tier system topologies (79) |
-| `ArrayBars` | `array-bars` | Array algorithm animations (35) |
-| `StateDiagram` | `state-diagram` | State machines, lifecycles (32) |
-| `MatrixGrid` | `matrix-grid` | 2D DP tables (31) |
-| `TreeCanvas` | `tree-canvas` | BST/AVL/Trie traversals (30) |
-| `HeatmapGrid` | `heatmap-grid` | Attention/correlation heatmaps (28) |
-| `GraphCanvas` | `graph-traversal` | BFS/DFS/Dijkstra (24) |
-| `LossLandscape` | `loss-landscape` | Gradient descent (22) |
-| `DecisionBoundary` | `decision-boundary` | Classifiers (21) |
-| `ArrayPointers` | `array-pointers` | Two-pointer/sliding-window (10) |
-| `NeuralNetDiagram` | `neural-net-diagram` | Layer topology (7) |
-| `ClusterPlot` | `cluster-plot` | k-means etc. (7) |
-| `VectorSpace` | `vector-space` | Embeddings (6) |
+| Piece | Job |
+| :--- | :--- |
+| `utils/frames/*` | Run an algorithm and return one frame per step (195 concepts, `config.frames`) |
+| `utils/scenes/frames.js` | Draws frames: arrays, tables, bars, graphs, plots |
+| `utils/scenes/{flows,data,shapes}.js` | The other scene kinds: request flows, code, timelines, … (361 concepts, `config.scene`) |
+| `utils/scenes/index.js` | `getScene`, `drawScene`, `sceneSize`, and `sceneAt` (the 0..1 clock for clips) |
+| `components/visualizations/SceneViz.jsx` | The player on the page; `SceneSvg.jsx` paints the shapes, `StepControls.jsx` is the playback bar |
+| `utils/visualizerPlayback.js` | Paints the same scene on a canvas for slides and video |
 
-**Playback contract:** engines hook into `StepControls.jsx` (play/pause, prev/next, 0.5×–3× speed, scrub, annotation panel). The `useVisualization(totalSteps)` hook provides step state. Play/Reset must call `setInternalStep` (a past bug called an undefined `setStep` and crashed ~91 ML concepts — don't regress this).
+Each scene has a wide and a narrow layout; the player picks one from the space it has. The field reference is in [CONCEPT_SCHEMA.md](CONCEPT_SCHEMA.md#visualization).
 
 ### 2.5 Exercise engines (`src/components/exercises/`)
 
@@ -169,8 +161,8 @@ Two interchangeable implementations of the **same API surface** (see [API.md](AP
 1. URL /concept/dijkstra
 2. Concept.jsx → useConceptStore.getBySlug('dijkstra')   // catalog already loaded
 3. Render card (intuition, analogy, complexity, gotchas)
-4. Render <GraphCanvas config={visualization.config} />  // lazy chunk if cold
-5. User hits Play → StepControls / useVisualization steps through config
+4. Render <SceneViz {...visualization} />
+5. User hits Play → StepControls steps through the scene
 6. User attempts exercise → FillInBlank runs test_code in Pyodide
    ├── pass → progressStore.recordAttempt(slug, true), confetti, streak++
    └── fail → try again; optional hints from exercise.hints
@@ -223,7 +215,7 @@ Captions live in `src/utils/socialCaptions.js` (DOM-free). State lives in gitign
 | I want to… | Start here |
 | :--- | :--- |
 | Add a concept | `src/data/concepts/<slug>-01.json` → validate with `scripts/validate_concepts.js` ([schema](CONCEPT_SCHEMA.md)) |
-| Add a visualization type | New component in `src/components/visualizations/`, export from `index.js`, map type in `pages/Concept.jsx` |
+| Add a visualization type | New kind in `src/utils/scenes/` (or a run in `src/utils/frames/`), then add it to [the schema](CONCEPT_SCHEMA.md#visualization) |
 | Change a route | `src/App.jsx` (+ page in `src/pages/`) |
 | Change progress/streak logic | `src/store/progressStore.js` |
 | Add an API endpoint | Mirror in **both** `server/index.js` **and** `api/v1/` (keep shapes identical) |

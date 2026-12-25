@@ -25,6 +25,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "bot:Agent",
+          "file-text:Summary",
+          "file-code:Source code"
+        ],
+        "play": [
+          "2>1 40 files → 1 page",
+          "1>0 900 tokens, not 60K",
+          "1>1 as true as its writer",
+          "1!2 says 3 retries, code says 5",
+          "0>2 follow the link | 2~0 MAX = 5"
+        ]
+      },
       "steps": [
         {
           "label": "Account created",

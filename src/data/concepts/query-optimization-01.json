@@ -23,6 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "table:Seq scan",
+          "list-tree:Index",
+          "zap:Covering index"
+        ],
+        "rows": [
+          "Rows read: 10 2,000,000! | 2 14 | 1 14+",
+          "Time: 9 840 ms! | 2 1.2 ms | 1 0.3 ms+",
+          "Reads the table: 9 all of it | 3 14 times | 0 never+"
+        ],
+        "play": [
+          "0 ; 0",
+          "0 ; 1",
+          "1 ; 2",
+          "2 ; 3",
+          "0,2 ; 3 ; EXPLAIN ANALYZE again: 840 ms → 0.3 ms"
+        ]
+      },
       "steps": [
         {
           "label": "Slow query",

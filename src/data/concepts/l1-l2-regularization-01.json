@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "regularization",
-      "show_penalty": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "l1-l2-regularization" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -23,6 +23,24 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "car:Drivers@0,0",
+          "radio:Location stream@1.1,0",
+          "map-pin:Map grid|cells of 1 km@2.2,0",
+          "user:Rider@0,2",
+          "search:Matcher@1.4,2",
+          "handshake:Trip@2.8,2"
+        ],
+        "play": [
+          "0>1=where_I_am,_every_4_s",
+          "1>2=1M_updates/s 2=cell_9q8y:_6_cars",
+          "4>2=who_is_near? 2~4=3_cars",
+          "3>4=ride_please 4~3=2,_4,_5_min_away",
+          "4>5=nearest_car 5>0=pick_up_Ada +5 +0"
+        ]
+      },
       "layers": [
         { "label": "Drivers", "items": ["location stream", "heartbeat"] },
         { "label": "Ingest", "items": ["kafka", "geohash"] },

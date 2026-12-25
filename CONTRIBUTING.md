@@ -111,14 +111,10 @@ Here's an overview of how the codebase is organized (deep-dive: **[docs/ARCHITEC
 Learn-Blazingly-Fast/
 ├── src/
 │   ├── components/
-│   │   ├── visualizations/   # 14 interactive visualization engines (SVG, Canvas, D3, DOM)
-│   │   │   ├── ArchDiagram.jsx     # Tiered architecture diagrams
-│   │   │   ├── StateDiagram.jsx    # State machines and lifecycle graphs
-│   │   │   ├── TreeCanvas.jsx      # BST, AVL, Trie, BFS/DFS tree traversals
-│   │   │   ├── GraphCanvas.jsx     # Graph node & edge algorithms
-│   │   │   ├── MatrixGrid.jsx      # 2D DP matrices & grid search
-│   │   │   ├── StepControls.jsx    # Playback bar (play/pause, speeds, scrubbing)
-│   │   │   └── ...
+│   │   ├── visualizations/   # Player for the pictures drawn in src/utils/scenes
+│   │   │   ├── SceneViz.jsx        # Step-by-step player
+│   │   │   ├── SceneSvg.jsx        # Paints a scene's shapes as SVG
+│   │   │   └── StepControls.jsx    # Playback bar (play/pause, speeds, scrubbing)
 │   │   ├── exercises/        # Interactive exercises (Fill-in-blank, Spot-the-bug, Quizzes)
 │   │   └── ui/               # Layout, Navbar, SearchPalette, SEO, Toaster
 │   ├── data/
@@ -187,11 +183,14 @@ Once added, register it in `src/data/concepts/index.js` (or ensure your JSON fil
 
 ### 2. Enhancing or Adding a Visualization
 
-Visualizations are self-contained React components in `src/components/visualizations/`.
+Pictures are data, not components. In the concept's JSON, `visualization.config` has either:
 
-- Every visualization receives a `config` prop from the concept JSON.
-- Visualizations should hook into `StepControls.jsx` for consistent playback (Play, Pause, Step Next/Prev, Speed Multipliers).
-- Ensure visualizations are responsive and touch-friendly on screens 375px and wider.
+- `frames`: the name of a function in `src/utils/frames/` that runs the algorithm and returns one frame per step, or
+- `scene` + `steps`: one of the scene kinds in `src/utils/scenes/` and what happens at each step.
+
+[docs/CONCEPT_SCHEMA.md](docs/CONCEPT_SCHEMA.md#visualization) lists the kinds and their notation. Playback, the phone layout, slides, video and zines come for free.
+
+Run `npx vitest run src/utils/scenes` to check that every step draws on wide and narrow screens, and look at the lesson at 375px and up.
 
 ---
 

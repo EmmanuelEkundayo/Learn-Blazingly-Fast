@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "quorum",
+        "nodes": [
+          "Auth",
+          "Orders",
+          "Stock",
+          "Mail"
+        ],
+        "need": 3,
+        "play": [
+          "_ _ _ _ ; what is the value of key 7?",
+          "A A A B",
+          "A A A B ; must beat (2·4) // 3 = 2",
+          "A A A B ; 3 > 2: accept A",
+          "A A B B ; no agreement: 2 is not more than 2"
+        ]
+      },
       "steps": [
         {
           "label": "Collect votes",

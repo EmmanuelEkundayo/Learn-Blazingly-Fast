@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "log",
+        "value": "balance",
+        "events": [
+          "arrow-up:deposit|+100",
+          "arrow-down:withdraw|−30",
+          "arrow-up:deposit|+50",
+          "bookmark:snapshot|120"
+        ],
+        "play": [
+          "1 ; 100",
+          "2 ; 70",
+          "3 ; 120",
+          "3 ; 0 + 100 − 30 + 50 = 120 ; 0-2",
+          "4 ; next time start at 120 ; 3-3"
+        ]
+      },
       "steps": [
         {
           "label": "Append deposit",

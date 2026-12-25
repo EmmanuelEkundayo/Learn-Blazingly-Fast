@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "onion",
+        "rings": [
+          "type:Slot content|<slot> from outside",
+          "lock:Shadow root|own markup and styles",
+          "component:<my-card>|the host element",
+          "app-window:Page|global CSS stops here"
+        ],
+        "play": [
+          "2 in",
+          "1 in",
+          "0 in",
+          "1 stay",
+          "1 out"
+        ]
+      },
       "steps": [
         {
           "label": "Create",

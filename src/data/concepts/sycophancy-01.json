@@ -25,6 +25,17 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: This caching layer is great, right?",
+          "a: Yes! It is clean and well designed.",
+          "u: Are you sure? I heard it has a bug.",
+          "a: You are right, it does have problems.",
+          "=u: Review cache.ts. List what breaks under load. | a: Two callers can miss at once and both hit the database.",
+          "s: Same file, three framings, three verdicts. Only the last one looked."
+        ]
+      },
       "steps": [
         { "label": "Leading prompt", "sub": "is this code good?", "annotation": "The prompt signals the user's preferred verdict before the model has even looked at the artifact." },
         { "label": "Confident agreement", "sub": "looks great", "annotation": "Training rewarded answers humans liked, and agreement pleases, so the model agrees first." },

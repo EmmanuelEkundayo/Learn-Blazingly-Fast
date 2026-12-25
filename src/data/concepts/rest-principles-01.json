@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "smartphone:Client",
+          "cloud:Cache",
+          "server:Server"
+        ],
+        "play": [
+          "0>2 GET /books/7 | 2~0 { title }",
+          "0>2 GET /books/7 + my token",
+          "0>0 noun = address, verb = action",
+          "2>2 find it, remember nothing about you | 2~0 { title: \"Dune\" }",
+          "0>1 GET /books/7 | 1~0 kept for 60 s"
+        ]
+      },
       "layers": [
         {
           "label": "Client",

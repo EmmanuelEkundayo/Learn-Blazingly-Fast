@@ -24,13 +24,37 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "backprop",
-      "show_forward_pass": true,
-      "show_backward_pass": true,
-      "show_gradient_values": true,
-      "show_chain_rule": true,
-      "step_annotations": true,
-      "layers": 3
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "=x:Input|x@0,0",
+          "=h:Hidden|ReLU(W₁x + b₁)@1,1",
+          "=ŷ:Output|σ(W₂h + b₂)@2,0",
+          "=L:Loss|(ŷ − y)²@3,1"
+        ],
+        "play": [
+          "0>1 1>2 2>3 #0 #1 #2 #3",
+          "0=0.8,_0.3 *0 #1 #2 #3",
+          "0>1 1=0.62,_0,_0.44 #2 #3",
+          "1>2 2=0.71 #0 #3",
+          "2>3 3=0.084 #0 #1",
+          "3=dL/dL_=_1 ?3 #0 #1 #2",
+          "3~2=−0.58 2=dL/dŷ ?2 #0 #1",
+          "2~1=δh 1=dead_unit_passes_0 ?1 #0 #3",
+          "1~0=δh·xᵀ 0=update_W₁ ?0 #2 #3"
+        ]
+      },
+      "steps": [
+        {"label": "Before we start", "sub": "nothing computed", "annotation": "A tiny network: two inputs, a hidden layer of three units, one output, and a loss that says how wrong the output is."},
+        {"label": "Input", "sub": "x = [0.8, 0.3]", "annotation": "Forward pass. One example goes in. The right answer for it is 1.0."},
+        {"label": "Hidden layer", "sub": "h = ReLU(W₁x + b₁)", "annotation": "The hidden units become [0.62, 0, 0.44]. ReLU turned the middle one off."},
+        {"label": "Output", "sub": "ŷ = σ(W₂h + b₂)", "annotation": "The network answers 0.71. The target was 1.0, so it is 0.29 short."},
+        {"label": "Loss", "sub": "(0.71 − 1)² = 0.084", "annotation": "One number for how wrong that was. Now walk back and ask who caused it."},
+        {"label": "Start of the way back", "sub": "dL/dL = 1", "annotation": "Backward pass. The loss changes one for one with itself, so the first gradient is 1."},
+        {"label": "Output gradient", "sub": "dL/dŷ = −0.58", "annotation": "2 · (0.71 − 1) = −0.58. Negative means: raise the output and the loss falls."},
+        {"label": "Hidden gradient", "sub": "δh = W₂ᵀδ", "annotation": "The blame is shared out through the weights W₂. The unit ReLU turned off gets none."},
+        {"label": "Weight gradient", "sub": "dL/dW₁ = δh·xᵀ", "annotation": "Every weight now knows which way to move. Take a small step and run the next example."}
+      ]
     }
   },
   "exercise": {

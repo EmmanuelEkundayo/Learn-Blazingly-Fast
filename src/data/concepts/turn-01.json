@@ -23,6 +23,16 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "chat",
+        "play": [
+          "u: The login page is slow. Fix it.",
+          "a: I will profile it first.",
+          "t: npm run profile\\n→ 900 ms in hashPassword() | t: edit login.ts",
+          "a: Done. Login takes 80 ms now.",
+          "u: Nice. Do the same for signup."
+        ]
+      },
       "steps": [
         { "label": "You message", "sub": "one user input", "annotation": "You hand over one message; the turn opens." },
         { "label": "Plan", "sub": "agent decides", "annotation": "The agent decides how many steps to chain before yielding back." },

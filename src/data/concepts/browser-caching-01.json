@@ -23,10 +23,26 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
-      "mode": "cache-control-headers",
-      "show_max_age_expiry": true,
-      "show_etag_validation": true,
-      "step_annotations": true
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "app-window:Browser",
+          "hard-drive:Disk cache",
+          "server:Server"
+        ],
+        "play": [
+          "0>1 logo.png?",
+          "1~0 fresh for 1 hour: use it",
+          "0>2 If-None-Match: \"v7\"",
+          "2~0 304, no body | 0>1 fresh for another hour"
+        ]
+      },
+      "steps": [
+        {"label": "Need a file", "sub": "logo.png", "annotation": "The page asks for a file. Before using the network, the browser checks its own cache."},
+        {"label": "Still fresh", "sub": "max-age=3600", "annotation": "The saved copy is under an hour old, so it is used straight away. No request is sent."},
+        {"label": "Gone stale", "sub": "If-None-Match", "annotation": "After an hour the browser asks the server: I have version \"v7\", is that still right?"},
+        {"label": "Not modified", "sub": "304, no body", "annotation": "Nothing changed, so the server answers with headers only. The saved copy is good for another hour."}
+      ]
     }
   },
   "exercise": {

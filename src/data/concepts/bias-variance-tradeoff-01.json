@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "loss-landscape",
-    "config": {
-      "mode": "bias-variance",
-      "show_decomposition": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "bias-variance-tradeoff" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

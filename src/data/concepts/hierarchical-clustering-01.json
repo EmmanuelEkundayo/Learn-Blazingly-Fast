@@ -23,11 +23,7 @@
   },
   "visualization": {
     "type": "cluster-plot",
-    "config": {
-      "mode": "hierarchical",
-      "show_dendrogram": true,
-      "step_annotations": true
-    }
+    "config": { "frames": "hierarchical-clustering" }
   },
   "exercise": {
     "type": "fill-in-the-blank",

@@ -24,6 +24,23 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "bot:Parent@0,1",
+          "bot:Subagent@1,1",
+          "file-code:route.ts@2,0",
+          "file-code:auth.ts@2,0.66",
+          "file-code:db.ts@2,1.33",
+          "file-code:39 more@2,2"
+        ],
+        "play": [
+          "0>1=find_every_auth_check",
+          "1>2 1>3 1>4 1>5 1=62K_tokens_read",
+          "1~0=3_places,_2_missing",
+          "#1 #2 #3 #4 #5 *0 0=+180_tokens"
+        ]
+      },
       "steps": [
         {
           "label": "Spawn",

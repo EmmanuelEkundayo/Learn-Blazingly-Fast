@@ -23,6 +23,21 @@
   "visualization": {
     "type": "timeline-step",
     "config": {
+      "scene": {
+        "kind": "sequence",
+        "actors": [
+          "skull:Attacker",
+          "server:Site",
+          "user:Victim"
+        ],
+        "play": [
+          "0>1 comment: <script>steal()</script>",
+          "1>1 saved to the database as is",
+          "0>2 or a link: /search?q=<script>…",
+          "1>2 page with the script in it | 2>0 session cookie",
+          "1>1 &lt;script&gt; + CSP | 2!0 just text on a page"
+        ]
+      },
       "steps": [
         {
           "label": "Input",

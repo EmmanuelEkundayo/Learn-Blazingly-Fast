@@ -23,6 +23,21 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "server:App@0,1",
+          "database:Primary|writes@1,1",
+          "database:Replica 1|reads@2,0",
+          "database:Replica 2|reads@2,2"
+        ],
+        "play": [
+          "0>1 1>2 1>3 2~0",
+          "0>1=UPDATE 2~0=SELECT 3~0=SELECT",
+          "1=log:_x_=_9 0>1 +1",
+          "1>2=x_=_9 1>3=x_=_9 3=80_ms_behind ?3"
+        ]
+      },
       "layers": [
         {
           "label": "App",

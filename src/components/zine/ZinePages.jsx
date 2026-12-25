@@ -90,7 +90,7 @@ function VizFrames({ concept, part, accent }) {
             style={{ filter: LIGHT_INK_FILTER, background: '#0d0d0f', color: '#f3f4f6', fontFamily: 'Inter, sans-serif', padding: 12, border: '3px solid #e7e5e4', borderRadius: 8 }}
           >
             <VizErrorBoundary title={concept.title}>
-              <Viz config={concept.visualization.config ?? {}} progress={(part + (i + 1) / count) / 2} compact readOnly primaryColor={accent} />
+              <Viz type={concept.visualization.type} config={concept.visualization.config ?? {}} progress={(part + (i + 1) / count) / 2 - 1e-6 /* the end of a step, not the start of the next */} readOnly primaryColor={accent} />
             </VizErrorBoundary>
           </div>
         ))}

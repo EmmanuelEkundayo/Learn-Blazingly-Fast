@@ -23,8 +23,27 @@
   "visualization": {
     "type": "state-diagram",
     "config": {
-      "mode": "feature-flags",
-      "show_transitions": true
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "users:Users@0,1",
+          "flag:Flag: newMenu|10%@1.2,1",
+          "sparkles:New menu@2.4,0",
+          "layers:Old menu@2.4,2"
+        ],
+        "play": [
+          "1=on_for_10% *1 #0 #2 #3",
+          "0>1=user_812 1=hash(812)_→_4",
+          "1>2=4_<_10:_new +2 #3",
+          "0>1=user_77 1>3=61_≥_10:_old +3 #2"
+        ]
+      },
+      "steps": [
+        {"label": "Load the rules", "sub": "on for 10%", "annotation": "The new menu is already deployed but hidden behind a flag, on for 10% of users."},
+        {"label": "Which side?", "sub": "hash the user id", "annotation": "User 812 hashes to a number from 0 to 99. The same user always gets the same number."},
+        {"label": "In the 10%", "sub": "new menu", "annotation": "4 is below 10, so this user sees the new menu."},
+        {"label": "Not yet", "sub": "old menu", "annotation": "61 is not, so this user keeps the old one. Raise 10 to 50 and to 100, or drop it to 0, without a deploy."}
+      ]
     }
   },
   "exercise": {

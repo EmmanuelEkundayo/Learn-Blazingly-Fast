@@ -58,7 +58,7 @@
    - Vite proxy rules in `vite.config.js` for `/api/reviews` and `/api/leaderboard`.
 
 6. **Production Build & Code-Splitting**:
-   - `manualChunks` in `vite.config.js` (`vendor-core`, `vendor-d3`, `vendor-framer`, `vendor-export`, `vendor-monaco`).
+   - `manualChunks` in `vite.config.js` (`vendor-core`, `vendor-framer`, `vendor-export`, `vendor-monaco`).
 
 ---
 
@@ -247,9 +247,20 @@ All 556 concepts were checked for content, exercise and visual.
 
 - **Business Logic (58):** were placeholders with unpassable exercises; rewritten with real, distinct content. Slugs and ids unchanged, titles are new.
 - **Exercises:** ~230 were broken or accepted any answer. 376 run Python against a real test. 180 (vocabulary, JS, CSS, SQL, HTML) use `exercise.check: "blanks"` with `answers: [[accepted, ...], ...]`, one list per blank, graded by `src/utils/blanks.js` without loading Python.
-- **Visuals:** ~150 showed another concept's animation or a generic pipeline. 114 now set `visualization.config.frames: "<slug>"`; `src/utils/frames/*` runs the algorithm and emits frames, `FrameViz.jsx` draws them, and `visualizerPlayback.js` draws the same frames in video export. Others got concrete `config.steps`.
+- **Visuals:** ~150 showed another concept's animation or a generic pipeline. 114 now set `visualization.config.frames: "<slug>"`; `src/utils/frames/*` runs the algorithm and emits frames. Others got concrete `config.steps`. Superseded by the redesign below.
 - **Guard:** `src/data/concepts/concepts.test.js` fails on placeholders, unsolvable blanks, unknown types, duplicate titles, and visuals that are static, contain NaN, or are identical to another concept's. It does not execute the Python tests.
 - `dependency-injection` accepts any class names on purpose.
+
+---
+
+## Visual redesign (2026-12-25)
+
+All 556 concepts now go through one drawing engine: 195 play a real run of their algorithm (`config.frames`), 355 have a scene of their own (`config.scene`), 6 draw their own state machine.
+
+- **How it works:** `docs/ARCHITECTURE.md` 2.4; notation in `docs/CONCEPT_SCHEMA.md`.
+- **Slides, video, covers, zines** use the same scenes. `visualizerPlayback.js` only lays out the card around them; runs longer than 8 steps are thinned out in clips.
+- **Guard:** `src/utils/scenes/scenes.test.js` draws every step of every concept, wide and narrow.
+- **Removed:** the 15 previous components (`ArrayBars`, `GraphCanvas`, …) and `d3`.
 
 ---
 

@@ -23,6 +23,22 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "net",
+        "nodes": [
+          "users:Clients@0,1",
+          "router:Load balancer@1,1",
+          "server:Server A@2,0",
+          "server:Server B@2,1",
+          "server:Server C@2,2"
+        ],
+        "play": [
+          "0>1 1>2 1>3 1>4",
+          "0>1=300_req/s",
+          "1=next:_A,_B,_C,_A… *1 1>2 1>3",
+          "1>2 1>3 1!4 -4 4=no_heartbeat"
+        ]
+      },
       "layers": [
         {
           "label": "Clients",

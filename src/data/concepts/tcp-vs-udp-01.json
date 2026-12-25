@@ -22,6 +22,26 @@
   "visualization": {
     "type": "architecture-diagram",
     "config": {
+      "scene": {
+        "kind": "versus",
+        "sides": [
+          "handshake:TCP",
+          "send:UDP"
+        ],
+        "rows": [
+          "Before data: 8 3 messages | 1 nothing",
+          "Lost packet: 6 sent again | 2 gone",
+          "Order: 9 kept+ | 2 not kept",
+          "Good for: 6 web, email, files | 6 calls, games, DNS"
+        ],
+        "play": [
+          "0,1 ; 0",
+          "0 ; 2",
+          "0 ; 4",
+          "1 ; 4",
+          "0,1 ; 4 ; must arrive → TCP, must be now → UDP"
+        ]
+      },
       "layers": [
         {
           "label": "TCP",
