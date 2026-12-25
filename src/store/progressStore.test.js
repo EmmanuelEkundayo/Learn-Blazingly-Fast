@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useProgressStore } from './progressStore.js'
-import { currentStreak, dayKey, nextStreak } from '../utils/streak.js'
+import { currentStreak, dayKey, nextStreak } from '../utils/streak.ts'
 
 const initial = useProgressStore.getState()
 const profile = { name: 'Ada', email: 'ada@example.com', occupation: 'Engineer' }
