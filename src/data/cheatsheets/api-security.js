@@ -329,14 +329,14 @@ sudo certbot certonly --nginx \
 
 # Verify SAN entries:
 openssl x509 -in cert.pem -text -noout | grep -A1 "Subject Alternative"` },
-        { label: 'Check for mixed content issues', language: 'javascript', code: `// Browser Console: look for "Mixed Content" warnings
+        { label: 'Check for mixed content issues', language: 'text', code: `// Browser Console: look for "Mixed Content" warnings
 // Mixed content: HTTPS page loads HTTP resource (image, script, etc.)
 
-// Content Security Policy to block mixed content:
+// Load everything over HTTPS instead, with a response header:
 Content-Security-Policy: upgrade-insecure-requests
 
-// Or report only:
-Content-Security-Policy-Report-Only: block-all-mixed-content; report-uri /csp-report`, note: 'Mixed content allows MITM attacks to intercept the insecure sub-resource' },
+// Or only report what is not HTTPS:
+Content-Security-Policy-Report-Only: default-src https:; report-uri /csp-report`, note: 'Mixed content allows MITM attacks to intercept the insecure sub-resource' },
       ]
     },
     {
@@ -672,6 +672,28 @@ app.use(helmet({
   noSniff: true,
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
 }))`, note: 'Helmet is a collection of 15 middleware functions, each setting a security header' },
+      ]
+    },
+    {
+      title: 'Passwords & Sessions',
+      items: [
+        { label: 'Hash passwords', language: 'javascript', code: `import argon2 from 'argon2'\n\nconst hash = await argon2.hash(password)            // salted and slow on purpose\nconst ok = await argon2.verify(hash, password)\n// Never: plain text, encryption, MD5, or SHA-256 alone` },
+        { label: 'Session cookies', language: 'javascript', code: `res.cookie('sid', sessionId, {\n  httpOnly: true,       // scripts can't read it\n  secure: true,         // HTTPS only\n  sameSite: 'lax',      // not sent on cross-site POSTs\n  maxAge: 7 * 24 * 60 * 60 * 1000,\n})\n// Create a new session id at login, and delete it on the server at logout` },
+        { label: 'Account protection', language: 'text', code: `Same message for wrong email and wrong password\nLimit attempts per account and per IP address\nReset links: random, single use, expire within an hour\nOffer passkeys or an authenticator app; SMS is the weakest option\nAsk for the password again before sensitive changes` },
+      ]
+    },
+    {
+      title: 'Secrets & Dependencies',
+      items: [
+        { label: 'Keep secrets out of code', language: 'bash', code: `echo ".env" >> .gitignore\ngitleaks git .                   # scan the whole history\ngit log -p -S "sk_live_"         # was it ever committed?`, note: 'If a secret was ever pushed, replace it. Deleting the commit is not enough.' },
+        { label: 'Check dependencies', language: 'bash', code: `npm ci                           # installs exactly what the lockfile says\nnpm audit --omit=dev\nnpm config set ignore-scripts true   # stops packages running code on install\npip-audit` },
+      ]
+    },
+    {
+      title: 'Review Checklist',
+      items: [
+        { label: 'OWASP API Top 10 (2023)', language: 'text', code: `1. Broken object level authorization      can I read someone else's id?\n 2. Broken authentication\n 3. Broken object property authorization   can I set "role": "admin"?\n 4. Unrestricted resource consumption      no limits on size, rate or cost\n 5. Broken function level authorization    can a user call admin routes?\n 6. Unrestricted access to sensitive business flows   bots buying all tickets\n 7. Server side request forgery\n 8. Security misconfiguration\n 9. Improper inventory management          forgotten old versions\n10. Unsafe consumption of APIs             trusting partner data` },
+        { label: 'What to log', language: 'text', code: `Log       logins, failures, permission denials, admin actions, who and when\nNever log passwords, tokens, card numbers, full request bodies\nAlert on  many 401/403s, new admin accounts, unusual export sizes` },
       ]
     },
   ]

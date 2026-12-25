@@ -1394,7 +1394,33 @@ class CircuitBreaker {
           note: 'Libraries: opossum (Node.js), Resilience4j (Java), Polly (.NET). In microservices, use a service mesh like Istio instead'
         }
       ]
-    }
+    },
+    {
+      title: 'Interview Walkthrough',
+      items: [
+        { label: '45-minute plan', language: 'text', code: `5 min   Requirements: who uses it, top 3 features, what is out of scope\n 5 min   Scale: users, reads and writes per second, storage, latency target\n 5 min   API and data model\n10 min   High-level diagram: client, load balancer, service, database, cache\n15 min   Go deep on the hardest one or two parts\n 5 min   Failures, bottlenecks, monitoring, what you would do next` },
+        { label: 'Questions to ask first', language: 'text', code: `How many daily users? Mostly reads or mostly writes?\nHow fresh must data be? Is losing some of it acceptable?\nOne region or worldwide?\nWhat must keep working when part of the system is down?` },
+        { label: 'Trade-offs to say out loud', language: 'text', code: `Consistency   vs availability      bank balance vs like count\nLatency       vs throughput        batching helps one, hurts the other\nPush          vs pull              instant vs simple\nPrecompute    vs compute on read   storage vs speed\nSimple        vs flexible          start with one database` },
+      ]
+    },
+    {
+      title: 'Common Designs',
+      items: [
+        { label: 'News feed', language: 'text', code: `Fan-out on write   push each post into followers' feeds   fast reads, costly for celebrities\nFan-out on read    gather posts when the feed opens       cheap writes, slow reads\nReal answer        write for most people, read for accounts with millions of followers` },
+        { label: 'Chat', language: 'text', code: `Connection     WebSocket to a gateway; a store maps user -> gateway\nSend           save the message, then deliver; the client retries with the same id\nOrder          one sequence number per conversation\nOffline        keep unread messages, send a push notification\nStorage        partition by conversation id, sort by sequence` },
+        { label: 'File storage', language: 'text', code: `Split files into chunks (about 4 MB) named by their hash: identical chunks are stored once\nUpload straight to object storage with a signed URL, not through your servers\nKeep names, versions and chunk lists in a SQL database\nSync only the chunks that changed` },
+        { label: 'Rate limiter', language: 'text', code: `Token bucket     allows short bursts; the usual choice\nFixed window     simplest; allows double at the window edge\nSliding window   smooth; a little more memory\nWhere            API gateway, with counters in Redis (atomic INCR or a Lua script)\nIf Redis fails   decide: let requests through, or block them` },
+        { label: 'Ticket booking', language: 'text', code: `Hold the seat for 10 minutes: status = held, expires_at = now + 10 min\nClaim it with one conditional update: UPDATE ... WHERE status = 'free'\nA unique constraint on (event, seat) is the last line of defence\nUse a waiting room for sudden crowds` },
+      ]
+    },
+    {
+      title: 'Distributed Systems Tools',
+      items: [
+        { label: 'Delivery guarantees', language: 'text', code: `At most once     may lose messages       metrics\nAt least once    may repeat messages     the normal choice; make handlers idempotent\nExactly once     at-least-once + deduplication by message id` },
+        { label: 'Transactions across services', language: 'text', code: `Outbox      save the event in the same database transaction, publish it afterwards\nSaga        a chain of local transactions, each with an undo step\nTwo-phase   all or nothing, but blocks when the coordinator fails` },
+        { label: 'Unique ids', language: 'text', code: `Auto-increment   simple; one database, guessable\nUUID v4          no coordination; random order hurts index locality\nUUID v7          no coordination, sorted by time\nSnowflake        64 bits: time + machine + counter, sorted by time` },
+      ]
+    },
   ]
 }
 

@@ -1,43 +1,8 @@
-import { Component, useMemo } from 'react'
-import GraphCanvas       from '../visualizations/GraphCanvas.jsx'
-import ArrayBars         from '../visualizations/ArrayBars.jsx'
-import MatrixGrid        from '../visualizations/MatrixGrid.jsx'
-import ArrayPointers     from '../visualizations/ArrayPointers.jsx'
-import TreeCanvas        from '../visualizations/TreeCanvas.jsx'
-import LossLandscape     from '../visualizations/LossLandscape.jsx'
-import ClusterPlot       from '../visualizations/ClusterPlot.jsx'
-import HeatmapGrid       from '../visualizations/HeatmapGrid.jsx'
-import TimelineStep      from '../visualizations/TimelineStep.jsx'
-import DecisionBoundary  from '../visualizations/DecisionBoundary.jsx'
-import NeuralNetDiagram  from '../visualizations/NeuralNetDiagram.jsx'
-import VectorSpace       from '../visualizations/VectorSpace.jsx'
-import ArchDiagram       from '../visualizations/ArchDiagram.jsx'
-import StateDiagram      from '../visualizations/StateDiagram.jsx'
-import FrameViz          from '../visualizations/FrameViz.jsx'
-import { hasFrames }     from '../../utils/frames/index.js'
+import { Component } from 'react'
+import ArrayBars from '../visualizations/ArrayBars.jsx'
+import { resolveViz } from '../visualizations/registry.js'
 
-const VIZ_MAP = {
-  'array-bars':           ArrayBars,
-  'array-pointers':       ArrayPointers,
-  'graph-canvas':         GraphCanvas,
-  'graph-traversal':      GraphCanvas,
-  'matrix-grid':          MatrixGrid,
-  'tree-canvas':          TreeCanvas,
-  'loss-landscape':       LossLandscape,
-  'cluster-plot':         ClusterPlot,
-  'heatmap-grid':         HeatmapGrid,
-  'timeline-step':        TimelineStep,
-  'code-flow':            TimelineStep,
-  'decision-boundary':    DecisionBoundary,
-  'neural-net':           NeuralNetDiagram,
-  'neural-net-diagram':   NeuralNetDiagram,
-  'vector-space':         VectorSpace,
-  'arch-diagram':         ArchDiagram,
-  'architecture-diagram': ArchDiagram,
-  'state-diagram':        StateDiagram,
-}
-
-class VizErrorBoundary extends Component {
+export class VizErrorBoundary extends Component {
   state = { hasError: false }
   static getDerivedStateFromError() { return { hasError: true } }
   componentDidCatch(err) {
@@ -70,9 +35,7 @@ export default function AnimatedSlideVisualizer({
   fallback,
   theme,
 }) {
-  const type = concept?.visualization?.type || 'array-bars'
-  const config = concept?.visualization?.config
-  const VizComp = useMemo(() => (hasFrames(config) ? FrameViz : VIZ_MAP[type] || ArrayBars), [type, config])
+  const VizComp = resolveViz(concept?.visualization) ?? ArrayBars
 
   // If user has a captured snapshot and is in static carousel mode, use captured image
   if (capturedVisualUrl && progress === 1.0 && !isVideoMode) {

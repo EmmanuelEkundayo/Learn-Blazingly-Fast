@@ -169,6 +169,23 @@ for p in model.parameters():
 model.fc = nn.Linear(model.fc.in_features, n_classes)  # new head trains`, note: 'Start frozen, then unfreeze the top layers with a lower lr if you need more accuracy' },
       ]
     },
+    {
+      title: 'Architectures',
+      items: [
+        { label: 'Pick one', language: 'text', code: `Tables          gradient boosting first, then an MLP\nImages          pretrained CNN (ResNet, EfficientNet) or ViT\nText            pretrained transformer\nSequences       transformer; LSTM or GRU for small, streaming data\nGenerating      diffusion (images), autoregressive transformer (text)\nEmbeddings      two towers with a contrastive loss` },
+        { label: 'Small CNN', language: 'python', code: `model = nn.Sequential(\n    nn.Conv2d(3, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU(), nn.MaxPool2d(2),   # 32x32 -> 16x16\n    nn.Conv2d(32, 64, 3, padding=1), nn.BatchNorm2d(64), nn.ReLU(), nn.MaxPool2d(2),  # -> 8x8\n    nn.Flatten(), nn.Linear(64 * 8 * 8, 10),\n)` },
+        { label: 'Self-attention', language: 'python', code: `import math\nimport torch\n\ndef attention(q, k, v, mask=None):              # (batch, heads, tokens, dim)\n    scores = q @ k.transpose(-2, -1) / math.sqrt(k.size(-1))\n    if mask is not None:\n        scores = scores.masked_fill(mask == 0, float("-inf"))\n    return scores.softmax(dim=-1) @ v\n\n# Same thing, much faster:\n# torch.nn.functional.scaled_dot_product_attention(q, k, v, is_causal=True)` },
+        { label: 'Transformer block', language: 'python', code: `class Block(nn.Module):\n    def __init__(self, dim, heads):\n        super().__init__()\n        self.norm1, self.norm2 = nn.LayerNorm(dim), nn.LayerNorm(dim)\n        self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)\n        self.mlp = nn.Sequential(nn.Linear(dim, 4 * dim), nn.GELU(), nn.Linear(4 * dim, dim))\n\n    def forward(self, x):\n        h = self.norm1(x)\n        x = x + self.attn(h, h, h, need_weights=False)[0]   # residual connections\n        return x + self.mlp(self.norm2(x))` },
+      ]
+    },
+    {
+      title: 'Regularization & Speed',
+      items: [
+        { label: 'Fight overfitting', language: 'python', code: `nn.Dropout(0.1)                                      # off in model.eval()\ntorch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)\nnn.CrossEntropyLoss(label_smoothing=0.1)\n\nfrom torchvision import transforms as T\ntrain_tf = T.Compose([T.RandomResizedCrop(224), T.RandomHorizontalFlip(), T.ToTensor()])\n# Also: more data, early stopping, a smaller model` },
+        { label: 'Mixed precision and compile', language: 'python', code: `model = torch.compile(model)\nscaler = torch.amp.GradScaler("cuda")\n\nfor x, y in loader:\n    optimizer.zero_grad(set_to_none=True)\n    with torch.autocast("cuda", dtype=torch.float16):\n        loss = loss_fn(model(x), y)\n    scaler.scale(loss).backward()\n    scaler.step(optimizer)\n    scaler.update()` },
+        { label: 'Out of memory?', language: 'text', code: `1. Smaller batch, with gradient accumulation to compensate\n2. Mixed precision\n3. Gradient checkpointing (slower, less memory)\n4. torch.no_grad() during evaluation\n5. Log loss.item(), not loss: keeping the tensor keeps its graph` },
+      ]
+    },
   ]
 }
 

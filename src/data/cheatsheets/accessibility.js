@@ -155,6 +155,29 @@ const results = await new AxeBuilder({ page }).analyze()
 expect(results.violations).toEqual([])`, note: 'If getByRole cannot find it, a screen reader user probably cannot either' },
       ]
     },
+    {
+      title: 'Component Patterns',
+      items: [
+        { label: 'Tabs', language: 'html', code: `<div role="tablist" aria-label="Plans">\n  <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Free</button>\n  <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Pro</button>\n</div>\n<div role="tabpanel" id="p1" aria-labelledby="t1">…</div>\n<div role="tabpanel" id="p2" aria-labelledby="t2" hidden>…</div>\n<!-- Left and right arrows move between tabs, Tab moves into the panel -->` },
+        { label: 'Menu button and disclosure', language: 'html', code: `<button aria-expanded="false" aria-controls="filters">Filters</button>\n<div id="filters" hidden>…</div>\n\n<nav aria-label="Main">\n  <ul><li><a href="/" aria-current="page">Home</a></li></ul>\n</nav>\n<!-- role="menu" is for app-style menus, not for site navigation -->` },
+        { label: 'Icons, tables and loading', language: 'html', code: `<button aria-label="Close"><svg aria-hidden="true">…</svg></button>\n\n<table>\n  <caption>Sales by month</caption>\n  <tr><th scope="col">Month</th><th scope="col">Total</th></tr>\n  <tr><th scope="row">January</th><td>120</td></tr>\n</table>\n\n<div role="status">Saved</div>        <!-- announced politely -->\n<div role="alert">Payment failed</div>  <!-- announced at once -->` },
+        { label: 'Visually hidden text', language: 'css', code: `.sr-only {\n  position: absolute; width: 1px; height: 1px;\n  margin: -1px; padding: 0; border: 0;\n  overflow: hidden; clip-path: inset(50%); white-space: nowrap;\n}` },
+      ]
+    },
+    {
+      title: 'Screen Readers & Testing',
+      items: [
+        { label: 'VoiceOver and NVDA', language: 'text', code: `VoiceOver (Mac)      NVDA (Windows)\nOn / off            Cmd + F5             Ctrl + Alt + N / Insert + Q\nNext item           VO + Right           Down arrow\nNext heading        VO + Cmd + H         H\nList of elements    VO + U               Insert + F7\nActivate            VO + Space           Enter\nStop talking        Ctrl                 Ctrl\n\nVO = Ctrl + Option` },
+        { label: 'Automated checks', language: 'bash', code: `npx @axe-core/cli http://localhost:3000\nnpx lighthouse http://localhost:3000 --only-categories=accessibility\nnpm i -D eslint-plugin-jsx-a11y`, note: 'Tools catch only some problems. Always try the page with a keyboard and a screen reader.' },
+      ]
+    },
+    {
+      title: 'Common Failures',
+      items: [
+        { label: 'Fix these first', language: 'text', code: `Low contrast text               4.5:1 for normal text, 3:1 for large\nImages without alt              alt="" when purely decorative\nInputs without labels           a placeholder is not a label\nEmpty links and buttons         give icon buttons a name\nMissing page language           <html lang="en">\nClickable <div>                 use <button>\nSmall targets                   at least 24 x 24 px (WCAG 2.2 AA)\nRemoved focus outline           style :focus-visible instead\nColour as the only signal       add text or an icon` },
+        { label: 'Writing good alt text', language: 'text', code: `Say what matters in this context, usually in under 125 characters\nSkip "image of": the screen reader already says it\nImage is a link: describe where it goes\nChart: the conclusion in alt, the data in a table nearby\nDecorative: alt="" (not a missing alt)` },
+      ]
+    },
   ]
 }
 

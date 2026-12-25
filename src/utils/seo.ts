@@ -71,6 +71,16 @@ export function getConceptMeta(concept: Concept): ArticleMeta {
   }
 }
 
+/** Same share image as the concept; the description says what the zine itself is. */
+export function getZineMeta(concept: Concept): ArticleMeta {
+  return {
+    ...getConceptMeta(concept),
+    title: `${concept.title}: a tiny zine — ${SITE_NAME}`,
+    description: `${concept.title} explained in an 8-page illustrated zine. Read it online, or print one sheet and fold it.`,
+    url: `${BASE_URL}/zine/${concept.slug}`,
+  }
+}
+
 export function getProjectMeta(project: Project): ArticleMeta {
   return {
     title: `${project.title} — ${SITE_NAME}`,
@@ -127,6 +137,7 @@ const pages: Record<string, PageMeta> = {
   '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python, JavaScript, TypeScript, SQL, C, C++, Ruby and Lua in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },
   '/cheatsheets': { title: `Cheat Sheets — ${SITE_NAME}`, description: 'Quick reference guides for programming languages, DSA, system design, ML, AI agents, and DevOps.' },
+  '/zines': { title: `Zines — ${SITE_NAME}`, description: 'A tiny illustrated zine for every concept. Read online, or print one sheet and fold it.' },
   '/leaderboard': { title: `Leaderboard — ${SITE_NAME}`, description: 'Top learners on the platform.' },
   '/review': { title: `Review — ${SITE_NAME}`, description: 'Revisit concepts you missed, skipped, or have not seen in a while.' },
   '/notes': { title: `My Notes — ${SITE_NAME}`, description: 'Your personal notes on every concept, saved in your browser.' },

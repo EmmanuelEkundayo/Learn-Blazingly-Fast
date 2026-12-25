@@ -503,6 +503,16 @@ export function AccessibilityIcon({ className = 'w-6 h-6' }) {
   )
 }
 
+/** A short name in a box, for languages without a simple shape of their own */
+function LettersIcon({ text, className = 'w-6 h-6' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M3 3h18v18H3z" />
+      <text x="12" y="16" textAnchor="middle" fontSize="10.5" fontWeight="700" fontFamily="ui-sans-serif, system-ui, sans-serif" fill="currentColor" stroke="none">{text}</text>
+    </svg>
+  )
+}
+
 export function SheetIcon({ id, className }) {
   const map = {
     'html':                <HtmlIcon        className={className} />,
@@ -543,6 +553,19 @@ export function SheetIcon({ id, className }) {
     'interview-patterns':  <LightbulbIcon   className={className} />,
     'reinforcement-learning': <TrophyIcon   className={className} />,
     'accessibility':       <AccessibilityIcon className={className} />,
+    'go':                  <LettersIcon     text="Go" className={className} />,
+    'rust':                <LettersIcon     text="Rs" className={className} />,
+    'csharp':              <LettersIcon     text="C#" className={className} />,
+    'postgresql':          <SqlIcon         className={className} />,
+    'mongodb':             <DatabaseIcon    className={className} />,
+    'redis':               <ZapIcon         className={className} />,
+    'nextjs':              <LettersIcon     text="N" className={className} />,
+    'tailwind':            <PaletteIcon     className={className} />,
+    'fastapi':             <LettersIcon     text="Fa" className={className} />,
+    'kubernetes':          <LettersIcon     text="K8" className={className} />,
+    'terraform':           <ConstructionIcon className={className} />,
+    'graphql':             <NetworkIcon     className={className} />,
+    'vim':                 <LettersIcon     text="Vi" className={className} />,
   }
   return map[id] ?? <BookIcon className={className} />
 }

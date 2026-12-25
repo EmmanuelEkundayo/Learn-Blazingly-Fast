@@ -126,6 +126,29 @@ Statistics         A/B tests, confidence in metrics, CV variance
 Information theory cross-entropy loss, KL in VAEs and RLHF, decision-tree splits` },
       ]
     },
+    {
+      title: 'Matrix Tools',
+      items: [
+        { label: 'Norms and similarity', language: 'text', code: `L1 norm      |x₁| + |x₂| + …            pushes weights to exactly 0\nL2 norm      √(x₁² + x₂² + …)           shrinks weights smoothly\nCosine       a·b / (‖a‖ ‖b‖)            1 same direction, 0 unrelated, -1 opposite\nEuclidean    ‖a - b‖                    affected by length, so scale features` },
+        { label: 'Eigenvalues and SVD', language: 'text', code: `A v = λ v          v keeps its direction, only stretched by λ\nA = U Σ Vᵀ         every matrix is rotate, stretch, rotate\nRank               number of non-zero singular values\nPCA                eigenvectors of the covariance matrix, largest λ first\nLow-rank copy      keep the top k singular values: compression, LoRA, recommenders` },
+        { label: 'In NumPy', language: 'python', code: `import numpy as np\n\nA = np.array([[2.0, 1.0], [1.0, 3.0]])\nnp.linalg.eigh(A)                 # symmetric matrices\nnp.linalg.svd(A)\nnp.linalg.solve(A, [1.0, 2.0])    # better than inv(A) @ b\nnp.linalg.norm(A), np.linalg.det(A), np.linalg.matrix_rank(A)` },
+      ]
+    },
+    {
+      title: 'Multivariable Calculus',
+      items: [
+        { label: 'Gradient, Jacobian, Hessian', language: 'text', code: `Gradient ∇f    slope for every input      vector     points uphill\nJacobian       slopes for every output    m × n      chain rule = multiply Jacobians\nHessian        curvature                  n × n      all λ > 0: a minimum\n                                                     mixed signs: a saddle point` },
+        { label: 'Gradients worth memorising', language: 'text', code: `f = wᵀx                    ∇w = x\nf = ‖Xw - y‖²              ∇w = 2Xᵀ(Xw - y)\nsigmoid σ(z)               σ' = σ(1 - σ)\ntanh(z)                    1 - tanh²(z)\nReLU                       1 if z > 0, else 0\nsoftmax + cross-entropy    ∂L/∂z = p - y` },
+      ]
+    },
+    {
+      title: 'Core Formulas',
+      items: [
+        { label: 'Model equations', language: 'text', code: `Linear regression      ŷ = Xw;  w = (XᵀX)⁻¹Xᵀy\nLogistic regression    p = 1 / (1 + e^(-wᵀx))\nSoftmax                pᵢ = e^(zᵢ) / Σ e^(zⱼ)\nAttention              softmax(QKᵀ / √d) V\nRidge / Lasso          loss + λ‖w‖² / loss + λ‖w‖₁\nBias-variance          error = bias² + variance + noise` },
+        { label: 'Losses', language: 'text', code: `MSE             mean (y - ŷ)²                          = Gaussian noise\nMAE             mean |y - ŷ|                           ignores outliers better\nCross-entropy   -Σ y log p                             = maximum likelihood\nHinge           max(0, 1 - y·ŷ)                        SVM, y is ±1\nKL              Σ p log(p / q)                         not symmetric` },
+        { label: 'Numerical safety', language: 'text', code: `Add logs instead of multiplying many probabilities\nCompute softmax as e^(z - max z) so it cannot overflow\nAdd a small ε before dividing or taking a log\nUse the library's combined "from logits" loss` },
+      ]
+    },
   ]
 }
 

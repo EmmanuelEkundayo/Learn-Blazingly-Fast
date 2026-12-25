@@ -72,7 +72,7 @@ const databaseDesign = {
       title: 'Denormalization',
       items: [
         { label: 'Why Denormalize?', language: 'text', code: `Improving read performance by reducing joins in intensive read loads` },
-        { label: 'Materialized Views', language: 'sql', code: `CREATE MATERIALIZED VIEW sales_summary AS ...`, note: 'Snapshots of a query that are persisted to disk' },
+        { label: 'Materialized Views', language: 'sql', code: `-- Stores the result of a slow query, like a cache\nCREATE MATERIALIZED VIEW sales_summary AS\nSELECT product_id, sum(qty) AS sold, sum(qty * price) AS revenue\nFROM order_items\nGROUP BY product_id;\n\nCREATE UNIQUE INDEX ON sales_summary (product_id);\nREFRESH MATERIALIZED VIEW CONCURRENTLY sales_summary;   -- readers are not blocked`, note: 'Snapshots of a query that are persisted to disk' },
         { label: 'Computed Columns', language: 'sql', code: `total_price DECIMAL GENERATED ALWAYS AS (qty * price) STORED` }
       ]
     },
@@ -83,7 +83,31 @@ const databaseDesign = {
         { label: 'Plural vs Singular', language: 'text', code: `users (plural) or user (singular) - be consistent!`, note: 'Most frameworks (Rails, Django) prefer plural table names' },
         { label: 'Foreign Keys', language: 'text', code: `[singular_parent_table]_id (e.g., user_id)` }
       ]
-    }
+    },
+    {
+      title: 'Data Types & Modelling',
+      items: [
+        { label: 'Pick the right type', language: 'text', code: `Money          NUMERIC(12,2) or whole cents, never FLOAT\nMoments        TIMESTAMPTZ (stored as UTC)\nBirthdays      DATE\nYes / no       BOOLEAN, or a nullable timestamp such as deleted_at\nFixed choices  a lookup table, or TEXT with a CHECK\nIds            BIGINT identity, or UUID v7 when clients create them\nLoose extras   JSONB, but not for fields you filter or join on often` },
+        { label: 'Many-to-many in SQL', language: 'sql', code: `CREATE TABLE enrollments (\n  student_id  BIGINT NOT NULL REFERENCES students(id) ON DELETE CASCADE,\n  course_id   BIGINT NOT NULL REFERENCES courses(id),\n  enrolled_at TIMESTAMPTZ NOT NULL DEFAULT now(),\n  PRIMARY KEY (student_id, course_id)\n);\nCREATE INDEX ON enrollments (course_id);   -- the primary key only helps student_id lookups` },
+        { label: 'Trees and history', language: 'text', code: `Tree       parent_id + recursive query (simple), path column (fast subtree reads)\nAudit log  separate table: who, when, old value, new value\nSoft delete  deleted_at column, plus a partial unique index for live rows\nPrices     copy the price onto the order line: products change later` },
+      ]
+    },
+    {
+      title: 'Indexes & Locks in Practice',
+      items: [
+        { label: 'Which columns to index', language: 'text', code: `Yes    foreign keys, columns in WHERE, JOIN and ORDER BY\nOrder  equality columns first, then the range or sort column\nNo     tiny tables, columns with 2 or 3 values, write-heavy tables with no reads\nA composite index (a, b) serves a, and a + b, but not b alone` },
+        { label: 'Partial and expression indexes', language: 'sql', code: `CREATE UNIQUE INDEX ON users (lower(email)) WHERE deleted_at IS NULL;\nCREATE INDEX ON jobs (created_at) WHERE status = 'pending';\n-- An index on email is not used by: WHERE lower(email) = '...'` },
+        { label: 'Isolation levels', language: 'text', code: `dirty read   non-repeatable read   phantom read\nRead uncommitted    possible     possible              possible\nRead committed      no           possible              possible    PostgreSQL default\nRepeatable read     no           no                    possible*   MySQL default\nSerializable        no           no                    no          be ready to retry\n\n* the SQL standard allows it; PostgreSQL prevents it` },
+        { label: 'Locking rows', language: 'sql', code: `BEGIN;\nSELECT qty FROM stock WHERE sku = 'A1' FOR UPDATE;    -- others wait\nUPDATE stock SET qty = qty - 1 WHERE sku = 'A1';\nCOMMIT;\n\n-- Optimistic: no waiting, but check that one row changed\nUPDATE docs SET body = 'new', version = 8 WHERE id = 1 AND version = 7;\n\n-- A simple job queue\nSELECT id FROM jobs WHERE status = 'pending' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;` },
+      ]
+    },
+    {
+      title: 'Safe Migrations',
+      items: [
+        { label: 'Rename a column without downtime', language: 'text', code: `1. Add the new column (nullable)\n2. Deploy code that writes both\n3. Copy old rows in small batches\n4. Deploy code that reads the new column\n5. Stop writing the old one, then drop it` },
+        { label: 'Migration checklist', language: 'text', code: `[ ] Works with the previous version of the app still running\n[ ] CREATE INDEX CONCURRENTLY on big PostgreSQL tables\n[ ] Add constraints as NOT VALID, then VALIDATE separately\n[ ] lock_timeout set, so it fails instead of blocking everyone\n[ ] Tried on a copy of production-sized data` },
+      ]
+    },
   ]
 }
 

@@ -80,6 +80,28 @@ const cloud = {
         { label: 'Dev tools and services', language: 'bash', code: `22    # SSH\n21    # FTP\n25    # SMTP\n587   # SMTP (submission)\n465   # SMTP SSL\n110   # POP3\n143   # IMAP\n8025  # MailHog SMTP\n8025  # MailHog web UI\n9090  # Prometheus\n3100  # Loki\n2375  # Docker daemon (unsecured)\n2376  # Docker daemon (TLS)` },
       ]
     },
+    {
+      title: 'Core Services Compared',
+      items: [
+        { label: 'AWS, Google Cloud, Azure', language: 'text', code: `AWS              Google Cloud        Azure\nVMs             EC2              Compute Engine      Virtual Machines\nContainers      ECS / Fargate    Cloud Run           Container Apps\nKubernetes      EKS              GKE                 AKS\nFunctions       Lambda           Cloud Run functions Functions\nFiles           S3               Cloud Storage       Blob Storage\nSQL database    RDS / Aurora     Cloud SQL           Azure SQL\nNoSQL           DynamoDB         Firestore           Cosmos DB\nQueue           SQS              Pub/Sub, Tasks      Service Bus\nIdentity        IAM              IAM                 Entra ID\nSecrets         Secrets Manager  Secret Manager      Key Vault\nCDN             CloudFront       Cloud CDN           Front Door` },
+        { label: 'Which compute?', language: 'text', code: `Static site               -> Vercel, Netlify, Cloudflare Pages, or bucket + CDN\nSpiky or occasional work  -> functions\nA normal web app          -> managed containers (Cloud Run, Fargate)\nMany services, big team   -> Kubernetes\nSpecial hardware or OS    -> virtual machines` },
+      ]
+    },
+    {
+      title: 'AWS CLI',
+      items: [
+        { label: 'Setup and S3', language: 'bash', code: `aws configure sso                       # short-lived logins, better than keys\naws sts get-caller-identity             # who am I?\naws s3 ls s3://bucket/path/\naws s3 cp file.txt s3://bucket/\naws s3 sync ./dist s3://bucket --delete # also deletes remote files missing locally\naws s3 presign s3://bucket/file --expires-in 3600` },
+        { label: 'EC2, Lambda and logs', language: 'bash', code: `aws ec2 describe-instances --query "Reservations[].Instances[].[InstanceId,State.Name]" --output table\naws lambda invoke --function-name hello out.json\naws logs tail /aws/lambda/hello --follow` },
+        { label: 'Least-privilege IAM policy', language: 'json', code: `{\n  "Version": "2012-10-17",\n  "Statement": [\n    {\n      "Effect": "Allow",\n      "Action": ["s3:GetObject", "s3:PutObject"],\n      "Resource": "arn:aws:s3:::my-bucket/uploads/*"\n    }\n  ]\n}` },
+      ]
+    },
+    {
+      title: 'Cost & Safety',
+      items: [
+        { label: 'Keep the bill small', language: 'text', code: `Set a budget alert on day one\nTurn off idle test environments and unattached disks\nData leaving the cloud costs money: use a CDN, keep traffic in one region\nReserve or commit only for load that is always there\nExpire old logs and backups with lifecycle rules` },
+        { label: 'Safety checklist', language: 'text', code: `[ ] Multi-factor login on the root account, then stop using it\n[ ] No long-lived access keys in code: use roles\n[ ] Buckets private unless they must be public\n[ ] Databases on a private network\n[ ] Backups enabled, and a restore actually tested\n[ ] Audit log on (CloudTrail or equivalent)` },
+      ]
+    },
   ]
 }
 

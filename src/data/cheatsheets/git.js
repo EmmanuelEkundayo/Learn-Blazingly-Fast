@@ -79,6 +79,30 @@ const git = {
         { label: 'Common .gitignore templates', language: 'bash', code: `# Node.js\nnode_modules/\nnpm-debug.log\n.env\n.env.local\ndist/\nbuild/\n\n# Python\n__pycache__/\n*.py[cod]\n.venv/\n*.egg-info/\ndist/\n.pytest_cache/\n\n# Editor\n.vscode/\n.idea/\n*.swp\n*.swo\n\n# OS\n.DS_Store\nThumbs.db` },
       ]
     },
+    {
+      title: 'Inspecting History',
+      items: [
+        { label: 'log and show', language: 'bash', code: `git log --oneline --graph --all\ngit log -p path/to/file              # every change to one file\ngit log --author="Ada" --since="2 weeks ago"\ngit log -S "functionName"            # commits that added or removed this text\ngit show abc123                      # one commit\ngit show main:path/to/file           # a file as it is on main\ngit shortlog -sn                     # commits per person` },
+        { label: 'diff and blame', language: 'bash', code: `git diff                    # unstaged changes\ngit diff --staged           # what will be committed\ngit diff main...feature     # what the branch changed since it split off\ngit diff --stat\ngit blame -L 10,20 file.js  # who last touched these lines` },
+        { label: 'bisect: find the commit that broke it', language: 'bash', code: `git bisect start\ngit bisect bad                  # the current commit is broken\ngit bisect good v1.4.0          # this one worked\n# test, then answer "git bisect good" or "git bisect bad" until it is found\ngit bisect run npm test         # or let a command decide\ngit bisect reset` },
+      ]
+    },
+    {
+      title: 'Tags, Worktrees & Hooks',
+      items: [
+        { label: 'Tags', language: 'bash', code: `git tag -a v1.0.0 -m "First release"\ngit push origin v1.0.0          # tags are not pushed by default\ngit push --tags\ngit tag -d v1.0.0               # delete locally\ngit push origin --delete v1.0.0` },
+        { label: 'Worktrees', language: 'bash', code: `git worktree add ../hotfix main -b fix/login   # second checkout, no stashing\ngit worktree list\ngit worktree remove ../hotfix` },
+        { label: 'Hooks and submodules', language: 'bash', code: `# .git/hooks/pre-commit (must be executable)\n#!/bin/sh\nnpm run lint && npm test\n\ngit submodule add https://github.com/user/lib vendor/lib\ngit submodule update --init --recursive` },
+      ]
+    },
+    {
+      title: 'Rescue',
+      items: [
+        { label: 'Recover lost work', language: 'bash', code: `git reflog                        # everywhere HEAD has been, kept about 90 days\ngit switch -c rescue abc123       # bring back a deleted branch or lost commit\ngit reset --hard HEAD@{1}         # undo the last reset or rebase (discards changes!)\ngit restore --source=HEAD~2 file  # one file from an older commit` },
+        { label: 'Fix common mistakes', language: 'bash', code: `# Committed to main instead of a branch\ngit branch feature && git reset --hard origin/main && git switch feature\n\n# Forgot a file, or a typo in the message (not pushed yet)\ngit add file && git commit --amend --no-edit\n\n# Undo a commit that is already pushed\ngit revert abc123\n\n# Remove a file from git but keep it on disk\ngit rm --cached .env`, note: 'A secret that was pushed is compromised even after you delete it: change the secret itself.' },
+        { label: 'Commit message format', language: 'text', code: `feat(cart): add discount codes\n\nExplain why, not what. Wrap at about 72 characters.\n\nFixes #123\n\nTypes: feat fix docs style refactor perf test build ci chore\nBreaking change: feat!: ...  or a "BREAKING CHANGE:" footer` },
+      ]
+    },
   ]
 }
 

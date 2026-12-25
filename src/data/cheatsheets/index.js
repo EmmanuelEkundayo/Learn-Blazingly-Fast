@@ -36,18 +36,39 @@ import ciCd from './ci-cd'
 import interviewPatterns from './interview-patterns'
 import reinforcementLearning from './reinforcement-learning'
 import accessibility from './accessibility'
+import go from './go'
+import rust from './rust'
+import csharp from './csharp'
+import postgresql from './postgresql'
+import mongodb from './mongodb'
+import redis from './redis'
+import nextjs from './nextjs'
+import tailwind from './tailwind'
+import fastapi from './fastapi'
+import kubernetes from './kubernetes'
+import terraform from './terraform'
+import graphql from './graphql'
+import vim from './vim'
 
 const cheatsheets = [
   typescript,
   react,
+  nextjs,
+  tailwind,
   sql,
+  postgresql,
+  mongodb,
+  redis,
   bash,
+  vim,
   python,
   nodejs,
   javascript,
   html,
   css,
   docker,
+  kubernetes,
+  terraform,
   cloud,
   git,
   algorithms,
@@ -62,7 +83,12 @@ const cheatsheets = [
   reinforcementLearning,
   java,
   cpp,
+  go,
+  rust,
+  csharp,
   restApi,
+  graphql,
+  fastapi,
   apiSecurity,
   systemDesign,
   regex,

@@ -185,7 +185,7 @@ node scripts/validate_prerequisites.js    # → "N / N concepts with prerequisit
 
 ## 2. Cheatsheets (`src/data/cheatsheets/*.js`)
 
-ES modules exporting a single object. Register by creating the file — `index.js` globs/exports the collection (and `cheatsheets.test.js` asserts integrity).
+ES modules exporting a single object. Register each file by importing it in `index.js` (`cheatsheets.test.js` asserts integrity).
 
 ```js
 const mySheet = {
@@ -212,9 +212,10 @@ const mySheet = {
 export default mySheet
 ```
 
-- 37 sheets today (Python, JS, TS, SQL, Docker, Git, System Design, ML, …).
-- UI provides search/filter, one-click copy, and **Export PDF** (`html2canvas` + `jsPDF`).
-- Adding a sheet: create the file → ensure it's exported from `index.js` → `npm test` (integrity test) → `npm run dev` → `/cheatsheets`.
+- 51 sheets today (Python, JS, TS, Go, Rust, SQL, Docker, Git, System Design, ML, …).
+- UI provides search/filter, one-click copy, and an **Export** menu: PDF for printing, dark PDF, or Markdown. The list page downloads every sheet as a Markdown zip.
+- Section titles must be unique within a sheet. `language` picks the colours in `src/utils/codeHighlight.js`; use `text` for plain reference tables.
+- Adding a sheet: create the file → import it and add it to the list in `index.js` → give it an icon in `SheetIcon` (`src/components/ui/Icons.jsx`) → `npm run sitemap` → `npm test` (integrity test) → `npm run dev` → `/cheatsheets`.
 
 ---
 

@@ -5,6 +5,7 @@
   <url><loc>https://learnblazinglyfast.tech/projects</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zines</loc></url>
   <url><loc>https://learnblazinglyfast.tech/math</loc></url>
   <url><loc>https://learnblazinglyfast.tech/playground</loc></url>
   <url><loc>https://learnblazinglyfast.tech/leaderboard</loc></url>
@@ -566,33 +567,639 @@
   <url><loc>https://learnblazinglyfast.tech/concept/xss-cross-site-scripting</loc></url>
   <url><loc>https://learnblazinglyfast.tech/concept/z-algorithm</loc></url>
   <url><loc>https://learnblazinglyfast.tech/concept/zustand-redux-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/acid-properties</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/activation-functions</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/actor-critic</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/adaboost</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/adagrad</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/adam-optimizer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/adapter-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/afk</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/agent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/agent-mode</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/agents-md</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/aho-corasick</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/ai</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/api-design-principles</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/api-gateway</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/api-pagination</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/api-versioning</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/aria-roles</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/astar</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/async-await-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/async-await-js</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/attention-budget</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/attention-degradation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/attention-mechanism</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/attention-relationship</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/autocompact</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/automated-check</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/automated-review</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/avl-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/backpropagation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/backup-strategies</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/batch-normalization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bdd-basics</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bellman-equation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bellman-ford</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bert</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bfs-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bias-variance-tradeoff</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/binary-search</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bipartite-check</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bipartite-matching</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bitmask-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bloom-filter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/blue-green-deployment</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/boyer-moore-voting</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/branch-strategies</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/breadth-first-search</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bridges-articulation-points</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/broken-profile-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/browser-caching</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bst-operations</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bubble-sort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bucket-sort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bundle-analysis</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/bundlers-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-001</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-002</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-003</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-004</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-005</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-006</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-007</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-008</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-009</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-010</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-011</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-012</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-013</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-014</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-015</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-016</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-017</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-018</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-019</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-020</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-021</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-022</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-023</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-024</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-025</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-026</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-027</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-028</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-029</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-030</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-031</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-032</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-033</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-034</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-035</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-036</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-037</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-038</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-039</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-040</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-041</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-042</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-043</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-044</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-045</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-046</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-047</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-048</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-049</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-050</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-052</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-054</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-055</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-056</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-057</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-058</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-059</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/business-logic-060</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/caching-strategies-frontend</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/canary-releases</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cap-theorem</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cdn-basics</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cdq-divide-conquer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/centroid-decomposition</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/chain-rule-ml</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/chaining</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/chaos-engineering</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cherry-pick</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cicd-pipelines</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/circuit-breaker</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/clean-architecture</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/clearing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/closures-js</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cnn-convolution</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cnn-pooling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/code-coverage</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/code-review-best-practices</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/code-splitting-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/code-splitting-strategies</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/coin-change</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/color-contrast-wcag</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/command-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/compaction</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/component-lifecycle</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/concurrent-mode</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/connection-pooling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/consistent-hashing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/consistent-hashing-system</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/container-queries</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/context</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/context-api</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/context-pointer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/context-window</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/contextual-knowledge</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/contract-testing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/convex-hull-trick</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/convex-vs-nonconvex</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/core-web-vitals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cors</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cors-attacks</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/counting-sort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cqrs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/critical-rendering-path</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cross-validation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/csrf</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/css-animations</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/css-custom-properties</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/css-grid</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/css-in-js-tradeoffs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/css-specificity-cascade</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cssom</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/curse-of-dimensionality</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cycle-detection</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cycle-detection-directed</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/cycle-detection-undirected</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-indexing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-migrations</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-normalization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-query-caching</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-replication</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-scaling-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-sharding</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/database-transactions</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dbscan</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dead-letter-queues</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/decision-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/decorator-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/deep-q-network</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dependency-injection</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dependency-inversion</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/deque</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/design-concept</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dfs-graph</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dfs-inorder</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dfs-postorder</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dfs-preorder</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/diffusion-models</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/digit-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dijkstra</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/disaster-recovery</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/distributed-tracing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/divide-conquer-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dns-resolution</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/docker-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/docker-networking</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/documentation-as-code</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dom-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/domain-driven-design</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/doubly-linked-list</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dp-on-graphs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dropout</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dry-kiss-yagni</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dutch-national-flag</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/dynamic-programming-knapsack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/edit-distance</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/effort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/environment</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/environment-management</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/error-boundaries</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/esm-vs-cjs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/euler-path</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/euler-tour</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/event-delegation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/event-driven-architecture</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/event-loop-browser</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/event-loop-nodejs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/event-sourcing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/eventual-consistency</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/expression-evaluation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/facade-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/factory-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/fast-slow-pointers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/feature-flags</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/feature-scaling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/fenwick-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/few-shot-vs-zero-shot</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/fibonacci-heap</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/filesystem</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/finetuning-vs-prompting</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/flexbox-algorithm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/floyd-warshall</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/font-optimization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/gan</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/generators-js</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/genetic-algorithms</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/git-internals-dag</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/github-actions</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/gmm-em</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/gpt</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/gradient-boosting</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/gradient-descent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/graphql-basics</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/grpc</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/gru</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/hallucination</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/handoff</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/handoff-artifact</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/harness</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/hash-table-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/heap-operations</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/heapify</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/heavy-light-decomposition</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/helm-basics</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/hexagonal-architecture</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/hierarchical-clustering</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/horizontal-vs-vertical-scaling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/http-versions</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/human-in-the-loop</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/human-review</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/hydration-islands</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/idempotency</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/image-optimization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/incident-response</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/inference</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/infrastructure-as-code</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/input-tokens</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/input-validation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/insertion-sort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/interactive-rebase</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/interval-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/isolation-forest</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/job-queues</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/johnsons-algorithm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/jwt-authentication</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/k-means</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/k-way-merge</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kadanes-algorithm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kafka-architecture</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/keyboard-navigation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kinetic-heaps</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kmp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/knapsack-fractional</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/knapsack-unbounded</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/knn</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/knowledge-cutoff</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/knowledge-distillation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kosarajus</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kruskals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kubernetes-basics</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/kubernetes-services-deployments</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/l1-l2-regularization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lazy-loading-frontend</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lazy-vs-eager-loading</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/learning-rate-scheduling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/li-chao-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lightgbm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lighthouse-scoring</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/linear-regression</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/load-balancer-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/load-balancing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/logistic-regression</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/longest-common-subsequence</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/longest-increasing-subsequence</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/loss-functions</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lowest-common-ancestor</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lru-cache</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/lstm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/manachers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/markov-decision-process</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/matrix-chain-multiplication</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/max-min-heap</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mcp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/memoization-vs-tabulation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/memory-leaks-backend</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/memory-management-gc</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/memory-system</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/merge-linked-lists</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/merge-vs-rebase</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/message-delivery-guarantees</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/message-queue-concepts</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/microtasks-vs-macrotasks</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/middleware-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/min-stack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mini-batch-gradient-descent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mixture-of-experts</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mlp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mocking-strategies-frontend</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/model</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/model-provider</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/model-provider-request</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mongodb-aggregation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/monorepo-vs-polyrepo</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/monotonic-queue</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/monotonic-stack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/monte-carlo-tree-search</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/morris-traversal</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mos-algorithm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/multi-armed-bandit</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/mutation-testing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/n-plus-one-query</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/naive-bayes</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/neat</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/network-flow-ford-fulkerson</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/next-greater-element</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/next-token-prediction</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/nginx-config</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/no-free-lunch-theorem</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/non-determinism</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/oauth2</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/observability-logs-metrics-traces</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/observer-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/one-class-svm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/open-addressing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/orm-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/output-tokens</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/overfitting-underfitting</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/owasp-top-10</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/pac-learning</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/palindrome-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/parameters</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/parametric-knowledge</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/password-hashing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/perceptron</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/permission-mode</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/permission-request</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/persistent-segment-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/policy-gradient</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/postgresql-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/ppo</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/prefetching-preloading</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/prefix-cache</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/prefix-sum</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/primary-source</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/prims</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/priority-queue</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/profiling-benchmarking</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/progressive-disclosure</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/promises-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/property-based-testing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/prototypal-inheritance</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/proxy-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/pruning</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/pubsub-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/pwa-basics</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/q-learning</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/quantization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/query-optimization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/quicksort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rabbitmq</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rabin-karp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/radix-sort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rag-retrieval-augmented-generation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/random-forest</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rate-limiting</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/react-fiber</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/react-query</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/react-server-components</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/react-testing-library</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/red-black-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/redis-caching-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/redis-data-structures</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/redis-pubsub</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/refactoring-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/reflow-vs-repaint</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/render-pipeline</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/repository-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/request-animation-frame</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/responsive-design</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rest-api-design</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rest-principles</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/retry-and-backoff</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/reverse-linked-list</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/reverse-proxy</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rlhf</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rmsprop</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rnn</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rolling-hash</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rolling-hash-advanced</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/rop-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/saddle-points</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/saga-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sandbox</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/screen-reader-compatibility</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/secondary-source</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/secrets-management</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/segment-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/selection-sort</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/semantic-versioning</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/seq2seq</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/server-sent-events</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/service-mesh</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/service-workers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/session</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/session-authentication</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/shadow-dom</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/singleton-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/skill</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/skip-list</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sla-design</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sliding-window</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sliding-window-max</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/smart-zone</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/snapshot-testing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/solid-principles</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sos-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/source-maps</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sparse-table</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/spec</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/splay-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sprague-grundy</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sql-injection</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sql-joins</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/square-root-decomposition</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/ssl-termination</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/stacking-context</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/stateful</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/stateless</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/stateless-services</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/static-analysis</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/stochastic-gradient-descent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/strategy-pattern</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/string-hashing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/subagent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/subset-sum</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/suffix-array</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/suspense-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/svm-kernel</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/svm-linear</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/sycophancy</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-api-gateway</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-booking</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-cdn</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-chat</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-database-sharding</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-distributed-cache</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-ecommerce</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-file-storage</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-key-value-store</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-message-queue</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-monitoring</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-news-feed</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-notifications</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-payment-system</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-rate-limiter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-ride-sharing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-search-autocomplete</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-search-engine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-url-shortener</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-video-streaming</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-design-web-crawler</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/system-prompt</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tailwind-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tarjans-scc</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tcp-vs-udp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tdd-cycle</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/technical-debt</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/test-doubles</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/testing-pyramid-frontend</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/this-binding</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/thompson-sampling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/threads-vs-processes</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/ticket</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/timeseries-databases</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tls-ssl-handshake</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/token</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tool</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tool-call</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tool-result</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/topological-sort-dfs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/topological-sort-kahns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/training</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/transfer-learning</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/transformer-attention</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/transformer-decoder</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/transformer-encoder</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/transpilation-babel</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/treap</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tree-diameter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tree-dp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/tree-shaking</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/trie</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/trunk-based-development</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/turn</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/two-pointers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/umap</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/union-find</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/unit-vs-integration-e2e</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/useeffect-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/usememo-usecallback</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/usestate-internals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/vae</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/vanishing-exploding-gradients</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/vc-dimension</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/vector-databases</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/vector-embeddings-faiss</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/vibe-coding</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/virtual-dom-reconciliation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/visual-regression-testing</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/weakmap-weakref</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/web-components</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/web-workers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/webhooks</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/websockets</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/weight-initialization</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/word2vec-cbow</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/worker-threads</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/xgboost</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/xor-linked-list</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/xss-cross-site-scripting</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/z-algorithm</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/zine/zustand-redux-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/accordion-faq</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/ad-picker-bandit</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/agents-with-tools</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/anomaly-detector</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/basic-api-node</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/basic-web-scraper</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/blog-platform</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/book-price-scraper</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/broken-link-checker</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/budget-tracker-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/calculator-app</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/chatbot-openai</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/color-palette-generator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/contact-book-sqlite</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/country-search-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/csv-report-generator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/customer-segments-kmeans</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/dark-mode-toggle</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/developing-an-ai-agent</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/distributed-cache-demo</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/distributed-counter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/document-similarity</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/drawing-canvas</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/eliza-chatbot</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/exam-pass-predictor</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/expense-splitter-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/file-organizer-python</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/fullstack-todo-app</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/guestbook-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/habit-tracker-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/hangman-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/image-carousel</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/image-classifier</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/kanban-board</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/knn-from-scratch</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/linear-regression-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/live-poll-fullstack</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/llm-function-calling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/log-analyzer-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/login-system-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/markdown-previewer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/memory-card-game</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/message-queue-demo</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/named-entity-recognizer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/next-word-predictor</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/notes-cli-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/password-generator-cli</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/password-strength-meter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/pastebin-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/perceptron-logic-gates</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/playwright-scraper</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/pomodoro-timer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/quiz-app-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/quotes-api-pagination</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/quotes-scraper-python</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/rag-agent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/rate-limiter-express</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/realtime-dashboard</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/recommendation-engine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/round-robin-load-balancer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/scraper-with-scheduler</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/semantic-search</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/signup-form-validator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/spam-filter-naive-bayes</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/static-file-server-node</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/stopwatch-lap-timer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/summarizer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/tcp-chat-room</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/text-classifier</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/tic-tac-toe-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/tip-calculator</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/todo-list-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/typing-speed-test</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/url-shortener-fullstack</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/vector-database-demo</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/webhook-receiver-node</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/world-clock</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps/ai-engineer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps/backend-engineer-30days</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps/data-structures-mastery</loc></url>
@@ -611,33 +1218,46 @@
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/cloud</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/concurrency</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/cpp</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/csharp</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/css</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/data-structures</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/database-design</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/deep-learning</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/design-patterns</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/docker</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/fastapi</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/git</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/go</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/graphql</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/html</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/interview-patterns</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/java</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/javascript</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/kubernetes</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/llm-agents</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/machine-learning</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/ml-math</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/mongodb</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/network-fundamentals</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/nextjs</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/nodejs</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/numpy-pandas</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/postgresql</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/python</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/react</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/react-hooks</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/redis</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/regex</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/reinforcement-learning</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/rest-api</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/rust</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/sql</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/system-design</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/tailwind</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/terraform</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/testing</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/typescript</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/cheatsheets/vim</loc></url>
   <url><loc>https://learnblazinglyfast.tech/cheatsheets/web-performance</loc></url>
   <url><loc>https://learnblazinglyfast.tech/math/birthday-paradox</loc></url>
   <url><loc>https://learnblazinglyfast.tech/math/central-limit-theorem</loc></url>

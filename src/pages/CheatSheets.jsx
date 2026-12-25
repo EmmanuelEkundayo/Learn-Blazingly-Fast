@@ -1,8 +1,10 @@
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
+import toast from 'react-hot-toast'
 import cheatsheets from '../data/cheatsheets/index.js'
 import { SheetIcon } from '../components/ui/Icons.jsx'
+import { downloadAllMarkdown } from '../utils/cheatsheetMarkdown.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getPageMeta } from '../utils/seo'
 
@@ -52,6 +54,12 @@ export default function CheatSheets() {
           <p className="text-gray-400 text-xl max-w-2xl mx-auto font-medium">
             {cheatsheets.length} high-density cheat sheets for the modern developer.
           </p>
+          <button
+            onClick={() => downloadAllMarkdown(cheatsheets).catch(() => toast.error("Couldn't create the download. Please try again."))}
+            className="mt-5 text-sm font-medium text-blue-400 hover:text-blue-300 underline underline-offset-4"
+          >
+            Download them all as Markdown (.zip)
+          </button>
         </motion.div>
 
         {/* Category Filters */}

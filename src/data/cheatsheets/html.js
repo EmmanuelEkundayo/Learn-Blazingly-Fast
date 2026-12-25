@@ -80,6 +80,36 @@ const html = {
         { label: 'Canonical and hreflang', language: 'html', code: `<link rel="canonical" href="https://example.com/page">\n<link rel="alternate" hreflang="fr" href="https://example.com/fr/page">`, note: 'canonical prevents duplicate content SEO penalty' },
       ]
     },
+    {
+      title: 'Dialogs, Details & Popovers',
+      items: [
+        { label: 'Modal dialog', language: 'html', code: `<dialog id="confirm">\n  <form method="dialog">\n    <p>Delete this file?</p>\n    <button value="cancel">Cancel</button>\n    <button value="ok">Delete</button>\n  </form>\n</dialog>\n<script>\n  const dialog = document.getElementById('confirm')\n  dialog.showModal()                       // traps focus, closes on Escape\n  dialog.addEventListener('close', () => console.log(dialog.returnValue))\n</script>` },
+        { label: 'Disclosure and accordion', language: 'html', code: `<details name="faq" open>\n  <summary>Shipping</summary>\n  <p>Two days.</p>\n</details>\n<details name="faq">   <!-- same name: only one stays open -->\n  <summary>Returns</summary>\n  <p>30 days.</p>\n</details>` },
+        { label: 'Popover', language: 'html', code: `<button popovertarget="menu">Menu</button>\n<div id="menu" popover>\n  <a href="/profile">Profile</a>\n</div>` },
+      ]
+    },
+    {
+      title: 'Audio, Video & Embeds',
+      items: [
+        { label: 'Video and audio', language: 'html', code: `<video controls width="640" height="360" poster="cover.jpg" preload="metadata">\n  <source src="clip.webm" type="video/webm">\n  <source src="clip.mp4" type="video/mp4">\n  <track kind="captions" src="en.vtt" srclang="en" label="English" default>\n</video>\n<audio controls src="podcast.mp3"></audio>\n<video autoplay muted loop playsinline src="loop.mp4"></video>` },
+        { label: 'Iframes and SVG', language: 'html', code: `<iframe src="https://example.com" title="Store map" loading="lazy"\n        sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>\n\n<svg viewBox="0 0 24 24" width="24" role="img" aria-label="Done">\n  <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2"/>\n</svg>` },
+      ]
+    },
+    {
+      title: 'Forms in Depth',
+      items: [
+        { label: 'Validation attributes', language: 'html', code: `<input required minlength="3" maxlength="20">\n<input type="number" min="1" max="10" step="1">\n<input pattern="[A-Z]{3}-\\d{4}" title="Like ABC-1234">\n<input type="email" autocomplete="email" inputmode="email">\n<input type="password" autocomplete="new-password">\n<form novalidate>…</form>   <!-- you validate it yourself -->` },
+        { label: 'Choosing options', language: 'html', code: `<label for="city">City</label>\n<input id="city" list="cities">\n<datalist id="cities"><option value="Lagos"><option value="Paris"></datalist>\n\n<select name="size">\n  <optgroup label="Adult"><option value="m" selected>Medium</option></optgroup>\n</select>\n\n<fieldset>\n  <legend>Plan</legend>\n  <label><input type="radio" name="plan" value="free" checked> Free</label>\n  <label><input type="radio" name="plan" value="pro"> Pro</label>\n</fieldset>` },
+        { label: 'Files and buttons', language: 'html', code: `<form action="/upload" method="post" enctype="multipart/form-data">\n  <input type="file" name="photos" accept="image/*" multiple>\n  <button type="submit">Upload</button>\n  <button type="button">Does nothing by itself</button>  <!-- default type is submit! -->\n</form>` },
+      ]
+    },
+    {
+      title: 'Loading & Entities',
+      items: [
+        { label: 'Script loading', language: 'html', code: `<script src="a.js"></script>          <!-- blocks parsing -->\n<script src="b.js" defer></script>    <!-- after parsing, in order -->\n<script src="c.js" async></script>    <!-- as soon as it arrives, any order -->\n<script type="module" src="d.js"></script>  <!-- deferred by default -->` },
+        { label: 'Common entities', language: 'html', code: `&lt; &gt; &amp; &quot;     <!-- < > & " -->\n&nbsp;                     <!-- space that never wraps -->\n&copy; &mdash; &hellip;    <!-- © — … -->\n&larr; &rarr; &times;      <!-- ← → × -->` },
+      ]
+    },
   ]
 }
 

@@ -74,9 +74,39 @@ const algorithms = {
       title: 'String Algorithms',
       items: [
         { label: 'KMP - Pattern Searching', language: 'javascript', code: `// Knuth-Morris-Pratt O(n + m)\nfunction kmp(text, pattern) {\n  const lps = computeLPS(pattern);\n  // ... search using lps table to skip characters\n}`, note: 'Avoids redundant backtracking during pattern matching' },
-        { label: 'Rabin-Karp (Hashing)', language: 'javascript', code: `// Calculate initial hash\n// For each shift, update hash in O(1)\nif (h1 === h2 && text.slice(i, i+m) === pattern) ...`, note: 'Uses rolling hash to match strings' }
+        { label: 'Rabin-Karp (Hashing)', language: 'javascript', code: `function rabinKarp(text, pattern) {\n  const n = text.length, m = pattern.length\n  if (m === 0 || m > n) return m === 0 ? 0 : -1\n  const B = 256, M = 1_000_003\n  let high = 1, want = 0, hash = 0\n  for (let i = 0; i < m - 1; i++) high = (high * B) % M\n  for (let i = 0; i < m; i++) {\n    want = (want * B + pattern.charCodeAt(i)) % M\n    hash = (hash * B + text.charCodeAt(i)) % M\n  }\n  for (let i = 0; i + m <= n; i++) {\n    // Hashes can collide, so compare the text too\n    if (hash === want && text.slice(i, i + m) === pattern) return i\n    // Slide: drop the left letter, add the right one, in O(1)\n    hash = (hash - (text.charCodeAt(i) * high) % M + M) % M\n    hash = (hash * B + text.charCodeAt(i + m)) % M\n  }\n  return -1\n}`, note: 'Uses rolling hash to match strings' }
       ]
-    }
+    },
+    {
+      title: 'Heap, Counting & Radix Sort',
+      items: [
+        { label: 'Heap Sort (O(n log n))', language: 'javascript', code: `function heapSort(a) {\n  const sift = (i, n) => {\n    while (true) {\n      let big = i, l = 2 * i + 1, r = l + 1\n      if (l < n && a[l] > a[big]) big = l\n      if (r < n && a[r] > a[big]) big = r\n      if (big === i) return\n      ;[a[i], a[big]] = [a[big], a[i]]\n      i = big\n    }\n  }\n  for (let i = (a.length >> 1) - 1; i >= 0; i--) sift(i, a.length)\n  for (let end = a.length - 1; end > 0; end--) {\n    ;[a[0], a[end]] = [a[end], a[0]]\n    sift(0, end)\n  }\n  return a\n}` },
+        { label: 'Counting Sort (O(n + k))', language: 'javascript', code: `function countingSort(a, max) {   // whole numbers from 0 to max\n  const count = Array(max + 1).fill(0)\n  for (const x of a) count[x]++\n  return count.flatMap((n, x) => Array(n).fill(x))\n}` },
+        { label: 'Which sort?', language: 'text', code: `average      worst        space     stable\nMerge        n log n      n log n      n         yes\nQuick        n log n      n²           log n     no\nHeap         n log n      n log n      1         no\nInsertion    n²           n²           1         yes   best when nearly sorted\nCounting     n + k        n + k        n + k     yes   small whole numbers\nBuilt-in     n log n      n log n      n         yes   Timsort in JS, Python, Java objects` },
+      ]
+    },
+    {
+      title: 'Graph: Order & Components',
+      items: [
+        { label: 'Topological Sort (O(V+E))', language: 'javascript', code: `function topoSort(n, edges) {     // [before, after]\n  const next = Array.from({ length: n }, () => []), need = Array(n).fill(0)\n  for (const [u, v] of edges) { next[u].push(v); need[v]++ }\n  const queue = need.flatMap((d, i) => (d === 0 ? [i] : [])), order = []\n  while (queue.length) {\n    const u = queue.shift()\n    order.push(u)\n    for (const v of next[u]) if (--need[v] === 0) queue.push(v)\n  }\n  return order.length === n ? order : null   // null: there is a cycle\n}` },
+        { label: 'Union-Find + Kruskal (O(E log E))', language: 'javascript', code: `function kruskal(n, edges) {      // [weight, u, v]\n  const parent = Array.from({ length: n }, (_, i) => i)\n  const find = x => (parent[x] === x ? x : (parent[x] = find(parent[x])))\n  let total = 0\n  for (const [w, u, v] of edges.toSorted((a, b) => a[0] - b[0])) {\n    const a = find(u), b = find(v)\n    if (a !== b) { parent[a] = b; total += w }\n  }\n  return total\n}` },
+      ]
+    },
+    {
+      title: 'Array Techniques',
+      items: [
+        { label: 'Kadane: best subarray sum (O(n))', language: 'javascript', code: `function maxSubarray(a) {\n  let best = a[0], here = a[0]\n  for (let i = 1; i < a.length; i++) {\n    here = Math.max(a[i], here + a[i])\n    best = Math.max(best, here)\n  }\n  return best\n}\nmaxSubarray([-2, 1, -3, 4, -1, 2, 1, -5, 4])   // 6` },
+        { label: 'Sliding window (O(n))', language: 'javascript', code: `function longestUnique(s) {\n  const last = new Map()\n  let start = 0, best = 0\n  for (let i = 0; i < s.length; i++) {\n    if (last.has(s[i])) start = Math.max(start, last.get(s[i]) + 1)\n    last.set(s[i], i)\n    best = Math.max(best, i - start + 1)\n  }\n  return best\n}\nlongestUnique('abcabcbb')   // 3` },
+        { label: 'Quickselect: k-th smallest (O(n) average)', language: 'javascript', code: `function quickselect(a, k) {      // k starts at 0\n  const pivot = a[Math.floor(Math.random() * a.length)]\n  const less = a.filter(x => x < pivot), equal = a.filter(x => x === pivot)\n  if (k < less.length) return quickselect(less, k)\n  if (k < less.length + equal.length) return pivot\n  return quickselect(a.filter(x => x > pivot), k - less.length - equal.length)\n}\nquickselect([7, 2, 9, 4], 1)      // 4` },
+      ]
+    },
+    {
+      title: 'Number Theory',
+      items: [
+        { label: 'GCD, LCM and primes', language: 'javascript', code: `const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b))\nconst lcm = (a, b) => (a / gcd(a, b)) * b\n\nfunction sieve(n) {               // every prime up to n\n  const prime = Array(n + 1).fill(true).fill(false, 0, 2)\n  for (let i = 2; i * i <= n; i++)\n    if (prime[i]) for (let j = i * i; j <= n; j += i) prime[j] = false\n  return prime.flatMap((p, i) => (p ? [i] : []))\n}\nsieve(20)                         // [2, 3, 5, 7, 11, 13, 17, 19]` },
+        { label: 'Fast modular power (O(log n))', language: 'javascript', code: `function power(base, exp, mod) {  // pass BigInts: power(2n, 100n, 1000000007n)\n  let result = 1n\n  base %= mod\n  while (exp > 0n) {\n    if (exp & 1n) result = (result * base) % mod\n    base = (base * base) % mod\n    exp >>= 1n\n  }\n  return result\n}` },
+      ]
+    },
   ]
 }
 

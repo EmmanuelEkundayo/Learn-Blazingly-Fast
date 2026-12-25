@@ -172,6 +172,28 @@ Cost per request (input + output tokens)
 Refusal and error rates` },
       ]
     },
+    {
+      title: 'Sampling & Tokens',
+      items: [
+        { label: 'Settings', language: 'text', code: `temperature    0 = most likely word, higher = more varied\ntop_p          only consider the words that make up this share of probability\nmax_tokens     hard stop for the reply, not a target length\nstop           text that ends the reply\nChange temperature or top_p, not both. Zero is still not perfectly repeatable.` },
+        { label: 'Token estimates', language: 'text', code: `1 token         about 4 characters or 3/4 of an English word\n1,000 words     about 1,300 tokens\nCode and other languages use more tokens per word\nCost = input tokens x input price + output tokens x output price\nOutput usually costs several times more than input\nCache long, unchanging prefixes: put them first in the prompt` },
+      ]
+    },
+    {
+      title: 'Structured Output',
+      items: [
+        { label: 'Validate everything', language: 'python', code: `import json\nfrom pydantic import BaseModel, ValidationError\n\nclass Ticket(BaseModel):\n    title: str\n    priority: int\n\ndef parse(text: str) -> Ticket | None:\n    try:\n        return Ticket.model_validate(json.loads(text))\n    except (json.JSONDecodeError, ValidationError):\n        return None          # retry, and include the error message` },
+        { label: 'Reliable extraction', language: 'text', code: `Use the provider's schema or tool-calling mode, not "please return JSON"\nGive every field a description, and allow "unknown" as an answer\nPut reasoning fields before the answer field\nValidate, then retry once with the exact error` },
+      ]
+    },
+    {
+      title: 'Production Safety',
+      items: [
+        { label: 'Prompt injection', language: 'text', code: `Anything the model reads (web pages, emails, files) can contain instructions.\n\nTreat retrieved text as data, and mark clearly where it starts and ends\nGive tools the least power that works; read-only by default\nAsk a person before sending, paying, deleting or publishing\nNever let one agent have private data, untrusted input and a way out, all at once\nKeep secrets out of prompts` },
+        { label: 'Agent guardrails', language: 'text', code: `[ ] Limit on steps, time and money per run\n[ ] Tool errors are returned to the model as readable text\n[ ] Actions are safe to repeat\n[ ] Every model and tool call is logged, with inputs\n[ ] There is a stop button and an undo\n[ ] Tool arguments are validated in code, not trusted` },
+        { label: 'Which technique?', language: 'text', code: `Wrong format or tone            -> better prompt, then examples\nMissing or private facts        -> retrieval (RAG)\nNeeds live data or actions      -> tools\nSame narrow task, huge volume   -> fine-tune a smaller model\nHard multi-step problem         -> split it, or use a reasoning model` },
+      ]
+    },
   ]
 }
 
