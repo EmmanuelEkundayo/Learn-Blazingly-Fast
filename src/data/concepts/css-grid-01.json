@@ -37,7 +37,8 @@
     "starter_code": ".grid {\n    display: grid;\n    grid-template-_______: 1fr 2fr 1fr;\n}",
     "solution": "columns",
     "hints": [
-      "The vertical sections of a table"
+      "The vertical sections of a table",
+      "1fr 2fr 1fr makes three of these side by side. The matching property for the other direction ends in \"rows\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

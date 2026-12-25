@@ -40,7 +40,8 @@
     "starter_code": "rule1 = \"div { color: red; }\" # (0, 0, 1)\nrule2 = \".blue { color: blue; }\" # (0, 1, 0)\nrule3 = \"#main { color: green; }\" # (1, 0, 0)\n\nwinner_color = \"______\"",
     "solution": "green",
     "hints": [
-      "IDs beat classes, and classes beat tags"
+      "IDs beat classes, and classes beat tags",
+      "Compare the scores from left to right: (1, 0, 0) beats (0, 1, 0). Now read the colour set by the winning rule."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

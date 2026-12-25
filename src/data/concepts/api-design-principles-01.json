@@ -87,7 +87,8 @@
     "starter_code": "property_name = \"____________\"",
     "solution": "Idempotency",
     "hints": [
-      "I-D-E-M-..."
+      "I-D-E-M-...",
+      "Retrying such a request is safe, which is why PUT and DELETE have this property and POST usually doesn't. The word ends in \"-potency\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

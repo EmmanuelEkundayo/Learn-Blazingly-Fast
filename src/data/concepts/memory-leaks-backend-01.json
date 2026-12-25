@@ -61,7 +61,8 @@
     "starter_code": "global_cache = []\n\ndef handle_request(data):\n    # 1. Process data\n    result = process(data)\n    \n    # 2. Store to global list for 'logging'\n    global_cache.append(result)\n    \n    # 3. Return response\n    return result\n\n# The problem is that 'global_cache' grows ________ (it is never trimmed).",
     "solution": "continuously",
     "hints": [
-      "If you keep adding to a list and never clear it, it grows in a straight line"
+      "If you keep adding to a list and never clear it, it grows in a straight line",
+      "The cache gets bigger with every request and never shrinks. Use an adverb that means \"without stopping\" and starts with \"con\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

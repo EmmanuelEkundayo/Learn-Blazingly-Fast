@@ -84,7 +84,8 @@
     "starter_code": "filename = \"_______.yaml\"",
     "solution": "values",
     "hints": [
-      "It stores the 'values' of variables"
+      "It stores the 'values' of variables",
+      "Templates read from it with {{ .Values.name }}. The file name is that same word in lowercase."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

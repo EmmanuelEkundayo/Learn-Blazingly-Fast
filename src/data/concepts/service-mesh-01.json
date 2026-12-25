@@ -46,7 +46,8 @@
     "starter_code": "pattern = \"_______ Pattern\"",
     "solution": "Sidecar",
     "hints": [
-      "The small seat next to a motorcycle"
+      "The small seat next to a motorcycle",
+      "Istio adds an Envoy proxy to every pod in this way. One word: \"side\" plus a vehicle."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

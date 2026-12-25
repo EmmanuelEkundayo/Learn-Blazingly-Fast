@@ -60,7 +60,8 @@
     "starter_code": "def get_current_balance(events):\n    balance = 0\n    for event in events:\n        if event.type == \"DEPOSIT\":\n            balance += event.amount\n        elif event.type == \"WITHDRAW\":\n            balance -= event.amount\n    return balance\n\n# This process is called Event ________.",
     "solution": "Replay",
     "hints": [
-      "You 'replay' the events to get the current state"
+      "You 'replay' the events to get the current state",
+      "It is what you do to watch a recorded match again. Six letters, starting with R."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

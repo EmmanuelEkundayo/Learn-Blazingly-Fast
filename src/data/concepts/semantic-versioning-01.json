@@ -60,7 +60,8 @@
     "starter_code": "ans = \"Increment the ___ part (the Y)\"",
     "solution": "Minor",
     "hints": [
-      "Not Major (breaking) and not Patch (fix)"
+      "Not Major (breaking) and not Patch (fix)",
+      "In 2.7.1 this is the 7. The three parts are called Major, _____ and Patch."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

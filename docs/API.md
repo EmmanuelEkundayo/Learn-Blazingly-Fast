@@ -7,7 +7,7 @@ The HTTP API behind **Learn Blazingly Fast**. The same surface runs in two place
 | **Local dev** | Express — [`server/index.js`](../server/index.js) | `http://localhost:3001` (proxied from `:5173` by Vite) |
 | **Production** | Vercel serverless — [`api/`](../api/) | `https://learnblazinglyfast.tech` |
 
-> All REST endpoints are versioned under **`/api/v1/`**. Two exceptions: `POST /api/hint` and `GET /api/og` (non-REST utilities).
+> All REST endpoints are versioned under **`/api/v1/`**. One exception: `GET /api/og` (a non-REST utility).
 
 **Keep both implementations in sync** — any route change must be mirrored in `server/index.js` *and* `api/v1/`.
 
@@ -20,9 +20,8 @@ The HTTP API behind **Learn Blazingly Fast**. The same surface runs in two place
 3. [Reviews](#3-reviews)
 4. [Leaderboard](#4-leaderboard)
 5. [Support status](#5-support-status)
-6. [AI hints](#6-ai-hints)
-7. [OG image generator](#7-og-image-generator)
-8. [Errors](#8-errors)
+6. [OG image generator](#6-og-image-generator)
+7. [Errors](#7-errors)
 
 ---
 
@@ -43,11 +42,10 @@ Applied in Express (`server/index.js`); serverless mirrors key checks with in-in
 | :--- | :--- | :--- |
 | General API | all `/api/v1/*` | 100 requests / 15 min / IP |
 | Write limiter | `POST`/`PATCH`/`DELETE` mutations | 20 requests / 15 min / IP |
-| Hint limiter | `POST /api/hint` | 20 requests / 15 min / IP (Express) · 20 / 15 min per-instance (Vercel) |
 
 Other protections:
 
-- **Body size caps:** `10kb` (general), `32kb` (hint).
+- **Body size caps:** `10kb`.
 - **Input sanitization:** `sanitizeString` (length-capped), `sanitizeInt` (clamped), email regex validation.
 - **CORS:** allowlist from `ALLOWED_ORIGINS` (default `localhost:5173,localhost:3001`).
 - **Security headers:** `helmet` (Express) + `vercel.json` (HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`).
@@ -215,45 +213,7 @@ Whether the user has already submitted a review (used to suppress the support mo
 
 ---
 
-## 6. AI hints
-
-Server-built prompt — the browser only sends exercise fields, so the Anthropic key can't be abused as a general proxy.
-
-### `POST /api/hint`
-
-**Request**
-```json
-{
-  "conceptTitle": "Dijkstra's Algorithm",
-  "prompt": "Fill in the blank to relax the distance:",
-  "code": "dist[v] = min(dist[v], dist[u] + ______)",
-  "previousHints": ["Think about edge weights", "You're close…"]
-}
-```
-
-| Field | Rules |
-| :--- | :--- |
-| `prompt` | **required**, ≤1500 chars |
-| `conceptTitle` | optional, ≤120 |
-| `code` | optional, ≤6000 chars |
-| `previousHints` | optional array, max 8 × 400 chars |
-
-**Responses**
-
-| Status | Body | When |
-| :--- | :--- | :--- |
-| `200` | `{ "hint": "…" }` | Success (2–3 sentence nudge, never the full answer) |
-| `400` | `{ "error": "prompt is required" }` | Validation failed |
-| `405` | `{ "error": "Method … Not Allowed" }` | Not POST |
-| `429` | `{ "error": "Too many hint requests…" }` | Rate limited |
-| `503` | `{ "error": "AI hints are not configured…" }` | `ANTHROPIC_API_KEY` missing |
-| `502` | `{ "error": "Could not generate a hint" }` | Upstream/Anthropic failure |
-
-**Implementation:** shared logic in [`api/_lib/hint.js`](../api/_lib/hint.js) (model + prompt fixed server-side); Express route in `server/index.js`; Vercel entry in [`api/hint.js`](../api/hint.js). Dev proxy: `/api/hint` → `:3001`.
-
----
-
-## 7. OG image generator
+## 6. OG image generator
 
 Dynamic Open Graph images (SVG) for sharing.
 
@@ -272,7 +232,7 @@ Caching: `Cache-Control` set for CDN reuse (see `api/og.js` / `vercel.json`).
 
 ---
 
-## 8. Errors
+## 7. Errors
 
 Error bodies are always JSON:
 
@@ -308,11 +268,6 @@ curl -X POST http://localhost:3001/api/v1/reviews \
 
 # Leaderboard top 50
 curl http://localhost:3001/api/v1/leaderboard
-
-# AI hint
-curl -X POST http://localhost:3001/api/hint \
-  -H 'Content-Type: application/json' \
-  -d '{"conceptTitle":"Big-O","prompt":"What is the complexity?","code":""}'
 
 # Admin: list all reviews
 curl http://localhost:3001/api/v1/reviews/admin \

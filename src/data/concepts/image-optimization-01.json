@@ -60,7 +60,8 @@
     "starter_code": "def get_best_format():\n    # It's an open-source format developed by Google\n    format_name = \"____\"\n    return format_name",
     "solution": "WebP",
     "hints": [
-      "It starts with 'Web' and ends with 'P'"
+      "It starts with 'Web' and ends with 'P'",
+      "Browsers load it as image/webp. Mind the capital letters: W and P."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

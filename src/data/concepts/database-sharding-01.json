@@ -89,6 +89,7 @@
     "starter_code": "def get_shard_id(user_id, total_shards):\n    # Divide user_id by shard count and get the remainder\n    shard_index = user_id ____ total_shards\n    return shard_index",
     "solution": "%",
     "hints": [
+      "With 4 shards, users 0 to 7 should go to 0, 1, 2, 3, 0, 1, 2, 3. Which arithmetic operator produces that pattern?",
       "The modulo operator (%) is used to find the remainder of a division"
     ],
     "test_code": "assert get_shard_id(10, 3) == 1, \"10 % 3 = 1\"\nassert get_shard_id(15, 3) == 0, \"15 % 3 = 0\"\nprint(\"PASS\")"

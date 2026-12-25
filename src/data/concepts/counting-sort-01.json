@@ -36,6 +36,7 @@
     "starter_code": "def counting_sort(arr):\n    if not arr:\n        return arr\n    max_val = max(arr)\n    count = [0] * (max_val + 1)\n\n    for val in arr:\n        count[val] += 1\n\n    # Reconstruct sorted array from counts\n    result = []\n    for val, freq in enumerate(___________):\n        result.extend([val] * freq)\n    return result",
     "solution": "count",
     "hints": [
+      "The index is the value and the entry is how often it appears. Which array did you build that has this shape?",
       "Enumerate the count array: for each (value, frequency), append that value freq times to the result"
     ],
     "test_code": "assert counting_sort([4,2,2,8,3,3,1]) == [1,2,2,3,3,4,8]\nassert counting_sort([1]) == [1]\nassert counting_sort([]) == []\nassert counting_sort([0,0,0]) == [0,0,0]\nassert counting_sort([5,4,3,2,1,0]) == [0,1,2,3,4,5]\nprint('PASS')"

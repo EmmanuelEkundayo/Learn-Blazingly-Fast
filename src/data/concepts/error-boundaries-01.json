@@ -36,7 +36,8 @@
     "starter_code": "class MyBoundary extends React.Component {\n    static ___________(error) { return { hasError: true }; }\n    ___________(error, info) { logToService(error); }\n}",
     "solution": "getDerivedStateFromError\ncomponentDidCatch",
     "hints": [
-      "One gets state from error, the other is 'did catch'"
+      "One gets state from error, the other is 'did catch'",
+      "Both names are camelCase. The static one is get + Derived + State + From + Error; the other is component + Did + Catch."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

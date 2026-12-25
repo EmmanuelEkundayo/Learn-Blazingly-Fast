@@ -35,6 +35,7 @@
     "starter_code": "class Perceptron:\n    def __init__(self, n_features, lr=0.1):\n        self.w  = [0.0] * n_features\n        self.b  = 0.0\n        self.lr = lr\n\n    def predict_one(self, x):\n        return 1 if sum(wi*xi for wi,xi in zip(self.w, x)) + self.b >= 0 else 0\n\n    def fit(self, X, y, epochs=50):\n        for _ in range(epochs):\n            for x, yt in zip(X, y):\n                yp  = self.predict_one(x)\n                err = yt - yp\n                # Update rule: w += lr * err * x,  b += lr * err\n                self.w = [wi + ___________  for wi, xi in zip(self.w, x)]\n                self.b += self.lr * err\n        return self\n\n    def predict(self, X):\n        return [self.predict_one(x) for x in X]",
     "solution": "self.lr * err * xi",
     "hints": [
+      "The comment above gives the rule for w. Write the change for a single weight, using the matching input xi.",
       "The perceptron update rule: Δwᵢ = η·(y−ŷ)·xᵢ. Multiply learning rate, error, and the feature value together."
     ],
     "test_code": "# AND gate — linearly separable\nX = [[0,0],[0,1],[1,0],[1,1]]\ny = [0,0,0,1]\np = Perceptron(2, lr=0.1).fit(X, y, epochs=100)\nassert p.predict(X) == y, f'AND gate failed: {p.predict(X)}'\n\n# OR gate\ny2 = [0,1,1,1]\np2 = Perceptron(2, lr=0.1).fit(X, y2, epochs=100)\nassert p2.predict(X) == y2, f'OR gate failed: {p2.predict(X)}'\nprint('PASS')"

@@ -60,7 +60,8 @@
     "starter_code": "type = \"____\"",
     "solution": "Mock",
     "hints": [
-      "Rhymes with 'Lock'"
+      "Rhymes with 'Lock'",
+      "A stub only returns canned answers. This one also checks how it was called, and jest.fn() creates one."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

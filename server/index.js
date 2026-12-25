@@ -5,7 +5,6 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { isValidAdminToken, adminTokenFrom } from '../api/_lib/admin.js';
-import { parseHintRequest, generateHint } from '../api/_lib/hint.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,26 +19,6 @@ const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
-
-// AI hints carry the learner's code, so this route gets a larger body limit and a stricter rate limit
-const hintLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many hint requests, try again later' }
-});
-
-app.post('/api/hint', hintLimiter, express.json({ limit: '32kb' }), async (req, res) => {
-  const { req: hintReq, error } = parseHintRequest(req.body);
-  if (error) return res.status(400).json({ error });
-  try {
-    res.json({ hint: await generateHint(hintReq) });
-  } catch (err) {
-    console.error('Hint generation failed:', err.message);
-    res.status(err.status === 503 || err.status === 422 ? err.status : 502).json({ error: 'Could not generate a hint' });
-  }
-});
 
 app.use(express.json({ limit: '10kb' }));
 

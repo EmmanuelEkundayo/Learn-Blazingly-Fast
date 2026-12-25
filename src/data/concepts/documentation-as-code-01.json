@@ -37,7 +37,8 @@
     "starter_code": "language = \"________\"",
     "solution": "Markdown",
     "hints": [
-      "It has a .md extension"
+      "It has a .md extension",
+      "README files on GitHub are written in it. The name is a play on \"markup\", going the other way."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

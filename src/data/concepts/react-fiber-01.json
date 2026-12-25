@@ -58,7 +58,8 @@
     "starter_code": "phases = [\n    \"1. ______ Phase: React builds the work-in-progress tree (Interruptible)\",\n    \"2. ______ Phase: React applies changes to the real DOM (Synchronous)\"\n]",
     "solution": "Render\nCommit",
     "hints": [
-      "First you 'Render' the plan, then you 'Commit' the changes"
+      "First you 'Render' the plan, then you 'Commit' the changes",
+      "The first shares its name with what a component does to produce JSX. The second is also the git command that saves your changes."
     ],
     "test_code": "assert \"Render\" in phases[0]\nassert \"Commit\" in phases[1]\nprint(\"PASS\")"
   },

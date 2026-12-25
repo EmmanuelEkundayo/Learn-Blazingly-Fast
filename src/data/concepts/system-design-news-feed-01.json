@@ -46,7 +46,8 @@
     "starter_code": "choice = \"Fan-out on ____\"",
     "solution": "Read",
     "hints": [
-      "You don't want to 'Push' to 50M people at once"
+      "You don't want to 'Push' to 50M people at once",
+      "With push, one post by a celebrity means millions of writes. It is cheaper to fetch the post when each follower opens their feed."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

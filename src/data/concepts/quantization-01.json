@@ -36,6 +36,7 @@
     "starter_code": "import math\n\ndef quantize_int8(tensor, scale=None):\n    \"\"\"\n    Symmetric INT8 quantization.\n    scale = max(|tensor|) / 127\n    Returns (quantized: list of ints, scale: float).\n    \"\"\"\n    if scale is None:\n        max_val = max(abs(x) for x in tensor)\n        scale   = max_val / 127.0 if max_val > 0 else 1.0\n    quantized = [max(-128, min(127, round(x / scale))) for x in tensor]\n    return quantized, scale\n\ndef dequantize_int8(quantized, scale):\n    \"\"\"\n    Reconstruct FP32 approximation from INT8 values.\n    \"\"\"\n    return [___________  for q in quantized]",
     "solution": "q * scale",
     "hints": [
+      "Quantizing divided each number by the scale and rounded it. Undo that.",
       "Dequantization simply multiplies the integer value by the scale: x_approx = q · scale."
     ],
     "test_code": "import math\n\ntensor = [0.5, -0.3, 1.2, -1.0, 0.0]\nq, scale = quantize_int8(tensor)\n\n# INT8 range\nassert all(-128 <= v <= 127 for v in q)\n# Scale = 1.2/127\nassert abs(scale - 1.2/127) < 1e-6\n\n# Dequantize\nrecon = dequantize_int8(q, scale)\nfor orig, r in zip(tensor, recon):\n    assert abs(orig - r) < 0.02, f'Quantization error too large: {orig:.4f} vs {r:.4f}'\n\n# Zero maps to zero\nassert dequantize_int8([0], scale)[0] == 0.0\nprint('PASS')"

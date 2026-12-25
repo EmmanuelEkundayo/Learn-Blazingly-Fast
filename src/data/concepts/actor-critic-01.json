@@ -35,6 +35,7 @@
     "starter_code": "def td_advantage(rewards, values, gamma):\n    \"\"\"\n    Compute one-step TD advantages for a trajectory.\n    A(s_t, a_t) = r_t + gamma * V(s_{t+1}) - V(s_t)\n    rewards: list of T rewards\n    values : list of T+1 value estimates (last entry = V(s_T) = 0 if terminal)\n    Returns list of T advantages.\n    \"\"\"\n    T = len(rewards)\n    advantages = []\n    for t in range(T):\n        adv = ___________\n        advantages.append(adv)\n    return advantages",
     "solution": "rewards[t] + gamma * values[t+1] - values[t]",
     "hints": [
+      "The advantage asks: how much better was this step than the critic expected? Compare what you got (reward plus the discounted value of the next state) with what was predicted.",
       "One-step TD advantage: A_t = r_t + γ·V(s_{t+1}) − V(s_t). Use values[t+1] as the bootstrap estimate of the next state's value."
     ],
     "test_code": "rewards = [1.0, 2.0, 3.0]\n# V estimates; values[3]=0 (terminal)\nvalues  = [5.0, 4.0, 3.0, 0.0]\ngamma   = 0.9\n\nadv = td_advantage(rewards, values, gamma)\n# A[0] = 1 + 0.9*4 - 5 = 1 + 3.6 - 5 = -0.4\nassert abs(adv[0] - (-0.4)) < 1e-9, f'A[0]={adv[0]}'\n# A[1] = 2 + 0.9*3 - 4 = 2 + 2.7 - 4 = 0.7\nassert abs(adv[1] - 0.7) < 1e-9\n# A[2] = 3 + 0.9*0 - 3 = 0\nassert abs(adv[2] - 0.0) < 1e-9\nprint('PASS')"

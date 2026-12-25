@@ -60,7 +60,8 @@
     "starter_code": "def secure_query(user_id):\n    # BAD: Unsafe string formatting\n    # query = f\"SELECT * FROM users WHERE id = {user_id}\"\n    \n    # GOOD: Using ___________ Queries or Prepared Statements\n    cursor.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))\n    return cursor.fetchone()",
     "solution": "Parameterized",
     "hints": [
-      "It involves passing 'parameters' separately"
+      "It involves passing 'parameters' separately",
+      "The SQL has a placeholder (?) and the values are sent separately. The word is an adjective built from \"parameter\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

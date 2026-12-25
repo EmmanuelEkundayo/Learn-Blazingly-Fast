@@ -46,7 +46,8 @@
     "starter_code": "component = \"Message _____\"",
     "solution": "Queue",
     "hints": [
-      "A line of people waiting"
+      "A line of people waiting",
+      "The British wait in one at the post office. Kafka, RabbitMQ and SQS all provide it."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

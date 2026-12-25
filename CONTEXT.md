@@ -211,7 +211,7 @@ Audit of code originally written by another agent that invented references. Foun
 - **Empty lists on direct load:** Browse/Projects memoised results without depending on the catalog, so `/browse` opened directly said "No concepts match". Project pages flashed "Project not found" before data arrived (now a skeleton). Fuse index cache compared a non-existent `.list` and rebuilt every keystroke.
 - **UI:** cheatsheet header overflowed 66px on phones and its buttons were mismatched sizes; footer was 16px off the header's left edge, at a larger text size, with invisible dividers; roadmap "Continue" bar was off-centre (framer-motion overwrote the translate) and blended into the page; Playground height assumed a 64px header (it's 56px) and had no h1; search palette had no dialog/option roles and Escape only worked with the input focused; Business Logic domain missing from colour maps / Home "Start Here"; Pinterest Pin Card used invented selectors and rendered with black margins; stray `$` in encoding label; ESLint now knows test files run in Node.
 
-**Needs the owner:** set `REVIEWS_ADMIN_TOKEN` and `ANTHROPIC_API_KEY` in Vercel env vars; add the Upstash for Redis integration in Vercel so reviews/leaderboard persist.
+**Needs the owner:** set `REVIEWS_ADMIN_TOKEN` in Vercel env vars; add the Upstash for Redis integration in Vercel so reviews/leaderboard persist.
 
 ---
 
@@ -296,4 +296,5 @@ npm run test:e2e                     # Playwright E2E tests (16 tests)
 - [ ] **TypeScript migration** — infra set up, only 3 example files converted. Continue converting `src/utils/*`, `src/store/*`, `src/components/ui/*` next.
 
 ### Medium Priority (UX)
+- [x] **Hints are predefined** (2026-12-25) — AI hints were removed (`/api/hint`, `@anthropic-ai/sdk`, `ANTHROPIC_API_KEY`). Every exercise has at least 2 written hints in `exercise.hints`; `concepts.test.js` enforces it.
 - [x] **Social sharing** — `scripts/prerender_meta.js` (last step of `npm run build`) writes `dist/<route>/index.html` with each page's own title, description, canonical and share image, because preview bots don't run JS. Images are one PNG per topic in `public/og/` (`npm run og:render` after editing `SHARE_CARDS` in `src/utils/seo.ts`). `api/og.js` returns SVG, which social sites don't show; nothing uses it any more.

@@ -46,7 +46,8 @@
     "starter_code": "strategy = \"Write-____\"",
     "solution": "Back",
     "hints": [
-      "Opposite of 'through'"
+      "Opposite of 'through'",
+      "The full name is \"write-____ caching\" (also \"write-behind\"). The word is the opposite of \"front\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -61,7 +61,8 @@
     "starter_code": "top_risk = \"_______ Control (A01:2021)\"\n# It means a user can access data they shouldn't see.",
     "solution": "Broken Access",
     "hints": [
-      "If the door isn't locked correctly, the access is 'Broken'"
+      "If the door isn't locked correctly, the access is 'Broken'",
+      "Two words. The first means \"not working\", and the second completes \"______ Control\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -61,7 +61,8 @@
     "starter_code": "useEffect(() => {\n    const timer = setInterval(() => console.log('tick'), 1000);\n    \n    // Return a __________ function to clear the interval\n    return () => clearInterval(timer);\n}, []);",
     "solution": "cleanup",
     "hints": [
-      "It 'cleans up' the mess when the component leaves"
+      "It 'cleans up' the mess when the component leaves",
+      "One word: \"clean\" + \"up\". React calls this function before the effect runs again and when the component unmounts."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

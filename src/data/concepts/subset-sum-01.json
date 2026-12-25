@@ -36,6 +36,7 @@
     "starter_code": "def subset_sum(nums, target):\n    dp = [False] * (target + 1)\n    dp[0] = True  # empty subset sums to 0\n    for num in nums:\n        for j in range(target, num - 1, -1):  # iterate backwards (0/1 knapsack)\n            dp[j] = dp[j] or ___________\n    return dp[target]",
     "solution": "dp[j - num]",
     "hints": [
+      "You can reach j without num, or by adding num to a smaller sum. Which smaller sum is that?",
       "dp[j] becomes True if dp[j] was already True OR if dp[j - num] is True (we include num in the subset)"
     ],
     "test_code": "assert subset_sum([3,34,4,12,5,2], 9)  == True\nassert subset_sum([3,34,4,12,5,2], 30) == False\nassert subset_sum([], 0)                == True\nassert subset_sum([], 1)                == False\nassert subset_sum([1,2,3,4,5], 15)      == True   # sum of all\nassert subset_sum([1,2,3,4,5], 16)      == False\nprint('PASS')"

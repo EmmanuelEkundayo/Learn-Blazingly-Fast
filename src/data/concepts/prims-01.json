@@ -37,6 +37,7 @@
     "starter_code": "import heapq\n\ndef prims(graph, start=0):\n    \"\"\"\n    graph: {node: [(neighbour, weight), ...]}\n    Returns total MST weight.\n    \"\"\"\n    visited = set()\n    total   = 0\n    heap    = [(0, start)]   # (weight, node)\n\n    while heap:\n        w, u = heapq.heappop(heap)\n        if u in visited:\n            continue\n        visited.add(u)\n        total += w\n        for v, weight in ___________:   # expand neighbours\n            if v not in visited:\n                heapq.heappush(heap, (weight, v))\n    return total",
     "solution": "graph[u]",
     "hints": [
+      "You just added u to the tree. Which edges can you use from here?",
       "After visiting u, iterate over graph[u] to push all unvisited neighbours onto the heap with their edge weights"
     ],
     "test_code": "g = {\n    0:[(1,2),(3,6)],\n    1:[(0,2),(2,3),(3,8),(4,5)],\n    2:[(1,3),(4,7)],\n    3:[(0,6),(1,8),(4,9)],\n    4:[(1,5),(2,7),(3,9)]\n}\nassert prims(g, 0) == 16  # edges: (0,1,2),(1,2,3),(1,4,5),(0,3,6) = 16\n\n# Single node\nassert prims({0:[]}, 0) == 0\nprint('PASS')"

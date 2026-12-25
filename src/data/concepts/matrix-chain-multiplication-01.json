@@ -36,6 +36,7 @@
     "starter_code": "def matrix_chain(dims):\n    \"\"\"\n    dims: list of n+1 dimensions; matrix i has shape dims[i] x dims[i+1]\n    Returns minimum number of scalar multiplications.\n    \"\"\"\n    n = len(dims) - 1\n    dp = [[0] * n for _ in range(n)]\n\n    for length in range(2, n + 1):          # chain length\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = float('inf')\n            for k in range(i, j):           # split point\n                cost = (dp[i][k] + dp[k+1][j]\n                        + ___________)\n                dp[i][j] = min(dp[i][j], cost)\n    return dp[0][n-1]",
     "solution": "dims[i] * dims[k+1] * dims[j+1]",
     "hints": [
+      "Multiplying a p x q matrix by a q x r matrix costs p * q * r. Find those three sizes in dims for a split after k.",
       "The cost of multiplying the left and right parts together is dims[i] * dims[k+1] * dims[j+1] — rows of left part × inner dimension × columns of right part"
     ],
     "test_code": "# 4 matrices: 10x30, 30x5, 5x60 -> (AB)C = 1500 + 3000 = 4500\nassert matrix_chain([10,30,5,60]) == 4500\n# 40x20, 20x30, 30x10, 10x30\nassert matrix_chain([40,20,30,10,30]) == 26000\n# Single matrix\nassert matrix_chain([5,10]) == 0\n# Two matrices\nassert matrix_chain([2,3,4]) == 24  # 2*3*4 = 24\nprint('PASS')"

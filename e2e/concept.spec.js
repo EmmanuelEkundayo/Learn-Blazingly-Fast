@@ -28,3 +28,16 @@ test('navigate back from concept page', async ({ page }) => {
   await page.goBack()
   await expect(page).toHaveURL(/\/browse/)
 })
+
+test('hints come from the lesson, one at a time, without a server call', async ({ page }) => {
+  const calls = []
+  page.on('request', r => { if (r.url().includes('/api/hint')) calls.push(r.url()) })
+  await page.goto('/concept/coin-change')
+  await page.getByRole('button', { name: 'Hint', exact: true }).click()
+  await expect(page.getByText(/Suppose the last coin you use is c/)).toBeVisible()
+  await expect(page.getByText(/try dp\[a-c\] \+ 1/)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Next hint (1/2)' }).click()
+  await expect(page.getByText(/try dp\[a-c\] \+ 1/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'No more hints' })).toBeDisabled()
+  expect(calls).toEqual([])
+})

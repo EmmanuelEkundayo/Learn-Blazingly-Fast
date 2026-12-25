@@ -60,7 +60,8 @@
     "starter_code": "def resolve_this(method_type):\n    # func.call(context_obj)\n    if method_type == \"call\":\n        return \"_________ Binding\"\n    return \"Unknown\"",
     "solution": "Explicit",
     "hints": [
-      "When you manually tell JS what 'this' should be, it is 'Ex______'"
+      "When you manually tell JS what 'this' should be, it is 'Ex______'",
+      "Calling obj.method() is the implicit version. The other kind says it out loud, so drop \"im\" and start with \"Ex\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

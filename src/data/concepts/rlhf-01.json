@@ -35,6 +35,7 @@
     "starter_code": "import math\n\ndef bradley_terry_loss(reward_win, reward_lose):\n    \"\"\"\n    Bradley-Terry loss for a single preference pair:\n    L = -log( sigma(r_win - r_lose) )\n    reward_win : scalar reward for the preferred response\n    reward_lose: scalar reward for the rejected response\n    \"\"\"\n    diff = reward_win - reward_lose\n    return ___________\n\ndef reward_model_loss(pairs):\n    \"\"\"\n    Average Bradley-Terry loss over a batch of (r_win, r_lose) pairs.\n    \"\"\"\n    return sum(bradley_terry_loss(rw, rl) for rw, rl in pairs) / len(pairs)",
     "solution": "-math.log(1.0 / (1.0 + math.exp(-diff)))",
     "hints": [
+      "The loss should be small when the preferred answer scores much higher. Turn diff into a probability with the sigmoid, then take the negative log.",
       "Bradley-Terry: L = -log σ(r_win - r_lose) = -log(1/(1+exp(-(r_win - r_lose)))). Use math.log and math.exp."
     ],
     "test_code": "import math\n\n# Perfect separation: large positive diff -> low loss\nloss_easy = bradley_terry_loss(5.0, -5.0)\nassert loss_easy < 0.01, f'Loss with clear winner should be tiny: {loss_easy:.6f}'\n\n# No separation: loss = log(2) ≈ 0.693\nloss_tie = bradley_terry_loss(0.0, 0.0)\nassert abs(loss_tie - math.log(2)) < 1e-9\n\n# Wrong order: high loss\nloss_wrong = bradley_terry_loss(-3.0, 3.0)\nassert loss_wrong > 3.0\n\n# Batch loss\nbatch = [(2.0, 0.0), (1.0, -1.0), (3.0, 1.0)]\nbatch_loss = reward_model_loss(batch)\nassert 0 < batch_loss < 1.0\nprint('PASS')"

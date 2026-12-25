@@ -61,7 +61,8 @@
     "starter_code": "// top of file\n'use ______'\n\nexport function Counter() { \n    const [count, setCount] = useState(0);\n    // ... \n}",
     "solution": "client",
     "hints": [
-      "Where does it run? On the ______"
+      "Where does it run? On the ______",
+      "The opposite directive is 'use server'. The browser is the ______ in a client-server system."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

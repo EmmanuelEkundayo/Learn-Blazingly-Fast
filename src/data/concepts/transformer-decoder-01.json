@@ -35,6 +35,7 @@
     "starter_code": "def causal_mask(T):\n    \"\"\"\n    Returns a T x T mask where mask[i][j] = 0 if j <= i (allowed)\n    and mask[i][j] = -inf if j > i (masked future).\n    Used by adding to attention scores before softmax.\n    \"\"\"\n    NEG_INF = float('-inf')\n    return [\n        [0.0 if j <= i else ___________  for j in range(T)]\n        for i in range(T)\n    ]\n\ndef apply_causal_mask(scores, mask):\n    \"\"\"Add mask to score matrix elementwise.\"\"\"\n    return [\n        [scores[i][j] + mask[i][j] for j in range(len(scores[i]))]\n        for i in range(len(scores))\n    ]",
     "solution": "NEG_INF",
     "hints": [
+      "A position may not look at the ones after it. Which score becomes exactly 0 after the softmax?",
       "Future positions get -∞ so that after softmax they become 0 (exp(-∞) = 0), effectively blocking attention to those positions."
     ],
     "test_code": "import math\nmask = causal_mask(4)\n# Lower-triangular structure\nfor i in range(4):\n    for j in range(4):\n        if j <= i:\n            assert mask[i][j] == 0.0, f'mask[{i}][{j}] should be 0'\n        else:\n            assert mask[i][j] == float('-inf'), f'mask[{i}][{j}] should be -inf'\n\n# Applying mask: future scores become -inf\nscores = [[1.0]*4 for _ in range(4)]\nmasked = apply_causal_mask(scores, mask)\nassert masked[0][1] == float('-inf')\nassert masked[2][1] == 1.0   # past position allowed\nassert masked[3][3] == 1.0   # diagonal allowed\nprint('PASS')"

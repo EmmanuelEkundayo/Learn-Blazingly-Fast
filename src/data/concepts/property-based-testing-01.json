@@ -60,7 +60,8 @@
     "starter_code": "process = \"_________\"",
     "solution": "Shrinking",
     "hints": [
-      "Making it smaller"
+      "Making it smaller",
+      "A failure on a list of 200 items gets reduced to one with 2 items. The word is the \"-ing\" form of \"shrink\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

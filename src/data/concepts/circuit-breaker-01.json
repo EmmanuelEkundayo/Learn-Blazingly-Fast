@@ -36,7 +36,8 @@
     "solution": "Closed\nOpen\nOpen",
     "hints": [
       "Closed means the circuit is complete (flowing)",
-      "Open means the circuit is broken (blocked)"
+      "Open means the circuit is broken (blocked)",
+      "The third state lets a few requests through to test for recovery. It is written \"Half-\" followed by the blocked state's name."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

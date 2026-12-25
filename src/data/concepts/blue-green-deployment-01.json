@@ -37,7 +37,8 @@
     "starter_code": "benefit = \"Zero-________ updates and instant rollback.\"",
     "solution": "downtime",
     "hints": [
-      "When the site is 'down'"
+      "When the site is 'down'",
+      "Traffic switches between two identical environments, so users never see the site offline. The word is the opposite of \"uptime\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

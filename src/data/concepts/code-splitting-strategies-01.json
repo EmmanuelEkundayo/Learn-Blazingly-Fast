@@ -37,7 +37,8 @@
     "starter_code": "def identify_strategy():\n    # Splitting so that /login and /dashboard load separate files\n    strategy = \"_____ Based Splitting\"\n    return strategy",
     "solution": "Route",
     "hints": [
-      "It depends on the page 'Route'"
+      "It depends on the page 'Route'",
+      "/login and /dashboard are each one of these. React Router is named after the same word."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

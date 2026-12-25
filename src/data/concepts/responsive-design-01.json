@@ -61,7 +61,8 @@
     "starter_code": "@_____ screen and (min-width: 768px) {\n    .sidebar { display: block; }\n}",
     "solution": "media",
     "hints": [
-      "It queries the 'media'"
+      "It queries the 'media'",
+      "The full name of this feature is \"_____ query\". Newspapers and TV together are also called this."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

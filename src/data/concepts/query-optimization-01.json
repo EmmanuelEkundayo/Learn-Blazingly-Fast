@@ -61,7 +61,8 @@
     "starter_code": "________ SELECT * FROM orders WHERE total > 100;",
     "solution": "EXPLAIN",
     "hints": [
-      "This keyword tells the database to 'explain' how it will run the query"
+      "This keyword tells the database to 'explain' how it will run the query",
+      "It is written in front of the SELECT, and PostgreSQL can combine it with ANALYZE. Seven capital letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

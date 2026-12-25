@@ -83,7 +83,8 @@
     "solution": "GET\nPOST\nPATCH\nDELETE",
     "hints": [
       "Use GET for reading, POST for creating, and DELETE for deleting",
-      "PATCH is used for partial updates (like changing just a bio), while PUT often replaces the whole resource"
+      "PATCH is used for partial updates (like changing just a bio), while PUT often replaces the whole resource",
+      "In order, the four rows read, create, partly update and remove. Each needs a different verb."
     ],
     "test_code": "assert \"GET\" in api_design[\"Get a specific user\"]\nassert \"POST\" in api_design[\"Create a new post\"]\nassert \"PATCH\" in api_design.get(\"Update user bio\", \"PUT\") # allow PUT or PATCH for flexibility but PATCH preferred here\nassert \"DELETE\" in api_design[\"Delete a comment\"]\nprint(\"PASS\")"
   },

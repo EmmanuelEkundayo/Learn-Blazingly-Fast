@@ -35,6 +35,7 @@
     "starter_code": "def selection_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        min_idx = i\n        for j in range(i + 1, n):\n            if arr[j] < arr[min_idx]:\n                min_idx = ___________     # track index of current minimum\n        arr[i], arr[min_idx] = arr[min_idx], arr[i]\n    return arr",
     "solution": "j",
     "hints": [
+      "You found a smaller value than the current minimum. Remember where it is, not what it is.",
       "When arr[j] is smaller than arr[min_idx], update min_idx = j to track the new minimum's index"
     ],
     "test_code": "assert selection_sort([64,25,12,22,11]) == [11,12,22,25,64]\nassert selection_sort([1]) == [1]\nassert selection_sort([]) == []\nassert selection_sort([3,2,1]) == [1,2,3]\nassert selection_sort([1,2,3]) == [1,2,3]\nprint('PASS')"

@@ -38,7 +38,8 @@
     "hints": [
       "The 'R' in RPUSH stands for Right",
       "Z is for Sorted Sets",
-      "INCR is short for Increment"
+      "INCR is short for Increment",
+      "The first command is the partner of GET. The others: Right push, sorted-set (Z) add, and a short form of \"increment\"."
     ],
     "test_code": "assert \"SET\" in redis_actions[\"Set a simple string value\"]\nassert \"RPUSH\" in redis_actions[\"Push to the end of a list\"] or \"LPUSH\" in redis_actions.values()\nassert \"ZADD\" in redis_actions[\"Add to a sorted set with a score\"]\nassert \"INCR\" in redis_actions[\"Increment a counter\"]\nprint(\"PASS\")"
   },

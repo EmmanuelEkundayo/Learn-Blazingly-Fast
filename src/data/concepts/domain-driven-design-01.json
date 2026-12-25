@@ -86,7 +86,8 @@
     "starter_code": "term = \"__________ Language\"",
     "solution": "Ubiquitous",
     "hints": [
-      "Starting with 'U', meaning everywhere"
+      "Starting with 'U', meaning everywhere",
+      "A word for something found everywhere, as in \"smartphones are __________\". Ten letters."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

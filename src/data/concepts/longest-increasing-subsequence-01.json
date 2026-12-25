@@ -36,6 +36,7 @@
     "starter_code": "from bisect import bisect_left\n\ndef lis_length(nums):\n    \"\"\"\n    Returns the length of the longest strictly increasing subsequence.\n    \"\"\"\n    tails = []\n    for num in nums:\n        pos = bisect_left(tails, num)\n        if pos == len(tails):\n            tails.append(num)     # extend LIS\n        else:\n            tails[pos] = ___________  # replace with smaller tail\n    return len(tails)",
     "solution": "num",
     "hints": [
+      "tails[pos] is the smallest number that can end a subsequence of that length. The new number is a better (smaller) ending.",
       "Replace tails[pos] with num — a smaller tail at position pos allows future numbers more room to extend the subsequence"
     ],
     "test_code": "assert lis_length([10,9,2,5,3,7,101,18]) == 4   # [2,3,7,101] or [2,5,7,101]\nassert lis_length([0,1,0,3,2,3]) == 4              # [0,1,2,3]\nassert lis_length([7,7,7,7]) == 1                  # strictly increasing -> length 1\nassert lis_length([1,2,3,4,5]) == 5\nassert lis_length([5,4,3,2,1]) == 1\nassert lis_length([1]) == 1\nprint('PASS')"

@@ -61,7 +61,8 @@
     "solution": "Repaint\nReflow\nReflow\nRepaint",
     "hints": [
       "If it changes 'how much space' it takes or 'where' it is, it's Reflow",
-      "If it's just a visual layer update, it's Repaint"
+      "If it's just a visual layer update, it's Repaint",
+      "A hidden element keeps its space on the page (unlike display: none), so nothing around it moves. A larger font needs more space."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -39,9 +39,6 @@ mindmap
       api/ (Vercel serverless)
         reviews.js
         support-status.js
-      AI hint engine
-        Anthropic Claude API
-        /api/hint (proxied in dev)
     Tooling
       Vite build
       ESLint (eslint.config.js)
@@ -72,7 +69,7 @@ Learning-Platform/
 ├── server/index.js             # Local dev API server
 ├── api/                        # Vercel serverless functions (reviews, support-status)
 ├── scripts/                    # validate_concepts.js, one-off fix_*.js data migrations
-├── vite.config.js              # Vite + Vitest config + /api/hint dev proxy
+├── vite.config.js              # Vite + Vitest config + API dev proxy
 ├── eslint.config.js            # Flat ESLint config (NEW)
 └── PROMPT.md.md                # Original product/build spec
 ```

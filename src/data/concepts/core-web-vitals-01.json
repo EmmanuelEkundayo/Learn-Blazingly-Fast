@@ -59,7 +59,8 @@
     "starter_code": "vitals = [\n    \"1. ___ (Largest Contentful Paint) - Loading\",\n    \"2. ___ (Cumulative Layout Shift) - Stability\",\n    \"3. ___ (Interaction to Next Paint) - Interactivity\"\n]",
     "solution": "LCP\nCLS\nINP",
     "hints": [
-      "L____, C____, I____"
+      "L____, C____, I____",
+      "Take the first letter of each word in the brackets, for example Largest Contentful Paint gives L, C, P."
     ],
     "test_code": "assert \"LCP\" in vitals[0]\nassert \"CLS\" in vitals[1]\nassert \"INP\" in vitals[2]\nprint(\"PASS\")"
   },

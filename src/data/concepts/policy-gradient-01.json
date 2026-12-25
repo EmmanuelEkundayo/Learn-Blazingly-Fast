@@ -35,6 +35,7 @@
     "starter_code": "def compute_returns(rewards, gamma):\n    \"\"\"\n    Compute discounted returns G_t for each time step t.\n    G_t = r_t + gamma*r_{t+1} + gamma^2*r_{t+2} + ...\n    rewards: list of per-step rewards\n    Returns list of returns, same length as rewards.\n    \"\"\"\n    T = len(rewards)\n    G = [0.0] * T\n    running = 0.0\n    for t in reversed(range(T)):\n        running = ___________\n        G[t]    = running\n    return G",
     "solution": "rewards[t] + gamma * running",
     "hints": [
+      "You are walking backwards, so running already holds the return from the next step. Discount it and add this step's reward.",
       "Work backwards: G_T = r_T, then G_t = r_t + γ·G_{t+1}. Accumulate from the last time step."
     ],
     "test_code": "# Simple 3-step episode\nrewards = [1.0, 0.0, 2.0]\nG = compute_returns(rewards, gamma=0.9)\n\n# G[2] = 2.0\nassert abs(G[2] - 2.0) < 1e-9\n# G[1] = 0 + 0.9*2 = 1.8\nassert abs(G[1] - 1.8) < 1e-9\n# G[0] = 1 + 0.9*1.8 = 2.62\nassert abs(G[0] - 2.62) < 1e-9\n\n# gamma=0: returns equal immediate rewards\nG0 = compute_returns(rewards, gamma=0.0)\nassert G0 == rewards\nprint('PASS')"

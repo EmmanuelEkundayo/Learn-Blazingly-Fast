@@ -85,7 +85,8 @@
     "starter_code": "strategy = \"_______ Update\"",
     "solution": "Rolling",
     "hints": [
-      "It roll-s forward"
+      "It roll-s forward",
+      "The other built-in strategy, Recreate, stops everything first. This one's name is the \"-ing\" form of \"roll\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -40,7 +40,8 @@
     "starter_code": "# BAD: triggers N+1 queries\nusers = db.query(User).all()\nfor u in users:\n    print(u.profile.bio)  # fires 1 query per user!\n\n# GOOD: loads everything in one query with a JOIN\nusers = db.query(User).options(__________(User.profile)).all()",
     "solution": "joinedload",
     "hints": [
-      "In SQLAlchemy/ActiveRecord, you often use 'include' or 'joinedload' or 'prefetch'"
+      "In SQLAlchemy/ActiveRecord, you often use 'include' or 'joinedload' or 'prefetch'",
+      "The comment asks for one query with a JOIN. SQLAlchemy's option is one lowercase word: joined + load."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

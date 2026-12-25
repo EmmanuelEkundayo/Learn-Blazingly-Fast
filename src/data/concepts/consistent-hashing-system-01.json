@@ -37,7 +37,8 @@
     "starter_code": "technique = \"_______ Nodes\"",
     "solution": "Virtual",
     "hints": [
-      "Not 'Physical', but _______"
+      "Not 'Physical', but _______",
+      "Each server appears on the ring many times under made-up positions. The same word goes before \"machine\" or \"reality\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

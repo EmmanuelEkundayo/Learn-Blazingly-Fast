@@ -38,7 +38,8 @@
     "starter_code": "def measure_similarity(vec1, vec2):\n    # Calculates the angle between vectors 0 to 1\n    method = \"______ similarity\"\n    return method",
     "solution": "cosine",
     "hints": [
-      "It is a trigonometric function"
+      "It is a trigonometric function",
+      "It equals 1 when two vectors point the same way and 0 when they are at right angles. It is the partner of \"sine\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

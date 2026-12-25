@@ -97,7 +97,8 @@
     "starter_code": "name = \"_____ and _________\"",
     "solution": "Ports\nAdapters",
     "hints": [
-      "Where things connect and what makes them fit"
+      "Where things connect and what makes them fit",
+      "The first are interfaces, like the sockets on a laptop. The second are the pieces that plug into them, and share a name with a design pattern."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

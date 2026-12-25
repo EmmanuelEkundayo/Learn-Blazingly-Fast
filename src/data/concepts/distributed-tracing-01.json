@@ -47,7 +47,8 @@
     "starter_code": "term = \"____\"",
     "solution": "Span",
     "hints": [
-      "A bridge ____s a river"
+      "A bridge ____s a river",
+      "A trace is a tree of these, each with a parent. Four letters, starting with S."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

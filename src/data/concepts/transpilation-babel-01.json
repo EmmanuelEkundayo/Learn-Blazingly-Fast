@@ -60,7 +60,8 @@
     "starter_code": "def identify_compiler():\n    # Named after a biblical tower associated with languages\n    name = \"_____\"\n    return name",
     "solution": "Babel",
     "hints": [
-      "The Tower of _____"
+      "The Tower of _____",
+      "In the story, the people who built the tower suddenly spoke different languages. Five letters, starting with B."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

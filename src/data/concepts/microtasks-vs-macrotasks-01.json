@@ -61,7 +61,8 @@
     "starter_code": "console.log('Start');\n\n// Macrotask\nsetTimeout(() => console.log('Timeout'), 0);\n\n// Microtask\nPromise.resolve().then(() => console.log('Promise'));\n\nconsole.log('End');\n\n// Output order: Start, End, ______, ______",
     "solution": "Promise\nTimeout",
     "hints": [
-      "Microtasks (Promises) ALWAYS finish before the next Macrotask (Timeout) starts"
+      "Microtasks (Promises) ALWAYS finish before the next Macrotask (Timeout) starts",
+      "Write what each callback logs. The .then() callback is a microtask, and setTimeout is a macrotask even with a delay of 0."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -36,6 +36,7 @@
     "starter_code": "def evaluate_on_distribution(classifier, problems):\n    \"\"\"\n    classifier: callable (X_train, y_train, X_test) -> y_pred\n    problems  : list of (X_train, y_train, X_test, y_test)\n    Returns average 0/1 error across problems.\n    \"\"\"\n    total_err = 0\n    total_pts = 0\n    for X_tr, y_tr, X_te, y_te in problems:\n        preds = classifier(X_tr, y_tr, X_te)\n        err   = sum(1 for p, t in zip(preds, y_te) if p != t)\n        total_err += err\n        total_pts += len(y_te)\n    return ___________",
     "solution": "total_err / total_pts",
     "hints": [
+      "The loop has counted all mistakes and all points. An average error is one divided by the other.",
       "Average error = total misclassified points / total test points across all problems."
     ],
     "test_code": "# Classifier A: always predict 0\ndef clf_a(Xtr, ytr, Xte): return [0]*len(Xte)\n# Classifier B: always predict 1\ndef clf_b(Xtr, ytr, Xte): return [1]*len(Xte)\n\n# Complementary distributions\np1 = [([],[],[0,1],[0,0])]  # all label 0: A wins, B loses\np2 = [([],[],[0,1],[1,1])]  # all label 1: B wins, A loses\n\nerr_a_p1 = evaluate_on_distribution(clf_a, p1)  # 0.0\nerr_b_p1 = evaluate_on_distribution(clf_b, p1)  # 1.0\nerr_a_p2 = evaluate_on_distribution(clf_a, p2)  # 1.0\nerr_b_p2 = evaluate_on_distribution(clf_b, p2)  # 0.0\n\n# Averaged over both distributions: both equal\navg_a = (err_a_p1 + err_a_p2) / 2\navg_b = (err_b_p1 + err_b_p2) / 2\nassert avg_a == avg_b == 0.5, f'avg_a={avg_a}, avg_b={avg_b}'\nprint('PASS')"

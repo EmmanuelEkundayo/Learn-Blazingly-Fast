@@ -60,7 +60,8 @@
     "starter_code": "tool = \"_____ ______\"",
     "solution": "Chaos\nMonkey",
     "hints": [
-      "An ape that brings disorder"
+      "An ape that brings disorder",
+      "Two words. The first is the discipline itself (_____ engineering) and the second is the animal that gives the tool its name."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

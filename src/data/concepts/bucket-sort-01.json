@@ -36,6 +36,7 @@
     "starter_code": "def bucket_sort(arr):\n    \"\"\"\n    Sort floats in [0, 1). Returns a new sorted list.\n    \"\"\"\n    if not arr:\n        return arr\n    n = len(arr)\n    buckets = [[] for _ in range(n)]\n\n    for val in arr:\n        idx = int(val * n)            # map value to bucket index\n        idx = min(idx, n - 1)         # clamp (handles val == 1.0 edge case)\n        buckets[___________].append(val)\n\n    result = []\n    for bucket in buckets:\n        bucket.sort()                 # insertion sort for small buckets\n        result.extend(bucket)\n    return result",
     "solution": "idx",
     "hints": [
+      "The two lines above worked out which bucket this value belongs to. Use that result.",
       "Append val to buckets[idx] — idx is the bucket index computed from the value's relative position in [0, 1)"
     ],
     "test_code": "arr = [0.78, 0.17, 0.39, 0.26, 0.72, 0.94, 0.21, 0.12, 0.23, 0.68]\nassert bucket_sort(arr) == sorted(arr)\nassert bucket_sort([0.5]) == [0.5]\nassert bucket_sort([]) == []\nassert bucket_sort([0.0, 0.1, 0.9, 0.5]) == [0.0, 0.1, 0.5, 0.9]\nassert bucket_sort([0.3, 0.3, 0.3]) == [0.3, 0.3, 0.3]\nprint('PASS')"

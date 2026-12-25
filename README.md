@@ -151,7 +151,7 @@ Full docs live in the **[`docs/`](docs/)** folder:
 | [🛠️ Development](docs/DEVELOPMENT.md) | Local setup, environment variables, npm scripts, troubleshooting |
 | [🏗️ Architecture](docs/ARCHITECTURE.md) | System design: frontend, data layer, visualization/exercise engines, backend |
 | [📝 Concept Schema](docs/CONCEPT_SCHEMA.md) | JSON contracts for concepts, cheatsheets, roadmaps & projects |
-| [🔌 API Reference](docs/API.md) | REST endpoints: reviews, leaderboard, AI hints, OG images |
+| [🔌 API Reference](docs/API.md) | REST endpoints: reviews, leaderboard, OG images |
 | [🚀 Deployment](docs/DEPLOYMENT.md) | Vercel setup, env vars, serverless functions, Redis persistence |
 | [🧪 Testing](docs/TESTING.md) | Vitest, Playwright, data validators & pre-PR checklist |
 | [📊 Analytics](docs/ANALYTICS_GUIDE.md) | PostHog + GoatCounter setup and event tracking |

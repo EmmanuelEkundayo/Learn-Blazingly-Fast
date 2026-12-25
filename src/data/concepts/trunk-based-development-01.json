@@ -58,7 +58,8 @@
     "starter_code": "hours = ___",
     "solution": "24",
     "hints": [
-      "At least once a day — how many hours in a day?"
+      "At least once a day — how many hours in a day?",
+      "The answer is a number, not a word: the hours in one full day."
     ],
     "test_code": "assert int(hours) <= 24\nprint(\"PASS\")"
   },

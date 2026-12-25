@@ -61,7 +61,8 @@
     "starter_code": "<img src=\"large-photo.jpg\" ______=\"lazy\" />",
     "solution": "loading",
     "hints": [
-      "It's about 'loading' the image"
+      "It's about 'loading' the image",
+      "The attribute takes \"lazy\" or \"eager\". It is the \"-ing\" form of \"load\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

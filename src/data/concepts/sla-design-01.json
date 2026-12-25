@@ -60,7 +60,8 @@
     "starter_code": "metric = \"___ (Service Level Indicator)\"",
     "solution": "SLI",
     "hints": [
-      "Three letters, starts with S, ends with I"
+      "Three letters, starts with S, ends with I",
+      "The SLA is the promise and the SLO is the target. This one is the measurement: take the initials of the words in the brackets."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

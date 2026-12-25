@@ -566,33 +566,83 @@
   <url><loc>https://learnblazinglyfast.tech/concept/xss-cross-site-scripting</loc></url>
   <url><loc>https://learnblazinglyfast.tech/concept/z-algorithm</loc></url>
   <url><loc>https://learnblazinglyfast.tech/concept/zustand-redux-patterns</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/accordion-faq</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/ad-picker-bandit</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/agents-with-tools</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/anomaly-detector</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/basic-api-node</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/basic-web-scraper</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/blog-platform</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/book-price-scraper</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/broken-link-checker</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/budget-tracker-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/calculator-app</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/chatbot-openai</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/color-palette-generator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/contact-book-sqlite</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/country-search-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/csv-report-generator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/customer-segments-kmeans</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/dark-mode-toggle</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/developing-an-ai-agent</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/distributed-cache-demo</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/distributed-counter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/document-similarity</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/drawing-canvas</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/eliza-chatbot</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/exam-pass-predictor</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/expense-splitter-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/file-organizer-python</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/fullstack-todo-app</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/guestbook-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/habit-tracker-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/hangman-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/image-carousel</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/image-classifier</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/kanban-board</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/knn-from-scratch</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/linear-regression-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/live-poll-fullstack</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/llm-function-calling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/log-analyzer-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/login-system-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/markdown-previewer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/memory-card-game</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/message-queue-demo</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/named-entity-recognizer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/next-word-predictor</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/notes-cli-python</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/password-generator-cli</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/password-strength-meter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/pastebin-fullstack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/perceptron-logic-gates</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/playwright-scraper</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/pomodoro-timer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/quiz-app-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/quotes-api-pagination</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/quotes-scraper-python</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/rag-agent</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/rate-limiter-express</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/realtime-dashboard</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/recommendation-engine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/round-robin-load-balancer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/scraper-with-scheduler</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/semantic-search</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/signup-form-validator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/spam-filter-naive-bayes</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/static-file-server-node</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/stopwatch-lap-timer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/summarizer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/tcp-chat-room</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/text-classifier</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/tic-tac-toe-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/tip-calculator</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/todo-list-react</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/typing-speed-test</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/url-shortener-fullstack</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/vector-database-demo</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/webhook-receiver-node</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/project/world-clock</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps/ai-engineer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps/backend-engineer-30days</loc></url>
   <url><loc>https://learnblazinglyfast.tech/roadmaps/data-structures-mastery</loc></url>

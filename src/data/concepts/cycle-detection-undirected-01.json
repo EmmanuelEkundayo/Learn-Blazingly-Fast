@@ -36,6 +36,7 @@
     "starter_code": "def has_cycle_undirected(n, adj):\n    visited = [False] * n\n\n    def dfs(u, parent):\n        visited[u] = True\n        for v in adj.get(u, []):\n            if not visited[v]:\n                if dfs(v, u):\n                    return True\n            elif ___________:   # visited but not parent -> cycle\n                return True\n        return False\n\n    return any(dfs(u, -1) for u in range(n) if not visited[u])",
     "solution": "v != parent",
     "hints": [
+      "Every undirected edge can be walked back the way you came, and that is not a cycle. Rule out that one neighbour.",
       "If v is already visited AND v is not the parent of u, we've found a back-edge — return True for cycle"
     ],
     "test_code": "# Tree — no cycle\nadj1 = {0:[1,2], 1:[0,3], 2:[0], 3:[1]}\nassert not has_cycle_undirected(4, adj1)\n\n# Cycle: 0-1-2-0\nadj2 = {0:[1,2], 1:[0,2], 2:[0,1]}\nassert has_cycle_undirected(3, adj2)\n\n# Disconnected, one component cyclic\nadj3 = {0:[1], 1:[0], 2:[3,4], 3:[2,4], 4:[2,3]}\nassert has_cycle_undirected(5, adj3)\n\n# Single node\nassert not has_cycle_undirected(1, {0:[]})\nprint('PASS')"

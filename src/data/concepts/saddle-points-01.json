@@ -35,6 +35,7 @@
     "starter_code": "def classify_critical_point_2d(H):\n    \"\"\"\n    H: 2x2 Hessian matrix [[h00,h01],[h10,h11]] at a critical point.\n    Returns 'minimum', 'maximum', or 'saddle' based on eigenvalue signs.\n    For 2x2: det(H) = h00*h11 - h01*h10, trace(H) = h00 + h11.\n    \"\"\"\n    det   = H[0][0]*H[1][1] - H[0][1]*H[1][0]\n    trace = H[0][0] + H[1][1]\n    if det < 0:\n        return ___________\n    elif det > 0 and trace > 0:\n        return 'minimum'\n    elif det > 0 and trace < 0:\n        return 'maximum'\n    else:\n        return 'degenerate'",
     "solution": "'saddle'",
     "hints": [
+      "The determinant is the product of the two eigenvalues. If it is negative, the surface curves up one way and down the other.",
       "When det(H) < 0, the two eigenvalues have opposite signs — one positive (upward curve) and one negative (downward curve) — meaning the point is a saddle."
     ],
     "test_code": "# f(x,y)=x^2+y^2: H=[[2,0],[0,2]], det=4>0, trace=4>0 -> min\nassert classify_critical_point_2d([[2,0],[0,2]]) == 'minimum'\n\n# f(x,y)=-x^2-y^2: H=[[-2,0],[0,-2]], det=4>0, trace=-4<0 -> max\nassert classify_critical_point_2d([[-2,0],[0,-2]]) == 'maximum'\n\n# f(x,y)=x^2-y^2: H=[[2,0],[0,-2]], det=-4<0 -> saddle\nassert classify_critical_point_2d([[2,0],[0,-2]]) == 'saddle'\n\n# xy: H=[[0,1],[1,0]], det=-1<0 -> saddle\nassert classify_critical_point_2d([[0,1],[1,0]]) == 'saddle'\nprint('PASS')"

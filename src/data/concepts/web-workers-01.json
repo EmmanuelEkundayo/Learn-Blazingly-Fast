@@ -36,7 +36,8 @@
     "starter_code": "// Main thread\nconst myWorker = new Worker('worker.js');\n\n// Send data\nmyWorker.______([1, 2, 3]);\n\n// Receive data\nmyWorker.______ = (e) => {\n  console.log('Result from worker:', e.data);\n};",
     "solution": "postMessage\nonmessage",
     "hints": [
-      "You 'post' a message and then handle the 'on' message event"
+      "You 'post' a message and then handle the 'on' message event",
+      "The first is a camelCase method: post + Message. The second is an event handler property in lowercase, starting with \"on\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -39,7 +39,8 @@
     "starter_code": "document.getElementById('parent').addEventListener('click', (event) => {\n    // The element that triggered the event\n    const clickedElement = event.______;\n    console.log(clickedElement.tagName);\n});",
     "solution": "target",
     "hints": [
-      "It's the 'target' of the action"
+      "It's the 'target' of the action",
+      "event.currentTarget is the parent that owns the listener. The element that was really clicked has the shorter name."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

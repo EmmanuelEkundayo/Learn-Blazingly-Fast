@@ -60,7 +60,8 @@
     "starter_code": "rule = \"External behavior must remain ____________.\"",
     "solution": "unchanged",
     "hints": [
-      "Doesn't change"
+      "Doesn't change",
+      "You improve the inside, and nobody outside should notice. The word is \"un\" plus the opposite of \"kept the same\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

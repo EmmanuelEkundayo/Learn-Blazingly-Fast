@@ -62,7 +62,8 @@
     "starter_code": "<div _________=\"0\">I am now focusable!</div>",
     "solution": "tabindex",
     "hints": [
-      "The 'index' of the 'tab'"
+      "The 'index' of the 'tab'",
+      "One lowercase word made from the name of the key and the word \"index\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

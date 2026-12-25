@@ -33,7 +33,8 @@
     "starter_code": "states = [\n    \"1. ________: The start state\",\n    \"2. ________: Success state\",\n    \"3. ________: Failure state\"\n]",
     "solution": "Pending\nFulfilled\nRejected",
     "hints": [
-      "P______, F_______, R_______"
+      "P______, F_______, R_______",
+      "The first means \"waiting\". The second means the promise was kept, and the third is what calling reject() leads to."
     ],
     "test_code": "assert \"Pending\" in states[0]\nassert \"Fulfilled\" in states[1]\nassert \"Rejected\" in states[2]\nprint(\"PASS\")"
   },

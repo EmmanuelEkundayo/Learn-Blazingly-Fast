@@ -81,7 +81,8 @@
     "starter_code": "ans = \"It allows adding behavior __________ at runtime instead of statically at compile time.\"",
     "solution": "dynamically",
     "hints": [
-      "On the fly"
+      "On the fly",
+      "The sentence contrasts it with \"statically\". Use the opposite, as an adverb ending in \"-ally\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

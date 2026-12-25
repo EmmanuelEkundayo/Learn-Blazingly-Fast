@@ -61,7 +61,8 @@
     "starter_code": "@_________ slide-in {\n    from { transform: translateX(-100%); }\n    to { transform: translateX(0); }\n}",
     "solution": "keyframes",
     "hints": [
-      "It contains 'key' 'frames'"
+      "It contains 'key' 'frames'",
+      "Animators call the important drawings in a sequence by this name. One word, plural, right after the @."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -36,6 +36,7 @@
     "starter_code": "import math\n\ndef relu(x):        return max(0.0, x)\ndef leaky_relu(x, alpha=0.01): return x if x > 0 else alpha * x\ndef sigmoid(x):     return 1.0 / (1.0 + math.exp(-max(-500, min(500, x))))\ndef tanh_act(x):    return math.tanh(x)\n\ndef softmax(logits):\n    \"\"\"\n    Numerically stable softmax: subtract max before exp.\n    Returns probabilities summing to 1.\n    \"\"\"\n    m = max(logits)\n    exps = [math.exp(___________) for z in logits]\n    s    = sum(exps)\n    return [e / s for e in exps]",
     "solution": "z - m",
     "hints": [
+      "Large logits make exp() overflow. Shifting every logit by the same amount leaves the softmax result unchanged, and m is already computed for you.",
       "Subtract the maximum logit before computing exp to prevent overflow: exp(z - max) is always ≤ 1."
     ],
     "test_code": "import math\n\n# Basic softmax\np = softmax([1.0, 2.0, 3.0])\nassert abs(sum(p) - 1.0) < 1e-9, 'Probabilities must sum to 1'\nassert p[2] > p[1] > p[0], 'Higher logit = higher probability'\n\n# Numerical stability: very large logits\np2 = softmax([1000.0, 1001.0, 1002.0])\nassert abs(sum(p2) - 1.0) < 1e-9\nassert all(0 <= pi <= 1 for pi in p2)\n\n# ReLU\nassert relu(-3.0) == 0.0\nassert relu(2.0)  == 2.0\n\n# Sigmoid range\nassert 0 < sigmoid(0) < 1\nassert sigmoid(0) == 0.5\nprint('PASS')"

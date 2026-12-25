@@ -74,7 +74,8 @@
     "starter_code": "ans = \"Facade provides a _________ interface, while Adapter converts an interface.\"",
     "solution": "simplified",
     "hints": [
-      "Makes it 'simple'"
+      "Makes it 'simple'",
+      "The pattern hides many complicated parts behind one easy entry point. The word is the past participle of \"simplify\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

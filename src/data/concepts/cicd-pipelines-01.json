@@ -85,7 +85,8 @@
     "starter_code": "practice = \"Continuous __________ (CD)\"",
     "solution": "Deployment",
     "hints": [
-      "Opposite of 'pullback'"
+      "Opposite of 'pullback'",
+      "Careful: with Continuous Delivery a person still presses the button. Here every passing change goes live by itself, and the word starts with \"Deploy\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -37,7 +37,8 @@
     "starter_code": "max_loc = ____",
     "solution": "400",
     "hints": [
-      "Between 300 and 500"
+      "Between 300 and 500",
+      "It is a round number: a multiple of 100, exactly halfway between 300 and 500."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

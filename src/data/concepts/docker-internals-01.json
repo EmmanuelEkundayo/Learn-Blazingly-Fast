@@ -85,7 +85,8 @@
     "starter_code": "isolation = {\n    \"Resource Limits (CPU/RAM)\": \"_______s\",\n    \"Visibility (PID/Network)\": \"__________\"\n}",
     "solution": "cgroups\nnamespaces",
     "hints": [
-      "C-groups and Name-spaces"
+      "C-groups and Name-spaces",
+      "The first is short for \"control groups\" (the \"s\" is already there). The second gives each container its own private view of names such as process IDs, and it is plural."
     ],
     "test_code": "assert \"cgroup\" in isolation[\"Resource Limits (CPU/RAM)\"].lower()\nassert \"namespace\" in isolation[\"Visibility (PID/Network)\"].lower()\nprint(\"PASS\")"
   },

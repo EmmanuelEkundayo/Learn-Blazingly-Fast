@@ -66,7 +66,8 @@
     "starter_code": "const [isPending, startTransition] = _________();\n\nfunction update(val) {\n    startTransition(() => {\n        setSearchQuery(val);\n    });\n}",
     "solution": "useTransition",
     "hints": [
-      "It handles the 'transition' between states"
+      "It handles the 'transition' between states",
+      "Like every hook it starts with \"use\". It returns [isPending, startTransition], and the second name contains the rest."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

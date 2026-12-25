@@ -60,7 +60,8 @@
     "starter_code": "patterns = {\n    \"Direct call expecting a return value now\": \"Req/Res\",\n    \"Broadcast saying 'X happened' with no expected return\": \"______\"\n}",
     "solution": "Event",
     "hints": [
-      "It 'happened' and people 'happily listen' to it"
+      "It 'happened' and people 'happily listen' to it",
+      "The question's own title for the second pattern is the answer. \"OrderPlaced\" and \"UserSignedUp\" are examples of one."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

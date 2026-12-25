@@ -61,7 +61,8 @@
     "starter_code": "test('loads and displays greeting', async () => {\n    render(<Greeting />)\n    // Prefer this over getByTestId or querySelector\n    const button = screen._________('button', { name: /login/i })\n    // ...\n})",
     "solution": "getByRole",
     "hints": [
-      "It gets an element by its ARIA 'Role'"
+      "It gets an element by its ARIA 'Role'",
+      "It follows the same pattern as getByText and getByTestId. Look at the first argument, 'button': what kind of thing is that?"
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -76,7 +76,8 @@
     "starter_code": "strategy = \"_________\"",
     "solution": "Monorepo",
     "hints": [
-      "Starts with 'Mono'"
+      "Starts with 'Mono'",
+      "The title offers two choices. \"Mono\" means one and \"poly\" means many."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

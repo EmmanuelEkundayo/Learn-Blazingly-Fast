@@ -60,7 +60,8 @@
     "starter_code": "status = \"_________\"",
     "solution": "Survived",
     "hints": [
-      "Stayed alive"
+      "Stayed alive",
+      "The good outcome is that the mutant is \"killed\". This is the opposite, as a past participle."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

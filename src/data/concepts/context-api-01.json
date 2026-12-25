@@ -34,7 +34,8 @@
     "starter_code": "components = [\n    \"1. The ________: Wraps segments of the tree and provides the value\",\n    \"2. The hook __________: Used by child components to read the value\"\n]",
     "solution": "Provider\nuseContext",
     "hints": [
-      "One provides, the other 'uses' the 'context'"
+      "One provides, the other 'uses' the 'context'",
+      "createContext() returns an object, and you render its .________ component with a value prop. The hook is \"use\" plus the name of this API."
     ],
     "test_code": "assert \"Provider\" in components[0]\nassert \"useContext\" in components[1]\nprint(\"PASS\")"
   },

@@ -58,7 +58,8 @@
     "starter_code": "saga_types = [\n    \"___________: A central coordinator tells services what to do\",\n    \"___________: Services talk to each other via events without a central brain\"\n]",
     "solution": "Orchestration\nChoreography",
     "hints": [
-      "Think of an 'Orchestra' leader vs. 'Choreography' in a dance group"
+      "Think of an 'Orchestra' leader vs. 'Choreography' in a dance group",
+      "The first has a conductor, the second has dancers who each know their own steps. Both nouns end in letters that sound like \"-tion\" and \"-graphy\"."
     ],
     "test_code": "assert \"Orchestration\" in saga_types[0]\nassert \"Choreography\" in saga_types[1]\nprint(\"PASS\")"
   },

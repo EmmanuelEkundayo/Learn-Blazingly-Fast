@@ -35,6 +35,7 @@
     "starter_code": "def conv2d(X, K, stride=1):\n    \"\"\"\n    X: 2D input (H x W)\n    K: 2D kernel (kH x kW)\n    stride: step size\n    Returns output feature map (no padding).\n    \"\"\"\n    H,  W  = len(X),    len(X[0])\n    kH, kW = len(K),    len(K[0])\n    oH = (H - kH) // stride + 1\n    oW = (W - kW) // stride + 1\n    out = []\n    for i in range(oH):\n        row = []\n        for j in range(oW):\n            val = sum(\n                X[i*stride + di][j*stride + dj] * K[di][dj]\n                for di in range(kH)\n                for dj in range(kW)\n            )\n            row.append(___________)\n        out.append(row)\n    return out",
     "solution": "val",
     "hints": [
+      "The nested sum above has already worked out this output cell. Which variable holds it?",
       "Append the computed dot product val directly — it is already the convolution output at position (i,j)."
     ],
     "test_code": "# Identity kernel\nI = [[0,0,0,0,0],[0,1,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]\nK_id = [[1]]\nassert conv2d(I, K_id) == I\n\n# Edge detection (horizontal Sobel)\nimg = [[1,1,1,1],[1,1,1,1],[0,0,0,0],[0,0,0,0]]\nsobel = [[-1,-2,-1],[0,0,0],[1,2,1]]\nout = conv2d(img, sobel)\nassert out == [[-4, -4], [-4, -4]], f'Sobel should respond to the edge, got {out}'\n\n# Stride 2\nX5 = [[float(i*5+j) for j in range(5)] for i in range(5)]\nK3 = [[1,0,0],[0,1,0],[0,0,1]]\nout2 = conv2d(X5, K3, stride=2)\nassert out2 == [[18.0, 24.0], [48.0, 54.0]], f'Got {out2}'\nprint('PASS')"

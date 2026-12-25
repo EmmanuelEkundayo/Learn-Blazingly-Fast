@@ -59,7 +59,8 @@
     "starter_code": "def identify_chart(description):\n    if \"Visualization of stack traces over time, colored by CPU usage\":\n        return \"_____ Graph\"\n    return \"Unknown\"",
     "solution": "Flame",
     "hints": [
-      "It looks like a fire because the most 'active' functions are at the top"
+      "It looks like a fire because the most 'active' functions are at the top",
+      "The blank is another word for a tongue of fire. Five letters, starting with F."
     ],
     "test_code": "assert identify_chart(\"Visualization of stack traces over time\") == \"Flame Graph\"\nprint(\"PASS\")"
   },

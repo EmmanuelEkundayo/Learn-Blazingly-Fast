@@ -37,6 +37,7 @@
     "starter_code": "import heapq\n\ndef dijkstra(graph, start):\n    \"\"\"\n    graph: {node: [(neighbour, weight), ...]}\n    Returns dist dict: shortest distance from start to each node.\n    \"\"\"\n    dist = {node: float('inf') for node in graph}\n    dist[start] = 0\n    heap = [(0, start)]   # (distance, node)\n\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]:           # stale entry — skip\n            continue\n        for v, w in graph[u]:\n            new_dist = d + w\n            if new_dist < ___________:\n                dist[v] = new_dist\n                heapq.heappush(heap, (new_dist, v))\n    return dist",
     "solution": "dist[v]",
     "hints": [
+      "You found a route to v through u. When is it worth keeping? Compare it with the best route to v so far.",
       "Only relax an edge (u→v) when d + w < dist[v] — if the new distance is better, update dist[v] and push the new entry onto the heap"
     ],
     "test_code": "g = {\n    0: [(1,4),(2,1)],\n    1: [(3,1)],\n    2: [(1,2),(3,5)],\n    3: []\n}\nd = dijkstra(g, 0)\nassert d[0] == 0\nassert d[1] == 3   # 0->2->1 = 1+2\nassert d[2] == 1   # 0->2\nassert d[3] == 4   # 0->2->1->3 = 1+2+1\n\n# Single node\ng2 = {0: []}\nassert dijkstra(g2, 0) == {0: 0}\nprint('PASS')"

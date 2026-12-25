@@ -38,7 +38,8 @@
     "starter_code": "cov_type = \"______ Coverage\"",
     "solution": "Branch",
     "hints": [
-      "A tree has many _______"
+      "A tree has many _______",
+      "Line coverage can reach 100% without ever taking the \"else\" path. This type follows every fork in the code, and its name is also a part of a tree."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

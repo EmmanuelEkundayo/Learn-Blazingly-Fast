@@ -72,7 +72,8 @@
     "starter_code": "ans = \"___________\"",
     "solution": "abstraction",
     "hints": [
-      "Something not concrete"
+      "Something not concrete",
+      "An interface or an abstract class is an example of one. The noun starts with \"abstract\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

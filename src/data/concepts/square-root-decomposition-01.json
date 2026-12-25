@@ -36,6 +36,7 @@
     "starter_code": "import math\n\nclass SqrtDecomp:\n    def __init__(self, arr):\n        self.n     = len(arr)\n        self.block = math.isqrt(self.n) + 1\n        self.arr   = arr[:]\n        self.bsum  = [0] * ((self.n // self.block) + 1)\n        for i, v in enumerate(arr):\n            self.bsum[i // self.block] += v\n\n    def update(self, i, val):\n        self.bsum[i // self.block] += val - self.arr[i]\n        self.arr[i] = val\n\n    def query(self, l, r):\n        \"\"\"Sum of arr[l..r] inclusive.\"\"\"\n        total   = 0\n        bl, br  = l // self.block, r // self.block\n        if bl == br:                        # same block\n            return sum(self.arr[l:r+1])\n        total += sum(self.arr[l : (bl+1)*self.block])  # left partial\n        for b in range(bl+1, br):          # full blocks\n            total += ___________\n        total += sum(self.arr[br*self.block : r+1])    # right partial\n        return total",
     "solution": "self.bsum[b]",
     "hints": [
+      "These blocks lie completely inside the range, and their sums were worked out in advance. Where are they stored?",
       "Full blocks between bl+1 and br-1 (inclusive) contribute self.bsum[b] each — no need to iterate individual elements"
     ],
     "test_code": "arr = [1,2,3,4,5,6,7,8,9,10]\nsq = SqrtDecomp(arr)\nassert sq.query(0,9) == 55\nassert sq.query(0,2) == 6\nassert sq.query(3,7) == 30\nsq.update(4, 15)   # 5 -> 15\nassert sq.query(0,9) == 65\nassert sq.query(3,7) == 40\nassert sq.query(4,4) == 15\nprint('PASS')"

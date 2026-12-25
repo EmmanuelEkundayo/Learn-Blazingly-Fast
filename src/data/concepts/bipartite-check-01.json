@@ -36,6 +36,7 @@
     "starter_code": "from collections import deque\n\ndef is_bipartite(n, adj):\n    \"\"\"\n    n   : number of vertices\n    adj : adjacency list dict {u: [v, ...]}\n    Returns True if the graph is bipartite, False otherwise.\n    \"\"\"\n    color = [-1] * n\n\n    for start in range(n):\n        if color[start] != -1:\n            continue\n        color[start] = 0\n        queue = deque([start])\n        while queue:\n            u = queue.popleft()\n            for v in adj.get(u, []):\n                if color[v] == -1:\n                    color[v] = ___________   # assign opposite colour\n                    queue.append(v)\n                elif color[v] == color[u]:   # same colour — odd cycle\n                    return False\n    return True",
     "solution": "1 - color[u]",
     "hints": [
+      "There are only two colours, 0 and 1. You need an expression that turns either one into the other.",
       "Assign the opposite colour to v: if color[u] == 0 assign 1, and vice versa — use 1 - color[u]"
     ],
     "test_code": "# Even cycle (bipartite)\nadj1 = {0:[1,3], 1:[0,2], 2:[1,3], 3:[2,0]}\nassert is_bipartite(4, adj1) == True\n\n# Odd cycle (not bipartite)\nadj2 = {0:[1,2], 1:[0,2], 2:[0,1]}\nassert is_bipartite(3, adj2) == False\n\n# Disconnected bipartite\nadj3 = {0:[1], 1:[0], 2:[3], 3:[2]}\nassert is_bipartite(4, adj3) == True\n\n# Single node\nassert is_bipartite(1, {0:[]}) == True\nprint('PASS')"

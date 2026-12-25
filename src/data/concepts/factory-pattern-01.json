@@ -74,7 +74,8 @@
     "starter_code": "benefit = \"It promotes __________ between the client and the concrete classes it creates.\"",
     "solution": "decoupling",
     "hints": [
-      "Breaking the tight link"
+      "Breaking the tight link",
+      "The client asks for an object without knowing its class, so the two are less tied together. The word is the opposite of \"coupling\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

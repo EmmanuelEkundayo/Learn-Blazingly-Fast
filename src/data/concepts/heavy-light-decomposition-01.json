@@ -37,6 +37,7 @@
     "starter_code": "import sys\nsys.setrecursionlimit(10000)\n\ndef build_hld(n, adj, root=0):\n    \"\"\"\n    Returns:\n      size[]  : subtree size for each node\n      heavy[] : heavy child of each node (-1 if leaf)\n    \"\"\"\n    size  = [1] * n\n    heavy = [-1] * n\n\n    def dfs(u, parent):\n        max_size = 0\n        for v in adj[u]:\n            if v == parent:\n                continue\n            dfs(v, u)\n            size[u] += size[v]\n            if size[v] > max_size:\n                max_size = size[v]\n                heavy[u] = ___________   # heavy child is the one with largest subtree\n\n    dfs(root, -1)\n    return size, heavy",
     "solution": "heavy[u] = v",
     "hints": [
+      "The two lines above found a child with a larger subtree than any before. Remember which child it was.",
       "Track max_size as you visit each child; when size[v] exceeds the current max, update both max_size and heavy[u] = v"
     ],
     "test_code": "adj = [[] for _ in range(7)]\nfor u, v in [(0,1),(0,2),(1,3),(1,4),(4,5),(4,6)]:\n    adj[u].append(v); adj[v].append(u)\nsize, heavy = build_hld(7, adj)\nassert size[0] == 7\nassert size[1] == 5  # subtree: 1,3,4,5,6\nassert size[4] == 3  # subtree: 4,5,6\nassert heavy[0] == 1  # node 1 has larger subtree than node 2\nassert heavy[1] == 4  # node 4 has size 3; node 3 has size 1\nassert heavy[4] in (5, 6)  # either child (both size 1, tie)\nassert heavy[3] == -1  # leaf\nprint('PASS')"

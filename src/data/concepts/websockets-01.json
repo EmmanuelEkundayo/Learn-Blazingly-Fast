@@ -73,7 +73,8 @@
     "solution": "websocket\nreceive\nsend",
     "hints": [
       "The 'Upgrade' header must be set to 'websocket'",
-      "You 'receive' a message from the client and then 'send' one back"
+      "You 'receive' a message from the client and then 'send' one back",
+      "The last two are opposites: first you get a message from the client, then you deliver one back."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

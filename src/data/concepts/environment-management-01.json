@@ -60,7 +60,8 @@
     "starter_code": "env = \"_______\"",
     "solution": "Staging",
     "hints": [
-      "It starts with 'S' and rhymes with 'paging'"
+      "It starts with 'S' and rhymes with 'paging'",
+      "Code goes from development to testing, then here, and then to production. The word also describes putting on a play."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

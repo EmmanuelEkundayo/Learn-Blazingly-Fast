@@ -35,6 +35,7 @@
     "starter_code": "def is_convex_1d(f, a, b, n=200, eps=1e-5):\n    \"\"\"\n    Numerically check if f is convex on [a,b] by verifying\n    the midpoint condition: f((x+y)/2) <= (f(x)+f(y))/2\n    for n random pairs (x, y) in [a,b].\n    Returns True if all checks pass.\n    \"\"\"\n    import random; random.seed(0)\n    for _ in range(n):\n        x = random.uniform(a, b)\n        y = random.uniform(a, b)\n        mid = (x + y) / 2\n        if ___________:\n            return False\n    return True",
     "solution": "f(mid) > (f(x) + f(y)) / 2 + eps",
     "hints": [
+      "Draw a line between two points on the curve. A convex function never rises above that line, so test whether the midpoint does.",
       "Convexity condition: f((x+y)/2) ≤ (f(x)+f(y))/2. If f(midpoint) exceeds the average of the endpoints by more than eps, the function is not convex."
     ],
     "test_code": "# Convex functions\nassert is_convex_1d(lambda x: x**2,     -5, 5)\nassert is_convex_1d(lambda x: abs(x),   -3, 3)\nassert is_convex_1d(lambda x: x,        -10, 10)  # linear\n\n# Non-convex functions\nimport math\nassert not is_convex_1d(lambda x: math.sin(x),  0, 4)\nassert not is_convex_1d(lambda x: -x**2,        -3, 3)\nassert not is_convex_1d(lambda x: x**3,         -2, 2)\nprint('PASS')"

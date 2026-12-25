@@ -61,7 +61,8 @@
     "starter_code": ".parent {\n    _________-type: size; \n}\n\n@container (min-width: 400px) {\n    .child { color: red; }\n}",
     "solution": "container",
     "hints": [
-      "It turns the element into a 'co_______'"
+      "It turns the element into a 'co_______'",
+      "The at-rule that uses it is @_________ (min-width: 400px), and the property is that same word followed by \"-type\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

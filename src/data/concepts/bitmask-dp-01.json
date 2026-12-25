@@ -36,6 +36,7 @@
     "starter_code": "def tsp(dist):\n    \"\"\"\n    dist: n x n distance matrix (dist[i][j] = cost from i to j)\n    Returns minimum cost of visiting all cities exactly once and returning to 0.\n    \"\"\"\n    n    = len(dist)\n    INF  = float('inf')\n    full = (1 << n) - 1\n    # dp[mask][v] = min cost to visit cities in mask, ending at city v\n    dp = [[INF] * n for _ in range(1 << n)]\n    dp[1][0] = 0   # start at city 0, mask = {0}\n\n    for mask in range(1, 1 << n):\n        for u in range(n):\n            if dp[mask][u] == INF: continue\n            if not (mask >> u & 1): continue  # u must be in mask\n            for v in range(n):\n                if mask >> v & 1: continue    # v not yet visited\n                new_mask = ___________\n                new_cost = dp[mask][u] + dist[u][v]\n                if new_cost < dp[new_mask][v]:\n                    dp[new_mask][v] = new_cost\n\n    return min(dp[full][u] + dist[u][0] for u in range(1, n))",
     "solution": "mask | (1 << v)",
     "hints": [
+      "Each bit of mask records whether a city was visited. Travelling to v means switching its bit on and leaving the others alone.",
       "new_mask sets bit v in mask: mask | (1 << v) — this marks city v as now visited"
     ],
     "test_code": "dist4 = [\n    [0, 10, 15, 20],\n    [10, 0, 35, 25],\n    [15, 35, 0, 30],\n    [20, 25, 30, 0]\n]\nassert tsp(dist4) == 80  # 0->1->3->2->0 = 10+25+30+15 = 80\n\n# 2 cities\ndist2 = [[0, 5],[5, 0]]\nassert tsp(dist2) == 10  # 0->1->0 = 5+5\nprint('PASS')"

@@ -61,7 +61,8 @@
     "starter_code": "interest = \"The extra _____ and cost required to build new features in a messy codebase.\"",
     "solution": "effort",
     "hints": [
-      "Starts with 'e', rhymes with 'comfort'"
+      "Starts with 'e', rhymes with 'comfort'",
+      "It is the hard work you put into something. Six letters, with a double \"f\"."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

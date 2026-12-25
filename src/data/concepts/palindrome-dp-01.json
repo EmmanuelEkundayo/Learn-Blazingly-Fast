@@ -36,6 +36,7 @@
     "starter_code": "def longest_palindrome(s):\n    n = len(s)\n    if n == 0: return ''\n    dp = [[False] * n for _ in range(n)]\n    start, max_len = 0, 1\n\n    # All substrings of length 1\n    for i in range(n):\n        dp[i][i] = True\n\n    # Substrings of length 2\n    for i in range(n - 1):\n        if s[i] == s[i+1]:\n            dp[i][i+1] = True\n            start, max_len = i, 2\n\n    # Substrings of length 3 and above\n    for length in range(3, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            if s[i] == s[j] and ___________:\n                dp[i][j] = True\n                if length > max_len:\n                    start, max_len = i, length\n    return s[start: start + max_len]",
     "solution": "dp[i+1][j-1]",
     "hints": [
+      "The two outer letters match. The whole string is a palindrome only if what lies between them is one too.",
       "s[i..j] is a palindrome if s[i]==s[j] AND the inner substring s[i+1..j-1] is also a palindrome — check dp[i+1][j-1]"
     ],
     "test_code": "result = longest_palindrome('babad')\nassert result in ('bab', 'aba'), f'Got {result}'\nassert longest_palindrome('cbbd') == 'bb'\nassert longest_palindrome('a') == 'a'\nassert longest_palindrome('ac') in ('a','c')\nassert longest_palindrome('racecar') == 'racecar'\nprint('PASS')"

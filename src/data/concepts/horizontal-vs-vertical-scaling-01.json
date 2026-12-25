@@ -75,7 +75,8 @@
     "starter_code": "type = \"__________ Scaling\"",
     "solution": "Horizontal",
     "hints": [
-      "Like the horizon line"
+      "Like the horizon line",
+      "Vertical scaling makes one machine bigger (\"up\"). Adding machines side by side goes \"out\", which is the other direction."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

@@ -73,7 +73,8 @@
     "starter_code": "principle = \"____-______ Principle (OCP)\"",
     "solution": "Open\nClosed",
     "hints": [
-      "Open for extension, ______ for modification"
+      "Open for extension, ______ for modification",
+      "OCP is the \"O\" in SOLID. The two words are opposites, like the sign on a shop door."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

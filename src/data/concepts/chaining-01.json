@@ -36,6 +36,7 @@
     "starter_code": "class ChainingTable:\n    def __init__(self, capacity=8):\n        self.cap     = capacity\n        self.buckets = [[] for _ in range(capacity)]\n\n    def _hash(self, key): return hash(key) % self.cap\n\n    def put(self, key, value):\n        chain = self.buckets[self._hash(key)]\n        for i, (k, v) in enumerate(chain):\n            if k == key:\n                chain[i] = (key, value); return\n        chain.append((key, value))\n\n    def get(self, key):\n        for k, v in self.buckets[self._hash(key)]:\n            if k == key: return v\n        raise KeyError(key)\n\n    def delete(self, key):\n        chain = self.buckets[self._hash(key)]\n        for i, (k, v) in enumerate(chain):\n            if k == key:\n                ___________   # remove entry from chain\n                return\n        raise KeyError(key)",
     "solution": "chain.pop(i)",
     "hints": [
+      "The chain is a Python list and i is the position of the entry. Which list method removes an item by index?",
       "Once you find the entry at index i in the chain, remove it with chain.pop(i)"
     ],
     "test_code": "t = ChainingTable(4)\nt.put('a',1); t.put('b',2); t.put('c',3)\nassert t.get('a') == 1\nt.delete('b')\ntry: t.get('b'); assert False\nexcept KeyError: pass\nassert t.get('a') == 1  # others unaffected\nassert t.get('c') == 3\ntry: t.delete('missing'); assert False\nexcept KeyError: pass\nprint('PASS')"

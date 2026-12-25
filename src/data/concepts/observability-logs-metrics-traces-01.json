@@ -60,7 +60,8 @@
     "starter_code": "pillars = [\n    \"1. _____: Textual records of events\",\n    \"2. _______: Numerical data points over time\",\n    \"3. ______: End-to-end request journeys\"\n]",
     "solution": "Logs\nMetrics\nTraces",
     "hints": [
-      "L___, M______, T_____"
+      "L___, M______, T_____",
+      "The first is what console.log produces. The second is what you draw on dashboards. The third follows one request through every service."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

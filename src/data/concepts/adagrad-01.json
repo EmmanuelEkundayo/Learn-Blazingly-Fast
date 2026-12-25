@@ -35,6 +35,7 @@
     "starter_code": "import math\n\ndef adagrad_step(params, grads, G, lr=0.01, eps=1e-8):\n    \"\"\"\n    params, grads: lists of floats.\n    G: accumulated sum of squared gradients (modified in place).\n    \"\"\"\n    for i in range(len(params)):\n        G[i] += grads[i] ** 2\n        params[i] -= ___________\n    return params, G",
     "solution": "lr * grads[i] / (math.sqrt(G[i]) + eps)",
     "hints": [
+      "G[i] already holds the running sum of squared gradients. The bigger it is, the smaller this parameter's step should be.",
       "Adagrad update: θ -= lr · g / (√G + ε) where G accumulates all past squared gradients."
     ],
     "test_code": "import math\nparams = [3.0]; G = [0.0]\nfor _ in range(500):\n    g = [2.0 * params[0]]\n    params, G = adagrad_step(params, g, G, lr=0.5)\nassert abs(params[0]) < 0.2, f'Should converge: {params[0]:.4f}'\nassert G[0] > 0  # G monotonically grows\nprint('PASS')"

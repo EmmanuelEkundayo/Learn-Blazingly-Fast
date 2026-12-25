@@ -36,6 +36,7 @@
     "starter_code": "from collections import deque\n\ndef longest_path_dag(n, adj):\n    \"\"\"\n    n   : number of vertices (0..n-1)\n    adj : adjacency list dict {u: [(v, weight), ...]}\n    Returns length of the longest path starting from any vertex.\n    \"\"\"\n    indegree = [0] * n\n    for u in adj:\n        for v, _ in adj[u]:\n            indegree[v] += 1\n\n    queue = deque(u for u in range(n) if indegree[u] == 0)\n    dp    = [0] * n   # longest path ending at each node\n\n    while queue:\n        u = queue.popleft()\n        for v, w in adj.get(u, []):\n            dp[v] = max(dp[v], ___________)\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                queue.append(v)\n    return max(dp)",
     "solution": "dp[u] + w",
     "hints": [
+      "Nodes are processed in topological order, so dp[u] is final. How long is the path that reaches v by its last edge from u?",
       "Relax edge (u→v): dp[v] = max(dp[v], dp[u] + w) — longest path to v through u is dp[u] + w"
     ],
     "test_code": "adj = {\n    0: [(1,3),(2,2)],\n    1: [(3,4)],\n    2: [(3,1),(4,2)],\n    3: [(5,1)],\n    4: [(5,3)],\n    5: []\n}\nassert longest_path_dag(6, adj) == 8  # 0->1->3->5 = 3+4+1=8\n\n# Single node\nassert longest_path_dag(1, {0:[]}) == 0\n\n# Two nodes, one edge\nassert longest_path_dag(2, {0:[(1,5)], 1:[]}) == 5\nprint('PASS')"

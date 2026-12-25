@@ -86,7 +86,8 @@
     "starter_code": "To prevent table bloat, PostgreSQL periodically runs the ______ command.",
     "solution": "VACUUM",
     "hints": [
-      "It sounds like a household cleaning tool"
+      "It sounds like a household cleaning tool",
+      "It is also the machine you use to clean carpets. Six capital letters, and \"auto______\" runs it in the background."
     ],
     "test_code": "# Graded by comparing each blank with exercise.answers"
   },

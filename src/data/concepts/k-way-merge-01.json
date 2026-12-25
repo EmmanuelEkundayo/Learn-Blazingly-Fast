@@ -36,6 +36,7 @@
     "starter_code": "import heapq\n\ndef k_way_merge(lists):\n    \"\"\"\n    lists: list of sorted lists\n    Returns a single sorted list containing all elements.\n    \"\"\"\n    heap   = []\n    result = []\n\n    # Seed the heap with the first element from each list\n    for i, lst in enumerate(lists):\n        if lst:\n            heapq.heappush(heap, (lst[0], i, 0))\n\n    while heap:\n        val, list_idx, elem_idx = heapq.heappop(heap)\n        result.append(val)\n        next_idx = elem_idx + 1\n        if next_idx < len(lists[list_idx]):\n            heapq.heappush(heap, (___________, list_idx, next_idx))\n    return result",
     "solution": "lists[list_idx][next_idx]",
     "hints": [
+      "You just used an element from one list. The heap needs the value that follows it in the same list.",
       "Push the next element from the same list: (lists[list_idx][next_idx], list_idx, next_idx)"
     ],
     "test_code": "lists1 = [[1,4,7],[2,5,8],[3,6,9]]\nassert k_way_merge(lists1) == list(range(1,10))\n\nlists2 = [[1,3,5,7],[2,4,6,8]]\nassert k_way_merge(lists2) == list(range(1,9))\n\nassert k_way_merge([[],[1],[],[]]) == [1]\nassert k_way_merge([]) == []\nassert k_way_merge([[1]]) == [1]\nprint('PASS')"

@@ -36,6 +36,7 @@
     "starter_code": "def heapify(arr):\n    \"\"\"\n    Transform arr in-place into a min-heap in O(n).\n    \"\"\"\n    n = len(arr)\n\n    def sift_down(i):\n        while True:\n            smallest = i\n            l, r = 2*i+1, 2*i+2\n            if l < n and arr[l] < arr[smallest]: smallest = l\n            if r < n and arr[r] < arr[smallest]: smallest = r\n            if smallest == i: break\n            arr[i], arr[smallest] = arr[smallest], arr[i]\n            i = smallest\n\n    # Start from last non-leaf and sift down each internal node\n    for i in range(___________, -1, -1):\n        sift_down(i)\n    return arr",
     "solution": "n // 2 - 1",
     "hints": [
+      "Leaves are already valid heaps, so skip them. Where is the parent of the last element?",
       "The last non-leaf node in a 0-indexed array of size n is at index n//2 - 1 — start there and work backward to 0"
     ],
     "test_code": "import heapq\narr1 = [9,4,7,1,6,3,8,2,5]\nheapify(arr1)\n# Verify min-heap property\ndef is_min_heap(a):\n    for i in range(len(a)):\n        l, r = 2*i+1, 2*i+2\n        if l < len(a) and a[i] > a[l]: return False\n        if r < len(a) and a[i] > a[r]: return False\n    return True\nassert is_min_heap(arr1)\nassert arr1[0] == 1  # min at root\n\n# Compare with Python's heapq\narr2 = [9,4,7,1,6,3,8,2,5]\nheapq.heapify(arr2)\nassert is_min_heap(arr2)\nprint('PASS')"
