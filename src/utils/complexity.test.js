@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { complexityColor, COMPLEXITY_LABELS } from './complexity.js'
+import { complexityColor, COMPLEXITY_LABELS } from './complexity.ts'
 
 describe('complexityColor', () => {
   it('maps constant/logarithmic to green', () => {
@@ -21,6 +21,9 @@ describe('complexityColor', () => {
     expect(complexityColor('O(2ⁿ)')).toBe('text-red-400')
     expect(complexityColor('O(n!)')).toBe('text-red-400')
     expect(complexityColor('something-unknown')).toBe('text-red-400')
+    expect(complexityColor(null)).toBe('text-red-400')
+    expect(complexityColor(undefined)).toBe('text-red-400')
+    expect(complexityColor({ label: 'O(1)' })).toBe('text-red-400')
   })
 })
 
