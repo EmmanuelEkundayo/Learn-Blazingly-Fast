@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle, XCircle, Lightbulb, HelpCircle, ArrowRight } from 'lucide-react'
-import { complexityColor } from '../../utils/complexity.js'
+import { complexityColor } from '../../utils/complexity.ts'
 
 const COMPLEXITY_OPTIONS = [
   'O(1)',

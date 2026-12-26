@@ -18,7 +18,7 @@ import {
   OrderSteps,
   TraceOutput,
 } from '../components/exercises/index.js'
-import { complexityColor } from '../utils/complexity.js'
+import { complexityColor } from '../utils/complexity.ts'
 import { useNotesStore } from '../store/notesStore.js'
 import { BookIcon, ImageIcon, LinkIcon } from '../components/ui/Icons.jsx'
 import { getInitialThemeForConcept } from '../utils/themePalettes.js'

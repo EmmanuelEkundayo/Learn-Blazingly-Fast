@@ -1,6 +1,6 @@
 const KEY = 'lbf_learner_name'
 
-export function getLearnerName() {
+export function getLearnerName(): string {
   try {
     return localStorage.getItem(KEY) || ''
   } catch {
@@ -8,7 +8,7 @@ export function getLearnerName() {
   }
 }
 
-export function setLearnerName(name) {
+export function setLearnerName(name?: string | null): void {
   try {
     if (name) localStorage.setItem(KEY, name)
   } catch {

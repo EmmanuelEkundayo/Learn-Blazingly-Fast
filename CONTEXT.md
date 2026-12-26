@@ -116,7 +116,7 @@
    - Reviews POST is now public (no auth); the SupportModal form collects name/email/phone/occupation directly.
    - Progress lives purely in localStorage (`syncToServer`/`syncFromServer` removed from `progressStore.js`).
    - Leaderboard opt-in collects first name + email + occupation locally; toast "Join" routes to `/leaderboard`.
-   - Certificates/roadmaps ask for the certificate name once (persisted via `src/utils/learnerName.js`).
+   - Certificates/roadmaps ask for the certificate name once (persisted via `src/utils/learnerName.ts`).
    - Server CORS now allows `x-admin-token` header. `REVIEWS_ADMIN_TOKEN` env var added to `.env.example`.
 
 2. **Mobile Responsive Polish**:

@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useConceptStore } from './conceptStore.js'
-import { currentStreak, nextStreak } from '../utils/streak.js'
-import { getLearnerName } from '../utils/learnerName.js'
+import { currentStreak, nextStreak } from '../utils/streak.ts'
+import { getLearnerName } from '../utils/learnerName.ts'
 
 const countPassed = progress => Object.values(progress).filter(p => p.exercise_passed).length
 

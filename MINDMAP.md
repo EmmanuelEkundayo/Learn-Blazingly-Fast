@@ -63,7 +63,7 @@ Learning-Platform/
 │   │   └── cheatsheets/        # bash.js, typescript.js, api-security.js, ...
 │   ├── utils/
 │   │   ├── algorithms/         # graphAlgorithms.js, searchAlgorithms.js, sorting.js  (+ .test.js)
-│   │   ├── complexity.js       # (+ complexity.test.js)
+│   │   ├── complexity.ts       # (+ complexity.test.js)
 │   │   └── dailyConcept.js     # deterministic "concept of the day" (+ dailyConcept.test.js)
 │   └── test/setup.js           # Vitest global setup (localStorage/sessionStorage polyfill)
 ├── server/index.js             # Local dev API server
