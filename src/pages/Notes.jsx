@@ -4,6 +4,8 @@ import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import SEO from '../components/ui/SEO.jsx'
 import { getPageMeta } from '../utils/seo'
+import { downloadBlob } from '../utils/cheatsheetMarkdown.js'
+import { buildNotesMarkdown } from '../utils/notesMarkdown.js'
 
 export default function Notes() {
   const notes = useNotesStore(s => s.notes)
@@ -20,6 +22,11 @@ export default function Notes() {
     }
   })
 
+  const downloadNotes = () => {
+    const blob = new Blob([buildNotesMarkdown(noteItems)], { type: 'text/markdown' })
+    downloadBlob(blob, 'my-notes.md')
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 space-y-12">
       <SEO {...getPageMeta('/notes')} />
@@ -28,6 +35,15 @@ export default function Notes() {
         <p className="text-gray-400 text-lg">
           {notesCount} {notesCount === 1 ? 'concept' : 'concepts'} with personal insights.
         </p>
+        {noteItems.length > 0 && (
+          <button
+            type="button"
+            onClick={downloadNotes}
+            className="px-5 py-2.5 bg-surface-700 hover:bg-surface-600 text-white rounded-lg text-sm font-bold border border-surface-600"
+          >
+            Download notes
+          </button>
+        )}
       </header>
 
       {noteItems.length > 0 ? (
