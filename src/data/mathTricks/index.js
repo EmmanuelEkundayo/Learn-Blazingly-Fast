@@ -480,6 +480,80 @@ for frame in range(FRAMES):
   },
 
   {
+    id: 'monte-carlo-pi',
+    slug: 'monte-carlo-pi',
+    title: 'Monte Carlo Pi',
+    tagline: 'Throw random darts at a square with a circle inside. The fraction that land inside gives you π.',
+    category: 'Probability & Statistics',
+    difficulty: 'beginner',
+    visualization_type: 'animated',
+    wow_factor: 'You can estimate π — a constant defined by circles — purely by throwing random points at a square, with no trigonometry or geometry formulas required.',
+    explanation: `Imagine drawing a circle of radius 1 inside a 2×2 square (or a quarter circle inside a 1×1 square). The area of the square is 1, and the area of the quarter circle is π/4.\n\nIf you throw random points uniformly into the square, the probability that a point lands inside the circle (where x² + y² ≤ 1) is equal to the ratio of their areas: π/4.\n\nSo if you multiply the fraction of points inside the circle by 4, you get an estimate of π.\n\nWith only a few points the estimate jumps around wildly, but as you throw thousands more, the law of large numbers pulls the estimate closer and closer to 3.14159...`,
+    tags: ['monte carlo', 'pi', 'probability', 'simulation', 'randomness', 'estimation'],
+    python_code: `import matplotlib.pyplot as plt
+import numpy as np
+import io, base64
+
+rng = np.random.default_rng(42)
+FRAMES = 8
+PER_FRAME = 250
+total = FRAMES * PER_FRAME
+
+xs = rng.uniform(0, 1, size=total)
+ys = rng.uniform(0, 1, size=total)
+inside = (xs ** 2 + ys ** 2) <= 1.0
+running_pi = 4.0 * np.cumsum(inside) / np.arange(1, total + 1)
+
+theta = np.linspace(0, np.pi / 2, 200)
+cx, cy = np.cos(theta), np.sin(theta)
+
+def emit(fig):
+    buf = io.BytesIO()
+    fig.savefig(buf, format='png', dpi=70, bbox_inches='tight', facecolor='#0f1117')
+    buf.seek(0)
+    print('IMG:' + base64.b64encode(buf.read()).decode())
+    plt.close(fig)
+
+for frame in range(FRAMES):
+    n = (frame + 1) * PER_FRAME
+    x, y, m = xs[:n], ys[:n], inside[:n]
+    est = running_pi[n - 1]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3.6), facecolor='#0f1117')
+
+    ax1.set_facecolor('#0f1117')
+    ax1.scatter(x[m], y[m], s=6, c='#8b5cf6', alpha=0.7, linewidths=0, label='Inside')
+    ax1.scatter(x[~m], y[~m], s=6, c='#f59e0b', alpha=0.7, linewidths=0, label='Outside')
+    ax1.plot(cx, cy, color='#34d399', linewidth=1.8)
+    ax1.set_xlim(0, 1)
+    ax1.set_ylim(0, 1)
+    ax1.set_aspect('equal')
+    ax1.set_title(f'n = {n:,} points  |  π ≈ {est:.4f}', color='white', fontsize=9.5, pad=6)
+    ax1.tick_params(colors='#6b7280', labelsize=7)
+    for sp in ax1.spines.values():
+        sp.set_edgecolor('#374151')
+    ax1.legend(loc='upper right', fontsize=7, facecolor='#1c1c22', edgecolor='#374151', labelcolor='#9ca3af')
+
+    ax2.set_facecolor('#0f1117')
+    ax2.plot(np.arange(1, n + 1), running_pi[:n], color='#8b5cf6', linewidth=1.5, label='Estimate')
+    ax2.axhline(np.pi, color='#f59e0b', linewidth=1.5, linestyle='--', label='π ≈ 3.14159')
+    ax2.set_xlim(1, total)
+    ax2.set_ylim(2.4, 3.8)
+    ax2.set_title('Estimate converging to π', color='white', fontsize=9.5, pad=6)
+    ax2.set_xlabel('Points thrown', color='#9ca3af', fontsize=8)
+    ax2.set_ylabel('Estimate', color='#9ca3af', fontsize=8)
+    ax2.tick_params(colors='#6b7280', labelsize=7)
+    for sp in ax2.spines.values():
+        sp.set_edgecolor('#374151')
+    ax2.grid(True, color='#1f2937', linewidth=0.4, alpha=0.5)
+    ax2.legend(loc='upper right', fontsize=7, facecolor='#1c1c22', edgecolor='#374151', labelcolor='#9ca3af')
+
+    fig.suptitle('Monte Carlo Estimation of π', color='white', fontsize=11, fontweight='bold')
+    fig.tight_layout()
+    emit(fig)`,
+  },
+
+  {
     id: 'central-limit-theorem',
     slug: 'central-limit-theorem',
     title: 'Central Limit Theorem',
