@@ -1,0 +1,29 @@
+﻿name: Lesson correction
+description: Report an error or suggest a correction in a lesson.
+title: "[Correction]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson or topic
+      description: Which lesson needs correction?
+      placeholder: Lesson name or URL
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: What needs correcting?
+      description: Explain the incorrect or unclear information.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: Provide the corrected information if possible.
+    validations:
+      required: true
