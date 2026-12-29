@@ -10,7 +10,9 @@ describe('zines', () => {
     for (const key of ['title', 'intuition', 'analogy', 'time', 'space', 'prompt']) expect(zine[key], key).toBeTruthy()
     expect(zine.whenToUse.length).toBeGreaterThan(0)
     expect(zine.gotchas.length).toBeGreaterThan(0)
-    expect(zine.code).toMatch(/_{3,}/)
+    const { type, starter_code: starter, bug_line: bugLine } = concept.exercise
+    if (type === 'spot-the-bug') expect(zine.code.split('\n')).toContain(starter.split('\n')[bugLine - 1])
+    else expect(zine.code).toMatch(/_{3,}/)
     expect(zine.answers.length).toBeGreaterThan(0)
     if (zine.panels) for (const half of zine.panels) expect(half.length).toBeGreaterThan(0)
     else expect(resolveViz(concept.visualization)).toBeTruthy()
