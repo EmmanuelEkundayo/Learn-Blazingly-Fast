@@ -26,14 +26,16 @@
     "config": { "frames": "gradient-descent" }
   },
   "exercise": {
-    "type": "fill-in-the-blank",
-    "prompt": "Complete one step of gradient descent for linear regression. Update each parameter by moving against the gradient.",
-    "starter_code": "def gradient_descent_step(X, y, weights, bias, lr):\n    n = len(y)\n    predictions = X @ weights + bias\n    errors = predictions - y\n\n    # Gradients\n    dw = (1 / n) * X.T @ errors\n    db = (1 / n) * errors.sum()\n\n    # Parameter updates\n    weights = ___________\n    bias    = ___________\n    return weights, bias",
-    "solution": "weights = weights - lr * dw\nbias    = bias    - lr * db",
+    "type": "spot-the-bug",
+    "prompt": "This training step for linear regression makes the loss grow instead of shrink. Click the line with the bug.",
+    "starter_code": "def gradient_descent_step(X, y, weights, bias, lr):\n    n = len(y)\n    predictions = X @ weights + bias\n    errors = predictions - y\n\n    # Gradients\n    dw = (1 / n) * X.T @ errors\n    db = (1 / n) * errors.sum()\n\n    # Parameter updates\n    weights = weights + lr * dw\n    bias    = bias - lr * db\n    return weights, bias",
+    "bug_line": 11,
+    "solution": "    weights = weights - lr * dw",
     "hints": [
-      "Moving against the gradient means subtracting it, scaled by the learning rate",
-      "The learning rate lr controls how large a step you take — it multiplies the gradient before subtracting"
+      "A gradient points in the direction where the loss increases fastest.",
+      "Check the sign at each stage, from the error through to the updates."
     ],
+    "explanation": "Gradient descent moves against the gradient. Adding lr * dw moves the weights uphill, which raises the loss; the weights must be updated with a minus sign, like the bias.",
     "test_code": "import numpy as np\nX = np.array([[1.,2.],[3.,4.],[5.,6.]])\ny = np.array([5.,11.,17.])\nw = np.array([1.,1.]); b = 1.\nnw,nb = gradient_descent_step(X,y,w,b,lr=0.01)\nassert nw.shape == (2,), f'weights shape: {nw.shape}'\nloss_before = ((X@w+b-y)**2).mean()\nloss_after  = ((X@nw+nb-y)**2).mean()\nassert loss_after < loss_before, f'Loss must decrease: {loss_before:.4f} -> {loss_after:.4f}'\nprint('PASS')"
   },
   "related": ["backpropagation", "stochastic-gradient-descent", "loss-functions"],

@@ -142,6 +142,10 @@ Playback, captions, the phone layout, slides, video and zines come for free. Che
 
 ### `exercise`
 
+There are two formats in use: [fill in the blank](#fill-in-the-blank) and [spot the bug](#spot-the-bug).
+
+#### Fill in the blank
+
 ```json
 "exercise": {
   "type": "fill-in-the-blank",
@@ -155,14 +159,46 @@ Playback, captions, the phone layout, slides, video and zines come for free. Che
 
 | Field | Rules |
 | :--- | :--- |
-| `type` | `fill-in-the-blank` (524) or `code-completion` (32) |
+| `type` | `fill-in-the-blank` |
 | `prompt` | **required** — the instruction shown to the learner |
 | `starter_code` | **required** — editor content (Python for Pyodide validation) |
 | `solution` | **required** — reference answer |
 | `hints` | **required array** — at least 2 progressive nudges, gentlest first; they are the only help before the solution |
 | `test_code` | **required** — Python asserts; must end with `print("PASS")` |
 
-Exercise engines on the page also include `SpotTheBug`, `OrderSteps`, `TraceOutput`, and `ComplexityQuiz` (rendered when configured by `Concept.jsx`).
+#### Spot the bug
+
+The learner reads working-looking code with one deliberate bug and clicks the faulty line.
+
+```json
+"exercise": {
+  "type": "spot-the-bug",
+  "prompt": "This function should add two numbers, but add(2, 3) returns -1. Click the line with the bug.",
+  "starter_code": "def add(a, b):\n    return a - b",
+  "bug_line": 2,
+  "solution": "    return a + b",
+  "hints": ["Compare the result with the inputs", "Which operator combines two numbers into a total?"],
+  "explanation": "The function subtracts b from a. Adding them needs the + operator.",
+  "test_code": "assert add(2, 3) == 5\nprint(\"PASS\")"
+}
+```
+
+| Field | Rules |
+| :--- | :--- |
+| `type` | **required** — `spot-the-bug` |
+| `prompt` | **required** — describe the wrong behaviour without naming the line |
+| `starter_code` | **required** — the buggy code, with exactly one bug |
+| `bug_line` | **required** — whole number counting from **1**, including empty lines and comments; must not point to an empty line |
+| `solution` | **required** — the corrected version of that one line, with its indentation |
+| `hints` | **required array** — at least 2, gentlest first. The Hint button shows **all of them at once**, so together they must not give the line away |
+| `explanation` | **required** — why it is a bug. Shown after **every** answer, right or wrong |
+| `test_code` | **required** — a check that fails on the buggy code and passes once `solution` replaces line `bug_line`. The page does not run it |
+| `language` | optional — label above the code, `python` if omitted |
+| `options`, `correct_index` | optional — at least 2 answers and the index (from **0**) of the right one. The learner then picks a diagnosis instead of clicking a line. `bug_line` is still required, to highlight the line afterwards |
+
+The component also reads `code` in place of `starter_code`. Use `starter_code`: the validator, zines and slides read it.
+
+The page can also render `OrderSteps`, `TraceOutput`, and `ComplexityQuiz` exercises (see `Concept.jsx`).
 
 ### Full example
 

@@ -57,12 +57,12 @@ export function getPanels(visualization) {
 
 const MAX_CODE_LINES = 16
 
-/** The exercise's code, shortened to the part around its first blank when it is long. */
-export function excerptCode(code, max = MAX_CODE_LINES) {
+/** The exercise's code, shortened to the part around one line (by default its first blank) when it is long. */
+export function excerptCode(code, max = MAX_CODE_LINES, focus) {
   const lines = code.replace(/\s+$/, '').split('\n')
   if (lines.length <= max) return lines.join('\n')
-  const blank = Math.max(0, lines.findIndex(l => /_{3,}/.test(l)))
-  const start = Math.min(Math.max(0, blank - Math.floor(max / 2)), lines.length - max)
+  const center = focus ?? Math.max(0, lines.findIndex(l => /_{3,}/.test(l)))
+  const start = Math.min(Math.max(0, center - Math.floor(max / 2)), lines.length - max)
   return [start > 0 && '…', ...lines.slice(start, start + max), start + max < lines.length && '…'].filter(Boolean).join('\n')
 }
 
@@ -71,8 +71,12 @@ export function buildZine(concept, titleOf = () => null) {
   const { card, exercise, visualization, related = [] } = concept
   const panels = getPanels(visualization)
   const half = Math.ceil(panels.length / 2)
-  const code = excerptCode(exercise.starter_code)
-  const solution = exercise.answers?.map(a => a[0]) ?? exercise.solution.split('\n')
+  const bugIndex = exercise.type === 'spot-the-bug' ? exercise.bug_line - 1 : undefined
+  const code = excerptCode(exercise.starter_code, MAX_CODE_LINES, bugIndex)
+  // A bug hunt's answer quotes both lines, because the printed code has no line numbers
+  const solution = bugIndex === undefined
+    ? exercise.answers?.map(a => a[0]) ?? exercise.solution.split('\n')
+    : [`${exercise.starter_code.split('\n')[bugIndex].trim()} → ${exercise.solution.trim()}`]
   return {
     slug: concept.slug,
     title: concept.title,

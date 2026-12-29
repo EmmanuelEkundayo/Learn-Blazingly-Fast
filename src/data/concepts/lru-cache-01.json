@@ -32,14 +32,16 @@
     }
   },
   "exercise": {
-    "type": "fill-in-the-blank",
-    "prompt": "Complete the LRU Cache put method. On capacity overflow, evict the least-recently-used entry.",
-    "starter_code": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key=key; self.val=val; self.prev=self.next=None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap   = capacity\n        self.cache = {}          # key -> Node\n        self.head  = Node()      # dummy MRU sentinel\n        self.tail  = Node()      # dummy LRU sentinel\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _insert_front(self, node):\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._insert_front(node)\n        return node.val\n\n    def put(self, key, value):\n        if key in self.cache:\n            self._remove(self.cache[key])\n        node = Node(key, value)\n        self.cache[key] = node\n        self._insert_front(node)\n        if len(self.cache) > self.cap:\n            lru = ___________             # LRU node is just before tail sentinel\n            self._remove(lru)\n            ___________                   # remove from hash map too",
-    "solution": "lru = self.tail.prev\ndel self.cache[lru.key]",
+    "type": "spot-the-bug",
+    "prompt": "When this cache is full, adding a new key throws that same key straight out again. Click the line with the bug.",
+    "starter_code": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key=key; self.val=val; self.prev=self.next=None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap   = capacity\n        self.cache = {}          # key -> Node\n        self.head  = Node()      # dummy MRU sentinel\n        self.tail  = Node()      # dummy LRU sentinel\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _insert_front(self, node):\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._insert_front(node)\n        return node.val\n\n    def put(self, key, value):\n        if key in self.cache:\n            self._remove(self.cache[key])\n        node = Node(key, value)\n        self.cache[key] = node\n        self._insert_front(node)\n        if len(self.cache) > self.cap:\n            lru = self.head.next\n            self._remove(lru)\n            del self.cache[lru.key]",
+    "bug_line": 39,
+    "solution": "            lru = self.tail.prev",
     "hints": [
-      "The LRU node sits just before the tail sentinel: self.tail.prev",
-      "After removing the node from the linked list, also remove its entry from the hash map using del self.cache[lru.key]"
+      "_insert_front shows which end of the list holds the most recently used node.",
+      "Follow put() on a full cache. Which node has just been inserted, and which one gets removed?"
     ],
+    "explanation": "New and recently read nodes go right after head, so head.next is the most recently used entry. The least recently used one sits at the other end, at self.tail.prev.",
     "test_code": "lru = LRUCache(2)\nlru.put(1,1); lru.put(2,2)\nassert lru.get(1)   == 1,  'get(1) = 1'\nlru.put(3,3)                # evicts key 2\nassert lru.get(2)   == -1, 'key 2 evicted'\nlru.put(4,4)                # evicts key 1\nassert lru.get(1)   == -1, 'key 1 evicted'\nassert lru.get(3)   == 3,  'get(3) = 3'\nassert lru.get(4)   == 4,  'get(4) = 4'\n\nlru2 = LRUCache(1)\nlru2.put(1,10); lru2.put(2,20)\nassert lru2.get(1) == -1, 'Capacity 1: key 1 evicted'\nassert lru2.get(2) == 20, 'Capacity 1: key 2 present'\nprint('PASS')"
   },
   "related": ["doubly-linked-list", "cycle-detection", "monotonic-queue"],

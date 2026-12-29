@@ -75,21 +75,17 @@
     }
   },
   "exercise": {
-    "type": "fill-in-the-blank",
-    "prompt": "Complete the closure that creates a private counter.",
-    "starter_code": "function createCounter() {\n  let count = 0;            // private: only the closure can see it\n  return function increment() {\n    ______ += 1;\n    return count;\n  };\n}\n\nconst c = createCounter();\nconsole.log(c()); // 1\nconsole.log(c()); // 2",
-    "solution": "count",
+    "type": "spot-the-bug",
+    "prompt": "Each handler should return its own label, but both return undefined. Click the line with the bug.",
+    "starter_code": "function makeHandlers(labels) {\n  const handlers = [];\n  for (var i = 0; i < labels.length; i++) {\n    handlers.push(function () {\n      return labels[i];\n    });\n  }\n  return handlers;\n}\n\nconst [save, remove] = makeHandlers(['Save', 'Delete']);\nconsole.log(save());   // should print Save\nconsole.log(remove()); // should print Delete",
+    "bug_line": 3,
+    "solution": "  for (let i = 0; i < labels.length; i++) {",
     "hints": [
-      "The inner function keeps access to variables of the function that created it",
-      "Which outer variable holds the running total?"
+      "A closure remembers a variable, not the value it had when the function was created.",
+      "How many separate variables called i exist by the time the handlers run?"
     ],
-    "test_code": "# Graded by comparing each blank with exercise.answers",
-    "check": "blanks",
-    "answers": [
-      [
-        "count"
-      ]
-    ],
+    "explanation": "'var' creates one i for the whole function, so every handler reads it after the loop ends, when it equals labels.length. 'let' gives each iteration its own i.",
+    "test_code": "const [a, b] = makeHandlers(['x', 'y']);\nif (a() !== 'x' || b() !== 'y') throw new Error('each handler needs its own label');",
     "language": "javascript"
   },
   "related": [

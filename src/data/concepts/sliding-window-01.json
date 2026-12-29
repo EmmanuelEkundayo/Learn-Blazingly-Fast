@@ -27,14 +27,16 @@
     "config": { "frames": "sliding-window" }
   },
   "exercise": {
-    "type": "fill-in-the-blank",
-    "prompt": "Complete the fixed-size sliding window to find the maximum sum of any subarray of length k.",
-    "starter_code": "def max_subarray_sum(arr, k):\n    n = len(arr)\n    if n < k:\n        return None\n    # Build initial window\n    window_sum = sum(arr[:k])\n    max_sum = window_sum\n    # Slide: add new element on right, drop old element on left\n    for i in range(k, n):\n        window_sum += ___________\n        window_sum -= ___________\n        max_sum = max(max_sum, window_sum)\n    return max_sum",
-    "solution": "window_sum += arr[i]         # new element entering window on the right\nwindow_sum -= arr[i - k]     # old element leaving window on the left",
+    "type": "spot-the-bug",
+    "prompt": "This should return the largest sum of k neighbouring values, but it returns 8 instead of 9 for [2, 1, 5, 1, 3, 2] with k = 3. Click the line with the bug.",
+    "starter_code": "def max_subarray_sum(arr, k):\n    n = len(arr)\n    if n < k:\n        return None\n    # Build initial window\n    window_sum = sum(arr[:k])\n    max_sum = window_sum\n    # Slide: add new element on right, drop old element on left\n    for i in range(k, n):\n        window_sum += arr[i]\n        window_sum -= arr[i - k + 1]\n        max_sum = max(max_sum, window_sum)\n    return max_sum",
+    "bug_line": 11,
+    "solution": "        window_sum -= arr[i - k]",
     "hints": [
-      "The new element entering is arr[i] — the rightmost element of the current window",
-      "The element leaving is arr[i - k] — exactly k positions behind the new element"
+      "Write down which indexes window_sum should cover before and after the first pass of the loop.",
+      "When arr[i] joins a window of size k, how far behind i is the value that has to leave?"
     ],
+    "explanation": "Before index i joins, the window covers i-k to i-1, so the value leaving is arr[i - k]. arr[i - k + 1] belongs to the new window, so subtracting it gives wrong sums.",
     "test_code": "assert max_subarray_sum([2,1,5,1,3,2], 3) == 9,  'Window [5,1,3] sums to 9'\nassert max_subarray_sum([1,2,3,4,5], 2)    == 9,  'Window [4,5] sums to 9'\nassert max_subarray_sum([1,1,1,1], 4)      == 4,  'Only one window of size 4'\nassert max_subarray_sum([3], 1)             == 3,  'Single element'\nassert max_subarray_sum([1,2], 3)          is None, 'k > n returns None'\nprint('PASS')"
   },
   "related": ["two-pointers", "prefix-sum", "kadanes-algorithm"],
