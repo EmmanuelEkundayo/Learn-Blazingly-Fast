@@ -1,4 +1,5 @@
 import html2canvas from 'html2canvas'
+import { SITE, lessonPath } from './lesson.js'
 
 /**
  * Safely converts a canvas to a Blob, falling back to dataURL if toBlob fails or returns null.
@@ -225,7 +226,7 @@ export async function shareCardViaNative(element, concept) {
     const shareData = {
       title: `${concept?.title || 'Concept'} — Learn Blazingly Fast`,
       text: `The Visual Guide to ${concept?.title || 'this concept'} on Learn Blazingly Fast`,
-      url: `https://learnblazinglyfast.tech/concept/${concept?.slug || ''}`,
+      url: SITE + lessonPath(concept),
       files: [file],
     }
 

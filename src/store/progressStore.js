@@ -3,8 +3,10 @@ import { persist } from 'zustand/middleware'
 import { useConceptStore } from './conceptStore.js'
 import { currentStreak, nextStreak } from '../utils/streak.js'
 import { getLearnerName } from '../utils/learnerName.js'
+import { isProblemKey } from '../utils/lesson.js'
 
-const countPassed = progress => Object.values(progress).filter(p => p.exercise_passed).length
+/** Concepts passed. Solved problems are counted separately, on the Problems page. */
+export const countPassed = progress => Object.entries(progress).filter(([key, p]) => p.exercise_passed && !isProblemKey(key)).length
 
 async function post(url, body) {
   const res = await fetch(url, {
@@ -25,7 +27,7 @@ function leaderboardProfile(state) {
 export const useProgressStore = create(
   persist(
     (set, get) => ({
-      // Record<slug, ConceptProgress>
+      // Record<lessonKey, ConceptProgress>: a concept's slug, or problem/<slug>
       progress: {},
       interacted_concepts: [], // persisted
       completion_dates: {},    // Record<domain, timestamp>

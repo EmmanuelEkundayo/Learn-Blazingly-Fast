@@ -8,16 +8,18 @@ const BASE_URL = 'https://learnblazinglyfast.tech'
 
 // Pages with public content. /notes, /review and /certificates only show the visitor's own data.
 const PAGES = [
-  '/', '/browse', '/projects', '/roadmaps', '/cheatsheets', '/zines', '/math',
+  '/', '/browse', '/problems', '/projects', '/roadmaps', '/cheatsheets', '/zines', '/math',
   '/playground', '/leaderboard', '/testimonials', '/stats',
 ]
 
-const { concepts, projects, roadmaps, cheatsheets, mathTricks } = await loadCatalogs()
+const { concepts, projects, roadmaps, cheatsheets, mathTricks, problems } = await loadCatalogs()
 
 const paths = [
   ...PAGES,
   ...concepts.map(c => `/concept/${c.slug}`).sort(),
   ...concepts.map(c => `/zine/${c.slug}`).sort(),
+  ...problems.map(p => `/problem/${p.slug}`).sort(),
+  ...problems.map(p => `/problem/${p.slug}/zine`).sort(),
   ...projects.map(p => `/project/${p.slug}`).sort(),
   ...roadmaps.map(r => `/roadmaps/${r.slug}`).sort(),
   ...cheatsheets.map(s => `/cheatsheets/${s.id}`).sort(),

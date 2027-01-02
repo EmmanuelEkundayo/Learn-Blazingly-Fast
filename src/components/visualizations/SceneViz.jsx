@@ -42,8 +42,8 @@ function useNarrow() {
   return [ref, narrow]
 }
 
-/** Draws any concept that has a scene (see utils/scenes). `progress` hands the clock to a video or a printed page. */
-export default function SceneViz({ config = {}, type = 'timeline-step', progress, readOnly = false, theme, primaryColor }) {
+/** Draws any concept that has a scene (see utils/scenes). `progress` hands the clock to a video or a printed page; `onStep` hears which step is showing. */
+export default function SceneViz({ config = {}, type = 'timeline-step', progress, readOnly = false, theme, primaryColor, onStep }) {
   const scene = useMemo(() => getScene({ type, config }), [type, config])
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -62,6 +62,8 @@ export default function SceneViz({ config = {}, type = 'timeline-step', progress
     const id = setTimeout(() => (step < last ? setStep(step + 1) : setPlaying(false)), dwell(note, scene) / speed)
     return () => clearTimeout(id)
   }, [playing, driven, step, last, note, scene, speed])
+
+  useEffect(() => { onStep?.(i) }, [onStep, i])
 
   const go = (s) => { setPlaying(false); setStep(Math.min(last, Math.max(0, s))) }
   const { W, H } = sceneSize(scene, narrow)

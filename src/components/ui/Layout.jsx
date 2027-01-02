@@ -6,7 +6,7 @@ import { useState, useEffect, useLayoutEffect, Suspense } from 'react'
 import { toast } from 'react-hot-toast'
 import { useProgressStore } from '../../store/progressStore.js'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, BarChart3 } from 'lucide-react'
+import { Mail, BarChart3, ListChecks } from 'lucide-react'
 import { trackPageView } from '../../services/analytics.js'
 import {
   GridIcon, CodeIcon, MapIcon, BookIcon, RefreshIcon,
@@ -17,6 +17,7 @@ import {
 // Primary links shown in desktop nav bar (most used)
 const PRIMARY_LINKS = [
   { to: '/browse',      label: 'Browse'      },
+  { to: '/problems',    label: 'Problems'    },
   { to: '/projects',    label: 'Projects'    },
   { to: '/roadmaps',    label: 'Roadmaps'    },
   { to: '/cheatsheets', label: 'Cheat Sheets'},
@@ -293,6 +294,7 @@ export default function Layout() {
               <div className="flex flex-col gap-1.5">
                 {[
                   ['/browse',       'Concepts'],
+                  ['/problems',     'Problems'],
                   ['/projects',     'Projects'],
                   ['/playground',   'Playground'],
                   ['/cheatsheets',  'Cheat Sheets'],
@@ -370,6 +372,7 @@ function PageFallback() {
 // ─── Nav icons for mobile drawer ─────────────────────────────────────────────
 const NAV_ICON_COMPONENT = {
   '/browse':       <GridIcon    className="w-4 h-4" />,
+  '/problems':     <ListChecks className="w-4 h-4" />,
   '/projects':     <CodeIcon    className="w-4 h-4" />,
   '/roadmaps':     <MapIcon     className="w-4 h-4" />,
   '/cheatsheets':  <BookIcon    className="w-4 h-4" />,

@@ -95,6 +95,7 @@ export const EXPORT_THEMES = [
  */
 export function getInitialThemeForConcept(concept) {
   if (!concept) return EXPORT_THEMES[0]
+  if (concept.track) return EXPORT_THEMES.find(t => t.domain === concept.domain) ?? EXPORT_THEMES[0]
   const domain = (concept?.domain || '').toLowerCase().trim()
   const category = (concept?.category || '').toLowerCase().trim()
   const slug = (concept?.slug || '').toLowerCase().trim()

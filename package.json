@@ -7,6 +7,7 @@
     "dev": "vite",
     "server": "node server/index.js",
     "build": "node scripts/generate_sitemap.js && vite build && node scripts/prerender_meta.js",
+    "problems": "python3 scripts/build_problems.py",
     "sitemap": "node scripts/generate_sitemap.js",
     "og:render": "node scripts/render_og_cards.js",
     "typecheck": "tsc --noEmit",

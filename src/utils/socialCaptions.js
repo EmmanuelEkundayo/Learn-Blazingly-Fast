@@ -1,3 +1,5 @@
+import { SITE, lessonPath } from './lesson.js'
+
 /**
  * Generates a clean, developer-tailored TikTok caption without emojis.
  */
@@ -50,7 +52,7 @@ Intuition:
 ${intuition}
 
 Master algorithms, data structures, and computer science concepts with free interactive visual step-by-step simulations:
-https://learnblazinglyfast.tech/concept/${concept?.slug || ''}
+${SITE}${lessonPath(concept)}
 
 #programming #coding #computerscience #algorithms #datastructures #learntocode #softwareengineering #webdev`
 }
@@ -78,7 +80,7 @@ Time Complexity: ${time}
 Space Complexity: ${space}
 
 Interactive algorithm playground & step-by-step simulations:
-https://learnblazinglyfast.tech/concept/${concept?.slug || ''}
+${SITE}${lessonPath(concept)}
 
 #Shorts #programming #coding #computerscience #algorithms #tech #developer`
 }

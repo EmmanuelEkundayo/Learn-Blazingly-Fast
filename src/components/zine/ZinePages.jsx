@@ -252,7 +252,7 @@ function Back({ zine }) {
       </div>
       <div style={{ borderTop: '2.5px dashed #1c1917', paddingTop: 8, fontSize: 13, lineHeight: 1.35 }}>
         {zine.related.length > 0 && <p><b>Read next:</b> {zine.related.join(', ')}</p>}
-        <p style={{ color: accent }}>learnblazinglyfast.tech/concept/{zine.slug}</p>
+        <p style={{ color: accent }}>learnblazinglyfast.tech{zine.path}</p>
       </div>
     </Page>
   )

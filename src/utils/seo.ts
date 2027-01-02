@@ -81,6 +81,32 @@ export function getZineMeta(concept: Concept): ArticleMeta {
   }
 }
 
+interface Problem extends Concept {
+  track: string
+  number?: number
+  summary?: string
+}
+
+export function getProblemMeta(problem: Problem): ArticleMeta {
+  const leetcode = problem.track === 'leetcode'
+  return {
+    title: leetcode ? `${problem.number}. ${problem.title}: visual solution — ${SITE_NAME}` : `Design ${problem.title} — ${SITE_NAME}`,
+    description: `${leetcode ? 'LeetCode' : 'System design'}, step by step: ${problem.card?.intuition ?? problem.summary ?? problem.title}`.slice(0, 160),
+    url: `${BASE_URL}/problem/${problem.slug}`,
+    image: shareImage(problem.domain),
+    type: 'article',
+  }
+}
+
+export function getProblemZineMeta(problem: Problem): ArticleMeta {
+  return {
+    ...getProblemMeta(problem),
+    title: `${problem.title}: a tiny zine — ${SITE_NAME}`,
+    description: `${problem.title} explained in an 8-page illustrated zine. Read it online, or print one sheet and fold it.`,
+    url: `${BASE_URL}/problem/${problem.slug}/zine`,
+  }
+}
+
 export function getProjectMeta(project: Project): ArticleMeta {
   return {
     title: `${project.title} — ${SITE_NAME}`,
@@ -133,6 +159,7 @@ export function getMathTrickMeta(trick: MathTrick): ArticleMeta {
 const pages: Record<string, PageMeta> = {
   '/': { title: `${SITE_NAME} — 550+ CS & ML Concepts Visualized`, description: DEFAULT_DESCRIPTION },
   '/browse': { title: `Browse Concepts — ${SITE_NAME}`, description: 'Browse 550+ computer science and machine learning concepts by topic and difficulty.' },
+  '/problems': { title: `LeetCode & System Design, Visualized — ${SITE_NAME}`, description: 'Watch real solutions run step by step, explained simply, with a zine and an exercise for every problem.' },
   '/projects': { title: `Projects — ${SITE_NAME}`, description: 'Hands-on projects to practice your skills.' },
   '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python, JavaScript, TypeScript, SQL, C, C++, Ruby and Lua in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { useConceptStore } from '../store/conceptStore.js'
-import { useProgressStore } from '../store/progressStore.js'
+import { countPassed, useProgressStore } from '../store/progressStore.js'
 import { getPageMeta } from '../utils/seo'
 import SEO from '../components/ui/SEO.jsx'
 import { ExternalLink, BarChart3, ShieldCheck, Activity, Users, BookOpen, Sparkles, CheckCircle2 } from 'lucide-react'
@@ -22,7 +22,7 @@ export default function Stats() {
       }
     })
 
-    const completedCount = Object.values(progress).filter(p => p.exercise_passed).length
+    const completedCount = countPassed(progress)
 
     return {
       totalConcepts,

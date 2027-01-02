@@ -2,7 +2,9 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import { useConceptStore }  from '../store/conceptStore.js'
+import { useProblemStore }  from '../store/problemStore.js'
 import { useProgressStore } from '../store/progressStore.js'
+import { lessonKey, lessonPath } from '../utils/lesson.js'
 import SEO from '../components/ui/SEO.jsx'
 import { getPageMeta } from '../utils/seo'
 
@@ -22,8 +24,8 @@ function relativeTime(ts) {
 
 function byLastSeen(progress, asc = false) {
   return (a, b) => {
-    const ta = progress[a.slug]?.last_seen ?? 0
-    const tb = progress[b.slug]?.last_seen ?? 0
+    const ta = progress[lessonKey(a)]?.last_seen ?? 0
+    const tb = progress[lessonKey(b)]?.last_seen ?? 0
     return asc ? ta - tb : tb - ta
   }
 }
@@ -32,6 +34,7 @@ function byLastSeen(progress, asc = false) {
 
 export default function Review() {
   const concepts = useConceptStore(s => s.concepts)
+  const problems = useProblemStore(s => s.problems)
   const progress = useProgressStore(s => s.progress)
   const now      = Date.now()
 
@@ -40,8 +43,8 @@ export default function Review() {
     const notPracticed = []
     const stale        = []
 
-    for (const c of concepts) {
-      const p = progress[c.slug]
+    for (const c of [...concepts, ...problems]) {
+      const p = progress[lessonKey(c)]
       if (!p) continue
 
       if ((p.exercise_attempts ?? 0) > 0 && !p.exercise_passed)        failed.push(c)
@@ -55,10 +58,10 @@ export default function Review() {
     stale.sort(byLastSeen(progress, true))           // oldest first (most overdue)
 
     return { failed, notPracticed, stale }
-  }, [concepts, progress])
+  }, [concepts, problems, progress])
 
-  // A concept can be in two sections (e.g. failed and not seen for a week); count it once
-  const total = new Set([...failed, ...notPracticed, ...stale].map(c => c.slug)).size
+  // A lesson can be in two sections (e.g. failed and not seen for a week); count it once
+  const total = new Set([...failed, ...notPracticed, ...stale].map(lessonKey)).size
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-10">
@@ -69,7 +72,7 @@ export default function Review() {
         <h1 className="text-xl font-bold">Review</h1>
         <p className="text-sm text-gray-400 mt-1">
           {total > 0
-            ? `${total} concept${total > 1 ? 's' : ''} need${total === 1 ? 's' : ''} attention`
+            ? `${total} lesson${total > 1 ? 's' : ''} need${total === 1 ? 's' : ''} attention`
             : 'Nothing to review right now.'}
         </p>
       </div>
@@ -163,9 +166,9 @@ function ReviewSection({ title, description, accent, items, progress, emptyLabel
         ) : (
           items.map((concept, i) => (
             <ConceptRow
-              key={concept.slug}
+              key={lessonKey(concept)}
               concept={concept}
-              prog={progress[concept.slug] ?? {}}
+              prog={progress[lessonKey(concept)] ?? {}}
               divider={i < items.length - 1}
             />
           ))
@@ -213,7 +216,7 @@ function ConceptRow({ concept, prog, divider }) {
 
       {/* Practice button */}
       <Link
-        to={`/concept/${concept.slug}`}
+        to={lessonPath(concept)}
         className="shrink-0 text-xs text-dsa-400 hover:text-dsa-300 font-medium transition-colors flex items-center gap-0.5 whitespace-nowrap"
       >
         Practice →

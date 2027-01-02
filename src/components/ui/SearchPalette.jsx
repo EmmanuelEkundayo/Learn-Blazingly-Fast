@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { searchAllFiltered, highlightMatches, loadCheatsheets } from '../../utils/search.js'
+import { LEVELS } from '../../data/problems/groups.js'
 import { trackSearch } from '../../services/analytics.js'
 
 function HighlightedText({ text, query }) {
@@ -20,6 +21,7 @@ function HighlightedText({ text, query }) {
 const FILTERS = [
   { key: 'all', label: 'All' },
   { key: 'concept', label: 'Concepts' },
+  { key: 'problem', label: 'Problems' },
   { key: 'project', label: 'Projects' },
   { key: 'cheatsheet', label: 'Cheat Sheets' },
 ]
@@ -36,6 +38,7 @@ export default function SearchPalette({ isOpen, onClose }) {
   const results = searchAllFiltered(query, filters)
   const flatResults = [
     ...results.concepts.map(c => ({ ...c, type: 'concept' })),
+    ...results.problems.map(p => ({ ...p, type: 'problem' })),
     ...results.projects.map(p => ({ ...p, type: 'project' })),
     ...(results.cheatsheets || []).map(cs => ({ ...cs, type: 'cheatsheet' })),
   ]
@@ -67,6 +70,7 @@ export default function SearchPalette({ isOpen, onClose }) {
   const handleSelect = (type, targetId) => {
     trackSearch({ query, resultsCount: flatResults.length, selectedItem: targetId })
     if (type === 'concept') navigate(`/concept/${targetId}`)
+    else if (type === 'problem') navigate(`/problem/${targetId}`)
     else if (type === 'project') navigate(`/project/${targetId}`)
     else if (type === 'cheatsheet') navigate(`/cheatsheets/${targetId}`)
     onClose()
@@ -114,7 +118,7 @@ export default function SearchPalette({ isOpen, onClose }) {
             <input
               ref={inputRef}
               type="text"
-              placeholder="Search concepts, projects, anything..."
+              placeholder="Search concepts, problems, anything..."
               aria-label="Search"
               value={query}
               onChange={e => setQuery(e.target.value)}
@@ -153,7 +157,7 @@ export default function SearchPalette({ isOpen, onClose }) {
               {query.trim() === '' ? (
                 <div className="py-10 text-center space-y-2">
                   <p className="text-gray-400 font-medium">Type to search the platform</p>
-                  <p className="text-xs text-gray-400">Concepts · Projects · Cheat Sheets</p>
+                  <p className="text-xs text-gray-400">Concepts · Problems · Projects · Cheat Sheets</p>
                 </div>
               ) : flatResults.length === 0 ? (
                 <div className="py-10 text-center space-y-3">
@@ -181,6 +185,22 @@ export default function SearchPalette({ isOpen, onClose }) {
                     </div>
                   )}
 
+                  {results.problems.length > 0 && (
+                    <div>
+                      <h4 className="px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 border-t border-surface-800 mt-2 pt-4">Problems</h4>
+                      {results.problems.map((p, i) => (
+                        <ResultRow
+                          key={p.slug}
+                          item={p}
+                          type="problem"
+                          query={query}
+                          isSelected={selectedIndex === (results.concepts.length + i)}
+                          onSelect={() => handleSelect('problem', p.slug)}
+                        />
+                      ))}
+                    </div>
+                  )}
+
                   {results.projects.length > 0 && (
                     <div>
                       <h4 className="px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 border-t border-surface-800 mt-2 pt-4">Projects</h4>
@@ -190,7 +210,7 @@ export default function SearchPalette({ isOpen, onClose }) {
                           item={p}
                           type="project"
                           query={query}
-                          isSelected={selectedIndex === (results.concepts.length + i)}
+                          isSelected={selectedIndex === (results.concepts.length + results.problems.length + i)}
                           onSelect={() => handleSelect('project', p.slug)}
                         />
                       ))}
@@ -206,7 +226,7 @@ export default function SearchPalette({ isOpen, onClose }) {
                           item={cs}
                           type="cheatsheet"
                           query={query}
-                          isSelected={selectedIndex === (results.concepts.length + results.projects.length + i)}
+                          isSelected={selectedIndex === (results.concepts.length + results.problems.length + results.projects.length + i)}
                           onSelect={() => handleSelect('cheatsheet', cs.sheetId)}
                         />
                       ))}
@@ -259,8 +279,8 @@ function ResultRow({ item, type, query, isSelected, onSelect }) {
         ${isSelected ? 'bg-surface-700 ring-1 ring-blue-500/50' : 'hover:bg-surface-800/50'}`}
     >
       <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs
-        ${type === 'concept' ? 'bg-blue-600/20 text-blue-400' : type === 'project' ? 'bg-purple-600/20 text-purple-400' : 'bg-emerald-600/20 text-emerald-400'}`}>
-        {type === 'concept' ? 'C' : type === 'project' ? 'P' : 'CS'}
+        ${type === 'concept' ? 'bg-blue-600/20 text-blue-400' : type === 'problem' ? 'bg-amber-600/20 text-amber-400' : type === 'project' ? 'bg-purple-600/20 text-purple-400' : 'bg-emerald-600/20 text-emerald-400'}`}>
+        {type === 'concept' ? 'C' : type === 'problem' ? item.number ?? 'SD' : type === 'project' ? 'P' : 'CS'}
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
@@ -270,12 +290,12 @@ function ResultRow({ item, type, query, isSelected, onSelect }) {
           {type !== 'cheatsheet' && (
             <span className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-tighter
               ${type === 'concept' ? (DOMAIN_COLORS[item.domain] || 'bg-gray-500/20 text-gray-400') : (CAT_COLORS[item.category] || 'bg-gray-500/20 text-gray-400')}`}>
-              {type === 'concept' ? (item.domain === 'Software Engineering' ? 'SE' : item.domain === 'Business Logic' ? 'BL' : item.domain) : item.category}
+              {type === 'problem' ? LEVELS[item.difficulty] : type === 'concept' ? (item.domain === 'Software Engineering' ? 'SE' : item.domain === 'Business Logic' ? 'BL' : item.domain) : item.category}
             </span>
           )}
         </div>
         <div className="text-xs text-gray-400 mt-0.5 truncate">
-          {type === 'concept' && item.category}
+          {(type === 'concept' || type === 'problem') && item.category}
           {type === 'project' && item.stack.slice(0, 3).join(' · ')}
           {type === 'cheatsheet' && `${item.sheetTitle} · ${item.sectionTitle}`}
         </div>

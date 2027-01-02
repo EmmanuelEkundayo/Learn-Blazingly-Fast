@@ -1,4 +1,5 @@
 import { countBlanks } from './blanks.js'
+import { lessonPath } from './lesson.js'
 
 /** Every zine has eight pages, so one sheet of paper folds into the whole booklet. */
 export const PAGE_COUNT = 8
@@ -75,6 +76,7 @@ export function buildZine(concept, titleOf = () => null) {
   const solution = exercise.answers?.map(a => a[0]) ?? exercise.solution.split('\n')
   return {
     slug: concept.slug,
+    path: lessonPath(concept),
     title: concept.title,
     domain: concept.domain,
     category: concept.category,

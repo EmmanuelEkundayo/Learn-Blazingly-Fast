@@ -7,6 +7,7 @@ import OnboardingTrigger from './components/ui/OnboardingTrigger.jsx'
 import Layout from './components/ui/Layout.jsx'
 import { useConceptStore } from './store/conceptStore.js'
 import { useProjectStore } from './store/projectStore.js'
+import { useProblemStore } from './store/problemStore.js'
 
 // Route components are lazy-loaded so heavy per-route deps (Monaco, D3) split
 // into their own chunks instead of bloating the initial bundle. The Suspense
@@ -26,6 +27,9 @@ const Roadmaps     = lazy(() => import('./pages/Roadmaps.jsx'))
 const Roadmap      = lazy(() => import('./pages/Roadmap.jsx'))
 const CheatSheets  = lazy(() => import('./pages/CheatSheets.jsx'))
 const CheatSheet   = lazy(() => import('./pages/CheatSheet.jsx'))
+const Problems     = lazy(() => import('./pages/Problems.jsx'))
+const Problem      = lazy(() => import('./pages/Problem.jsx'))
+const ProblemZine  = lazy(() => import('./pages/ProblemZine.jsx'))
 const Zines        = lazy(() => import('./pages/Zines.jsx'))
 const Zine         = lazy(() => import('./pages/Zine.jsx'))
 const MathTricks   = lazy(() => import('./pages/MathTricks.jsx'))
@@ -35,23 +39,26 @@ const Stats        = lazy(() => import('./pages/Stats.jsx'))
 export default function App() {
   const setConcepts = useConceptStore(s => s.setConcepts)
   const setProjects = useProjectStore(s => s.setProjects)
+  const setProblems = useProblemStore(s => s.setProblems)
 
   useEffect(() => { 
     async function loadData() {
       try {
         // Each catalog is one lazily loaded chunk (see src/data/*/index.js)
-        const [conceptModule, projectModule] = await Promise.all([
+        const [conceptModule, projectModule, problemModule] = await Promise.all([
           import('./data/concepts/index.js'),
           import('./data/projects/index.js'),
+          import('./data/problems/index.js'),
         ])
         setConcepts(conceptModule.default)
         setProjects(projectModule.default)
+        setProblems(problemModule.default)
       } catch (err) {
         console.error('Failed to load data:', err)
       }
     }
     loadData()
-  }, [setConcepts, setProjects])
+  }, [setConcepts, setProjects, setProblems])
 
   return (
     <ErrorBoundary>
@@ -66,6 +73,9 @@ export default function App() {
           <Route path="/concepts/:slug"  element={<Concept />} />
           <Route path="/concepts"        element={<Navigate to="/browse" replace />} />
           <Route path="/browse"          element={<Browse />} />
+          <Route path="/problems"        element={<Problems />} />
+          <Route path="/problem/:slug"   element={<Problem />} />
+          <Route path="/problem/:slug/zine" element={<ProblemZine />} />
           <Route path="/projects"        element={<Projects />} />
           <Route path="/project/:slug"   element={<Project />} />
           <Route path="/review"          element={<Review />} />

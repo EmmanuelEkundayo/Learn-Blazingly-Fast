@@ -5,7 +5,7 @@ import { createServer } from 'vite'
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-const NAMES = ['concepts', 'projects', 'roadmaps', 'cheatsheets', 'mathTricks']
+const NAMES = ['concepts', 'projects', 'roadmaps', 'cheatsheets', 'mathTricks', 'problems']
 
 // Vite resolves the catalogs' import.meta.glob calls and extensionless imports
 export async function loadCatalogs() {

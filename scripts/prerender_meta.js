@@ -27,12 +27,14 @@ export function renderPage(template, { title, description, url, image, type = 'w
 async function main() {
   const dist = path.join(root, 'dist')
   const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-  const { concepts, projects, roadmaps, cheatsheets, mathTricks, seo } = await loadCatalogs()
+  const { concepts, projects, roadmaps, cheatsheets, mathTricks, problems, seo } = await loadCatalogs()
 
   const metas = [
     ...seo.PAGE_PATHS.filter(p => p !== '/').map(p => ({ ...seo.getPageMeta(p), url: seo.BASE_URL + p })),
     ...concepts.map(seo.getConceptMeta),
     ...concepts.map(seo.getZineMeta),
+    ...problems.map(seo.getProblemMeta),
+    ...problems.map(seo.getProblemZineMeta),
     ...projects.map(seo.getProjectMeta),
     ...roadmaps.map(seo.getRoadmapMeta),
     ...cheatsheets.map(seo.getCheatsheetMeta),

@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
-import { useProgressStore } from '../store/progressStore.js'
+import { countPassed, useProgressStore } from '../store/progressStore.js'
 import toast from 'react-hot-toast'
 import { currentStreak } from '../utils/streak.js'
 import { getLearnerName } from '../utils/learnerName.js'
@@ -28,7 +28,7 @@ export default function Leaderboard() {
   const defaultName = getLearnerName()
   const [occupation, setOccupation] = useState('')
 
-  const conceptsPassed = useMemo(() => Object.values(progress).filter(p => p.exercise_passed).length, [progress])
+  const conceptsPassed = useMemo(() => countPassed(progress), [progress])
 
   useEffect(() => {
     fetchLeaderboard()

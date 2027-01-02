@@ -1,5 +1,7 @@
 import { useNotesStore } from '../store/notesStore.js'
 import { useConceptStore } from '../store/conceptStore.js'
+import { useProblemStore } from '../store/problemStore.js'
+import { isProblemKey, lessonPath, problemSlug } from '../utils/lesson.js'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import SEO from '../components/ui/SEO.jsx'
@@ -9,11 +11,13 @@ export default function Notes() {
   const notes = useNotesStore(s => s.notes)
   const notesCount = useNotesStore(s => s.notesCount)
   const getConcept = useConceptStore(s => s.getBySlug)
+  const getProblem = useProblemStore(s => s.getBySlug)
 
   const noteItems = Object.entries(notes).map(([slug, text]) => {
-    const concept = getConcept(slug)
+    const concept = isProblemKey(slug) ? getProblem(problemSlug(slug)) : getConcept(slug)
     return {
       slug,
+      path: isProblemKey(slug) ? `/${slug}` : lessonPath({ slug }),
       text,
       title: concept?.title || slug,
       domain: concept?.domain || 'Unknown',
@@ -26,7 +30,7 @@ export default function Notes() {
       <header className="space-y-2">
         <h1 className="text-4xl font-bold text-white tracking-tight">My Notes</h1>
         <p className="text-gray-400 text-lg">
-          {notesCount} {notesCount === 1 ? 'concept' : 'concepts'} with personal insights.
+          {notesCount} {notesCount === 1 ? 'note' : 'notes'} on what you've learned.
         </p>
       </header>
 
@@ -53,10 +57,10 @@ export default function Notes() {
                   </p>
                 </div>
                 <Link
-                  to={`/concept/${item.slug}`}
+                  to={item.path}
                   className="shrink-0 px-5 py-2.5 bg-surface-700 hover:bg-surface-600 text-white rounded-lg text-sm font-bold transition-all border border-surface-600 group-hover:border-surface-500 text-center"
                 >
-                  View Concept →
+                  Open →
                 </Link>
               </div>
             </motion.div>
@@ -66,7 +70,7 @@ export default function Notes() {
         <div className="text-center py-32 space-y-6">
           <div className="text-6xl opacity-10">✎</div>
           <p className="text-gray-400 max-w-sm mx-auto">
-            You haven't written any notes yet. Notes appear here after you add them on any concept page.
+            You haven't written any notes yet. Notes appear here after you add them on any concept or problem page.
           </p>
           <Link 
             to="/browse" 
