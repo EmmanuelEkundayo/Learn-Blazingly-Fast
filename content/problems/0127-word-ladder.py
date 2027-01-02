@@ -27,7 +27,7 @@ def ladder_length(begin, end, words):
             if sum(a != b for a, b in zip(word, other)) == 1:  #_ == 1
                 queue.append((other, steps + 1))  #_ steps + 1
                 left.remove(other)
-        freed = None  #: From "{word}" ({steps}) one change leads to: {", ".join(w for w, s in queue if s == steps + 1) or "nothing new"}.
+        #: From "{word}" ({steps}) one change leads to: {", ".join(w for w, s in queue if s == steps + 1) or "nothing new"}.
     return 0
 
 # view: net([begin, *words], [(a, b) for i, a in enumerate([begin, *words]) for b in words[i:] if sum(x != y for x, y in zip(a, b)) == 1], hot=word, seen=[w for w, _ in queue], done=[w for w in [begin, *words] if w not in left and w not in [x for x, _ in queue]]), row([f'{w} {s}' for w, s in queue], label='queue')

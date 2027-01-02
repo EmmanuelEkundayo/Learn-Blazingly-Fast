@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import concepts from '../concepts/index.js'
 import catalog, { loadProblem } from './index.js'
 import { LEVELS, TRACKS } from './groups.js'
+import { LISTS } from './lists.js'
 import { resolveViz } from '../../components/visualizations/registry.js'
 import { countBlanks } from '../../utils/blanks.js'
 import { netCollisions, sceneFaults } from '../../utils/scenes/sceneFaults.js'
@@ -48,6 +49,13 @@ describe('problems', () => {
     expect(groups.filter((g) => g.lesson && !lessons.has(g.lesson))).toEqual([])
     expect(groups.filter((g) => !problems.some((p) => p.category === g.name))).toEqual([])
     expect(new Set(problems.map((p) => p.slug)).size).toBe(problems.length)
+  })
+
+  it.each(Object.values(LISTS).map((l) => [l.label, l]))('%s is complete', (label, { numbers }) => {
+    const known = new Set(problems.map((p) => p.number))
+    expect(numbers.filter((n) => !known.has(n))).toEqual([])
+    expect(numbers.length).toBe(Number(label.match(/\d+$/)[0]))
+    expect(new Set(numbers).size).toBe(numbers.length)
   })
 
   it('is what `npm run problems` makes of content/', () => {

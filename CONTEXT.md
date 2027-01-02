@@ -4,7 +4,7 @@
 > flight, what's verified, and how to pick up** — so an interrupted session doesn't
 > start from a blank slate. Update it at the end of any meaningful work chunk.
 
-**Last updated:** 2026-12-24
+**Last updated:** 2027-01-02
 **Repo:** `/Users/emmanuelekundayo/Documents/Learning-Platform` (macOS) · branch `main`
 **See also:** [`MINDMAP.md`](./MINDMAP.md) for architecture.
 
@@ -14,15 +14,16 @@
 
 | Check | Result |
 |---|---|
-| `npm test` (`vitest run`) | **165 tests / 16 files passing** |
+| `npm test` (`vitest run`) | **3553 tests / 28 files passing** |
 | `node scripts/validate_concepts.js` | **556 / 556 concepts valid; all related/roadmap/project references resolve** |
 | `node scripts/validate_prerequisites.js` | **18 / 18 concepts with prerequisites validated** |
-| `npm run build` (`vite build`) | **passes**; concept catalog is one lazy chunk (40 assets, was ~600) |
-| `npm run lint` | **0 errors, 85 warnings** |
+| `npm run problems -- --check` | **295 problems and 27 system designs; 0 files stale** |
+| `npm run build` (`vite build`) | **passes**; concept catalog is one lazy chunk, every problem its own; 1919 pages with their own metadata |
+| `npm run lint` | **0 errors, 30 warnings** |
 | `npm audit` | **8 vulnerabilities** (down from 15; remaining are dev-only or require breaking upgrades) |
 | `npm run server` | Express API on port 3001 with auth, Helmet, rate limiting, CORS, input validation |
 | `npm run dev` | Frontend on port 5173; `/api/*` proxied to `npm run server` (3001) |
-| `npx playwright test` | **23 / 23 e2e passing** (retries off; runs against a fresh production build on port 4174) |
+| `npx playwright test` | **30 / 30 passing** outside the playground (port 4174, fresh production build). The 21 playground tests need cdn.jsdelivr.net and were not run to the end on 2027-01-02, because the sandbox blocks it |
 
 ---
 
@@ -264,18 +265,31 @@ All 556 concepts now go through one drawing engine: 195 play a real run of their
 
 ---
 
+## Problems (2027-01-02)
+
+295 LeetCode solutions and 27 system designs at `/problems`, each with what a concept has: picture, simple explanation, zine, exercise, notes, video, search and its own metadata.
+
+- **Source:** one commented Python file per problem in `content/problems` and `content/designs`. `npm run problems` tests them and writes `src/data/problems/**`; never edit that folder's JSON by hand. Notation: `docs/PROBLEM_FORMAT.md`.
+- **Own input:** `src/utils/tracer/tracer.py` runs at build time and, through Pyodide, in the learner's browser. Checked for all 295: the browser's Python draws the same pictures, and every exercise passes when solved and fails when untouched.
+- **Lists:** Blind 75, LeetCode 75, NeetCode 150 and Top Interview 150 are complete (`src/data/problems/lists.js`; a test checks it). `/problems?list=blind-75` links to one.
+- **Not all of LeetCode:** it has thousands of problems. Statements are in our own words because LeetCode's texts are copyrighted.
+- **System designs:** the build works out every estimate again and fails if a number in the text is off.
+
+---
+
 ## How to run / verify
 
 ```bash
-npm test                             # vitest run — 66 passing
-node scripts/validate_concepts.js    # 498 concepts passing
-node scripts/validate_prerequisites.js  # 18 prerequisites passing
-npm run lint                         # 0 errors, 45 warnings
+npm test                             # vitest run
+node scripts/validate_concepts.js    # all concepts
+node scripts/validate_prerequisites.js  # prerequisites
+npm run problems -- --check          # problems: tests, pictures, generated files
+npm run lint                         # must have 0 errors
 npm run typecheck                    # tsc --noEmit (0 errors)
 npm run build                        # optimized production build
 npm run server                       # backend API server (port 3001)
 npm run dev                          # frontend dev server (port 5173)
-npm run test:e2e                     # Playwright E2E tests (16 tests)
+npm run test:e2e                     # Playwright E2E tests
 ```
 
 ---

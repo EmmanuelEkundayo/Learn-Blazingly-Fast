@@ -1128,20 +1128,31 @@
   <url><loc>https://learnblazinglyfast.tech/problem/3sum-closest</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/4sum</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ad-click-counter</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/add-binary</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/add-two-numbers</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ai-chat-service</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/alien-dictionary</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/asteroid-collision</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/autocomplete</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/average-of-levels-in-binary-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/balanced-binary-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/basic-calculator</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-iii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-iv</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-with-cooldown</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-with-transaction-fee</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-search</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/binary-search-tree-iterator</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-inorder-traversal</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-level-order-traversal</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-maximum-path-sum</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-right-side-view</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-zigzag-level-order-traversal</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/bitwise-and-of-numbers-range</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/burst-balloons</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/can-place-flowers</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/candy</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/car-fleet</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/chat-app</loc></url>
@@ -1153,12 +1164,17 @@
   <url><loc>https://learnblazinglyfast.tech/problem/collaborative-editor</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/combination-sum</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/combination-sum-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/combination-sum-iii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/combinations</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/construct-binary-tree-from-inorder-and-postorder-traversal</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/construct-binary-tree-from-preorder-and-inorder-traversal</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/construct-quad-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/container-with-most-water</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/contains-duplicate</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/contains-duplicate-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/convert-sorted-array-to-binary-search-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/copy-list-with-random-pointer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/count-complete-tree-nodes</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/count-good-nodes-in-binary-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/counting-bits</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/course-schedule</loc></url>
@@ -1167,40 +1183,60 @@
   <url><loc>https://learnblazinglyfast.tech/problem/decode-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/decode-ways</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/delete-node-in-a-bst</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/delete-the-middle-node-of-a-linked-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/design-add-and-search-words-data-structure</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/design-twitter</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/detect-squares</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/determine-if-two-strings-are-close</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/diameter-of-binary-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/distinct-subsequences</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/distributed-cache</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/domino-and-tromino-tiling</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/dota2-senate</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/edit-distance</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/encode-and-decode-strings</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/equal-row-and-column-pairs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/evaluate-division</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/evaluate-reverse-polish-notation</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/factorial-trailing-zeroes</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/fibonacci-number</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/file-sync</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-all-anagrams-in-a-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-first-and-last-position-of-element-in-sorted-array</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-k-pairs-with-smallest-sums</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-median-from-data-stream</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-minimum-in-rotated-sorted-array</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-peak-element</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-pivot-index</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-the-difference-of-two-arrays</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-the-duplicate-number</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-the-highest-altitude</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-the-index-of-the-first-occurrence-in-a-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/first-missing-positive</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/flatten-binary-tree-to-linked-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/flood-fill</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/fruit-into-baskets</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/game-of-life</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/gas-station</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/generate-parentheses</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/graph-valid-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/greatest-common-divisor-of-strings</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/group-anagrams</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/guess-number-higher-or-lower</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/h-index</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/hand-of-straights</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/happy-number</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/house-robber</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/house-robber-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/implement-trie-prefix-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/increasing-triplet-subsequence</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/insert-delete-getrandom-o1</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/insert-interval</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/integer-to-roman</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/interleaving-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/intersection-of-two-linked-lists</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/invert-binary-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/ipo</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/is-graph-bipartite</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/is-subsequence</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/isomorphic-strings</loc></url>
@@ -1209,6 +1245,8 @@
   <url><loc>https://learnblazinglyfast.tech/problem/jump-game-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/k-closest-points-to-origin</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/key-value-store</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/keys-and-rooms</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/kids-with-the-greatest-number-of-candies</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/koko-eating-bananas</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/kth-largest-element-in-a-stream</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/kth-largest-element-in-an-array</loc></url>
@@ -1216,6 +1254,8 @@
   <url><loc>https://learnblazinglyfast.tech/problem/largest-rectangle-in-histogram</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/last-stone-weight</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/leaderboard</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/leaf-similar-trees</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/length-of-last-word</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/letter-combinations-of-a-phone-number</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/linked-list-cycle</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/linked-list-cycle-ii</loc></url>
@@ -1227,24 +1267,34 @@
   <url><loc>https://learnblazinglyfast.tech/problem/longest-increasing-subsequence</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/longest-palindromic-substring</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/longest-repeating-character-replacement</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/longest-subarray-of-1s-after-deleting-one-element</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/longest-substring-without-repeating-characters</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/longest-zigzag-path-in-a-binary-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/lowest-common-ancestor-of-a-binary-search-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/lowest-common-ancestor-of-a-binary-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/lru-cache</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/majority-element</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/max-area-of-island</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/max-consecutive-ones-iii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/max-number-of-k-sum-pairs</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/max-points-on-a-line</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximal-square</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-average-subarray-i</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-depth-of-binary-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-level-sum-of-a-binary-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-number-of-vowels-in-a-substring-of-given-length</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-product-subarray</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-subarray</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-subsequence-score</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-sum-circular-subarray</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-twin-sum-of-a-linked-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/median-of-two-sorted-arrays</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/meeting-rooms</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/meeting-rooms-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-intervals</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-k-sorted-lists</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-sorted-array</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/merge-strings-alternately</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-triplets-to-form-target-triplet</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-two-sorted-lists</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/metrics-monitoring</loc></url>
@@ -1252,6 +1302,9 @@
   <url><loc>https://learnblazinglyfast.tech/problem/min-cost-climbing-stairs</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/min-cost-to-connect-all-points</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/min-stack</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/minimum-absolute-difference-in-bst</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/minimum-flips-to-make-a-or-b-equal-to-c</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/minimum-genetic-mutation</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/minimum-interval-to-include-each-query</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/minimum-number-of-arrows-to-burst-balloons</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/minimum-path-sum</loc></url>
@@ -1261,7 +1314,10 @@
   <url><loc>https://learnblazinglyfast.tech/problem/move-zeroes</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/multiply-strings</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/n-queens</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/n-queens-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/n-th-tribonacci-number</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/nearby-places</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/nearest-exit-from-entrance-in-maze</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/network-delay-time</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/news-feed</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/next-greater-element-i</loc></url>
@@ -1271,8 +1327,11 @@
   <url><loc>https://learnblazinglyfast.tech/problem/number-of-connected-components-in-an-undirected-graph</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/number-of-islands</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/number-of-provinces</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/number-of-recent-calls</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/odd-even-linked-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/online-auction</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/online-judge</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/online-stock-span</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/pacific-atlantic-water-flow</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/palindrome-linked-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/palindrome-number</loc></url>
@@ -1280,67 +1339,96 @@
   <url><loc>https://learnblazinglyfast.tech/problem/palindromic-substrings</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/partition-equal-subset-sum</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/partition-labels</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/partition-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/pascals-triangle</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/pastebin</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/path-sum</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/path-sum-iii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/payment-system</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/permutation-in-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/permutations</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/plus-one</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/populating-next-right-pointers-in-each-node-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/power-of-two</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/powx-n</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/product-of-array-except-self</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/range-sum-query-immutable</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/ransom-note</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/rate-limiter</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reconstruct-itinerary</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/redundant-connection</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/regular-expression-matching</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/remove-duplicates-from-sorted-array</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/remove-duplicates-from-sorted-array-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/remove-duplicates-from-sorted-list-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/remove-element</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/remove-nth-node-from-end-of-list</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/removing-stars-from-a-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reorder-list</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/reorder-routes-to-make-all-paths-lead-to-the-city-zero</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reorganize-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-bits</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-integer</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-linked-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-linked-list-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-nodes-in-k-group</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/reverse-vowels-of-a-string</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/reverse-words-in-a-string</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ride-hailing</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/roman-to-integer</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/rotate-array</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/rotate-image</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/rotate-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/rotting-oranges</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/same-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/search-a-2d-matrix</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/search-in-a-binary-search-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/search-in-rotated-sorted-array</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/search-insert-position</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/search-suggestions-system</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/serialize-and-deserialize-binary-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/set-matrix-zeroes</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/simplify-path</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/single-number</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/single-number-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sliding-window-maximum</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/smallest-number-in-infinite-set</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/snakes-and-ladders</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sort-colors</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/sort-list</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/spiral-matrix</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sqrtx</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/squares-of-a-sorted-array</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/stock-exchange</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/string-compression</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subarray-sum-equals-k</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subsets</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subsets-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/substring-with-concatenation-of-all-words</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subtree-of-another-tree</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/successful-pairs-of-spells-and-potions</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sum-of-two-integers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/sum-root-to-leaf-numbers</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/summary-ranges</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/surrounded-regions</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/swap-nodes-in-pairs</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/swim-in-rising-water</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/symmetric-tree</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/target-sum</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/task-scheduler</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/text-justification</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ticket-booking</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/time-based-key-value-store</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/top-k-frequent-elements</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/total-cost-to-hire-k-workers</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/trapping-rain-water</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/triangle</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/two-sum</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/two-sum-ii-input-array-is-sorted</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/unique-id-generator</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/unique-number-of-occurrences</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/unique-paths</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/unique-paths-ii</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/url-shortener</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/valid-anagram</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/valid-palindrome</loc></url>
@@ -1354,26 +1442,39 @@
   <url><loc>https://learnblazinglyfast.tech/problem/web-crawler</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-break</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-ladder</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/word-pattern</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-search</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-search-ii</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/zigzag-conversion</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/3sum-closest/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/3sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/4sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ad-click-counter/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/add-binary/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/add-two-numbers/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ai-chat-service/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/alien-dictionary/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/asteroid-collision/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/autocomplete/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/average-of-levels-in-binary-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/balanced-binary-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/basic-calculator/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-ii/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-iii/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-iv/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-with-cooldown/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock-with-transaction-fee/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/best-time-to-buy-and-sell-stock/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/binary-search-tree-iterator/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-search/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-inorder-traversal/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-level-order-traversal/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-maximum-path-sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-right-side-view/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/binary-tree-zigzag-level-order-traversal/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/bitwise-and-of-numbers-range/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/burst-balloons/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/can-place-flowers/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/candy/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/car-fleet/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/chat-app/zine</loc></url>
@@ -1384,13 +1485,18 @@
   <url><loc>https://learnblazinglyfast.tech/problem/coin-change/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/collaborative-editor/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/combination-sum-ii/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/combination-sum-iii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/combination-sum/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/combinations/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/construct-binary-tree-from-inorder-and-postorder-traversal/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/construct-binary-tree-from-preorder-and-inorder-traversal/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/construct-quad-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/container-with-most-water/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/contains-duplicate-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/contains-duplicate/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/convert-sorted-array-to-binary-search-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/copy-list-with-random-pointer/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/count-complete-tree-nodes/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/count-good-nodes-in-binary-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/counting-bits/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/course-schedule-ii/zine</loc></url>
@@ -1399,40 +1505,60 @@
   <url><loc>https://learnblazinglyfast.tech/problem/decode-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/decode-ways/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/delete-node-in-a-bst/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/delete-the-middle-node-of-a-linked-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/design-add-and-search-words-data-structure/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/design-twitter/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/detect-squares/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/determine-if-two-strings-are-close/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/diameter-of-binary-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/distinct-subsequences/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/distributed-cache/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/domino-and-tromino-tiling/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/dota2-senate/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/edit-distance/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/encode-and-decode-strings/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/equal-row-and-column-pairs/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/evaluate-division/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/evaluate-reverse-polish-notation/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/factorial-trailing-zeroes/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/fibonacci-number/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/file-sync/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-all-anagrams-in-a-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-first-and-last-position-of-element-in-sorted-array/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-k-pairs-with-smallest-sums/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-median-from-data-stream/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-minimum-in-rotated-sorted-array/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-peak-element/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-pivot-index/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-the-difference-of-two-arrays/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/find-the-duplicate-number/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-the-highest-altitude/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/find-the-index-of-the-first-occurrence-in-a-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/first-missing-positive/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/flatten-binary-tree-to-linked-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/flood-fill/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/fruit-into-baskets/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/game-of-life/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/gas-station/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/generate-parentheses/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/graph-valid-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/greatest-common-divisor-of-strings/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/group-anagrams/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/guess-number-higher-or-lower/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/h-index/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/hand-of-straights/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/happy-number/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/house-robber-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/house-robber/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/implement-trie-prefix-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/increasing-triplet-subsequence/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/insert-delete-getrandom-o1/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/insert-interval/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/integer-to-roman/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/interleaving-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/intersection-of-two-linked-lists/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/invert-binary-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/ipo/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/is-graph-bipartite/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/is-subsequence/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/isomorphic-strings/zine</loc></url>
@@ -1441,6 +1567,8 @@
   <url><loc>https://learnblazinglyfast.tech/problem/jump-game/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/k-closest-points-to-origin/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/key-value-store/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/keys-and-rooms/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/kids-with-the-greatest-number-of-candies/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/koko-eating-bananas/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/kth-largest-element-in-a-stream/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/kth-largest-element-in-an-array/zine</loc></url>
@@ -1448,6 +1576,8 @@
   <url><loc>https://learnblazinglyfast.tech/problem/largest-rectangle-in-histogram/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/last-stone-weight/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/leaderboard/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/leaf-similar-trees/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/length-of-last-word/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/letter-combinations-of-a-phone-number/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/linked-list-cycle-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/linked-list-cycle/zine</loc></url>
@@ -1459,24 +1589,34 @@
   <url><loc>https://learnblazinglyfast.tech/problem/longest-increasing-subsequence/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/longest-palindromic-substring/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/longest-repeating-character-replacement/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/longest-subarray-of-1s-after-deleting-one-element/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/longest-substring-without-repeating-characters/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/longest-zigzag-path-in-a-binary-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/lowest-common-ancestor-of-a-binary-search-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/lowest-common-ancestor-of-a-binary-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/lru-cache/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/majority-element/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/max-area-of-island/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/max-consecutive-ones-iii/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/max-number-of-k-sum-pairs/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/max-points-on-a-line/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximal-square/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-average-subarray-i/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-depth-of-binary-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-level-sum-of-a-binary-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-number-of-vowels-in-a-substring-of-given-length/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-product-subarray/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/maximum-subarray/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-subsequence-score/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-sum-circular-subarray/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/maximum-twin-sum-of-a-linked-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/median-of-two-sorted-arrays/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/meeting-rooms-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/meeting-rooms/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-intervals/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-k-sorted-lists/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-sorted-array/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/merge-strings-alternately/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-triplets-to-form-target-triplet/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/merge-two-sorted-lists/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/metrics-monitoring/zine</loc></url>
@@ -1484,6 +1624,9 @@
   <url><loc>https://learnblazinglyfast.tech/problem/min-cost-climbing-stairs/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/min-cost-to-connect-all-points/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/min-stack/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/minimum-absolute-difference-in-bst/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/minimum-flips-to-make-a-or-b-equal-to-c/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/minimum-genetic-mutation/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/minimum-interval-to-include-each-query/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/minimum-number-of-arrows-to-burst-balloons/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/minimum-path-sum/zine</loc></url>
@@ -1492,8 +1635,11 @@
   <url><loc>https://learnblazinglyfast.tech/problem/missing-number/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/move-zeroes/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/multiply-strings/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/n-queens-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/n-queens/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/n-th-tribonacci-number/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/nearby-places/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/nearest-exit-from-entrance-in-maze/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/network-delay-time/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/news-feed/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/next-greater-element-i/zine</loc></url>
@@ -1503,8 +1649,11 @@
   <url><loc>https://learnblazinglyfast.tech/problem/number-of-connected-components-in-an-undirected-graph/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/number-of-islands/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/number-of-provinces/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/number-of-recent-calls/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/odd-even-linked-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/online-auction/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/online-judge/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/online-stock-span/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/pacific-atlantic-water-flow/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/palindrome-linked-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/palindrome-number/zine</loc></url>
@@ -1512,66 +1661,95 @@
   <url><loc>https://learnblazinglyfast.tech/problem/palindromic-substrings/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/partition-equal-subset-sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/partition-labels/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/partition-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/pascals-triangle/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/pastebin/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/path-sum-iii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/path-sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/payment-system/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/permutation-in-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/permutations/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/plus-one/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/populating-next-right-pointers-in-each-node-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/power-of-two/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/powx-n/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/product-of-array-except-self/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/range-sum-query-immutable/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/ransom-note/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/rate-limiter/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reconstruct-itinerary/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/redundant-connection/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/regular-expression-matching/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/remove-duplicates-from-sorted-array-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/remove-duplicates-from-sorted-array/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/remove-duplicates-from-sorted-list-ii/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/remove-element/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/remove-nth-node-from-end-of-list/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/removing-stars-from-a-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reorder-list/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/reorder-routes-to-make-all-paths-lead-to-the-city-zero/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reorganize-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-bits/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-integer/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-linked-list-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-linked-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/reverse-nodes-in-k-group/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/reverse-vowels-of-a-string/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/reverse-words-in-a-string/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ride-hailing/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/roman-to-integer/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/rotate-array/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/rotate-image/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/rotate-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/rotting-oranges/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/same-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/search-a-2d-matrix/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/search-in-a-binary-search-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/search-in-rotated-sorted-array/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/search-insert-position/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/search-suggestions-system/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/serialize-and-deserialize-binary-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/set-matrix-zeroes/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/simplify-path/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/single-number-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/single-number/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sliding-window-maximum/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/smallest-number-in-infinite-set/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/snakes-and-ladders/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sort-colors/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/sort-list/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/spiral-matrix/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sqrtx/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/squares-of-a-sorted-array/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/stock-exchange/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/string-compression/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subarray-sum-equals-k/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subsets-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subsets/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/substring-with-concatenation-of-all-words/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/subtree-of-another-tree/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/successful-pairs-of-spells-and-potions/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/sum-of-two-integers/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/sum-root-to-leaf-numbers/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/summary-ranges/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/surrounded-regions/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/swap-nodes-in-pairs/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/swim-in-rising-water/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/symmetric-tree/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/target-sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/task-scheduler/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/text-justification/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/ticket-booking/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/time-based-key-value-store/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/top-k-frequent-elements/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/total-cost-to-hire-k-workers/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/trapping-rain-water/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/triangle/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/two-sum-ii-input-array-is-sorted/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/two-sum/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/unique-id-generator/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/unique-number-of-occurrences/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/unique-paths-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/unique-paths/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/url-shortener/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/valid-anagram/zine</loc></url>
@@ -1586,8 +1764,10 @@
   <url><loc>https://learnblazinglyfast.tech/problem/web-crawler/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-break/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-ladder/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/word-pattern/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-search-ii/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/problem/word-search/zine</loc></url>
+  <url><loc>https://learnblazinglyfast.tech/problem/zigzag-conversion/zine</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/accordion-faq</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/ad-picker-bandit</loc></url>
   <url><loc>https://learnblazinglyfast.tech/project/agents-with-tools</loc></url>

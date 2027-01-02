@@ -21,7 +21,7 @@ def sum_numbers(node, number=0):
     number = number * 10 + node.val  #_ number * 10 + node.val
     if not node.left and not node.right:  #_ not node.left and not node.right
         return number  #: {node.val} is a leaf. This way spells {number}.
-    total = None  #: At {node.val}, the number so far is {number}.
+    #: At {node.val}, the number so far is {number}.
     total = sum_numbers(node.left, number) + sum_numbers(node.right, number)  #_ sum_numbers(node.left, number) + sum_numbers(node.right, number) #: Below {node.val}, all numbers together make {total}.
     return total
 

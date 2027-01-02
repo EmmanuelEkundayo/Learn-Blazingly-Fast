@@ -23,10 +23,10 @@ def is_match(text, pattern):
             return i == len(text)  #_ i == len(text)
         same = i < len(text) and pattern[j] in (text[i], ".")  #_ text[i], "."
         if pattern[j + 1:j + 2] == "*":
-            note = None  #: "{pattern[j]}*" against "{text[i:] or "nothing"}": skip the pair{", or use it for " + text[i] if same else ""}.
+            #: "{pattern[j]}*" against "{text[i:] or "nothing"}": skip the pair{", or use it for " + text[i] if same else ""}.
             memo[i, j] = fits(i, j + 2) or (same and fits(i + 1, j))  #_ fits(i + 1, j)
         else:
-            note = None  #: "{pattern[j]}" against "{text[i:i + 1] or "nothing"}": {"they match, go on." if same else "no match, go back."}
+            #: "{pattern[j]}" against "{text[i:i + 1] or "nothing"}": {"they match, go on." if same else "no match, go back."}
             memo[i, j] = same and fits(i + 1, j + 1)
         return memo[i, j]
     return fits(0, 0)

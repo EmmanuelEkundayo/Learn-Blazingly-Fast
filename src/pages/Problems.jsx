@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import SEO from '../components/ui/SEO.jsx'
 import { BookIcon } from '../components/ui/Icons.jsx'
 import { LEVELS, TRACKS } from '../data/problems/groups.js'
+import { LISTS } from '../data/problems/lists.js'
 import { useConceptStore } from '../store/conceptStore.js'
 import { useProblemStore } from '../store/problemStore.js'
 import { useProgressStore } from '../store/progressStore.js'
@@ -11,6 +12,7 @@ import { DIFF_STYLE, lessonKey, lessonPath, zinePath } from '../utils/lesson.js'
 import { getPageMeta } from '../utils/seo'
 
 const STATUS = { all: 'Any status', todo: 'To do', solved: 'Solved' }
+const LIST_NAMES = { all: 'Any list', ...Object.fromEntries(Object.entries(LISTS).map(([id, l]) => [id, l.label])) }
 const ORDER = Object.keys(LEVELS)
 
 export default function Problems() {
@@ -23,14 +25,16 @@ export default function Problems() {
   const [status, setStatus] = useState('all')
 
   const track = params.get('track') === 'system-design' ? 'system-design' : 'leetcode'
+  const list = track === 'leetcode' && Object.hasOwn(LISTS, params.get('list') ?? '') ? params.get('list') : 'all'
+  const setList = id => setParams(id === 'all' ? {} : { list: id }, { replace: true })
   const solved = p => Boolean(progress[lessonKey(p)]?.exercise_passed)
   const count = t => problems.filter(p => p.track === t).length
-  const mine = problems.filter(p => p.track === track)
+  const mine = problems.filter(p => p.track === track && (list === 'all' || LISTS[list].numbers.includes(p.number)))
   const done = mine.filter(solved).length
 
   const found = useMemo(
-    () => searchProblems(query).filter(p => p.track === track && (level === 'all' || p.difficulty === level)),
-    [query, level, track, problems] // eslint-disable-line react-hooks/exhaustive-deps -- the catalog may arrive after mount
+    () => searchProblems(query).filter(p => p.track === track && (list === 'all' || LISTS[list].numbers.includes(p.number)) && (level === 'all' || p.difficulty === level)),
+    [query, level, track, list, problems] // eslint-disable-line react-hooks/exhaustive-deps -- the catalog may arrive after mount
   )
   const shown = found.filter(p => status === 'all' || solved(p) === (status === 'solved'))
   const groups = TRACKS[track].groups
@@ -61,6 +65,7 @@ export default function Problems() {
           type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Name, number or topic" aria-label="Search problems"
           className="flex-1 min-w-[200px] bg-surface-800 border border-surface-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-surface-400"
         />
+        {track === 'leetcode' && <Select label="List" value={list} onChange={setList} options={LIST_NAMES} />}
         <Select label="Difficulty" value={level} onChange={setLevel} options={{ all: 'Any difficulty', ...LEVELS }} />
         <Select label="Status" value={status} onChange={setStatus} options={STATUS} />
         {loaded && (
@@ -72,7 +77,7 @@ export default function Problems() {
       {loaded && groups.length === 0 && (
         <div className="py-20 text-center">
           <p className="text-gray-300 font-medium">No problem matches.</p>
-          <button onClick={() => { setQuery(''); setLevel('all'); setStatus('all') }} className="mt-2 text-sm text-blue-400 hover:underline">Clear the filters</button>
+          <button onClick={() => { setQuery(''); setLevel('all'); setStatus('all'); if (list !== 'all') setList('all') }} className="mt-2 text-sm text-blue-400 hover:underline">Clear the filters</button>
         </div>
       )}
 

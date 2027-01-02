@@ -22,10 +22,10 @@ def count_nodes(root):
         left, right, height = left.left, right.right, height + 1  #_ left.left, right.right, height + 1
     if not left:  #_ not left
         return 2 ** height - 1  #_ 2 ** height - 1 #: {f"Below {root.val}, both edges have {height} node{'s' * (height > 1)}. It is full: 2^{height} - 1 = {2 ** height - 1}." if root else "An empty place counts 0."}
-    split = root  #: Below {root.val}, the left edge is longer than the right one. Count it and both sides on their own.
+    #: Below {root.val}, the left edge is longer than the right one. Count it and both sides on their own.
     return 1 + count_nodes(root.left) + count_nodes(root.right)
 
-# view: tree(top, hot=root, seen=nodes(root), done=[n for r, full in trail(root, not split if root else None).items() if full for n in nodes(r)], caps=trail(root, f'{2 ** height - 1}' if not split and root else None, 'n'))
+# view: tree(top, hot=root, seen=nodes(root), done=[n for r, full in trail(root, not left if root else None).items() if full for n in nodes(r)], caps=trail(root, f'{2 ** height - 1}' if not left and root else None, 'n'))
 # demo: count_nodes(tree([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]))
 # test: count_nodes(tree([1, 2, 3, 4, 5, 6])) == 6
 # test: count_nodes(None) == 0

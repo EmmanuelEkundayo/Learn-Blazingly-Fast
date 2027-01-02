@@ -25,13 +25,13 @@ def game_of_life(board):
                 board[r][c] |= 2  #: {alive} living neighbour{"s" * (alive != 1)}: this cell {"stays alive" if board[r][c] & 1 else "comes to life"}. Note that in its second bit.
             else:
                 pass  #: {alive} living neighbour{"s" * (alive != 1)}: this cell {"dies" if board[r][c] else "stays dead"}.
-    for r in range(rows):
+    for line in board:
         for c in range(cols):
-            board[r][c] >>= 1  #_ board[r][c] >>= 1
-    done = True  #: Every cell has decided. Now all of them switch to the next moment at once.
+            line[c] >>= 1  #_ line[c] >>= 1
+    #: Every cell has decided. Now all of them switch to the next moment at once.
     return board
 
-# view: grid([[v & 1 for v in line] for line in board], hot=(r, c) if not done else None, done=[(y, x) for y, line in enumerate(board) for x, v in enumerate(line) if (v & 2 or done and v)], seen=[(y, x) for y in range(r - 1, r + 2) for x in range(c - 1, c + 2) if not done and 0 <= y < rows and 0 <= x < cols])
+# view: grid([[v & 1 for v in x] for x in board], hot=(r, c) if not line else None, done=[(y, x) for y, cells in enumerate(board) for x, v in enumerate(cells) if (v & 2 or line and v)], seen=[(y, x) for y in range(r - 1, r + 2) for x in range(c - 1, c + 2) if not line and 0 <= y < rows and 0 <= x < cols])
 # demo: game_of_life([[0, 1, 0], [0, 1, 0], [0, 1, 0]])
 # test: game_of_life([[0, 1, 0], [0, 0, 1], [1, 1, 1], [0, 0, 0]]) == [[0, 0, 0], [1, 0, 1], [0, 1, 1], [0, 1, 0]]
 # test: game_of_life([[1, 1], [1, 0]]) == [[1, 1], [1, 1]]

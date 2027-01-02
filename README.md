@@ -56,7 +56,7 @@
   - **Ideas Made Visible**: Commit graphs, browser windows, side-by-side comparisons, timelines, token budgets.
 - ⏯️ **Interactive Step-by-Step Playback**: Scrub backward/forward through algorithmic executions, change speeds (0.5× to 3×), and inspect intermediate state annotations.
 - 💻 **In-Browser Code Exercises**: Write and test Python (via WebAssembly Pyodide) and JavaScript directly in Monaco Editor without local environment setup.
-- 🧩 **Interview Problems**: 200+ LeetCode solutions you can watch run line by line, on our example or your own input, and 27 system designs with estimates, trade-offs and follow-up questions. Each has a simple explanation, an exercise and a zine.
+- 🧩 **Interview Problems**: 295 LeetCode solutions you can watch run line by line, on our example or your own input, among them all of Blind 75, LeetCode 75, NeetCode 150 and Top Interview 150, and 27 system designs with estimates, trade-offs and follow-up questions. Each has a simple explanation, an exercise and a zine.
 - 🗺️ **Guided Career Roadmaps**: Curated learning paths for Frontend Engineers, Backend Architects, ML Practitioners, and DevOps Specialists.
 - 📑 **Fast Syntax Cheat Sheets**: Quick-reference syntax and idiomatic patterns for Python, JavaScript, TypeScript, SQL, and Docker.
 - 📱 **Mobile-First Responsiveness**: Tailored mobile touch layouts, gesture-friendly scrolling, and compact playback controls.

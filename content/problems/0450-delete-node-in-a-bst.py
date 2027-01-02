@@ -23,7 +23,7 @@ def delete_node(root, key):
     elif key > root.val:
         root.right = delete_node(root.right, key)  #_ delete_node(root.right, key)
     else:
-        found = root  #: Found {key}. {"It has two children, so it needs a replacement." if root.left and root.right else "It has at most one child, which can move up."}
+        #: Found {key}. {"It has two children, so it needs a replacement." if root.left and root.right else "It has at most one child, which can move up."}
         if not root.left:
             return root.right  #_ root.right #: {root.val} has no left child. {f"Its right child {root.right.val} takes its place." if root.right else "Nothing hangs below it, so it just goes."}
         if not root.right:

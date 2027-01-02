@@ -159,7 +159,7 @@ export function getMathTrickMeta(trick: MathTrick): ArticleMeta {
 const pages: Record<string, PageMeta> = {
   '/': { title: `${SITE_NAME} — 550+ CS & ML Concepts Visualized`, description: DEFAULT_DESCRIPTION },
   '/browse': { title: `Browse Concepts — ${SITE_NAME}`, description: 'Browse 550+ computer science and machine learning concepts by topic and difficulty.' },
-  '/problems': { title: `LeetCode & System Design, Visualized — ${SITE_NAME}`, description: 'Watch real solutions run step by step, explained simply, with a zine and an exercise for every problem.' },
+  '/problems': { title: `LeetCode & System Design, Visualized — ${SITE_NAME}`, description: 'Watch real solutions run step by step, explained simply, with a zine and an exercise each. Blind 75, LeetCode 75, NeetCode 150 and Top Interview 150.' },
   '/projects': { title: `Projects — ${SITE_NAME}`, description: 'Hands-on projects to practice your skills.' },
   '/playground': { title: `Code Playground — ${SITE_NAME}`, description: 'Run Python, JavaScript, TypeScript, SQL, C, C++, Ruby and Lua in your browser.' },
   '/roadmaps': { title: `Roadmaps — ${SITE_NAME}`, description: 'Career learning paths for software engineers.' },

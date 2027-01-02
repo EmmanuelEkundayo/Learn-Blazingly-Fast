@@ -19,6 +19,23 @@ test('find a problem, step through its solution and open its zine', async ({ pag
   await expect(page.getByText('1 of 8')).toBeVisible()
 })
 
+test('a well-known list narrows the problems down', async ({ page }) => {
+  await page.goto('/problems')
+  const first = page.getByRole('link', { name: /1 Two Sum/ })
+  const rare = page.getByRole('link', { name: /355 Design Twitter/ })
+  await expect(first).toBeVisible()
+  await expect(rare).toBeVisible()
+  await page.getByLabel('List', { exact: true }).selectOption('Blind 75')
+  await expect(page).toHaveURL(/list=blind-75$/)
+  await expect(page.getByText('0 of 75 solved')).toBeVisible()
+  await expect(first).toBeVisible()
+  await expect(rare).toHaveCount(0)
+
+  await page.getByLabel('Search problems').fill('no such problem')
+  await page.getByRole('button', { name: 'Clear the filters' }).click()
+  await expect(rare).toBeVisible()
+})
+
 test('a system design has every part of the answer', async ({ page }) => {
   await page.goto('/problems?track=system-design')
   await page.getByRole('link', { name: /started URL Shortener/ }).click()

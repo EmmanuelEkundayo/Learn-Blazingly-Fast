@@ -36,7 +36,7 @@ def alien_order(words):
             waits[other] -= 1  #_ waits[other] -= 1
             if waits[other] == 0:
                 ready.append(other)
-        freed = None  #: Write {ch}: "{order}". {"Ready now: " + ", ".join(ready) + "." if ready else ""}
+        #: Write {ch}: "{order}". {"Ready now: " + ", ".join(ready) + "." if ready else ""}
     return order if len(order) == len(later) else ""
 
 # view: net(list(later), [(u, v) for u in later for v in sorted(later[u])], directed=True, layers=True, hot=[a, b] if a else ch, done=list(order or [])), row(words, hot=[words.index(one), words.index(two)] if a else None), row(order)

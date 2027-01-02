@@ -15,6 +15,7 @@ import { getLearnerName, setLearnerName } from '../utils/learnerName.js'
 import NameModal from '../components/ui/NameModal.jsx'
 import { FlameIcon } from '../components/ui/Icons.jsx'
 import { LEVELS, TRACKS } from '../data/problems/groups.js'
+import { LISTS } from '../data/problems/lists.js'
 import { lessonPath } from '../utils/lesson.js'
 import mathTricks from '../data/mathTricks/index.js'
 
@@ -822,6 +823,9 @@ function ProblemsSection() {
           <Link key={track} to={`/problems?track=${track}`} className="text-xs text-gray-400 hover:text-gray-300 transition-colors">
             All {problems.filter(p => p.track === track).length} {label} problems →
           </Link>
+        ))}
+        {Object.entries(LISTS).map(([id, { label }]) => (
+          <Link key={id} to={`/problems?list=${id}`} className="text-xs text-gray-400 hover:text-gray-300 transition-colors">{label} →</Link>
         ))}
       </div>
     </section>

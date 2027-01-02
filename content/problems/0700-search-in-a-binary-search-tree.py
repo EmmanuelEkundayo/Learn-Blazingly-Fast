@@ -16,14 +16,12 @@ trap: The tree may be lopsided, and then it takes up to n steps | Stop when you 
 hint: You look for 4 and stand on 8. Where can it be? | You need no recursion, only a pointer that moves down.
 """
 def search_bst(root, val):
-    node = root
+    node = root  #: Start at the root, {root.val}, and compare.
     while node and node.val != val:  #_ node.val != val
         if val < node.val:
-            here = node  #: {val} is smaller than {node.val}, so it can only be on the left.
-            node = node.left  #_ node = node.left
+            node = node.left  #_ node = node.left #: {val} is smaller, so it can only be on the left.
         else:
-            here = node  #: {val} is larger than {node.val}, so it can only be on the right.
-            node = node.right  #_ node = node.right
+            node = node.right  #_ node = node.right #: {val} is larger, so it can only be on the right.
     return node  #: {f"Here is {val}." if node else f"Here the tree ends. {val} is not in it."}
 
 # view: tree(top, hot=node, dim=[n for n in nodes(top) if node and n not in nodes(node)]), show(val=val)

@@ -29,7 +29,7 @@ def valid_tree(n, edges):
             if other not in seen:
                 seen.add(other)
                 stack.append(other)
-        freed = None  #: From {node} we know {near[node]}. Reached so far: {sorted(seen)}.
+        #: From {node} we know {near[node]}. Reached so far: {sorted(seen)}.
     return len(seen) == n  #_ len(seen) == n #: {"All nodes were reached: it is a tree" if len(seen) == n else "Some node was never reached: not a tree"}.
 
 # view: net(n, edges, hot=node, done=seen), row(stack)
