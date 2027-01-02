@@ -13,7 +13,7 @@ export const TRACKS = {
       { name: 'Tries', about: 'Words that share a beginning share a path.', lesson: 'trie' },
       { name: 'Heaps', about: 'Always have the smallest or largest at hand.', lesson: 'heap-operations' },
       { name: 'Backtracking', about: 'Choose, explore, undo.', lesson: 'dfs-graph' },
-      { name: 'Graphs', about: 'Visit everything once, in the right order.', lesson: 'bfs' },
+      { name: 'Graphs', about: 'Visit everything once, in the right order.', lesson: 'breadth-first-search' },
       { name: 'Weighted Graphs', about: 'When every road has a cost.', lesson: 'dijkstra' },
       { name: '1-D DP', about: 'Build the answer for n from the answers before it.', lesson: 'memoization-vs-tabulation' },
       { name: '2-D DP', about: 'The same idea, with two things changing.', lesson: 'longest-common-subsequence' },

@@ -326,17 +326,18 @@ class Picture:
             part['goal'] = {'v': goal, 'label': f'{fmt(goal)}'}
         return 'bars', part
 
-    # 2D lists; highlights name (row, column)
-    def grid(self, g=None, cols=None, rows=None, label='', corner='', **marks):
+    # 2D lists; highlights name (row, column). via: the cells the hot one is computed from, drawn with arrows
+    def grid(self, g=None, cols=None, rows=None, label='', corner='', via=None, **marks):
         if g is None:
             return None
+        marks['seen'] = [*many(marks.get('seen')), *many(via)]
         data = [[fmt(v) for v in r] for r in g]
         hl = paint(marks, lambda rc: f'{rc[0]},{rc[1]}')
         wide = max(map(len, data), default=0)
         ok = {f'{r},{c}' for r in range(len(data)) for c in range(len(data[r]))}
         return 'table', {
             'cols': [fmt(c) for c in (cols if cols is not None else range(wide))], 'rows': [fmt(r) for r in (rows if rows is not None else range(len(data)))],
-            'data': data, 'hl': {k: v for k, v in hl.items() if k in ok}, 'corner': corner or label,
+            'data': data, 'hl': {k: v for k, v in hl.items() if k in ok}, 'corner': corner or label, **({} if via else {'arrows': False}),
         }
 
     def _graph(self, spots, edges, marks, caps, on, directed, labels=None, key=lambda x: x):

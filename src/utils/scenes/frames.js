@@ -205,7 +205,7 @@ const table = {
     const rh = Math.min(30, 330 / (rows + 1))
     return { h: (rows + 1) * rh, rh, widths, label, size }
   },
-  draw(p, { cols, rows, data, hl = {}, corner, heat }, old, { W, y, u, rh, widths, label, size, accent }) {
+  draw(p, { cols, rows, data, hl = {}, corner, heat, arrows = true }, old, { W, y, u, rh, widths, label, size, accent }) {
     const total = label + cols.reduce((s, _, c) => s + widths[c], 0), x0 = (W - total) / 2
     const X = cols.map((_, c) => x0 + label + widths.slice(0, c).reduce((a, b) => a + b, 0)), base = y + rh
     const head = { size: Math.min(size, 11.5), mono: true, fill: INK.sub }
@@ -228,7 +228,7 @@ const table = {
       })
     })
     // Where the new value came from
-    if (at.a?.length === 1 && at.s?.length <= 3) {
+    if (arrows && at.a?.length === 1 && at.s?.length <= 3) {
       const [bx, by, bw] = at.a[0]
       at.s.forEach(([ax, ay, aw]) => {
         const a = Math.atan2(by - ay, bx - ax)
