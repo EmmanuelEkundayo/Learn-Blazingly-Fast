@@ -50,7 +50,8 @@ export function getScene(visualization) {
     const steps = stepsOf(config)
     const spec = config.scene ?? {}
     if (spec.play && spec.play.length !== steps.length) throw new Error(`scene has ${spec.play.length} play entries for ${steps.length} steps`)
-    cache.set(config, { kind: kindOf(visualization), hint: spec.hint ?? kind.hint, enter: kind.enter ?? 750, pace: [2200, 45], steps, model: kind.parse(spec, config), draw: kind.draw })
+    const model = kind.parse(spec, config)
+    cache.set(config, { kind: kindOf(visualization), hint: spec.hint ?? kind.hint, enter: kind.enter ?? 750, pace: [2200, 45], steps, model, draw: kind.draw, size: kind.size && ((narrow) => kind.size(model, narrow)) })
   }
   return cache.get(config)
 }

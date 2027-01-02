@@ -70,6 +70,11 @@ const sequence = {
 //     `0>1 1~0=reply 1!2 *3 +4 -5 ?6 #7 2=badge_text` (hop, reply, blocked, hot, ok, bad, warn, dim, badge) ─────────
 const net = {
   hint: 'Dots are requests in motion. Dashed is a reply, red is refused or down.',
+  // More than four columns become more than four rows on a phone, which need more height to keep their labels apart
+  size({ nodes }, narrow) {
+    const columns = Math.max(...nodes.map((n) => n.x)) - Math.min(...nodes.map((n) => n.x))
+    return narrow && columns > 3 ? { W: 360, H: 400 + Math.round((columns - 3) * 120) } : null
+  },
   parse({ nodes, zones = [], links = [], play }) {
     const steps = play.map((line) => {
       const s = { hops: [], state: {}, badge: {} }
