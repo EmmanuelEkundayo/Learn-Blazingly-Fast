@@ -16,12 +16,13 @@ Whether you're fixing a typo, adding a new interactive visualization, writing a 
    - [Adding a New Concept](#1-adding-a-new-concept)
    - [Enhancing or Adding a Visualization](#2-enhancing-or-adding-a-visualization)
    - [Adding a Cheat Sheet](#3-adding-a-cheat-sheet)
+   - [Adding a LeetCode Problem or System Design](#4-adding-a-leetcode-problem-or-system-design)
 6. [Testing & Quality Checks](#testing--quality-checks)
 7. [Submitting a Pull Request](#submitting-a-pull-request)
 8. [Questions or Help](#questions-or-help)
 
 > **📖 Deeper guides:** this document is the short path. Full documentation lives in [`docs/`](docs/README.md):
-> [Development](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Content Schema](docs/CONCEPT_SCHEMA.md) · [API](docs/API.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
+> [Development](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Content Schema](docs/CONCEPT_SCHEMA.md) · [Problem Format](docs/PROBLEM_FORMAT.md) · [API](docs/API.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
 
 ---
 
@@ -109,6 +110,7 @@ Here's an overview of how the codebase is organized (deep-dive: **[docs/ARCHITEC
 
 ```text
 Learn-Blazingly-Fast/
+├── content/                  # LeetCode solutions and system designs, as commented Python
 ├── src/
 │   ├── components/
 │   │   ├── visualizations/   # Player for the pictures drawn in src/utils/scenes
@@ -200,6 +202,14 @@ Run `npx vitest run src/utils/scenes` to check that every step draws on wide and
 2. Structure sections into `title`, `description`, and `sections: [{ heading, items: [{ label, code, tip }] }]`.
 3. Register the sheet in `src/data/cheatsheets/index.js`.
 
+### 4. Adding a LeetCode Problem or System Design
+
+1. Write the solution in `content/problems/<number>-<slug>.py` (or a design in `content/designs/<slug>.py`), with comments that say what to draw and which parts become blanks.
+2. Run `npm run problems`. It tests the solution, draws every step and writes the page's data.
+3. Commit your file and the generated JSON.
+
+Describe the task in your own words; LeetCode's texts are copyrighted. The full notation is in **[docs/PROBLEM_FORMAT.md](docs/PROBLEM_FORMAT.md)**.
+
 ---
 
 ## 🧪 Testing & Quality Checks
@@ -210,6 +220,7 @@ Before committing and submitting your PR, ensure all tests pass and the producti
 # 1. Validate content (required for concept/cheatsheet/roadmap PRs)
 node scripts/validate_concepts.js
 node scripts/validate_prerequisites.js
+npm run problems -- --check   # problems: needs Python 3.12+
 
 # 2. Run unit tests
 npm test

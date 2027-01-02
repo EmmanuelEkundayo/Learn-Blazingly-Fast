@@ -73,7 +73,7 @@ function ProblemLesson({ problem }) {
       <div id="concept-screen-card" ref={cardRef} className="rounded-xl border border-surface-600 bg-surface-800 p-5 sm:p-7 shadow-xl mb-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-surface-700">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            {isCode ? <><span className="text-gray-500 font-semibold">{number}.</span> {title}</> : `Design ${title}`}
+            {isCode ? <><span className="text-gray-500 font-semibold">{number}.</span> {title}</> : title}
           </h1>
           <span className={`mt-1 text-xs px-2 py-0.5 rounded border font-medium ${DIFF_STYLE[difficulty]}`}>{LEVELS[difficulty]}</span>
         </div>

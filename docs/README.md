@@ -24,6 +24,7 @@ Pick a guide below depending on what you want to do:
 | :--- | :--- |
 | **[Contributing](../CONTRIBUTING.md)** | Code of conduct, good first issues, local setup, how to add a concept/visualization/cheatsheet, and PR guidelines. |
 | **[Concept Schema](CONCEPT_SCHEMA.md)** | Full field-by-field reference for authoring content that passes validation. |
+| **[Problem Format](PROBLEM_FORMAT.md)** | How to write a LeetCode problem or a system design as one commented Python file. |
 | **[Testing](TESTING.md)** | Unit tests (Vitest), E2E tests (Playwright), data validators, and the pre-PR checklist. |
 
 ### Work with the backend / integrations

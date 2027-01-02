@@ -162,7 +162,7 @@ export default function Layout() {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                  `px-2 xl:px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-surface-700 text-white'
                       : 'text-gray-400 hover:text-gray-200 hover:bg-surface-800'
@@ -187,7 +187,7 @@ export default function Layout() {
               aria-label="Search"
             >
               <SearchIcon className="w-4 h-4" />
-              <span className="hidden sm:inline text-xs text-gray-400 font-mono">{SEARCH_SHORTCUT}</span>
+              <span className="hidden sm:inline lg:hidden xl:inline text-xs text-gray-400 font-mono">{SEARCH_SHORTCUT}</span>
             </button>
 
             {/* Hamburger - mobile only */}

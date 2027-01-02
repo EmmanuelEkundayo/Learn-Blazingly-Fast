@@ -138,6 +138,10 @@ Highlights (`hl`, `c`, `cls`): `a` happening now, `s` being looked at, `d` settl
 | `gantt`, `plot`, `versus`, `quorum` | timing; curves; two sides compared; votes | see source |
 | `page`, `ring`, `conv`, `noise` | a browser window; hash ring; image filter; image noise | see source |
 
+On a phone, a `net` is turned on its side, and gets taller when it has more than four columns.
+
+Problems use the same pictures, but are written in another way: see [PROBLEM_FORMAT.md](PROBLEM_FORMAT.md).
+
 Playback, captions, the phone layout, slides, video and zines come for free. Check a new one with `npx vitest run src/utils/scenes`.
 
 ### `exercise`

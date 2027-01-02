@@ -5,6 +5,7 @@ import SEO from '../components/ui/SEO.jsx'
 import { getPageMeta } from '../utils/seo'
 import { useConceptStore }  from '../store/conceptStore.js'
 import { useProjectStore }  from '../store/projectStore.js'
+import { useProblemStore }  from '../store/problemStore.js'
 import { useProgressStore } from '../store/progressStore.js'
 import { generateCertificate } from '../utils/generateCertificate.js'
 import { currentStreak } from '../utils/streak.js'
@@ -13,6 +14,8 @@ import { getDailyConcept, isDailyHidden, hideDailyForToday } from '../utils/dail
 import { getLearnerName, setLearnerName } from '../utils/learnerName.js'
 import NameModal from '../components/ui/NameModal.jsx'
 import { FlameIcon } from '../components/ui/Icons.jsx'
+import { LEVELS, TRACKS } from '../data/problems/groups.js'
+import { lessonPath } from '../utils/lesson.js'
 import mathTricks from '../data/mathTricks/index.js'
 
 // ─── domain chip styles (shared across search dropdown + concept rows) ───────
@@ -119,6 +122,9 @@ export default function Home() {
         />
       )}
 
+      {/* ── Problems feature ── */}
+      <ProblemsSection />
+
       {/* ── Math Tricks feature ── */}
       <MathTricksSection />
 
@@ -162,11 +168,13 @@ function ConceptSearch() {
   const inputRef  = useRef(null)
 
   const results = useMemo(() => {
-    return searchAll(query)
+    const { concepts, problems, projects } = searchAll(query)
+    return { concepts: concepts.slice(0, 5), problems: problems.slice(0, 4), projects: projects.slice(0, 3) }
   }, [query])
 
   const flatResults = [
     ...results.concepts.map(c => ({ ...c, type: 'concept' })),
+    ...results.problems.map(p => ({ ...p, type: 'problem' })),
     ...results.projects.map(p => ({ ...p, type: 'project' }))
   ]
 
@@ -196,7 +204,7 @@ function ConceptSearch() {
     } else if (e.key === 'Enter') {
       if (selected >= 0 && flatResults[selected]) {
         const item = flatResults[selected]
-        navigate(item.type === 'concept' ? `/concept/${item.slug}` : `/project/${item.slug}`)
+        navigate(`/${item.type}/${item.slug}`)
         setQuery(''); setOpen(false)
       } else {
         navigate(`/browse?q=${encodeURIComponent(query.trim())}`)
@@ -219,8 +227,8 @@ function ConceptSearch() {
           onChange={e => { setQuery(e.target.value); setOpen(true); setSelected(-1) }}
           onFocus={() => { if (query) setOpen(true) }}
           onKeyDown={handleKeyDown}
-          placeholder="Search concepts, tags, categories…"
-          aria-label="Search concepts and projects"
+          placeholder="Search concepts, problems, tags…"
+          aria-label="Search concepts, problems and projects"
           className="w-full bg-surface-800 border border-surface-600 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-dsa-500/60 focus:ring-1 focus:ring-dsa-500/20 transition-colors"
           autoComplete="off"
           spellCheck={false}
@@ -261,6 +269,21 @@ function ConceptSearch() {
               </div>
             )}
 
+            {results.problems.length > 0 && (
+              <div className="mt-1 border-t border-surface-700/50 pt-1">
+                <div className="px-3 py-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Problems</div>
+                {results.problems.map((p, i) => (
+                  <SearchRow
+                    key={p.slug}
+                    item={p}
+                    type="problem"
+                    isActive={selected === (results.concepts.length + i)}
+                    onClick={() => { navigate(`/problem/${p.slug}`); setQuery(''); setOpen(false); }}
+                  />
+                ))}
+              </div>
+            )}
+
             {results.projects.length > 0 && (
               <div className="mt-1 border-t border-surface-700/50 pt-1">
                 <div className="px-3 py-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Projects</div>
@@ -269,7 +292,7 @@ function ConceptSearch() {
                     key={p.slug}
                     item={p}
                     type="project"
-                    isActive={selected === (results.concepts.length + i)}
+                    isActive={selected === (results.concepts.length + results.problems.length + i)}
                     onClick={() => { navigate(`/project/${p.slug}`); setQuery(''); setOpen(false); }}
                   />
                 ))}
@@ -297,27 +320,27 @@ function ConceptSearch() {
 }
 
 function SearchRow({ item, type, isActive, onClick }) {
-  const isConcept = type === 'concept'
+  const isConcept = type === 'concept', isProblem = type === 'problem'
   return (
     <button
       onMouseDown={onClick}
       className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-left transition-colors
         ${isActive ? 'bg-surface-700 text-white' : 'text-gray-300 hover:bg-surface-700/50 hover:text-white'}`}
     >
-      <div className={`shrink-0 w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold
-        ${isConcept ? 'bg-blue-600/20 text-blue-400' : 'bg-purple-600/20 text-purple-400'}`}>
-        {isConcept ? 'C' : 'P'}
+      <div className={`shrink-0 min-w-6 h-6 px-1 rounded flex items-center justify-center text-[10px] font-bold
+        ${isConcept ? 'bg-blue-600/20 text-blue-400' : isProblem ? 'bg-amber-600/20 text-amber-400' : 'bg-purple-600/20 text-purple-400'}`}>
+        {isConcept ? 'C' : isProblem ? item.number ?? 'SD' : 'P'}
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
           <span className="truncate font-medium">{item.title}</span>
           <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-tight
-            ${isConcept ? (DOMAIN_CHIP[item.domain] || 'bg-gray-500/20') : 'bg-purple-600/10 text-purple-400'}`}>
-            {isConcept ? (item.domain === 'Software Engineering' ? 'SE' : item.domain) : item.category}
+            ${isConcept ? (DOMAIN_CHIP[item.domain] || 'bg-gray-500/20') : isProblem ? 'bg-amber-600/10 text-amber-400' : 'bg-purple-600/10 text-purple-400'}`}>
+            {isConcept ? (item.domain === 'Software Engineering' ? 'SE' : item.domain) : isProblem ? LEVELS[item.difficulty] : item.category}
           </span>
         </div>
       </div>
-      <span className="text-[10px] text-gray-400 shrink-0">{isConcept ? item.category : item.estimated_time}</span>
+      <span className="text-[10px] text-gray-400 shrink-0">{isConcept || isProblem ? item.category : item.estimated_time}</span>
     </button>
   )
 }
@@ -761,6 +784,48 @@ const DIFF_STYLE_INNER = {
   beginner: 'bg-green-900/10 text-green-400 border-green-800/30',
   intermediate: 'bg-yellow-900/10 text-yellow-400 border-yellow-800/30',
   advanced: 'bg-red-900/10 text-red-400 border-red-800/30',
+}
+
+// ─── Problems section ─────────────────────────────────────────────────────────
+
+const FEATURED_PROBLEMS = ['trapping-rain-water', 'edit-distance', 'news-feed']
+
+function ProblemsSection() {
+  const problems = useProblemStore(s => s.problems)
+  const featured = FEATURED_PROBLEMS.map(slug => problems.find(p => p.slug === slug)).filter(Boolean)
+  if (featured.length === 0) return null
+
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-sm font-semibold text-gray-300">Solve Interview Problems</h2>
+        <p className="text-xs text-gray-400">Watch real solutions run step by step, then write them yourself</p>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {featured.map(p => (
+          <Link
+            key={p.slug}
+            to={lessonPath(p)}
+            className="flex flex-col gap-2 px-4 py-3 rounded-xl border border-surface-600 bg-surface-800 hover:border-surface-400 hover:bg-surface-700 transition-all duration-100 group"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[9px] font-bold uppercase tracking-tight px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400">{TRACKS[p.track].label}</span>
+              <span className="text-[9px] text-gray-400">{p.category}</span>
+            </div>
+            <span className="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors">{p.title}</span>
+            <p className="text-xs text-gray-400 line-clamp-2 leading-relaxed">{p.card.intuition}</p>
+          </Link>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        {Object.entries(TRACKS).map(([track, { label }]) => (
+          <Link key={track} to={`/problems?track=${track}`} className="text-xs text-gray-400 hover:text-gray-300 transition-colors">
+            All {problems.filter(p => p.track === track).length} {label} problems →
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 // ─── Math Tricks section ─────────────────────────────────────────────────────

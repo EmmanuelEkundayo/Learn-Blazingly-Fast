@@ -102,6 +102,7 @@ cp .env.example .env
 | `npm run test:ui` | Vitest UI |
 | `npm run test:e2e` | Playwright E2E (builds, then tests the production build on :4174) |
 | `npm run test:e2e:ui` | Playwright UI mode |
+| `npm run problems` | Test and build the LeetCode problems and system designs ([format](PROBLEM_FORMAT.md)) |
 | `node scripts/validate_concepts.js` | Validate all 556 concept JSONs + cross-references |
 | `node scripts/validate_prerequisites.js` | Validate prerequisite graph |
 | `npm run social:plan` / `social:run` / `social:status` | Social autopost pipeline |

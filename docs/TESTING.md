@@ -30,6 +30,9 @@ node scripts/validate_concepts.js
 
 # Prerequisite graph (every prerequisites[] slug must exist)
 node scripts/validate_prerequisites.js
+
+# Problems: runs every solution and design, and checks that the generated files are up to date (Python 3.12+)
+npm run problems -- --check
 ```
 
 **Pass criteria:** exit code 0, message like `Successfully validated 556 concepts.`

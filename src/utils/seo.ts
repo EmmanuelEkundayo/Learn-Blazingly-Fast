@@ -90,7 +90,7 @@ interface Problem extends Concept {
 export function getProblemMeta(problem: Problem): ArticleMeta {
   const leetcode = problem.track === 'leetcode'
   return {
-    title: leetcode ? `${problem.number}. ${problem.title}: visual solution — ${SITE_NAME}` : `Design ${problem.title} — ${SITE_NAME}`,
+    title: leetcode ? `${problem.number}. ${problem.title}: visual solution — ${SITE_NAME}` : `System design: ${problem.title} — ${SITE_NAME}`,
     description: `${leetcode ? 'LeetCode' : 'System design'}, step by step: ${problem.card?.intuition ?? problem.summary ?? problem.title}`.slice(0, 160),
     url: `${BASE_URL}/problem/${problem.slug}`,
     image: shareImage(problem.domain),
